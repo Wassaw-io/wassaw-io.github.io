@@ -3,11 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog & Technical Evaluations — Joseph Park</title>
-<meta name="description" content="Technical evaluations of empirical, AI, and physical claims using mathematics, simulation, and first principles. Joseph Park.">
+<title>Blog &amp; Technical Evaluations — Joseph Park</title>
+<meta name="description" content="Formal evaluations across media claims, The Traitors, South Park, and public speaking score cards. Joseph Park.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css">
 <style>
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 28px;
+  }
+  .subnav a {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--surface);
+  }
+  .subnav a:hover,
+  .subnav a.active-pill {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+    margin: 24px 0 38px;
+  }
+  .section-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 4px;
+  }
+  .section-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  .section-card h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .section-card h3 a:hover {
+    color: var(--accent);
+  }
+  .section-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
   .post-card {
     border: 1px solid var(--border);
     background: var(--surface);
@@ -59,17 +109,60 @@
 
 <main class="wrap">
 
+  <nav class="subnav" aria-label="Blog subsections">
+    <a class="active-pill" href="./">All Subsections</a>
+    <a href="./media-claims/">Media Claims</a>
+    <a href="./traitors/">The Traitors</a>
+    <a href="./south-park/">South Park</a>
+    <a href="./public-speaking/">Speaking Score Card</a>
+  </nav>
+
   <p class="label">Evaluations</p>
-  <h1>Claims tested against first principles.</h1>
+  <h1>Claims, strategy, and discourse tested against first principles.</h1>
 
-  <p class="lede">Technical evaluations of empirical, AI, and scientific claims in the news and literature.  Each post tests the claim against mathematics, physics, and simulation, ending on a definite verdict and the engineering decisions that follow.</p>
+  <p class="lede">Quantitative and behavioral evaluations organized into four subsections: empirical media claims, <em>The Traitors</em>, <em>South Park</em> societal-impact analyses, and public speaking score cards.</p>
 
-  <h2>Recent Posts</h2>
+  <h2>Subsections</h2>
+
+  <div class="section-grid">
+    <div class="section-card">
+      <div class="post-date">1 post</div>
+      <h3><a href="media-claims/">Evaluation of Claims in Media</a></h3>
+      <p>First-principles mathematical, physical, and empirical audits of claims in news, technology coverage, and technical literature.</p>
+    </div>
+    <div class="section-card">
+      <div class="post-date">2 posts</div>
+      <h3><a href="traitors/">The Traitors</a></h3>
+      <p>Game-theoretic, econometric, social-psychological, psychodynamic, communication-science, categorical, and simulation analyses of The Traitors.</p>
+    </div>
+    <div class="section-card">
+      <div class="post-date">0 posts</div>
+      <h3><a href="south-park/">South Park</a></h3>
+      <p>Mathematical, computer-science, and formal-logic evaluations of how accurately South Park episodes capture reality, paired with quantitative metrics of effect on popular opinion, legislation, corporate behavior, religious blowback, international relations, and whether episodes teach durable lessons.</p>
+    </div>
+    <div class="section-card">
+      <div class="post-date">0 posts</div>
+      <h3><a href="public-speaking/">Public Speaking Score Card</a></h3>
+      <p>Structured quantitative and rhetorical audits of public speaking events, scoring logical fallacies, misinformation, disinformation, and overall communication quality.</p>
+    </div>
+  </div>
+
+  <h2>Recent Posts Across All Subsections</h2>
 
   <div class="post-card">
-    <div class="post-date">November 9, 2026 &middot; Physical Systems &amp; Electrodynamics</div>
+    <div class="post-date">November 23, 2026 &middot; The Traitors &middot; Game Theory, Econometrics, Applied Math, Behavioral Psychology &amp; Bayesian Statistics</div>
+    <h3 class="post-title"><a href="traitors/2026-11-23-fire-of-truth-endgame-evaluation/">The Fire of Truth as a Multi-Player Centipede Game: Why Rational Faithfuls Over-Banish at Final Four</a></h3>
+    <p class="post-summary">Evaluating the fan claim that Faithfuls who vote &#x27;Banish Again&#x27; at the Final Four or Final Three act out of irrational paranoia or greed. Decomposes Pot Concentration from Security risk, compares Classic Role Reveal vs. the 2025+ Non-Reveal rule, separates Bohnet-Zeckhauser betrayal aversion from Prelec tail-risk weighting, and tests 1,500 multi-agent trials per prior regime.</p>
+  </div>
+  <div class="post-card">
+    <div class="post-date">November 16, 2026 &middot; The Traitors &middot; Econometrics, Game Theory, Social Psychology, Psychodynamics &amp; Simulation</div>
+    <h3 class="post-title"><a href="traitors/2026-11-16-quiet-vs-loud-survival-evaluation/">Do Quiet Players Survive The Traitors? Competing-Risks Survival, Signaling Equilibria, and Conformity Cascades</a></h3>
+    <p class="post-summary">Evaluating the conventional claim that staying quiet is a superior survival strategy in The Traitors. Combines competing-risks survival hazards, mid-season recruitment resets, Perfect Bayesian signaling, Asch conformity cascades, sensitivity phase boundaries, and a 1,000-season agent-based simulation.</p>
+  </div>
+  <div class="post-card">
+    <div class="post-date">November 9, 2026 &middot; Evaluation of Claims in Media &middot; Physical Systems &amp; Electrodynamics</div>
     <h3 class="post-title"><a href="2026-11-09-smart-dust-tracking-evaluation/">Physical Limits on Microscopic Radio Frequency Tracking</a></h3>
-    <p class="post-summary">Evaluating the claim that autonomous microscopic sensors ("smart dust") actively transmit location-tracking telemetry across ambient environments.  Applying the Chu-Harrington fundamental limit, Friis path loss, matching network losses, and the Shannon-Hartley channel capacity bound to test whether active RF tracking is physically viable at sub-millimeter scales.</p>
+    <p class="post-summary">Evaluating the claim that autonomous microscopic sensors (&quot;smart dust&quot;) actively transmit location-tracking telemetry across ambient environments.  Applying the Chu-Harrington fundamental limit, Friis path loss, matching network losses, and the Shannon-Hartley channel capacity bound.</p>
   </div>
 
 </main>

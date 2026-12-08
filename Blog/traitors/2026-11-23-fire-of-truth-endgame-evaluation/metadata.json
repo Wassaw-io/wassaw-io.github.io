@@ -1,0 +1,21 @@
+{
+  "title": "The Fire of Truth as a Multi-Player Centipede Game: Why Rational Faithfuls Over-Banish at Final Four",
+  "date_iso": "2026-11-23",
+  "date_label": "November 23, 2026",
+  "subsection": "traitors",
+  "lenses": [
+    "game_theory",
+    "econometrics",
+    "applied_math",
+    "psychodynamics",
+    "social_psychology",
+    "logic_epistemics",
+    "statistics"
+  ],
+  "lenses_label": "Game Theory, Econometrics, Applied Math, Behavioral Psychology & Bayesian Statistics",
+  "summary": "Evaluating the fan claim that Faithfuls who vote 'Banish Again' at the Final Four or Final Three act out of irrational paranoia or greed. Decomposes Pot Concentration from Security risk, compares Classic Role Reveal vs. the 2025+ Non-Reveal rule, separates Bohnet-Zeckhauser betrayal aversion from Prelec tail-risk weighting, and tests 1,500 multi-agent trials per prior regime.",
+  "claim": "Faithfuls who choose 'Banish Again' at the Final Four or Final Three do so irrationally out of paranoia or greed rather than strategic necessity.",
+  "expected_figures": [
+    "figures/fire_of_truth_equilibrium.png"
+  ]
+}

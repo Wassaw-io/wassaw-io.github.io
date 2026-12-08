@@ -1,0 +1,21 @@
+{
+  "title": "Do Quiet Players Survive The Traitors? Competing-Risks Survival, Signaling Equilibria, and Conformity Cascades",
+  "date_iso": "2026-11-16",
+  "date_label": "November 16, 2026",
+  "subsection": "traitors",
+  "lenses": [
+    "econometrics",
+    "game_theory",
+    "social_psychology",
+    "psychodynamics",
+    "communication_science",
+    "systems_theory",
+    "ml_simulation"
+  ],
+  "lenses_label": "Econometrics, Game Theory, Social Psychology, Psychodynamics & Simulation",
+  "summary": "Evaluating the conventional claim that staying quiet is a superior survival strategy in The Traitors. Combines competing-risks survival hazards, mid-season recruitment resets, Perfect Bayesian signaling, Asch conformity cascades, sensitivity phase boundaries, and a 1,000-season agent-based simulation.",
+  "claim": "Staying quiet and low-profile is an unambiguously superior survival strategy for both Traitors and Faithfuls, whereas vocal players are quickly banished due to accurate group detection.",
+  "expected_figures": [
+    "figures/survival_hazards_and_cascades.png"
+  ]
+}

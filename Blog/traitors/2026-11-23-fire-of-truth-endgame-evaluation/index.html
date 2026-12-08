@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fire of Truth as a Multi-Player Centipede Game: Why Rational Faithfuls Over-Banish at Final Four — Joseph Park</title>
+<meta name="description" content="Evaluating the fan claim that Faithfuls who vote &#x27;Banish Again&#x27; at the Final Four or Final Three act out of irrational paranoia or greed. Decomposes Pot Concentration from Security risk, compares Classic Role Reveal vs. the 2025+ Non-Reveal rule, separates Bohnet-Zeckhauser betrayal aversion from Prelec tail-risk weighting, and tests 1,500 multi-agent trials per prior regime.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<style>
+  .muted { color: var(--muted); }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    margin: 28px 0 12px;
+    color: var(--text);
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+  img.post-fig {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+  }
+  blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 20px 0;
+    padding: 6px 16px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  ul, ol {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+  li { margin-bottom: 8px; }
+  .ref-list {
+    font-size: 15px;
+    color: var(--muted);
+    padding-left: 20px;
+  }
+  .ref-list li { margin-bottom: 8px; }
+  .ref-list a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="muted" style="font-size:14px;margin-bottom:20px;"><a href="../">&larr; Back to subsection</a></p>
+  <p class="label">November 23, 2026 &middot; Game Theory, Econometrics, Applied Math, Behavioral Psychology &amp; Bayesian Statistics</p>
+  <h1>The Fire of Truth as a Multi-Player Centipede Game: Why Rational Faithfuls Over-Banish at Final Four</h1>
+
+  <p>Four players stand around the Fire of Truth with a six-figure prize pot resting inches away.  They have spent two weeks eating breakfast together, surviving midnight murders, and arguing across the Roundtable.  When they toss their pouches into the fire, green flames rise if everyone throws Green, whereas even a single Red pouch forces another banishment vote.  Minutes later, an eliminated Faithful stands at the podium while commentators online accuse the Red-pouch voter of irrational paranoia or greed.</p>
+
+  <p>In this evaluation, we test the recurring fansite and player claim that Faithfuls who vote “Banish Again” at the Final Four or Final Three act out of irrational paranoia or greed rather than strategic necessity.  Our multi-lens framework integrates extensive-form game theory, econometric payoff decomposition, observable-only Bayesian posterior updating, Bohnet and Zeckhauser betrayal aversion, Prelec probability weighting, and Kripke epistemic logic.  The accompanying simulation <code>simulation.py</code> evaluates <code>1,500</code> multi-agent endgames across ten prior Traitor levels under both Classic Role Reveal rules and the 2025+ Non-Reveal format.  Applying our explicit decision rule yields a <strong>Falsified</strong> verdict on the fan claim: in the realistic production-recruitment regime (<code>q = 0.81</code>), Bayesian-Nash stopping improves expected pot share by <code>+78.9%</code> (<code>0.2607</code> vs. <code>0.1457</code>) and raises Faithful win probability by <code>+23.3</code> percentage points (<code>65.4%</code> vs. <code>42.1%</code>).</p>
+
+  <h2>1. Spotting the Iffiness and Structuring the Evaluation</h2>
+
+  <p>Fan discussions across UK, US, Australian, and New Zealand finales repeatedly combine the <strong>Outcome Bias &amp; Small-Sample Variance Fallacy</strong> with the in-castle <strong>False Epistemic Certainty Fallacy</strong> whenever an innocent Faithful is cut at Final Three.  Four structural red flags point toward an underlying mechanism rather than mere paranoia.</p>
+
+  <ol>
+
+    <li><strong>Unanimous Stopping Asymmetry:</strong>  Ending the game requires every alive player to choose Green, whereas one Red choice triggers another banishment vote.  Because any concealed Traitor earns maximum payoff when Faithfuls stop early, Traitors pool on Green and push all downside stopping risk onto trusting Faithfuls [1].</li>
+
+    <li><strong>Conflating Security with Greed:</strong>  Public criticism treats cutting an ally as synonymous with greedily shrinking the prize split from <code>1/3</code> to <code>1/2</code>, ignoring the orthogonal risk-mitigation term.</li>
+
+    <li><strong>Ignoring Recruitment Boundary Conditions:</strong>  Production blackmail and mid-season recruitment mechanics ensure that at least one Traitor typically reaches the Final Four (<code>q in [0.70, 0.90]</code>), making zero-risk assumptions unrealistic.</li>
+
+    <li><strong>Broadcast Hindsight Distortion:</strong>  Audiences know every cloak color in advance and watch warm friendship edits, concealing the harsh payoff matrix facing uninformed contestants [2].</li>
+
+  </ol>
+
+  <p>We modeled the Fire of Truth as a multi-agent stopping game calibrated with endogenous simultaneous slate voting at unit softmax temperature (<code>1.0</code>) rather than pooling small counts of aired finales that confound strategy with cast charisma.  Our adversarial audit also closed four modeling pitfalls: enforcing unanimous Green stopping, eliminating ground-truth label peeking from player posteriors, replacing exogenous banishment constants with state-dependent calibrated risks, and comparing Classic Role Reveal against the 2025+ Non-Reveal format.</p>
+
+  <p>Under our pre-specified quantitative decision rule in the production-recruitment regime (<code>q = 0.81</code>), the “irrational paranoia or greed” claim is <strong>Falsified</strong> if Bayesian-Nash stopping beats a Trusting Early Stopper by more than <code>15%</code> in expected pot share and more than <code>10</code> percentage points in win probability, <strong>Conditional</strong> if both lie within <code>5</code> percentage points, and <strong>Confirmed</strong> if early Green stopping outperforms on both metrics.</p>
+
+  <h2>2. Theoretical and Multi-Lens Formulation</h2>
+
+  <h3>2.1 Extensive-Form Game Theory &amp; Epistemic Logic</h3>
+
+  <p>Under <em>The Traitors</em> rules, the Fire of Truth stops at size $n \in \{4, 3\}$ only when every player throws Green ($a_j = G$) [1, 3]:</p>
+
+  <p>$$\Pr(\text{Stop at } n) = \prod_{j=1}^{n} \mathbb{1}\{a_j = G\}$$</p>
+
+  <p>Any single Red pouch forces an immediate banishment vote over targets $j \neq i$.  Within a Kripke epistemic frame, Faithfuls observe only public pouch colors and verbal promises [2].  Because any Traitor $\theta_i = T$ collects the pot upon premature termination (<code>1</code> share vs. <code>0</code> if banished), pooling on $a_i = G$ weakly dominates throwing Red, turning Green promises into pure cheap talk [1].</p>
+
+  <h3>2.2 Econometric Decomposition: Pot Concentration vs. Security</h3>
+
+  <p>At Final Three ($n = 3$), let $q \in [0, 1]$ denote residual Traitor probability among the two opponents, $r \in (0, 1)$ personal banishment risk upon a revote, and $h$ the conditional probability of eliminating the Traitor when one exists.  Stopping yields expected share $\frac{1 - q}{3}$, whereas banishing again yields $(1 - r)\frac{1 - q(1 - h)}{2}$.  Subtracting isolates two distinct incentives:</p>
+
+  <p>$$\Delta \mathrm{EV}(q, r, n=3) = \underbrace{\left(\frac{1 - r}{2} - \frac{1}{3}\right)}_{\text{Pot Concentration / Greed}} + \underbrace{q\left(\frac{1}{3} - \frac{(1 - r)(1 - h)}{2}\right)}_{\text{Security / Risk Mitigation}}$$</p>
+
+  <p>When retaliation risk stays below symmetric risk (<code>r &lt; 1/3</code>), pot concentration alone favors another vote even at $q = 0$.  Whenever personal risk exceeds <code>1/3</code>, pot concentration turns negative, and rational banishing requires suspecting a Traitor above the critical security threshold:</p>
+
+  <p>$$q^*(r) = \max\!\left(0,\; \frac{\frac{1}{3} - \frac{1 - r}{2}}{\frac{1}{3} - \frac{(1 - r)(1 - h)}{2}}\right)$$</p>
+
+  <p>Because a single surviving Traitor reduces every Faithful payout to zero, $q^*(r)$ remains modest even under substantial personal vote exposure.</p>
+
+  <h3>2.3 Bayesian Revelation, Betrayal Aversion, and Probability Weighting</h3>
+
+  <p>Under <strong>Classic Role Reveal</strong> rules, eliminating a player at Final Four reveals role $R_4 \in \{F, T\}$ publicly.  Observing opponent suspicions $s_{1:3}$ yields an exact observable-only Bayes factor $BF_k$ per opponent, updating $q_4$ without reading hidden truth, and Final Four disclosure splits residual Final Three doubt $q_3$:</p>
+
+  <p>$$q_3 = \begin{cases} 0, &amp; \text{if } R_4 = T \\ \dfrac{q_4(1 - h_4)}{1 - q_4 h_4}, &amp; \text{if } R_4 = F \end{cases}$$</p>
+
+  <p>Under the <strong>2025+ Non-Reveal</strong> format adopted in UK Series 3 and US Season 3, eliminated players depart without disclosing $R_4$.  Integrating out the hidden identity leaves unconditional residual risk near $q_3 = q_4(1 - h_4)$, keeping residual doubt positive even after Faithfuls actually eliminated the Traitor at Final Four.</p>
+
+  <p>Two behavioral preferences further distort decisions away from risk-neutral $H_0$.  First, Bohnet and Zeckhauser betrayal aversion ($\lambda_{\text{betrayal}} &gt; 1$) paired with Kleinian splitting imposes moral guilt when cutting an innocent partner, pushing players toward Green pooling even at high $q$ [4, 5].  Second, Prelec probability weighting ($w(p) = \exp(-(-\ln p)^\gamma)$, $\gamma = 0.65$) inside Prospect Theory overweights small tail risks $q &lt; e^{-1}$ relative to objective probability, amplifying caution near low $q$ [6, 7].</p>
+
+  <h2>3. Empirical Simulation and Diagnostics</h2>
+
+  <p>The script <code>simulation.py</code> calibrates state-dependent voting risks across <code>2,000</code> empirical probes at unit softmax temperature (<code>1.0</code>, Traitor log-odds lift <code>2.2</code>, giving Final Four <code>r4_T = 0.181</code>, <code>r4_F = 0.253</code>, <code>h4_T = 0.482</code>, and Final Three <code>r3_T = 0.218</code>, <code>r3_F = 0.331</code>, <code>h3_T = 0.558</code>), using exact symmetric risk <code>1/3</code> once a Traitor reveal clears the Final Three table.  It then simulates <code>1,500</code> multi-agent endgames at each of ten $q$ values in <code>[0.05, 0.90]</code>.</p>
+
+  <img class="post-fig" src="figures/fire_of_truth_equilibrium.png" alt="Multi-Agent Fire of Truth Equilibrium and Econometric Decomposition">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Self-Risk <code>r</code> (at <code>h3 = 0.558</code>)</th>
+        <th>Pot Concentration (<code>q = 0</code>)</th>
+        <th>Security Gain (<code>q = 0.30</code>)</th>
+        <th>Net Delta EV (<code>q = 0.30</code>)</th>
+        <th>Critical Threshold <code>q*</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>0.25</code></td>
+        <td><code>+0.0417</code></td>
+        <td><code>+0.0503</code></td>
+        <td><code>+0.0919</code></td>
+        <td><code>0.000</code></td>
+      </tr>
+      <tr>
+        <td><code>0.3333</code></td>
+        <td><code>+0.0000</code></td>
+        <td><code>+0.0558</code></td>
+        <td><code>+0.0558</code></td>
+        <td><code>0.000</code></td>
+      </tr>
+      <tr>
+        <td><code>0.40</code></td>
+        <td><code>-0.0333</code></td>
+        <td><code>+0.0602</code></td>
+        <td><code>+0.0269</code></td>
+        <td><code>0.166</code></td>
+      </tr>
+      <tr>
+        <td><code>0.45</code></td>
+        <td><code>-0.0583</code></td>
+        <td><code>+0.0635</code></td>
+        <td><code>+0.0052</code></td>
+        <td><code>0.275</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Endgame Strategy</th>
+        <th>Mean Pot (<code>q = 0.33</code>)</th>
+        <th>Win Rate (<code>q = 0.33</code>)</th>
+        <th>Mean Pot (<code>q = 0.81</code>)</th>
+        <th>Win Rate (<code>q = 0.81</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bayesian-Nash (Reveal)</strong></td>
+        <td><code>0.2477</code></td>
+        <td><code>54.7%</code></td>
+        <td><strong><code>0.2607</code></strong></td>
+        <td><strong><code>65.4%</code></strong></td>
+      </tr>
+      <tr>
+        <td><strong>Bayesian-Nash (2025+ No-Rev)</strong></td>
+        <td><code>0.2577</code></td>
+        <td><code>51.5%</code></td>
+        <td><code>0.2560</code></td>
+        <td><code>51.2%</code></td>
+      </tr>
+      <tr>
+        <td><strong>Prelec Weighting (<code>gamma = 0.65</code>)</strong></td>
+        <td><code>0.2438</code></td>
+        <td><code>54.3%</code></td>
+        <td><code>—</code></td>
+        <td><code>—</code></td>
+      </tr>
+      <tr>
+        <td><strong>Betrayal-Averse (<code>lambda = 2.0</code>)</strong></td>
+        <td><code>0.2464</code></td>
+        <td><code>70.7%</code></td>
+        <td><code>—</code></td>
+        <td><code>—</code></td>
+      </tr>
+      <tr>
+        <td><strong>Always Banish to F2</strong></td>
+        <td><code>0.2587</code></td>
+        <td><code>51.7%</code></td>
+        <td><code>0.2583</code></td>
+        <td><code>51.7%</code></td>
+      </tr>
+      <tr>
+        <td><strong>Trusting Early Stopper</strong></td>
+        <td><code>0.1961</code></td>
+        <td><code>63.6%</code></td>
+        <td><code>0.1457</code></td>
+        <td><code>42.1%</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Note that at <code>r = 0.40</code> along the curves plotted in Panel C (<code>q = 0.35</code> and <code>q = 0.80</code>), Security Gain reaches <code>+7.03%</code> (<code>net +3.69%</code>) at <code>q = 0.35</code> and <code>+16.06%</code> (<code>net +12.73%</code>) at <code>q = 0.80</code>, exceeding the <code>-3.33%</code> Pot Concentration term by wide margins.</p>
+
+  <h2>4. Evaluation Findings and Decision Stance</h2>
+
+  <p>Under our quantitative decision rule at <code>q = 0.81</code>, the claim that Faithfuls throw Red out of irrational paranoia or greed is <strong>Falsified</strong>.  Bayesian-Nash stopping earns <code>+0.1149</code> more expected pot share (<code>+78.9%</code> relative improvement, above the <code>15%</code> falsification bar) and wins <code>23.3</code> percentage points more often (<code>65.4%</code> vs. <code>42.1%</code>, well past the <code>10</code>-point threshold).</p>
+
+  <ol>
+
+    <li><strong>Downside Asymmetry Dominates Retaliation Risk (Panels C &amp; D):</strong>  Even at <code>r = 0.40</code>, where Pot Concentration subtracts <code>-3.33%</code> of expected pot share, banishing remains optimal whenever residual doubt exceeds <code>q* = 16.6%</code>.  At <code>r = 0.45</code>, the break-even risk threshold rises only to <code>27.5%</code>.</li>
+
+    <li><strong>Why Classic Reveal Prevents Wasteful Final Two Votes (Panels A &amp; B):</strong>  At <code>q = 0.81</code>, Classic Role Reveal Bayesian-Nash wins <code>65.4%</code> of endgames (<code>MeanStopSize = 2.87</code>) vs. <code>51.7%</code> for Always Banish to Final Two, because seeing <code>R_4 = T</code> lets surviving Faithfuls stop cleanly at Final Three.</li>
+
+    <li><strong>Effect of the 2025+ Non-Reveal Rule (Panel B):</strong>  Removing Final Four disclosures eliminates the safe <code>R_4 = T</code> exit.  At <code>q = 0.81</code>, Bayesian win probability drops by <code>-14.2</code> percentage points (<code>65.4%</code> down to <code>51.2%</code>) and mean stopping coalition size shrinks from <code>2.87</code> to <code>2.60</code>, pushing rational players toward Final Two even when a Traitor already left at Final Four.</li>
+
+    <li><strong>Separating Betrayal Aversion from Probability Distortion:</strong>  In the moderate-doubt regime (<code>q = 0.33</code>), Bohnet and Zeckhauser guilt (<code>lambda = 2.0</code>) stops early on clean signals and lifts raw win rate to <code>70.7%</code> (<code>MeanPot = 0.2464</code>), whereas Prelec probability weighting (<code>gamma = 0.65</code>) tracks Bayesian caution closely (<code>54.3%</code> win rate, <code>MeanPot = 0.2438</code>) [4, 6, 7].</li>
+
+    <li><strong>Archetype Synergy Tests:</strong>  Across <code>2,394</code> pooled multi-strategy endgame trials spanning <code>q in {0.33, 0.62, 0.81}</code>, <strong>The Measured Coalition Broker</strong> (<code>moderate_vocal_pooling</code> + <code>bayesian_red_pouch_discipline</code>) converts wins at <code>81.9%</code> vs. <code>79.1%</code> main-effects logistic expectation (<code>synergy_excess = +2.8</code> pp, <code>p = 0.001005</code>), confirming a modest statistically reliable positive interaction.  Meanwhile, <strong>The Blindsided Loyalist</strong> (<code>false_certainty_splitting</code> + <code>green_pouch_trust_pooling</code> + <code>high_betrayal_aversion</code>) loses <code>50.8%</code> vs. <code>50.8%</code> additive expectation (<code>Excess = +0.000</code>, <code>p = 1.0</code>), indicating that unconditional Green pooling alone already explains its elevated loss risk without additional interaction.</li>
+
+  </ol>
+
+  <h2>5. Strategic, Behavioral, and Methodological Implications</h2>
+
+  <h3>What to Watch For Next Episode</h3>
+
+  <p>During the next Fire of Truth, check whether the format discloses the Final Four eliminated player’s role [2].  Under Classic Reveal, if the eliminated player declares they are Faithful (<code>R_4 = F</code>), watch whether tired allies throw Green immediately out of friendship or guilt while a concealed Traitor smiles quietly right before the pot flames burn <strong>green</strong>.  Under the 2025+ Non-Reveal rule, expect rational finalists to push toward Final Two almost automatically whenever suspicion lingered past Episode 9.</p>
+
+  <h3>Generalization Beyond <em>The Traitors</em></h3>
+
+  <p>Unanimous sign-off requirements in security vetting, corporate board approvals, and multi-agent AI consensus protocols generate the same Centipede-style fragility whenever one adversarial insider spoils collective payoff [3].  Without verified disclosure between verification steps, rational defenders repeat costly vetoes rather than trusting unverified assurances.</p>
+
+  <h3>Limitations and Alternative Interpretations</h3>
+
+  <ul>
+
+    <li><strong>Exact Risk Measurement Note:</strong>  Table values inspect <code>q = 0.30</code>, whereas Panel C plots <code>q = 0.35</code> and <code>q = 0.80</code>.  All slices evaluate the same calibrated vote hit probability (<code>h_3 = 0.558</code>).</li>
+
+    <li><strong>Single-Traitor Endgame Prior:</strong>  Our closed-form update assumes at most one Traitor reaches Final Four (<code>q &lt;= 1</code> Traitor).  Seasons ending with two intact Traitors at Final Four amplify stopping urgency even further.</li>
+
+    <li><strong>Static Pre-Pouch Alliance Matrix:</strong>  Roundtable exchanges between Final Four and Final Three can shock bilateral trust scores mid-finale, shifting individual self-risk <code>r</code> before pouches are thrown [4, 5].</li>
+
+  </ul>
+
+  <h2>6. Next Analytical Directions</h2>
+
+  <ol>
+
+    <li><strong>Historical Endgame Calibration:</strong>  Populate <code>data/franchise_endgames_template.csv</code> with aired US, UK, Australia, Canada, and New Zealand finales to estimate empirical <code>q_4</code>, <code>h_4</code>, and Final Three elimination rates directly across reveal vs. non-reveal seasons.</li>
+
+    <li><strong>Two-Traitor Endgame Modeling:</strong>  Extend the observable Bayes filter to allow zero, one, or two concealed Traitors at Final Four under Traitor-on-Traitor betrayal dynamics [3].</li>
+
+    <li><strong>Pre-Finale Trust Network Extraction:</strong>  Infer bilateral trust covariances from late-season Roundtable speaking patterns and co-voting transcripts to parameterize <code>T_ij</code> empirically [2, 4].</li>
+
+  </ol>
+
+  <h2>References</h2>
+
+  <ol class="ref-list">
+
+    <li>Cho, I.-K., &amp; Kreps, D. M. (1987). Signaling games and stable equilibria. <em>The Quarterly Journal of Economics</em>, 102(2), 179–221. <a href="https://doi.org/10.2307/1885060">https://doi.org/10.2307/1885060</a></li>
+
+    <li>Fagin, R., Halpern, J. Y., Moses, Y., &amp; Vardi, M. Y. (1995). <em>Reasoning About Knowledge</em>. MIT Press.</li>
+
+    <li>McKelvey, R. D., &amp; Palfrey, T. R. (1992). An experimental study of the centipede game. <em>Econometrica</em>, 60(4), 803–836. <a href="https://doi.org/10.2307/2951567">https://doi.org/10.2307/2951567</a></li>
+
+    <li>Bohnet, I., &amp; Zeckhauser, R. (2004). Trust, risk and betrayal. <em>Journal of Economic Behavior &amp; Organization</em>, 55(4), 467–484. <a href="https://doi.org/10.1016/j.jebo.2003.11.004">https://doi.org/10.1016/j.jebo.2003.11.004</a></li>
+
+    <li>Klein, M. (1946). Notes on some schizoid mechanisms. <em>International Journal of Psycho-Analysis</em>, 27, 99–110.</li>
+
+    <li>Prelec, D. (1998). The probability weighting function. <em>Econometrica</em>, 66(3), 497–527. <a href="https://doi.org/10.2307/2998573">https://doi.org/10.2307/2998573</a></li>
+
+    <li>Kahneman, D., &amp; Tversky, A. (1979). Prospect theory: An analysis of decision under risk. <em>Econometrica</em>, 47(2), 263–291. <a href="https://doi.org/10.2307/1914185">https://doi.org/10.2307/1914185</a></li>
+
+  </ol>
+
+</main>
+
+</body>
+</html>

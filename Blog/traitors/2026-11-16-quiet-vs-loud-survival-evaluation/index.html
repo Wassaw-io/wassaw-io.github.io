@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Quiet Players Survive The Traitors? Competing-Risks Survival, Signaling Equilibria, and Conformity Cascades — Joseph Park</title>
+<meta name="description" content="Evaluating the conventional claim that staying quiet is a superior survival strategy in The Traitors. Combines competing-risks survival hazards, mid-season recruitment resets, Perfect Bayesian signaling, Asch conformity cascades, sensitivity phase boundaries, and a 1,000-season agent-based simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<style>
+  .muted { color: var(--muted); }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    margin: 28px 0 12px;
+    color: var(--text);
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+  }
+  img.post-fig {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+  }
+  blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 20px 0;
+    padding: 6px 16px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  ul, ol {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+  li { margin-bottom: 8px; }
+  .ref-list {
+    font-size: 15px;
+    color: var(--muted);
+    padding-left: 20px;
+  }
+  .ref-list li { margin-bottom: 8px; }
+  .ref-list a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="muted" style="font-size:14px;margin-bottom:20px;"><a href="../">&larr; Back to subsection</a></p>
+  <p class="label">November 16, 2026 &middot; Econometrics, Game Theory, Social Psychology, Psychodynamics &amp; Simulation</p>
+  <h1>Do Quiet Players Survive The Traitors? Competing-Risks Survival, Signaling Equilibria, and Conformity Cascades</h1>
+
+  <p>Imagine the first full Breakfast after two unproductive Roundtables.  A dozen players whisper around the long table while two vocal contestants dominate every theory, and one quiet player sits near the corner hoping invisibility will keep them off everyone’s murder shortlist and off every slate.  Commentators across <em>The Traitors</em> subreddits and exit-interview recaps treat that instinct as an established strategic rule: stay quiet early, let louder players absorb the heat, and reach the endgame safely.  Applying competing-risks survival analysis, Goodharted affect-policing economics, Asch conformity cascades, and edit-selection modeling shows a <strong>Mixed (Refuted at the Extreme Tail, Conditionally Supported at Moderate Low-Salience)</strong> verdict.  Across 1,000 simulated seasons, extreme silence (<code>v_i &lt; 0.2</code>) yields only <code>14.5%</code> Faithful endgame survival because of a <code>67.6%</code> Roundtable banishment rate, whereas Faithfuls peak at <code>35.6%</code> survival (<code>+21.1</code> percentage points higher) inside the moderately low band <code>Q_2</code> (<code>0.2</code> to <code>0.4</code>), and Traitors peak at <code>70.9%</code> in <code>Q_3</code> (<code>0.4</code> to <code>0.6</code>).</p>
+
+  <h2>1. Spotting the Iffiness and Structuring the Evaluation</h2>
+
+  <p>The popular fan claim looked doubtful because it treats survival hazard as monotonically increasing in vocal prominence.  Three structural red flags stand out when reading fansite recaps alongside real elimination logs.</p>
+
+  <ol>
+
+    <li><strong>Two Absorbing Hazards Operate in Opposite Directions:</strong>  Players in <em>The Traitors</em> leave the game via either public Roundtable banishment or private Turret murder.  Lowering visibility toward zero reduces a Faithful’s chance of being murdered overnight (<code>17.9%</code> in <code>Q_1</code> vs. <code>60.9%</code> in <code>Q_4</code>), yet it does not guarantee low Roundtable suspicion.</li>
+
+    <li><strong>Low-Information Targets Become Safe Consensus Votes:</strong>  Once group anxiety rises after unproductive eliminations, silent contestants provide minimal verbal alibis and trigger Goodhart-style accusations that someone is “hiding under the radar.”  Refuting a quiet accusation without prior social capital is difficult inside a two-minute Roundtable block.</li>
+
+    <li><strong>Televised Confessional Time Selects on Survival (Selection Bias):</strong>  Audiences observe edited screen prominence <code>E_i</code>, not unedited in-castle participation <code>v_i</code>.  Editors construct multi-episode narrative arcs around late-game survivors and Traitors while cutting early quiet boots out of Episode 1 and Episode 2 footage, creating illusory retrospective proof that quietness works [2].</li>
+
+  </ol>
+
+  <p>We paired competing-risks hazard modeling with sequential conformity cascades [1, 4, 7] rather than static win-rate regressions because banishment suspicion depends dynamically on prior Faithful mistakes and speaking order.  Under our explicit quantitative decision rule, the fan claim <em>“playing quietly minimizes elimination risk”</em> is <strong>Confirmed</strong> only if <code>Q_1</code> (<code>0.0</code> to <code>0.2</code>) achieves strictly higher endgame survival than every higher quintile by more than <code>2.0</code> percentage points, <strong>Refuted</strong> if <code>Q_1</code> trails optimal moderation by at least <code>5.0</code> percentage points, and <strong>Mixed</strong> if moderation (<code>Q_2</code> or <code>Q_3</code>) strictly dominates <code>Q_1</code> while high salience (<code>Q_4–Q_5</code>) performs worse than <code>Q_1</code>.</p>
+
+  <h2>2. Theoretical and Multi-Lens Formulation</h2>
+
+  <h3>2.1 Statistics &amp; Survival Analysis: Discrete Competing Risks</h3>
+
+  <p>Let $v_i \in [0, 1]$ denote contestant $i$’s true unedited vocal salience inside the castle, and let $R_i \in \{F, T\}$ denote secret role assignment.  Over discrete episodic cycles $s = 1, \dots, K$, contestant $i$ faces conditional Roundtable banishment risk $h_{\text{banish}}(v_i, s, a_s)$ and conditional Turret murder risk $h_{\text{murder}}(v_i, s)$, where $a_s$ tracks group anxiety after Faithful mis-banishments.  Survival to the Final Four across $K$ completed episodes equals the discrete competing-risks survival product [4]:</p>
+
+  <p>$$S_i(v_i, R_i) = \prod_{s=1}^{K} \Big(1 - h_{\text{banish}}(v_i, s, a_s)\Big)\Big(1 - \mathbb{1}_{R_i = F}\, h_{\text{murder}}(v_i, s)\Big)$$</p>
+
+  <p>For Traitors ($R_i = T$), $h_{\text{murder}}(v_i, s) = 0$, so endgame probability depends strictly on staying inside the low-suspicion middle basin.  For Faithfuls ($R_i = F$), higher participation steadily increases Turret elimination probability $\partial h_{\text{murder}} / \partial v_i &gt; 0$ (<code>2.8 * v_i</code> log-odds selection weight against vocal coalition organizers).  At the Roundtable, Goodhart suspicion creates an asymmetric two-sided penalty outside $[\tau_L, \tau_H] = [0.28, 0.55]$:</p>
+
+  <p>$$u_i(s) = u_0 + \alpha_1 \big(1 + 0.65\, a_s\big)\max(0, \tau_L - v_i) + \alpha_2 \big(1 + 0.50\, a_s\big)\max(0, v_i - \tau_H) + \delta \mathbb{1}_{R_i = T} + \varepsilon_{i, s}$$</p>
+
+  <p>Whenever $\alpha_1 &gt; 0$, falling below $\tau_L = 0.28$ incurs an accelerating Roundtable banishment cost.</p>
+
+  <h3>2.2 Psychodynamics &amp; Behavioral Sociology: Affect Policing and Conformity Cascades</h3>
+
+  <p>Although vocal silence inside healthy social settings carries nearly zero objective correlation with deception (<code>corr(v_i, R_i) = 0</code>), Faithfuls attach positive weight $\alpha_1$ to extreme quietness for two behavioral reasons [3, 6].</p>
+
+  <ul>
+
+    <li><strong>Goodharted Affective Policing:</strong>  Once a cast uses apparent nervousness or conversational withdrawal as a proxy metric for hidden deception, anxiety feeds back into the heuristic.  After each Faithful banishment, $a_s$ increases by $+0.14$, raising the quiet penalty slope via $(1 + 0.65\, a_s)$ [3].</li>
+
+    <li><strong>Asch Conformity Cascades:</strong>  Roundtable voting unfolds sequentially after open table argument [7].  While Traitors coordinate onto high-suspicion Faithfuls and no player votes for themselves, late-speaking Faithfuls (<code>step_k &gt;= n_early</code>) blend independent suspicion $p_{\text{indep}}(i, j)$ with the running plurality share via conformity anchor $\gamma \in [0, 1]$ [1, 8]:</li>
+
+  </ul>
+
+  <p>$$p_{k}(i \to j) = (1 - \gamma)\, p_{\text{indep}}(i, j) + \gamma\, \frac{\text{votes}_{k-1}(j)}{\sum_{m \neq i} \text{votes}_{k-1}(m)}$$</p>
+
+  <p>In the room, speaking quietly feels like prudence to an overwhelmed player, yet other contestants experience that silence as a blank slate onto which early bandwagons easily project guilt.</p>
+
+  <h3>2.3 Computer Science: Algorithmic Measurement and Selection Bias</h3>
+
+  <p>Fans evaluate gameplay through broadcast visibility $E_i$ rather than raw participation $v_i$.  In our post-hoc edit model, televised screen prominence follows:</p>
+
+  <p>$$E_i = 0.45 \left(\frac{\text{rounds}_i}{10}\right) + 0.30\, \mathbb{1}_{\text{ever\_traitor}} + 0.25\, v_i + \eta_i$$</p>
+
+  <p>Under this filter, deep survival and role status explain far more broadcast airtime than baseline talkativeness does, biasing retrospective fan memory toward survivors [2].</p>
+
+  <h3>2.4 Category Theory &amp; Applied Math: Sequential Open Games and Companion Sheaves</h3>
+
+  <p>Within each episode, the hazards compose sequentially inside an open-game representation $G_s = \text{Roundtable}_s \; ; \; \text{Recruitment}_s \; ; \; \text{Murder}_s$ [5].  In this formal notation, sequential operator <code>;</code> indicates that Roundtable elimination and public role disclosure update the state space passed to mid-season recruitment (<code>enable_recruitment = True</code> when active Traitors fall to <code>1</code> with more than <code>6</code> players alive) and Turret selection.</p>
+
+  <p>As a companion theoretical model outside the Monte Carlo script, Čech cohomological presheaves illustrate why castle cliques struggle to glue distributed impressions into global consistency [9].  Each small social cluster holds local trust data $s_U$, while overnight Turret murders remove witnesses before overlapping Roundtable exchanges resolve contradictions.  When the first cohomology obstruction $H^1 \neq 0$ persists, groups struggle to form a consistent global picture and converge on salient boundary players in <code>Q_1</code> or <code>Q_5</code> [9].</p>
+
+  <h2>3. Empirical Simulation and Diagnostics</h2>
+
+  <p>The executable script <code>simulation.py</code> simulates <code>1,000</code> full 20-player seasons (<code>3</code> initial Traitors, <code>17</code> Faithfuls, benchmark base rates <code>42.09%</code> banished, <code>37.02%</code> murdered, and <code>20.89%</code> Final Four survival), alongside <code>800</code> conformity-sweep trials per $\gamma \in [0.00, 0.75]$, <code>180</code> sensitivity-sweep seasons per $\alpha_1 \in [0.0, 3.0]$ evaluated on initial role assignments prior to recruitment, and <code>600</code> environment-randomized seasons (<code>12,000</code> player entries, <code>41.9%</code> base banishment rate) to test behavioral archetype synergy via logistic likelihood-ratio tests.</p>
+
+  <img class="post-fig" src="figures/survival_hazards_and_cascades.png" alt="Survival Hazards and Cascades">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Salience Quintile</th>
+        <th>Faithful Banished</th>
+        <th>Faithful Murdered</th>
+        <th>Faithful Survive</th>
+        <th>Traitor Banished</th>
+        <th>Traitor Survive</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Q1 (<code>0.0–0.2</code>)</strong></td>
+        <td><code>67.6%</code></td>
+        <td><code>17.9%</code></td>
+        <td><code>14.5%</code></td>
+        <td><code>78.4%</code></td>
+        <td><code>21.6%</code></td>
+      </tr>
+      <tr>
+        <td><strong>Q2 (<code>0.2–0.4</code>)</strong></td>
+        <td><code>21.4%</code></td>
+        <td><code>43.0%</code></td>
+        <td><strong><code>35.6%</code></strong></td>
+        <td><code>32.3%</code></td>
+        <td><code>67.7%</code></td>
+      </tr>
+      <tr>
+        <td><strong>Q3 (<code>0.4–0.6</code>)</strong></td>
+        <td><code>16.7%</code></td>
+        <td><code>60.0%</code></td>
+        <td><code>23.3%</code></td>
+        <td><code>29.1%</code></td>
+        <td><strong><code>70.9%</code></strong></td>
+      </tr>
+      <tr>
+        <td><strong>Q4 (<code>0.6–0.8</code>)</strong></td>
+        <td><code>30.7%</code></td>
+        <td><code>60.9%</code></td>
+        <td><code>8.4%</code></td>
+        <td><code>57.5%</code></td>
+        <td><code>42.5%</code></td>
+      </tr>
+      <tr>
+        <td><strong>Q5 (<code>0.8–1.0</code>)</strong></td>
+        <td><code>55.9%</code></td>
+        <td><code>43.2%</code></td>
+        <td><code>0.9%</code></td>
+        <td><code>95.9%</code></td>
+        <td><code>4.1%</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Evaluation Findings and Decision Stance</h2>
+
+  <p>Applying the quantitative decision rule confirms a <strong>Mixed (Refuted at the Extreme Tail, Conditionally Supported at Moderate Low-Salience)</strong> verdict.  Because extreme silence (<code>Q_1</code>: <code>14.5%</code>) trails moderate pooling (<code>Q_2</code>: <code>35.6%</code>) by <code>21.1</code> percentage points for Faithfuls while simultaneously outperforming loud dominance (<code>Q_4</code>: <code>8.4%</code>, <code>Q_5</code>: <code>0.9%</code>), naive advice to “stay as quiet as possible” fails, whereas calibrated moderation succeeds.</p>
+
+  <ol>
+
+    <li><strong>Divergent Optima Across Factions (Panels A &amp; B):</strong>  Faithfuls reach peak survival in <code>Q_2</code> (<code>35.6%</code>) because they balance declining Roundtable banishment (<code>21.4%</code>) against rising Turret murder (<code>43.0%</code>).  Wait until <code>Q_3</code> (<code>0.4–0.6</code>), and Faithful murder reaches <code>60.0%</code>, cutting survival to <code>23.3%</code>.  Conversely, because Traitors face zero murder hazard and $\tau_L = 0.28$ cuts through <code>Q_2</code>, Traitors peak inside <code>Q_3</code> at <code>70.9%</code> endgame survival (<code>+49.3</code> percentage points over <code>Q_1</code>’s <code>21.6%</code>, and <code>+3.2</code> percentage points above <code>Q_2</code>’s <code>67.7%</code>).</li>
+
+    <li><strong>Sensitivity Phase Transition (Panel C):</strong>  Measured strictly on starting role assignments so late recruitment survivors do not skew Traitor totals, <code>Q_2</code> trails <code>Q_1</code> at $\alpha_1 = 0$ (<code>-9.3</code> percentage points for Faithfuls and <code>-13.0</code> percentage points for initial Traitors) because Turret murder penalizes louder talkers (<code>2.8 * v_i</code>).  However, once Goodhart quiet suspicion reaches $\alpha_1 \ge 0.50$, moderate pooling <code>Q_2</code> overtakes <code>Q_1</code> for both roles, expanding to <code>+19.2</code> percentage points for Faithfuls and <code>+44.8</code> percentage points for initial Traitors at benchmark $\alpha_1 = 2.20$.</li>
+
+    <li><strong>Conformity Entropy Collapse (Panel D):</strong>  Increasing Asch conformity weight $\gamma$ from <code>0.00</code> to <code>0.75</code> lowers Roundtable vote Shannon entropy from <code>2.76</code> bits to <code>2.26</code> bits while lifting the Faithful mis-banishment rate from <code>73.5%</code> to <code>79.2%</code> [7, 8].  Sequential conformity concentrates votes onto early front-runners without adding traitor-detection accuracy.</li>
+
+    <li><strong>Broadcast Edit Distortion (Panel E):</strong>  Simulated broadcast prominence correlates weakly with true in-castle salience <code>v_i</code> (<code>r = 0.154</code>) and strongly with survival duration <code>rounds_survived</code> (<code>r = 0.624</code>), accounting for why casual viewers misremember lucky late survivors as invisible strategists [2].</li>
+
+    <li><strong>Archetype Synergy Test (Panel F):</strong>  Across <code>600</code> environment-randomized seasons (<code>41.9%</code> baseline banishment, <code>606</code> joint occurrences prior to elimination), combining <code>extreme_vocal_silence</code>, <code>goodhart_affect_policing</code>, and <code>asch_conformity_pivoting</code> (<code>Quiet Scapegoat</code>) produces a <code>73.8%</code> observed banishment rate.  A logistic likelihood-ratio test compares that joint rate against a main-effects additive logistic expectation of <code>76.2%</code> (<code>synergy_excess = -2.4</code> percentage points, <code>p = 0.09807</code>), demonstrating ceiling compression near extreme banishment risk rather than superadditive interaction beyond logistic main effects.  Pairing <code>moderate_vocal_pooling</code> and <code>asch_conformity_pivoting</code> (<code>support = 964</code>) yields <code>40.8%</code> endgame survival vs. <code>41.0%</code> main-effects expectation (<code>synergy_excess = -0.3</code> pp, <code>p = 0.786</code>).</li>
+
+    <li><strong>Red-Team Loopholes Closed:</strong>  All self-voting is disabled, Traitors coordinate onto high-suspicion Faithfuls, exact ties break uniformly at random, and mid-season recruitment triggers when active Traitors drop to one with more than six players left [1].</li>
+
+  </ol>
+
+  <h2>5. Strategic, Behavioral, and Methodological Implications</h2>
+
+  <h3>What to Watch For Next Episode</h3>
+
+  <p>Instead of counting edited confessionals, viewers can track three in-castle indicators during Episodes 2 through 5 whenever fewer than two Traitors have been caught (<code>a_s</code> elevated):</p>
+
+  <ul>
+
+    <li>Whether low-talk contestants remain inside <code>Q_2</code> (<code>0.2</code> to <code>0.4</code>) by delivering one concise voting observation per Roundtable rather than staying silent in <code>Q_1</code> [4].</li>
+
+    <li>Whether early accusations against an introverted Faithful draw fast sequential bandwagon votes (<code>votes</code> entropy dropping near <code>2.26</code> bits) rather than independent reasoning [7, 8].</li>
+
+    <li>Whether vocal Faithfuls crossing above <code>v_i &gt; 0.55</code> absorb Turret elimination risk exceeding <code>60%</code>.</li>
+
+  </ul>
+
+  <h3>Generalization Beyond <em>The Traitors</em></h3>
+
+  <p>The same competing-risks U-curve governs hidden-role social deduction games, whistleblowing inside organizations, and multi-agent alignment monitoring.  Whenever evaluators lack ground-truth signals and apply Goodharted affect penalties to atypical silence, balanced visible participation outperforms both silent withdrawal and loud salience [3].</p>
+
+  <h3>Limitations and Alternative Interpretations</h3>
+
+  <ul>
+
+    <li><strong>Fixed Boundary Thresholds:</strong>  Our benchmark uses $\tau_L = 0.28$ and $\tau_H = 0.55$.  Casts that culturally accept quiet players shift $\tau_L$ leftward, reducing the quiet-penalty disadvantage [3].</li>
+
+    <li><strong>Randomized Speaking Order:</strong>  Real Roundtables allocate opening floor time to confident agenda-setters rather than a uniform random permutation [1].</li>
+
+    <li><strong>Static Individual Salience:</strong>  Adaptive contestants deliberately raise participation from <code>Q_1</code> to <code>Q_2</code> after surviving an early scare, a dynamic policy extension left for future work.</li>
+
+  </ul>
+
+  <h2>6. Next Analytical Directions</h2>
+
+  <ol>
+
+    <li><strong>Diarized Transcript Extraction:</strong>  Run speaker-turn and word-count diarization across full US, UK, and Australia episode transcripts to measure empirical <code>v_i</code> directly against Round-by-Round banishment and murder logs.</li>
+
+    <li><strong>Adaptive Within-Season Control:</strong>  Replace static <code>v_i</code> with a Markov decision policy allowing players to modulate salience upward or downward in response to prior Roundtable vote counts.</li>
+
+    <li><strong>Clique Graph Homology Tests:</strong>  Infer empirical trust graphs from breakfast entrance timing and private alliance scenes to compute obstruction statistics matching companion sheaf models [9].</li>
+
+  </ol>
+
+  <h2>References</h2>
+
+  <ol class="ref-list">
+
+    <li>Brams, S. J., &amp; Davis, M. D. (1978). Optimal voting rules in imperfect information games. <em>American Journal of Political Science</em>, 22(4), 735–758. <a href="https://doi.org/10.2307/2110588">https://doi.org/10.2307/2110588</a></li>
+
+    <li>Heckman, J. J. (1979). Sample selection bias as a specification error. <em>Econometrica</em>, 47(1), 153–161. <a href="https://doi.org/10.2307/1912352">https://doi.org/10.2307/1912352</a></li>
+
+    <li>Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. <em>Papers in Monetary Economics</em>, Reserve Bank of Australia.</li>
+
+    <li>Andersen, P. K., &amp; Keiding, N. (2002). Multi-state models for event history analysis. <em>Statistical Methods in Medical Research</em>, 11(2), 91–115. <a href="https://doi.org/10.1191/0962280202sm276ra">https://doi.org/10.1191/0962280202sm276ra</a></li>
+
+    <li>Ghani, N., Hedges, J., Winschel, V., &amp; Zahn, P. (2018). Compositional game theory. <em>Proceedings of the 33rd Annual ACM/IEEE Symposium on Logic in Computer Science</em>, 472–481. <a href="https://doi.org/10.1145/3209108.3209165">https://doi.org/10.1145/3209108.3209165</a></li>
+
+    <li>Ekman, P. (2009). <em>Telling Lies: Clues to Deceit in the Marketplace, Politics, and Marriage</em>. W. W. Norton &amp; Company.</li>
+
+    <li>Asch, S. E. (1951). Effects of group pressure upon the modification and distortion of judgments. In H. Guetzkow (Ed.), <em>Groups, Leadership and Men</em>, Carnegie Press.</li>
+
+    <li>Bikhchandani, S., Hirshleifer, D., &amp; Welch, I. (1992). A theory of fads, fashion, custom, and cultural change as informational cascades. <em>Journal of Political Economy</em>, 100(5), 992–1026. <a href="https://doi.org/10.1086/261849">https://doi.org/10.1086/261849</a></li>
+
+    <li>Robinson, M. (2014). <em>Topological Signal Processing</em>. Springer. <a href="https://doi.org/10.1007/978-3-642-36104-3">https://doi.org/10.1007/978-3-642-36104-3</a></li>
+
+  </ol>
+
+</main>
+
+</body>
+</html>
