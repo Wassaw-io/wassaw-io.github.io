@@ -1,0 +1,14 @@
+{
+  "slug": "2026-11-30-senate-ai-race-hearing-scorecard",
+  "title": "Public Speaking Score Card: The May 8, 2025 Senate AI Race Hearing",
+  "date_iso": "2026-11-30",
+  "date_label": "November 30, 2026",
+  "subsection": "public-speaking",
+  "lenses_label": "Logic, Computational Linguistics & Multi-Agent Auditing",
+  "summary": "A pre-November 30, 2026 multi-entity public speaking evaluation of the May 8, 2025 Senate Commerce Committee hearing on AI competitiveness, separating individual fallacy convictions and genuine acquittals from corporate rollups and pre-cutoff cross-event consistency.",
+  "as_of_cutoff": "2026-11-30",
+  "expected_figures": [
+    "figures/hearing_scorecard_overview.png",
+    "figures/cross_event_and_empirical_audit.png"
+  ]
+}

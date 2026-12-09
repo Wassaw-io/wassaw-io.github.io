@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Joseph Park — Technical &amp; Discourse Evaluations</title>
+    <link>https://wassaw.io/Blog/</link>
+    <description>Formal evaluations across media claims, The Traitors, South Park, and public speaking score cards.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Public Speaking Score Card: The May 8, 2025 Senate AI Race Hearing</title>
+      <link>https://wassaw.io/Blog/public-speaking/2026-11-30-senate-ai-race-hearing-scorecard/</link>
+      <guid>https://wassaw.io/Blog/public-speaking/2026-11-30-senate-ai-race-hearing-scorecard/</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Public Speaking Score Card</category>
+      <description>A pre-November 30, 2026 multi-entity public speaking evaluation of the May 8, 2025 Senate Commerce Committee hearing on AI competitiveness, separating individual fallacy convictions and genuine acquittals from corporate rollups and pre-cutoff cross-event consistency.</description>
+    </item>
+    <item>
+      <title>The Fire of Truth as a Multi-Player Centipede Game: Why Rational Faithfuls Over-Banish at Final Four</title>
+      <link>https://wassaw.io/Blog/traitors/2026-11-23-fire-of-truth-endgame-evaluation/</link>
+      <guid>https://wassaw.io/Blog/traitors/2026-11-23-fire-of-truth-endgame-evaluation/</guid>
+      <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
+      <category>The Traitors</category>
+      <description>Evaluating the fan claim that Faithfuls who vote 'Banish Again' at the Final Four or Final Three act out of irrational paranoia or greed. Decomposes Pot Concentration from Security risk, compares Classic Role Reveal vs. the 2025+ Non-Reveal rule, separates Bohnet-Zeckhauser betrayal aversion from Prelec tail-risk weighting, and tests 1,500 multi-agent trials per prior regime.</description>
+    </item>
+    <item>
+      <title>Do Quiet Players Survive The Traitors? Competing-Risks Survival, Signaling Equilibria, and Conformity Cascades</title>
+      <link>https://wassaw.io/Blog/traitors/2026-11-16-quiet-vs-loud-survival-evaluation/</link>
+      <guid>https://wassaw.io/Blog/traitors/2026-11-16-quiet-vs-loud-survival-evaluation/</guid>
+      <pubDate>Mon, 16 Nov 2026 12:00:00 GMT</pubDate>
+      <category>The Traitors</category>
+      <description>Evaluating the conventional claim that staying quiet is a superior survival strategy in The Traitors. Combines competing-risks survival hazards, mid-season recruitment resets, Perfect Bayesian signaling, Asch conformity cascades, sensitivity phase boundaries, and a 1,000-season agent-based simulation.</description>
+    </item>
+    <item>
+      <title>Physical Limits on Microscopic Radio Frequency Tracking</title>
+      <link>https://wassaw.io/Blog/2026-11-09-smart-dust-tracking-evaluation/</link>
+      <guid>https://wassaw.io/Blog/2026-11-09-smart-dust-tracking-evaluation/</guid>
+      <pubDate>Mon, 09 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Evaluation of Claims in Media</category>
+      <description>Evaluating the claim that autonomous microscopic sensors ("smart dust") actively transmit location-tracking telemetry across ambient environments.  Applying the Chu-Harrington fundamental limit, Friis path loss, matching network losses, and the Shannon-Hartley channel capacity bound.</description>
+    </item>
+  </channel>
+</rss>

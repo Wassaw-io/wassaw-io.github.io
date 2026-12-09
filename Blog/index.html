@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog &amp; Technical Evaluations — Joseph Park</title>
 <meta name="description" content="Formal evaluations across media claims, The Traitors, South Park, and public speaking score cards. Joseph Park.">
+<link rel="alternate" type="application/rss+xml" title="Joseph Park — Blog RSS" href="feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css">
 <style>
@@ -91,6 +92,43 @@
     line-height: 1.6;
     margin: 0;
   }
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .ledger-note {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0 18px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 30px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text);
+  }
 </style>
 </head>
 <body>
@@ -120,7 +158,7 @@
   <p class="label">Evaluations</p>
   <h1>Claims, strategy, and discourse tested against first principles.</h1>
 
-  <p class="lede">Quantitative and behavioral evaluations organized into four subsections: empirical media claims, <em>The Traitors</em>, <em>South Park</em> societal-impact analyses, and public speaking score cards.</p>
+  <p class="lede">Quantitative and behavioral evaluations organized into four subsections: empirical media claims, <em>The Traitors</em>, <em>South Park</em> societal-impact analyses, and public speaking score cards. <a href="feed.xml">RSS feed</a>.</p>
 
   <h2>Subsections</h2>
 
@@ -141,7 +179,7 @@
       <p>Mathematical, computer-science, and formal-logic evaluations of how accurately South Park episodes capture reality, paired with quantitative metrics of effect on popular opinion, legislation, corporate behavior, religious blowback, international relations, and whether episodes teach durable lessons.</p>
     </div>
     <div class="section-card">
-      <div class="post-date">0 posts</div>
+      <div class="post-date">1 post</div>
       <h3><a href="public-speaking/">Public Speaking Score Card</a></h3>
       <p>Structured quantitative and rhetorical audits of public speaking events, scoring logical fallacies, misinformation, disinformation, and overall communication quality.</p>
     </div>
@@ -149,6 +187,11 @@
 
   <h2>Recent Posts Across All Subsections</h2>
 
+  <div class="post-card">
+    <div class="post-date">November 30, 2026 &middot; Public Speaking Score Card &middot; Logic, Computational Linguistics &amp; Multi-Agent Auditing</div>
+    <h3 class="post-title"><a href="public-speaking/2026-11-30-senate-ai-race-hearing-scorecard/">Public Speaking Score Card: The May 8, 2025 Senate AI Race Hearing</a></h3>
+    <p class="post-summary">A pre-November 30, 2026 multi-entity public speaking evaluation of the May 8, 2025 Senate Commerce Committee hearing on AI competitiveness, separating individual fallacy convictions and genuine acquittals from corporate rollups and pre-cutoff cross-event consistency.</p>
+  </div>
   <div class="post-card">
     <div class="post-date">November 23, 2026 &middot; The Traitors &middot; Game Theory, Econometrics, Applied Math, Behavioral Psychology &amp; Bayesian Statistics</div>
     <h3 class="post-title"><a href="traitors/2026-11-23-fire-of-truth-endgame-evaluation/">The Fire of Truth as a Multi-Player Centipede Game: Why Rational Faithfuls Over-Banish at Final Four</a></h3>
@@ -166,6 +209,12 @@
   </div>
 
 </main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
 
 </body>
 </html>

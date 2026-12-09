@@ -94,7 +94,7 @@ If the received signal sits $40\text{ dB}$ below the noise floor ($\mathrm{SNR} 
 
 ## 4. Simulation of Physical Constraints
 
-The Python script [`simulation.py`](file:///c:/Users/krapb/Documents/antigravity/wassaw-blog/Blog/2026-11-09-smart-dust-tracking-evaluation/simulation.py) models the antenna radiation efficiency and received signal strength across frequencies from $915\text{ MHz}$ to $60\text{ GHz}$.
+The Python script [`simulation.py`](simulation.py) models the antenna radiation efficiency and received signal strength across frequencies from $915\text{ MHz}$ to $60\text{ GHz}$.
 
 ```python
 import numpy as np
@@ -161,7 +161,7 @@ To extend this physical evaluation, three alternative physical channels warrant 
 
 1.  **Free-space optical retroreflection.**  Replacing active RF antennas with passive corner-cube retroreflectors (CCRs) interrogated by an external scanning laser.  Evaluating whether MEMS-driven shutter modulation can achieve multi-meter telemetry within a $100\ \mu\mathrm{m}$ footprint under ambient optical noise.
 2.  **Piezoelectric ultrasonic communication.**  Because acoustic waves travel five orders of magnitude slower than electromagnetic waves ($v \approx 1500\text{ m/s}$ in tissue or water vs. $3 \times 10^8\text{ m/s}$ in vacuum), the acoustic wavelength at $1\text{ MHz}$ is roughly $1.5\text{ mm}$.  This allows sub-millimeter transducers to operate near resonance ($ka \approx 1$), avoiding the severe efficiency collapse seen in electromagnetics.
-3.  **Bistatic ambient backscatter.**  Modeling whether an unpowered node can modulate the reflection of ambient ambient television or cellular carrier signals rather than generating its own carrier wave, quantifying the required reflection cross-section $\sigma_{\mathrm{RCS}}$ and receiver separation limits.
+3.  **Bistatic ambient backscatter.**  Modeling whether an unpowered node can modulate the reflection of ambient television or cellular carrier signals rather than generating its own carrier wave, quantifying the required reflection cross-section $\sigma_{\mathrm{RCS}}$ and receiver separation limits.
 
 ---
 
