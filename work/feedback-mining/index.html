@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding complaints in reviews · Joseph Park</title>
+<meta name="description" content="A data science case study on 8,194 real review sentences: an off-the-shelf sentiment score caught 45% of the complaints, and a model plus phrase mining showed what to read first and what the complaints were about.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A sentiment score caught under half the complaints in 8,000 real reviews">
+<meta property="og:description" content="Off-the-shelf sentiment, a model trained on labelled sentences from other products, and phrase mining for what customers complain about, tested against people’s labels.">
+<meta property="og:image" content="https://wassaw.io/work/feedback-mining/og.png">
+<meta property="og:url" content="https://wassaw.io/work/feedback-mining/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<style>
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
+.twocol ol{margin:6px 0 0 18px;padding:0}.twocol li{margin:3px 0}
+.twocol li.hit{color:#8ec7c1;font-weight:600}
+.muted{color:#7f888f;font-size:.9em}
+ul.quotes li{margin:6px 0}
+select{background:#121619;color:#e9ecef;border:1px solid #2a3136;padding:4px 6px;font:inherit}
+@media (max-width:600px){.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Case study · Data science</p>
+  <h1>A sentiment score caught under half the complaints in 8,000 real reviews</h1>
+
+  <p class="lede">A retailer wanted to know what customers were complaining about across its products, without paying someone to read every review.  The usual first step is a sentiment score.  On 8,194 review sentences that people had labelled by hand, that score caught 45% of the complaints.  Most of the misses state a fact with no negative word in it, such as a battery that does not last.</p>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">Find the complaints in thousands of review sentences, and what they are about, with as little reading as possible.</span></p>
+    <p><span class="k">What I did</span><span class="v">Measured an off-the-shelf sentiment score against people’s labels, trained a model on labelled sentences from other products and tested it on products it never saw, and mined the nouns and two-word phrases in each sentence the way a store mines shopping baskets, to name what the complaints are about.</span></p>
+    <p><span class="k">Decision</span><span class="v">Use the scores to decide what to read first, not to count complaints.  Reading in the model’s order, 42% of the sentences held 80% of the complaints.  For a complaint rate to report, label a random sample of about 300 sentences instead.</span></p>
+  </div>
+  <ul class="skills">
+    <li>Natural language processing</li><li>Sentiment analysis</li><li>VADER</li><li>Text classification</li><li>TF-IDF</li><li>Logistic regression</li><li>Frequent itemsets and lift</li><li>Part-of-speech tagging</li><li>Grouped evaluation</li><li>Python</li><li>scikit-learn</li><li>NLTK</li>
+  </ul>
+
+  <p class="notice">Client names and real figures are withheld.  The reviews here are a public set of Amazon review sentences labelled by Hu and Liu (2004), not the client’s.  Code: <a href="https://github.com/Wassaw-io/feedback-mining">github.com/Wassaw-io/feedback-mining</a>.</p>
+
+  <!-- ============================================================= -->
+  <h2>A standard report against this analysis</h2>
+
+  <div class="compare">
+    <div>
+      <p class="k">A standard report</p>
+      <p>Scores every review with a sentiment tool, reports the share that came out negative, and shows a word cloud of the negative ones.</p>
+    </div>
+    <div class="ours">
+      <p class="k">This analysis</p>
+      <p>Checks the score against sentences people labelled.  It caught 45% of the complaints (and 76% of the praise), so a count of negative scores understates complaints.  It then ranks sentences for reading and lists what the flagged sentences are about, and checks both against the labels.</p>
+    </div>
+  </div>
+
+  <p>When the simple method is enough: if the question is whether customers like a product overall, the sentiment score gets praise right most of the time and the overall direction is usually right.  It falls short when the question is what is going wrong.</p>
+
+  <!-- ============================================================= -->
+  <h2>What the sentiment score missed</h2>
+
+  <p>The data is 8,194 sentences from Amazon reviews of 14 products: cameras, phones, music players, routers, a DVD player, antivirus software and a diaper pail.  People marked each opinion in each sentence and whether it was positive or negative, and 1,371 sentences are complaints.  Here are some the sentiment score rated neutral or positive:</p>
+
+  <ul class="quotes"><li>“it also has unproven battery life .” <span class="muted">(sentiment score +0.00)</span></li><li>“The Battery does not last 12 hours.” <span class="muted">(sentiment score +0.00)</span></li><li>“the entire unit was poorly crafted .” <span class="muted">(sentiment score +0.00)</span></li><li>“i think this is it 's biggest flaw .” <span class="muted">(sentiment score +0.00)</span></li><li>“made the camera totally inoperable .” <span class="muted">(sentiment score +0.00)</span></li><li>“it's not my first choice in cameras,” <span class="muted">(sentiment score +0.00)</span></li></ul>
+
+  <p>A <dfn tabindex="0" data-def="A sentiment model that scores text with a dictionary of positive and negative words plus rules for negation and emphasis. It needs no training data.">lexicon sentiment model</dfn> looks for words like “terrible” or “love.”  A complaint about a product is often a plain statement of what went wrong, so the model scores it near zero.</p>
+
+  <!-- ============================================================= -->
+  <h2>What to read first</h2>
+
+  <p>A second approach is to train a model on sentences people have labelled.  To keep the test honest, each product was scored by a model trained only on the other 13, the way a model would meet a new product line.  The model used the words and two-word phrases of each sentence and the sentiment score as inputs.</p>
+
+  <div class="viz" id="v1">
+    <h3>Reading in the model’s order finds complaints faster</h3>
+    <p class="sub">Share of all complaints found against the share of sentences read, reading the highest-scoring sentences first.  The diagonal is reading in random order.  Move the slider to set how much you read.</p>
+    <div class="slider"><label for="rd">sentences read</label><input type="range" id="rd" min="5" max="80" step="1" value="30"><span class="val" id="rd-v"></span></div>
+    <svg id="v1-svg" viewBox="0 0 720 320" role="img" aria-label="Complaints found against sentences read. At 42 percent read, the model order finds 80 percent of complaints, the sentiment order about 64 percent, and random order 42 percent."></svg>
+    <div class="readout" id="v1-out"></div>
+  </div>
+
+  <p>The model is better than the sentiment score, but not by a wide margin.  Its labels came from other products, and complaint language is partly specific to a product: a “small” screen is a complaint, and a “small” camera is praise.</p>
+
+  <div class="viz" id="v2">
+    <h3>About 1,000 labelled sentences just to match the sentiment score</h3>
+    <p class="sub">F1 score for complaints on products the model never saw, by number of labelled sentences from other products.  The dashed line is the sentiment score alone.  Hover for recall.</p>
+    <svg id="v2-svg" viewBox="0 0 720 280" role="img" aria-label="F1 rises from 0.32 with 100 labels to 0.48 with 6,478 labels. The sentiment score alone scores 0.42."></svg>
+    <details class="tablefall"><summary>Table view</summary><table id="v2-table"></table></details>
+  </div>
+
+  <p>Labels from the product itself help more per sentence.  Adding 50 labelled sentences from the product being scored raised F1 from 0.48 to 0.50, and 150 raised it to 0.51.  So the cheapest improvement is a short labelling session on your own reviews, not a larger generic training set.</p>
+
+  <!-- ============================================================= -->
+  <h2>What the complaints are about</h2>
+
+  <p>To name the topics, each sentence is treated as a shopping basket of its nouns and two-word noun phrases.  <dfn tabindex="0" data-def="How much more often two items appear together than they would if they were unrelated. A lift of 1 means no connection.">Lift</dfn> picks out the phrases that are real units, such as “scroll wheel,” “lens cap,” “click wheel” and “operating system.”  Counting those items in the sentences the model flagged gives a list of complaint topics for each product.</p>
+
+  <div class="viz" id="v3">
+    <h3>The automatic list held about half of what people complained about most</h3>
+    <p class="sub">For each product, the five features people complained about most, and the top eight topics in the sentences the model flagged.  Matches are highlighted.</p>
+    <div class="controls"><label for="prod" class="muted">product</label> <select id="prod"></select></div>
+    <div class="twocol" id="v3-out"></div>
+  </div>
+
+  <p>Across the 14 products, the automatic list included 56% of the people’s top five (47% when the sentiment score did the flagging).  It misses rare, specific features, such as “lens cap” mentioned twice, and it lists the product itself (“camera,” “phone”) near the top.  That is good enough to tell someone where to start reading, and not good enough to replace the reading.</p>
+
+  <!-- ============================================================= -->
+  <h2>What holds generally, and what is specific to this data</h2>
+
+  <p>Two lessons hold generally.  A lexicon sentiment score misses complaints that state a fact, which is a large share of complaints about products and services, so a count of negative scores is a low estimate.  And a model has to be tested on groups it never saw (products here, customers or time periods elsewhere), or the score will be better than what it does in use.  A complaint rate is best measured from a random sample of labelled sentences: with 300 labelled, a rate near 17% is known to within about 4 points either way.</p>
+
+  <p>The sizes are specific to this data: the 45% recall, the 0.48 and 0.42 F1 scores, the 42% reading share, and the 56% topic agreement.</p>
+
+  <h2>Where else this applies</h2>
+
+  <p>The same approach applies to support tickets, survey comments, app store reviews, call notes, patient feedback and employee surveys: anywhere there is more free text than anyone can read and the question is what is going wrong.</p>
+
+  <!-- ============================================================= -->
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Data.</strong>  Customer review corpora of Hu and Liu (KDD 2004) and Ding, Liu and Yu (WSDM 2008), as distributed with NLTK: 8,194 sentences from 14 products, 3,804 with at least one labelled opinion scored from −3 to +3.  A sentence is a complaint when its scores sum below zero (1,371 sentences, 16.7%).  Sentences with no labelled opinion count as non-complaints, so some unlabelled complaints lower every method’s measured precision equally.</p>
+    <p><strong>Sentiment score.</strong>  VADER compound score, with −0.05 or lower counted as negative: precision 0.39, recall 0.45, F1 0.42.</p>
+    <p><strong>Model.</strong>  Logistic regression on TF-IDF of words and word pairs plus the four VADER scores, with balanced class weights, trained leave-one-product-out.  At a cut of 0.5: precision 0.45, recall 0.53, F1 0.48.  The same model without the VADER inputs scores F1 0.43.  Learning-curve points average three random samples of the training sentences.</p>
+    <p><strong>Topics.</strong>  Nouns and adjacent noun pairs from NLTK’s part-of-speech tagger, singularized, with items in at least 1% of a product’s sentences (and at least 5).  Lift of a phrase is its support divided by the product of its two words’ supports.  Agreement counts one of the people’s top five as found when it matches or shares a word with one of the automatic top eight.</p>
+  </details>
+
+  <div class="cta">
+    <p>Have reviews, tickets, or survey comments and no time to read them all?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of the problem and, if you can, a sample of the text.  I will tell you whether it is a few hours of work or a few weeks.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script>
+const D = {"cm":[[0.8426,0.9818],[0.6918,0.9446],[0.5752,0.8928],[0.4858,0.8519],[0.4174,0.8067],[0.36,0.7433],[0.3091,0.69],[0.2646,0.6375],[0.2322,0.5864],[0.1989,0.5303],[0.1672,0.4705],[0.1419,0.4165],[0.1203,0.3654],[0.0995,0.3187],[0.0781,0.2589],[0.0588,0.2064],[0.04,0.1473],[0.0212,0.0824],[0.0068,0.027]],"cv":[[0.8166,0.9504],[0.7861,0.9365],[0.7624,0.9249],[0.7264,0.9161],[0.6577,0.8775],[0.6295,0.8519],[0.599,0.8279],[0.5794,0.8104],[0.5539,0.787],[0.5388,0.7688],[0.5298,0.7542],[0.5162,0.7323],[0.5109,0.7221],[0.1915,0.4471],[0.1835,0.4311],[0.1706,0.4085],[0.1599,0.3858],[0.1478,0.3589],[0.118,0.2932],[0.1002,0.2538],[0.0871,0.2312],[0.0613,0.1685],[0.0463,0.1276],[0.0325,0.0977],[0.0232,0.0715]],"lc":[[100,0.324,0.317],[300,0.383,0.392],[1000,0.42,0.449],[3000,0.453,0.502],[6478,0.485,0.53]],"vf1":0.417,"own":[[0,0.485],[50,0.499],[150,0.514]],"topics":[{"p":"Creative Zen MP3 player","n":1716,"h":[["software",41],["player",22],["case",15],["scroll",13],["headphone jack",9]],"a":[["software",60],["player",59],["zen",23],["headphone",21],["song",21],["scroll",19],["product",17],["button",17]],"f":["software","player","scroll","headphone jack"]},{"p":"MicroMP3 player","n":1003,"h":[["software",9],["player",9],["touchpad",7],["battery life",7],["headphone",6]],"a":[["player",31],["micro",19],["zen",17],["battery",13],["software",12],["product",11],["zen micro",11],["button",10]],"f":["software","player","battery life"]},{"p":"Apex DVD player","n":739,"h":[["player",45],["dvd",23],["play",15],["customer service",11],["remote",10]],"a":[["dvd",37],["player",25],["customer",14],["button",13],["service",13],["remote",11],["apex",11],["dvd player",10]],"f":["player","dvd","customer service","remote"]},{"p":"Canon G3 camera","n":597,"h":[["viewfinder",11],["software",4],["flash",3],["lens cap",2],["body",2]],"a":[["camera",22],["lcd",11],["len",11],["viewfinder",8],["flash",8],["picture",7],["flaw",6],["battery",6]],"f":["viewfinder","flash"]},{"p":"Linksys network router","n":569,"h":[["cd",4],["wizard",3],["setup",3],["documentation",3],["configuration",2]],"a":[["router",42],["network",13],["wireless",13],["connection",9],["setup",8],["computer",7],["linksy",7],["internet",7]],"f":["setup"]},{"p":"Nokia 6600 phone","n":554,"h":[["phone",14],["bluetooth",7],["battery life",6],["rebate",6],["nokia",5]],"a":[["phone",17],["battery",9],["life",7],["menu",7],["game",6],["button",6],["second",5],["battery life",5]],"f":["phone","battery life"]},{"p":"Nokia 6610 phone","n":546,"h":[["voice dialing",5],["button",4],["volume",4],["t-mobile",4],["key",4]],"a":[["phone",50],["voice",9],["service",6],["volume",6],["feature",6],["key",6],["sound",5],["option",5]],"f":["voice dialing","volume","key"]},{"p":"iPod","n":530,"h":[["battery",11],["scratche",3],["feature",2],["itune",2],["ipod",2]],"a":[["ipod",23],["player",9],["battery",9],["service",8],["music",8],["itune",6],["software",6],["click",6]],"f":["battery","itune","ipod"]},{"p":"Norton antivirus","n":380,"h":[["product",17],["support",13],["norton",12],["installation",7],["install",7]],"a":[["product",17],["norton",10],["program",10],["computer",8],["symantec",6],["error",5],["support",5],["site",5]],"f":["product","support","norton"]},{"p":"Diaper Champ pail","n":375,"h":[["diaper champ",5],["odor",5],["diaper",5],["smell",3],["open",3]],"a":[["diaper",35],["bag",14],["pail",13],["dirty",11],["dirty diaper",10],["odor",9],["product",6],["lid",6]],"f":["diaper champ","odor","diaper"]},{"p":"Nikon Coolpix camera","n":346,"h":[["picture",3],["lens cap",2],["indoor shot",2],["transfer",1],["auto mode",1]],"a":[["camera",12],["picture",8],["battery",6],["pic",4],["shot",4],["card",3],["lens cap",3],["cap",3]],"f":["picture","lens cap","indoor shot"]},{"p":"Hitachi wood router","n":312,"h":[["adjustment",7],["control",6],["collet",4],["use",4],["plunge",4]],"a":[["bit",8],["router",6],["adjustment",4],["panel",4],["power",4],["depth",4],["control",4],["speed control",4]],"f":["adjustment","control"]},{"p":"Canon S100 camera","n":298,"h":[["battery",4],["picture",4],["zoom",4],["memory",3],["button",3]],"a":[["camera",15],["zoom",6],["battery",5],["picture",4],["button",3],["screen",3],["shot",2],["card",2]],"f":["battery","picture","zoom","button"]},{"p":"Canon SD500 camera","n":229,"h":[["lcd",9],["pricey",1],["manual control",1],["sony",1],["flash",1]],"a":[["camera",11],["picture",6],["light",4],["flash",4],["button",4],["cnet",3],["shot",2],["lcd",2]],"f":["lcd","flash"]}]};
+const $ = id => document.getElementById(id);
+// Share of complaints found after reading share r of sentences, by linear interpolation.
+function found(curve, r) {
+  const pts = [[0, 0]].concat(curve.slice().sort((a, b) => a[0] - b[0])).concat([[1, 1]]);
+  for (let i = 1; i < pts.length; i++) if (pts[i][0] >= r) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    return y0 + (r - x0) / (x1 - x0 || 1) * (y1 - y0);
+  }
+  return 1;
+}
+/* ---------- v1: reading order ---------- */
+(() => {
+  const svg = $("v1-svg"), W = 720, H = 320, m = { l: 56, r: 120, t: 24, b: 44 };
+  const x = V.scale(0, 1, m.l, W - m.r), y = V.scale(0, 1, H - m.b, m.t);
+  const grid = Array.from({ length: 101 }, (_, i) => i / 100);
+  const S = [["model order", D.cm, "var(--s1)"], ["sentiment order", D.cv, "#c98500"], ["random order", null, "#7f888f"]];
+  function draw() {
+    const r = +$("rd").value / 100; $("rd-v").textContent = Math.round(r * 100) + "%";
+    V.frame(svg, { W, H, m, x, y, yt: [0, 0.25, 0.5, 0.75, 1], yfmt: v => V.pct(v),
+      xt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => ({ v, label: V.pct(v) })),
+      xlab: "share of sentences read", ylab: "share of complaints found" });
+    S.forEach(([name, c, col]) => {
+      const pts = grid.map(g => [g, c ? found(c, g) : g]);
+      svg.appendChild(V.el("path", { class: "series", d: V.line(pts, x, y), stroke: col, "stroke-dasharray": c ? null : "4 4" }));
+      svg.appendChild(V.el("text", { class: "mark-label", x: W - m.r + 8, y: y(pts[100][1] - (c === D.cv ? 0.06 : c ? 0 : 0.12)) + 4, fill: col }, name));
+    });
+    svg.appendChild(V.el("line", { class: "axis", x1: x(r), x2: x(r), y1: m.t, y2: H - m.b, "stroke-dasharray": "3 4" }));
+    S.forEach(([n, c, col]) => svg.appendChild(V.el("circle", { cx: x(r), cy: y(c ? found(c, r) : r), r: 4, fill: col })));
+    V.readout($("v1-out"), [
+      ["Sentences read per 1,000", Math.round(r * 1000)],
+      ["Complaints found, model order", V.pct(found(D.cm, r))],
+      ["Sentiment order", V.pct(found(D.cv, r))],
+      ["Random order", V.pct(r)]
+    ]);
+  }
+  $("rd").addEventListener("input", draw); draw();
+})();
+/* ---------- v2: labels needed ---------- */
+(() => {
+  const svg = $("v2-svg"), W = 720, H = 280, m = { l: 56, r: 140, t: 24, b: 44 };
+  const lx = v => Math.log10(v), x = V.scale(2, 4, m.l, W - m.r), y = V.scale(0.25, 0.55, H - m.b, m.t);
+  let hov = null;
+  function draw() {
+    V.frame(svg, { W, H, m, x, y, yt: [0.3, 0.4, 0.5], yfmt: v => v.toFixed(1),
+      xt: [100, 300, 1000, 3000, 10000].map(v => ({ v: lx(v), label: v.toLocaleString("en-US") })),
+      xlab: "labelled sentences from other products (log scale)", ylab: "F1 for complaints" });
+    svg.appendChild(V.el("line", { x1: m.l, x2: W - m.r, y1: y(D.vf1), y2: y(D.vf1), stroke: "#c98500", "stroke-dasharray": "5 4" }));
+    svg.appendChild(V.el("text", { class: "mark-label", x: W - m.r + 8, y: y(D.vf1) + 4, fill: "#c98500" }, "sentiment score"));
+    svg.appendChild(V.el("path", { class: "series", d: V.line(D.lc.map(p => [lx(p[0]), p[1]]), x, y), stroke: "var(--s1)" }));
+    D.lc.forEach((p, i) => svg.appendChild(V.el("circle", { cx: x(lx(p[0])), cy: y(p[1]), r: i === hov ? 6 : 4, fill: "var(--s1)" })));
+    svg.appendChild(V.el("text", { class: "mark-label", x: W - m.r + 8, y: y(D.lc[D.lc.length - 1][1]) + 4, fill: "var(--s1)" }, "trained model"));
+    if (hov !== null) { const p = D.lc[hov];
+      V.tip(svg, x(lx(p[0])), y(p[1]), [p[0].toLocaleString("en-US") + " labels", "F1 " + p[1].toFixed(2), "recall " + V.pct(p[2])], W); }
+  }
+  V.hover(svg, W, px => { if (px === null) hov = null; else { let b = 0, bd = 1e9;
+    D.lc.forEach((p, i) => { const dd = Math.abs(x(lx(p[0])) - px); if (dd < bd) { bd = dd; b = i; } }); hov = b; } draw(); });
+  draw();
+  V.table($("v2-table"), ["Labelled sentences", "F1", "Recall"], D.lc.map(p => [p[0].toLocaleString("en-US"), p[1].toFixed(2), V.pct(p[2])]).concat([["Sentiment score alone", D.vf1.toFixed(2), "45%"]]));
+})();
+/* ---------- v3: topics ---------- */
+(() => {
+  const sel = $("prod");
+  D.topics.forEach((t, i) => { const o = document.createElement("option"); o.value = i; o.textContent = t.p + " (" + t.n.toLocaleString("en-US") + " sentences)"; sel.appendChild(o); });
+  const match = (a, b) => a === b || a.split(" ").includes(b) || b.split(" ").includes(a);
+  function draw() {
+    const t = D.topics[+sel.value];
+    const li = (list, other) => list.map(([f, n]) => `<li class="${other.some(o => match(f, o[0])) ? "hit" : ""}">${f} <span class="muted">${n}</span></li>`).join("");
+    $("v3-out").innerHTML = `<div><p class="k">Labelled by people (complaints)</p><ol>${li(t.h, t.a)}</ol></div>` +
+      `<div><p class="k">Found automatically (flagged sentences)</p><ol>${li(t.a, t.h)}</ol></div>`;
+  }
+  sel.addEventListener("change", draw); draw();
+})();
+</script>
+</body>
+</html>

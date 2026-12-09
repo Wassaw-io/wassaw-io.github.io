@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting photos automatically · Joseph Park</title>
+<meta name="description" content="An AI engineering case study on sorting photos into categories: a pretrained network reached 90% accuracy from 25 labelled photos per category, and sending its least certain 7% to a person raised accuracy on the rest to 98.9%.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Twenty-five labelled photos per category were enough for 90% accuracy">
+<meta property="og:description" content="Five models compared on 27,000 satellite images, how many labelled photos each needs, and which photos to send to a person.">
+<meta property="og:image" content="https://wassaw.io/work/photo-sorting/og.png">
+<meta property="og:url" content="https://wassaw.io/work/photo-sorting/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Case study · AI engineering</p>
+  <h1>Twenty-five labelled photos per category were enough for 90% accuracy</h1>
+
+  <p class="lede">A company wanted its incoming images sorted into ten categories automatically, without paying someone to label thousands of examples first.  A network pretrained on general photos and adjusted to the task reached 90% accuracy from 25 labelled images per category.  Sending the 7% it was least sure about to a person raised accuracy on the rest to 98.9%.</p>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">Sort images into ten categories automatically, with as little labelling as possible, and know which ones a person should check.</span></p>
+    <p><span class="k">What I did</span><span class="v">Compared five models from a plain dense network to a fine-tuned pretrained network, measured accuracy against the number of labelled images per category, and calibrated the best model’s confidence so it could decide which images to pass to a person.</span></p>
+    <p><span class="k">Decision</span><span class="v">Start from a pretrained network and label 25 to 50 images per category.  Accept the model’s answer when it is at least 90% confident, and route the rest (about 7%) to a person.</span></p>
+  </div>
+  <ul class="skills">
+    <li>Computer vision</li><li>Convolutional neural networks</li><li>Transfer learning</li><li>Fine-tuning</li><li>Data augmentation</li><li>Temperature scaling</li><li>Human-in-the-loop review</li><li>Python</li><li>PyTorch</li><li>torchvision</li>
+  </ul>
+
+  <p class="notice">Client names and real figures are withheld.  The images here are the public EuroSAT set of 27,000 satellite image tiles in ten land-use categories, not the client’s.  Code: <a href="https://github.com/Wassaw-io/photo-sorting">github.com/Wassaw-io/photo-sorting</a>.</p>
+
+  <h2>A standard approach against this analysis</h2>
+  <div class="compare">
+    <div>
+      <p class="k">A standard approach</p>
+      <p>Labels thousands of images, trains one model from scratch, reports its accuracy, and lets it sort everything.</p>
+    </div>
+    <div class="ours">
+      <p class="k">This analysis</p>
+      <p>Measures how many labels each kind of model needs, starts from a pretrained network that needed about 40 times fewer, and passes the model’s least certain answers to a person.</p>
+    </div>
+  </div>
+  <p>When the simple approach is enough: if there are already thousands of labelled images per category, a small network trained from scratch reached 93%, and it is cheaper to run.</p>
+
+  <h2>Which model</h2>
+  <p>A dense network treats each pixel as a separate input and ignores which pixels are next to each other.  Adding a second hidden layer moved it only from 59% to 63%.  A convolutional network looks at small patches and reuses the same filters across the image, which suited the task far better.</p>
+  <div class="viz" id="v1">
+    <h3>Model design mattered more than model size</h3>
+    <p class="sub">Accuracy on 4,050 test images, with the number of trained parameters.</p>
+    <svg id="v1-svg" viewBox="0 0 720 240" role="img" aria-label="Accuracy: fine-tuned pretrained network 96.9%, small CNN 93.0%, pretrained network last layer only 90.5%, dense with two hidden layers 62.5%, dense with one 59.4%."></svg>
+  </div>
+  <p>The small network reached 93% with 95,000 parameters, about 3% of the dense networks’.  The pretrained network starts from features learned on a million general photos, so even training only its last layer reached 90.5%, and adjusting all of it reached 96.9%.</p>
+
+  <h2>How many labelled images</h2>
+  <div class="viz" id="v2">
+    <h3>The pretrained network needed about 40 times fewer labels</h3>
+    <p class="sub">Test accuracy by labelled images per category (log scale).  Hover for values.</p>
+    <svg id="v2-svg" viewBox="0 0 720 280" role="img" aria-label="With 25 labelled images per category the fine-tuned pretrained network reached 90%; the small CNN needed about 1,000 to reach 89%."></svg>
+    <details class="tablefall"><summary>Table view</summary><table id="v2-table"></table></details>
+  </div>
+  <p>Labelling is usually the largest cost in a project like this.  At 25 images per category, ten categories take about an hour of someone’s time.  Reaching the same accuracy from scratch took about 1,000 per category.</p>
+
+  <h2>Which images to send to a person</h2>
+  <p>A model’s confidence is only useful if 90% confident means right about 90% of the time.  The fine-tuned network was overconfident, so its scores were rescaled on separate validation images (<dfn tabindex="0" data-def="Dividing the model’s raw scores by one number, chosen on held-out images, so that its stated confidence matches how often it is right.">temperature scaling</dfn>).  Then any image below a confidence cutoff goes to a person.</p>
+  <div class="viz" id="v3">
+    <h3>Checking 7% by hand took accuracy on the rest to 98.9%</h3>
+    <p class="sub">Accuracy on the images the model kept, by confidence cutoff.  The readout shows how many go to a person.</p>
+    <div class="slider"><label for="ct">confidence cutoff</label><input type="range" id="ct" min="0" max="24" step="1" value="20"><span class="val" id="ct-v"></span></div>
+    <svg id="v3-svg" viewBox="0 0 720 260" role="img" aria-label="As the cutoff rises, the share sent to a person grows and accuracy on the rest rises from 97.2% to 99.5%."></svg>
+    <div class="readout" id="v3-out"></div>
+  </div>
+  <p>Most remaining mistakes were between categories a person would also hesitate over: annual and permanent crops, and industrial and residential areas.</p>
+
+  <h2>What holds generally, and what is specific to this data</h2>
+  <p>Three lessons hold for most image sorting.  Start from a pretrained network rather than from scratch.  Measure accuracy against the number of labels before deciding how many to buy.  And calibrate the model’s confidence before using it to decide what a person checks.  The sizes are specific to this data: the 25-image figure, the accuracies, and the 7% sent for review.</p>
+
+  <h2>Where else this applies</h2>
+  <p>The same approach applies to sorting product photos for a catalog, insurance claim photos, real estate listing photos, documents by type, and defects on a production line.</p>
+
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Data.</strong>  EuroSAT RGB (Helber, Bischke, Dengel and Borth, 2019): 27,000 Sentinel-2 tiles of 64 × 64 pixels in ten classes, split 70/15/15 within each class.  Inputs standardized with training-set channel means.</p>
+    <p><strong>Models.</strong>  Dense networks with 256, or 256 and 128, hidden units and dropout.  A CNN of three convolution, batch-norm and pooling blocks (32, 64, 128 filters), with flips and rotations as augmentation.  ResNet-18 pretrained on ImageNet, at 112 × 112 pixels, with only the final layer trained, or with all layers fine-tuned at learning rate 0.0003.  AdamW, keeping the epoch with the best validation accuracy.</p>
+    <p><strong>Calibration.</strong>  One temperature (1.26) fitted by minimizing cross-entropy on the validation split, then applied to the test split.</p>
+  </details>
+
+  <div class="cta">
+    <p>Have images, scans, or documents that someone sorts by hand?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of the problem and, if you can, a few examples.  I will tell you whether it is a few hours of work or a few weeks.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script>
+const D = {"m":[["dense, 1 hidden layer",0.5938,3148554],["dense, 2 hidden layers",0.6252,3180170],["small CNN",0.9299,94986],["pretrained ResNet-18, last layer only",0.9052,11181642],["pretrained ResNet-18, fine-tuned",0.9686,11181642]],"lc":[[10,0.6714,0.8032],[25,0.7681,0.9022],[50,0.7864,0.921],[100,0.7869,0.9368],[250,0.7958,0.9602],[1000,0.8919,0.9679]],"rt":[[0.5,0.0057,0.9722],[0.52,0.0079,0.9734],[0.54,0.0094,0.9743],[0.56,0.0128,0.9757],[0.58,0.0153,0.9769],[0.6,0.0158,0.9772],[0.62,0.0173,0.9774],[0.64,0.0215,0.9791],[0.66,0.0235,0.9795],[0.68,0.0254,0.9802],[0.7,0.0279,0.9815],[0.72,0.0306,0.9817],[0.74,0.0326,0.9821],[0.76,0.0356,0.9828],[0.78,0.0398,0.9841],[0.8,0.043,0.9856],[0.82,0.0467,0.9873],[0.84,0.0526,0.9883],[0.86,0.0575,0.9882],[0.88,0.061,0.9884],[0.9,0.0681,0.9894],[0.92,0.0842,0.9906],[0.94,0.1091,0.992],[0.96,0.1506,0.9927],[0.98,0.2049,0.9947]]};
+const $ = id => document.getElementById(id);
+(() => { const svg = $("v1-svg"), W = 720, H = 240, m = { l: 290, r: 120, t: 10, b: 34 };
+  const rows = D.m.slice().sort((a, b) => b[1] - a[1]), x = V.scale(0, 1, m.l, W - m.r), bh = 26, gap = (H - m.t - m.b - rows.length * bh) / (rows.length - 1);
+  [0, .25, .5, .75, 1].forEach(v => { svg.appendChild(V.el("line", { class: "gridline", x1: x(v), x2: x(v), y1: m.t, y2: H - m.b }));
+    svg.appendChild(V.el("text", { class: "axis-text", x: x(v), y: H - m.b + 18, "text-anchor": "middle" }, V.pct(v))); });
+  rows.forEach((r, i) => { const yy = m.t + i * (bh + gap);
+    svg.appendChild(V.el("text", { class: "axis-text", x: m.l - 10, y: yy + bh / 2 + 4, "text-anchor": "end" }, r[0]));
+    svg.appendChild(V.el("rect", { x: x(0), y: yy, width: x(r[1]) - x(0), height: bh, fill: i === 0 ? "var(--s1)" : "#3d464d" }));
+    svg.appendChild(V.el("text", { class: "mark-label", x: x(r[1]) + 6, y: yy + bh / 2 + 4, fill: "#e9ecef" }, V.pct(r[1], 1) + "  ·  " + (r[2] / 1e6 >= 1 ? (r[2] / 1e6).toFixed(1) + "M" : Math.round(r[2] / 1e3) + "k") + " params")); });
+})();
+(() => { const svg = $("v2-svg"), W = 720, H = 280, m = { l: 56, r: 150, t: 24, b: 44 };
+  const lx = Math.log10, x = V.scale(1, 3, m.l, W - m.r), y = V.scale(0.6, 1, H - m.b, m.t); let hov = null;
+  const S = [[2, "pretrained, fine-tuned", "var(--s1)"], [1, "small CNN", "#c98500"]];
+  function draw() { V.frame(svg, { W, H, m, x, y, yt: [.6, .7, .8, .9, 1], yfmt: v => V.pct(v), xt: [10, 25, 50, 100, 250, 1000].map(v => ({ v: lx(v), label: v })), xlab: "labelled images per category", ylab: "test accuracy" });
+    S.forEach(([j, n, c]) => { svg.appendChild(V.el("path", { class: "series", d: V.line(D.lc.map(p => [lx(p[0]), p[j]]), x, y), stroke: c }));
+      D.lc.forEach((p, i) => svg.appendChild(V.el("circle", { cx: x(lx(p[0])), cy: y(p[j]), r: i === hov ? 6 : 4, fill: c })));
+      svg.appendChild(V.el("text", { class: "mark-label", x: W - m.r + 8, y: y(D.lc[D.lc.length - 1][j]) + (j === 1 ? 14 : 0), fill: c }, n)); });
+    if (hov !== null) { const p = D.lc[hov]; V.tip(svg, x(lx(p[0])), y(p[2]), [p[0] + " per category", "pretrained " + V.pct(p[2], 1), "small CNN " + V.pct(p[1], 1)], W); } }
+  V.hover(svg, W, px => { if (px === null) hov = null; else { let b = 0, bd = 1e9; D.lc.forEach((p, i) => { const d = Math.abs(x(lx(p[0])) - px); if (d < bd) { bd = d; b = i; } }); hov = b; } draw(); });
+  draw(); V.table($("v2-table"), ["Labelled per category", "Pretrained, fine-tuned", "Small CNN"], D.lc.map(p => [p[0], V.pct(p[2], 1), V.pct(p[1], 1)]));
+})();
+(() => { const svg = $("v3-svg"), W = 720, H = 260, m = { l: 56, r: 150, t: 24, b: 44 };
+  const x = V.scale(0.5, 0.98, m.l, W - m.r), y = V.scale(0, 1, H - m.b, m.t), ya = V.scale(0.96, 1, H - m.b, m.t);
+  function draw() { const r = D.rt[+$("ct").value]; $("ct-v").textContent = V.pct(r[0]);
+    V.frame(svg, { W, H, m, x, y: ya, yt: [.96, .97, .98, .99, 1], yfmt: v => V.pct(v), xt: [.5, .6, .7, .8, .9].map(v => ({ v, label: V.pct(v) })), xlab: "confidence cutoff", ylab: "accuracy on images kept" });
+    svg.appendChild(V.el("path", { class: "series", d: V.line(D.rt.map(p => [p[0], p[2]]), x, ya), stroke: "var(--s1)" }));
+    svg.appendChild(V.el("text", { class: "mark-label", x: W - m.r + 8, y: ya(D.rt[24][2]) + 4, fill: "var(--s1)" }, "accuracy kept"));
+    svg.appendChild(V.el("line", { class: "axis", x1: x(r[0]), x2: x(r[0]), y1: m.t, y2: H - m.b, "stroke-dasharray": "3 4" }));
+    V.readout($("v3-out"), [["Sent to a person", V.pct(r[1], 1)], ["Accuracy on the rest", V.pct(r[2], 1)], ["Per 1,000 images, checked by hand", Math.round(r[1] * 1000)]]); }
+  $("ct").addEventListener("input", draw); draw();
+})();
+</script>
+</body>
+</html>

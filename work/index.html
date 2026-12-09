@@ -82,6 +82,9 @@
     <tr><td>Which location, team, or campaign is really doing worst?</td><td><a href="/work/ranking-locations/">Ranking locations ranks the noise</a></td></tr>
     <tr><td>How do our customers differ, and what do they buy together?</td><td><a href="/work/customer-segments/">Customer segments and pairings</a></td></tr>
     <tr><td>Can our reviews or surveys predict demand, or warn us of problems?</td><td><a href="/work/review-sentiment/">Review sentiment</a></td></tr>
+    <tr><td>What are customers complaining about in our reviews or tickets?</td><td><a href="/work/feedback-mining/">Finding complaints in reviews</a></td></tr>
+    <tr><td>Which transactions or claims should our team review first?</td><td><a href="/work/fraud-review/">Fraud review queue</a></td></tr>
+    <tr><td>Can we sort photos or documents automatically, and how many examples do we need?</td><td><a href="/work/photo-sorting/">Sorting photos automatically</a></td></tr>
     <tr><td>Will our detector or filter catch something new?</td><td><a href="/work/attack-detection/">Attack detection</a></td></tr>
     <tr><td>Can we trust the matches an AI tool suggests, in a migration or a catalog?</td><td><a href="/work/match-checker/">The match that looked second-best was wrong</a></td></tr>
     <tr><td>How do we forecast a new or quiet location, and why do our sites never reconcile?</td><td><a href="/work/local-models/">Small locations can borrow from big ones</a></td></tr>
@@ -121,6 +124,18 @@
       <h3>A 99.97% score in testing, and under 0.1% of new attacks caught</h3>
       <p>An attack detector tested on attack types it never saw, with every threshold stated as alerts per day, and what 100 labelled examples add.</p>
     </a>
+    <a class="card" href="/work/feedback-mining/">
+      <h3>A sentiment score caught under half the complaints in 8,000 real reviews</h3>
+      <p>Reading in a trained model’s order, 42% of the sentences held 80% of the complaints.</p>
+    </a>
+    <a class="card" href="/work/fraud-review/">
+      <h3>Twice the fraud dollars from the same 100 reviews a day</h3>
+      <p>Ordering the queue by expected loss caught $15,695 of fraud against $7,962 by chance of fraud.</p>
+    </a>
+    <a class="card" href="/work/photo-sorting/">
+      <h3>Twenty-five labelled photos per category were enough for 90% accuracy</h3>
+      <p>A pretrained network, with its least certain 7% sent to a person, left 98.9% accuracy on the rest.</p>
+    </a>
     <a class="card" href="/work/match-checker/">
       <h3>The match that looked second-best was wrong</h3>
       <p>AI-suggested matches checked against the structure they have to preserve, with 55 pairs to hover over and the uses in data migrations and supplier catalogs.</p>
@@ -152,6 +167,7 @@
     <li><span class="k">Bayesian</span><span class="v">Partial pooling across fourteen centers, which showed that none could be called worse than average at 90% confidence.  <a href="/work/ranking-locations/">Case study</a>.</span></li>
     <li><span class="k">Segments</span><span class="v">Customer segmentation and market basket analysis, with the features and pair rules written in SQL.  <a href="/work/customer-segments/">Case study</a>.</span></li>
     <li><span class="k">Text</span><span class="v">Review sentiment compared across and within products, and used as an alarm for product problems.  <a href="/work/review-sentiment/">Case study</a>.</span></li>
+    <li><span class="k">Text mining</span><span class="v">Complaint detection and topic mining on 8,194 real review sentences, tested on products the model never saw.  <a href="/work/feedback-mining/">Case study</a>.</span></li>
     <li><span class="k">SQL</span><span class="v">Funnel, retention, and trend metrics written as SQL and run with DuckDB, including a retention query that only counts customers who joined long enough ago.  <a href="https://github.com/Wassaw-io/tutoring-center-analytics/tree/main/sql">Queries</a>.</span></li>
   </ul>
 
@@ -160,11 +176,13 @@
     <li><span class="k">Modelling</span><span class="v">Gradient boosting against logistic regression, split by customer rather than by row, and the computed ceiling on what any model could reach.  <a href="/work/ml-lifecycle/">Case study</a>.</span></li>
     <li><span class="k">Monitoring</span><span class="v">Drift detection that tells feature drift from concept drift, and a command-line tool that exits non-zero when retraining is due.  <a href="/work/ml-lifecycle/">Case study</a>.</span></li>
     <li><span class="k">Detection</span><span class="v">An attack detector evaluated on attack types it never saw, with thresholds set from the alert budget.  <a href="/work/attack-detection/">Case study</a>.</span></li>
+    <li><span class="k">Fraud</span><span class="v">Five models trained on one day and tested on the next, and a review queue ordered by expected dollar loss.  <a href="/work/fraud-review/">Case study</a>.</span></li>
     <li><span class="k">Serving</span><span class="v">The model behind a FastAPI service in Docker, with the same input checks, and GitHub Actions running the tests and building the image on every push.  <a href="https://github.com/Wassaw-io/tutoring-center-analytics/blob/main/src/api.py">Code</a>.</span></li>
   </ul>
 
   <h3 class="label" id="ai-engineering">AI engineering</h3>
   <ul class="facts">
+    <li><span class="k">Vision</span><span class="v">Image sorting with transfer learning, labels needed per category, and calibrated hand-off to a person.  <a href="/work/photo-sorting/">Case study</a>.</span></li>
     <li><span class="k">Retrieval</span><span class="v">BM25, TF-IDF, LSA, and hybrid retrieval compared on hand-labelled queries, with a bootstrap interval showing which differences are real, and chunk size mattering more than the retriever.  <a href="https://github.com/Wassaw-io/tutoring-center-analytics/blob/main/RETRIEVAL.md">Write-up</a>.</span></li>
   </ul>
 
