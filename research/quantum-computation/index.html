@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum computation · Research · Joseph Park</title>
-<meta name="description" content="A direction rather than a record, approached from the categorical and mathematical-physics side rather than from hardware.">
+<meta name="description" content="Synthetic benchmarks on quantum kernel inductive bias (ZZ-feature-map qSVM with KTA pre-screening) and budget-constrained mRMR feature selection (CQM vs. exact MILP), alongside categorical quantum mechanics.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/viz.css">
@@ -29,22 +29,54 @@
   <p class="label">Research &middot; Quantum computation</p>
   <h1>Quantum computation</h1>
 
-  <p class="lede">I have no published work in this area either.  The honest description is that my background sits next to it on two sides, and the section marks that rather than claiming more.</p>
+  <p class="lede">No published papers here yet.  What is here is a pair of controlled synthetic benchmarks testing where quantum kernels and quadratic constrained optimization actually help—and where classical pre-screening or an exact MILP baseline makes the quantum solver unnecessary—sitting alongside the categorical and mathematical-physics background I approach the subject from.</p>
 
-  <h2>The two sides it touches</h2>
+  <div class="notice">
+    <strong>Synthetic benchmark notice:</strong> Both studies below use synthetic data generators built to isolate a specific mathematical regime (kernel inductive bias and constrained quadratic selection), paired with a public scikit-learn Breast Cancer check.  No conclusion about real-world fraud or churn datasets is drawn from them.  <a href="https://github.com/Wassaw-io/qml-benchmarks">Code</a>.
+  </div>
+
+  <h2>1. ZZ-feature-map qSVM and KTA pre-screening</h2>
+
+  <p>A quantum kernel is an inductive-bias bet, not a general-purpose replacement for an RBF kernel or a tree ensemble.  On synthetic data constructed to be separable in the Hilbert space of a 2-layer entangling ZZ-feature map (4 qubits, Havlicek-style observable <code>V&dagger;Z&otimes;4V</code> with margin 0.25, 10 seeds), the quantum SVM reaches <code>0.910 &plusmn; 0.035</code> test accuracy at <code>N = 120</code> and <code>0.996 &plusmn; 0.006</code> by <code>N = 500</code>, while a cross-validated classical RBF SVM reaches <code>0.710 &plusmn; 0.072</code> at <code>N = 120</code> and <code>0.786 &plusmn; 0.032</code> at <code>N = 500</code>.</p>
+
+  <p>The useful control is the pre-screener.  Centered Kernel-Target Alignment (KTA) scores the ZZ-map against an RBF Gram matrix before fitting an SVM: on the synthetic ZZ-separable data it returns <code>0.189</code> vs. <code>0.045</code> (<code>+0.144</code>, <code>GO</code>).  On a real-data negative control—a 120-row stratified subsample of the scikit-learn Breast Cancer dataset projected to 4 PCA components strictly inside each training fold—KTA returns <code>0.203</code> vs. <code>0.588</code> (<code>-0.385</code>, <code>NO-GO</code>), and the RBF SVM (<code>0.940–0.950</code>) beats the ZZ-map qSVM (<code>0.813 &plusmn; 0.063</code>).</p>
+
+  <figure>
+    <img src="/research/quantum-computation/qsvm-crossover.png" alt="Sample-size crossover curve on synthetic ZZ-separable data and N=120 comparison against Breast Cancer PCA-4 negative control">
+    <figcaption>Ten-seed mean &plusmn; 1 SD across sample sizes on synthetic ZZ-separable data (left), and N=120 comparison against the Breast Cancer PCA-4 negative control with Centered KTA pre-screening scores (right).</figcaption>
+  </figure>
+
+  <ul class="facts">
+    <li><span class="k">Implementation</span><span class="v">Vectorized PennyLane <code>default.qubit</code> statevector kernel locally, with an overlap-circuit path and <code>--cloud</code> flag for AWS Braket SV1/QPU.  <a href="https://github.com/Wassaw-io/qml-benchmarks/blob/main/01_quantum_kernel_fraud/qsvm_fraud_benchmark.py">qsvm_fraud_benchmark.py</a>, <a href="https://github.com/Wassaw-io/qml-benchmarks/blob/main/01_quantum_kernel_fraud/kta_qualifier.py">kta_qualifier.py</a>.</span></li>
+  </ul>
+
+  <h2>2. Budget-constrained mRMR: CQM vs. exact MILP</h2>
+
+  <p>Selecting <code>K = 5</code> features from <code>P = 60</code> multicollinear synthetic columns (<code>N = 180</code>, 10 seeds) under a hard <code>$500/mo</code> acquisition cap separates two things that are usually conflated: the value of a constrained quadratic formulation (<code>mRMR-F</code> with exact cardinality and budget constraints) and the choice of solver.  Cost-blind Lasso (<code>0.980 &plusmn; 0.016</code> ROC-AUC) and Greedy Forward selection (<code>0.953 &plusmn; 0.057</code>) exceed the budget on 90% and 100% of seeds, averaging <code>$780</code> and <code>$950/mo</code>.</p>
+
+  <p>Adding an exact classical MILP baseline (<code>scipy.optimize.milp</code> / HiGHS via Fortet linearization) keeps the comparison honest.  At <code>P = 60</code>, exact MILP solves the constrained mRMR problem to proven optimality in <code>0.55 s</code> on average, achieving <code>0.961 &plusmn; 0.037</code> ROC-AUC at <code>$420 &plusmn; 132/mo</code> (100% budget-compliant).  Local Simulated Annealing on the same <code>dimod.ConstrainedQuadraticModel</code> (<code>200</code> reads) also stays 100% compliant (<code>$390 &plusmn; 137/mo</code>) but trails MILP in objective energy (<code>-1.451</code> vs. <code>-2.008</code>) and downstream AUC (<code>0.873 &plusmn; 0.058</code>).  On the Breast Cancer dataset (<code>N = 569</code>, <code>P = 30</code>) paired with synthetic cost tiers, both CQM-SA (<code>0.986</code> at <code>$450</code>) and exact MILP (<code>0.985</code> at <code>$460</code>) match Lasso (<code>0.989</code> at <code>$1,210</code>) under the cap.</p>
+
+  <figure>
+    <img src="/research/quantum-computation/cqm-budget-pareto.png" alt="Cost vs. ROC-AUC Pareto scatter plot for synthetic churn feature selection across 10 seeds">
+    <figcaption>Synthetic churn (P=60, K=5, 10 seeds &plusmn; 1 SD): test ROC-AUC vs. monthly feature acquisition cost relative to the $500/mo cap.</figcaption>
+  </figure>
+
+  <ul class="facts">
+    <li><span class="k">Implementation</span><span class="v">Decoupled <code>dimod</code> CQM formulation (local Simulated Annealing by default, <code>--cloud</code> for D-Wave Leap Hybrid) benchmarked against exact <code>scipy.optimize.milp</code>.  <a href="https://github.com/Wassaw-io/qml-benchmarks/blob/main/02_cqm_budget_feature_selection/cqm_budget_feature_selection.py">cqm_budget_feature_selection.py</a>.</span></li>
+  </ul>
+
+  <h2>Background</h2>
 
   <div class="subjects">
     <div class="group">
       <p class="k">Categorical quantum mechanics</p>
-      <p class="v">The monoidal-category account of quantum processes is the same mathematics as the schema work, with a different choice of category.  That is a real connection and not an analogy, which is why it is the side I would start from.</p>
+      <p class="v">The monoidal-category account of quantum processes is the same mathematics as the schema work in <a href="/research/applied-category-theory/">applied category theory</a>, with a different choice of category.  That is a real connection and not an analogy, which is why it is the side I work from.</p>
     </div>
     <div class="group">
       <p class="k">Mathematical physics</p>
-      <p class="v">The quantum field theory and functional analysis coursework, and the Caltech and Florida work, are the prerequisites rather than the subject.</p>
+      <p class="v">Quantum field theory and functional analysis coursework, and the Caltech and Florida work, are the prerequisites rather than the subject.</p>
     </div>
   </div>
-
-  <p class="note">Listed so the section covers the ground I intend it to cover.  No results.</p>
 
   <p class="back"><a href="/research/">All research</a></p>
 
