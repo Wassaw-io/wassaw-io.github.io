@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof Operad · Applied category theory · Joseph Park</title>
+<meta name="description" content="Compressing a Lean 4 kernel proof DAG into a DisCoPy Frobenius operad, synthesizing LaTeX statements, and checking each box back against the Lean kernel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<style>
+  figure.shot { margin: 24px 0; }
+  figure.shot img { width: 100%; height: auto; border: 1px solid var(--border); background: #fff; }
+  figure.shot figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Compressing Lean 4 proofs into operads with a blind kernel check</h1>
+
+  <p class="lede">A formal proof in Lean 4 is already a typed dependency graph in the kernel, but reading a large one tactic by tactic is slow.  This tool extracts the kernel graph directly, contracts single-use glue lemmas, partitions the remainder into a causal DisCoPy operad of wiring diagrams, and checks any synthesized LaTeX statement by translating it back to Lean 4 without seeing the target type.</p>
+
+  <div class="summary">
+    <p><span class="k">Target</span><span class="v"><code>Nat.not_bddAbove_setOfPred_prime</code> from Mathlib (<code>v4.37.0-rc2</code>), extracted to depth 4 (41 nodes: 13 local theorems, 28 Mathlib boundary wires).</span></p>
+    <p><span class="k">Compression</span><span class="v">3 single-use glue lemmas contracted linearly; the remaining 10 local nodes partitioned into 4 causal composite boxes (<code>macro_causal = true</code>).</span></p>
+    <p><span class="k">Verification</span><span class="v">4/4 boxes passed structural wire-alignment audit.  In live Lean 4 round-trip verification (<code>wire_prop%</code> + <code>Lean.collectAxioms</code>), 3/4 passed (2 definitionally equal, 1 logically equivalent) and 1 failed on elaboration of <code>n!</code>.</span></p>
+  </div>
+  <ul class="skills">
+    <li>Lean 4 MetaM</li><li>Mathlib</li><li>DisCoPy</li><li>Leiden clustering</li><li>Tarjan SCC</li><li>Pydantic</li><li>Gemini API</li><li>Streamlit</li>
+  </ul>
+
+  <p class="notice">This is a small live case study on one real Mathlib theorem at depth 4, not a full-scale benchmark on a multi-thousand-line proof.  Every number on this page comes from the live Lean 4 and Gemini run archived in the repository.  Code: <a href="https://github.com/Wassaw-io/proof-operad">github.com/Wassaw-io/proof-operad</a>.</p>
+
+  <h2>Why operate on the kernel instead of tactic scripts</h2>
+
+  <p>Tactic scripts record the search path that found a proof, including local rewrites and proof-state housekeeping.  Once Lean elaborates a declaration, the kernel stores the resulting proof term in <code>ConstantInfo</code>.  Walking <code>Expr.getUsedConstants</code> while filtering out typeclass instances and bare logical plumbing (<code>And</code>, <code>Eq</code>, <code>Classical</code>, <code>congrArg</code>) gives the mathematical dependency DAG directly.</p>
+
+  <p>Because classical proofs reuse hypotheses freely, the DAG lifts into a copy-discard symmetric monoidal category (a <code>discopy.frobenius.Hypergraph</code>), where shared lemmas become explicit copy spiders rather than duplicated boxes.</p>
+
+  <h2>Coarse-graining without breaking causality</h2>
+
+  <p>Before any language model sees the graph, two deterministic passes compress it.  First, single-use local lemmas below an AST size threshold are linearly contracted into their sole consumer, keeping a provenance list of inlined names.  Second, domain-aware Leiden community detection partitions the remaining local nodes into composite boxes, penalizing cuts that cross between algebraic and analytic Mathlib namespaces.</p>
+
+  <p>Standard community detection on a DAG can group an upstream node and a downstream node together while leaving an intermediate node outside, creating a cycle in the quotient graph.  The pipeline runs Tarjan’s strongly connected components on the quotient graph and splits any cyclic cluster along global topological order until the macro operad is provably acyclic and every macro box’s domain and codomain match its child hypergraph.</p>
+
+  <figure class="shot">
+    <img src="macro_wiring.png" alt="DisCoPy Frobenius macro wiring diagram for Nat.not_bddAbove_setOfPred_prime showing 4 composite boxes and 28 Mathlib boundary wires.">
+    <figcaption>Macro operadic wiring diagram produced by <code>dag_to_wiring.py</code> on the extracted <code>proof_dag.json</code> (4 composite boxes, 28 global input wires).</figcaption>
+  </figure>
+
+  <h2>The blind round-trip check</h2>
+
+  <p>Synthesizing prose per box is useful only if the prose does not drop hypotheses or weaken quantifiers.  After a box passes deterministic wire-alignment checks (every incoming and outgoing Lean identifier accounted for, no hallucinated citations), a separate blind back-translation pass receives only the synthesized <code>statement_latex</code> and available namespaces—never the outgoing wire identifiers or types—and emits a Lean 4 <code>Prop</code>.</p>
+
+  <p>A generated harness (<code>roundtrip/box_XX.lean</code>) resolves the exact kernel type of the box’s outgoing wires via a custom <code>wire_prop%</code> elaborator, checks definitional equality (<code>isDefEq</code>), proves <code>_rt_proposed ↔ _rt_target</code>, and checks via <code>Lean.collectAxioms</code> that only standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) are used.</p>
+
+  <table class="data">
+    <thead>
+      <tr><th>Box</th><th>Primary output</th><th>Track</th><th>Wire audit</th><th>Lean round-trip</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><code>Nat.minFac_one</code>, <code>Nat.minFac_dvd</code></td><td>Algebraic</td><td class="pass">pass</td><td class="pass">verified_def_eq</td></tr>
+      <tr><td>2</td><td><code>Nat.dvd_factorial</code></td><td>Algebraic</td><td class="pass">pass</td><td class="fail">equiv_failed</td></tr>
+      <tr><td>3</td><td><code>Nat.minFac_prime</code>, <code>Nat.minFac_pos</code></td><td>Algebraic</td><td class="pass">pass</td><td class="pass">verified_iff</td></tr>
+      <tr><td>4</td><td><code>Nat.not_bddAbove_setOfPred_prime</code></td><td>Algebraic</td><td class="pass">pass</td><td class="pass">verified_def_eq</td></tr>
+    </tbody>
+  </table>
+
+  <p>Box 2 is the informative failure.  The blind back-translator wrote <code>∀ (m n : ℕ), 0 &lt; m → m ≤ n → m ∣ n!</code> using postfix factorial notation instead of <code>n.factorial</code>.  In the generated Lean 4.37 harness without the scoped factorial notation, <code>n!</code> failed to elaborate, leaving <code>sorry</code> in the equivalence goal; <code>Lean.collectAxioms</code> caught <code>sorryAx</code> and flagged the box as <code>equiv_failed</code>.</p>
+
+  <h2>Scope and limits of this run</h2>
+
+  <p>Two limits are clear from this run.  First, <code>Nat.not_bddAbove_setOfPred_prime</code> at depth 4 is a small, purely algebraic theorem, so the analytic-contract track and algebraic-to-analytic bridge detection were not exercised on live Mathlib data here (only in the synthetic demo DAG).  Second, in Lean 4.37’s module system, importing Mathlib normally hides theorem proof bodies; <code>ExtractDAG.lean</code> uses <code>module</code> with <code>import all</code> so <code>.olean.private</code> proof terms are visible.</p>
+
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Extraction.</strong>  <code>lean/ExtractDAG.lean</code> runs under Lake against Mathlib <code>v4.37.0-rc2</code> (<code>7fda2360f</code>) and exports <code>proof_dag.json</code> with <code>name</code>, <code>kind</code>, <code>role</code>, <code>type_pp</code>, <code>ast_size</code>, and <code>deps</code>.</p>
+    <p><strong>Operad construction.</strong>  <code>dag_to_wiring.py</code> contracts single-use local nodes with <code>ast_size ≤ 80</code>, clusters with <code>igraph</code> + <code>leidenalg</code> (<code>RBConfigurationVertexPartition</code>, seed 42), repairs quotient cycles via Tarjan SCCs, and verifies <code>is_causal</code> on every child and macro <code>discopy.frobenius.Hypergraph</code>.</p>
+    <p><strong>Synthesis &amp; verification.</strong>  <code>synthesize_blueprint.py</code> ran with <code>gemini-3.8-flash</code> structured JSON output, producing <code>audited_blueprint.json</code>, <code>blueprint.tex</code>, and <code>roundtrip/box_01.lean</code> through <code>box_04.lean</code>.  An interactive Streamlit explorer (<code>proof_explorer.py</code>) supports inspecting boxes and editing/re-verifying propositions live against Lean 4.</p>
+    <p><strong>Tests.</strong>  Six pytest checks cover topological sorting, linear contraction provenance, alpha-normalized deduplication, Tarjan SCC cycle repair, wire-alignment audit errors, lexical safety checks (<code>sorry</code>/<code>admit</code>/<code>axiom</code>), and mock end-to-end explorer helpers.</p>
+  </details>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+</body>
+</html>

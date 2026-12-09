@@ -44,6 +44,14 @@
     <li><span class="k">Scaling degree</span><span class="v">Plain functoriality accepts a mass on a spring and a planet in orbit, and is wrong to.  Grading every generator by how it scales fixes it, and nothing else in the results moves.  That grading is the smallest useful addition to Spivak's presentation I have found.</span></li>
   </ul>
 
+  <h2>Proof operad</h2>
+
+  <p>A companion tool in the same "propose and dispose" pattern, applied to Lean 4 proofs instead of physical models.  It extracts a compiled kernel dependency DAG, contracts single-use glue lemmas, partitions the rest into a causal DisCoPy Frobenius operad, synthesizes LaTeX statements per composite box, and checks each statement by translating it back to Lean 4 without seeing the target type.</p>
+
+  <ul class="facts">
+    <li><span class="k">Mathlib run</span><span class="v">On <code>Nat.not_bddAbove_setOfPred_prime</code> at depth 4 (41 nodes, 4 composite boxes), 4/4 boxes passed wire-alignment audit and 3/4 passed live Lean 4 round-trip verification; the remaining box failed elaboration on <code>n!</code> and was caught by <code>Lean.collectAxioms</code>.  <a href="/research/applied-category-theory/proof-operad/">Case study</a>.  <a href="https://github.com/Wassaw-io/proof-operad">Code</a>.</span></li>
+  </ul>
+
   <p class="back"><a href="/research/">All research</a></p>
 
 </main>
