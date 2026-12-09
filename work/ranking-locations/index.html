@@ -29,6 +29,7 @@
       <a href="/">Joseph Park</a>
       <a href="/tutoring/">Tutoring</a>
       <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
       <a href="/Blog/">Blog</a>
     </nav>
   </div>
@@ -44,7 +45,7 @@
   <div class="summary">
     <p><span class="k">Problem</span><span class="v">Which of fourteen centers has a real retention problem, when they range from 45 to 222 students.</span></p>
     <p><span class="k">What I did</span><span class="v">Fit a hierarchical model that pulls each center’s rate toward the group average in proportion to how little data it has, checked whether each ranking held up from one quarter to the next, and tested where the method fails.</span></p>
-    <p><span class="k">Decision</span><span class="v">Stop publishing the raw ranking, and report each center with its range.  No center was worse than average at 90% confidence, so a $4,200 visit to the bottom center was not supported by the data.</span></p>
+    <p><span class="k">Decision</span><span class="v">Stop publishing the raw ranking, and report each center with its range.  No center was worse than average at 90% confidence, so the ranking alone did not justify a $4,200 visit.  For the bottom few, the next step is another quarter of data or a cheaper check first.</span></p>
   </div>
   <ul class="skills">
     <li>Bayesian statistics</li><li>Hierarchical models</li><li>Empirical Bayes</li><li>Beta-Binomial</li><li>Uncertainty intervals</li><li>Simulation studies</li><li>Python</li><li>SciPy</li>
@@ -100,6 +101,8 @@
   </table>
 
   <p style="margin-top:20px">The highest chance that any one center is worse than average came out at 79% (center M), short of the 90% that would justify acting on it.</p>
+
+  <p>That does not mean the bottom center was fine.  The data is artificial, so the true rates are known, and center D (70 students) really was the worst, at 14.6% against a group average of about 10%.  The pooled ranking still put it at the bottom.  What 70 students could not do was separate its rate from bad luck, so the right next step was a cheaper check, such as a call, a review of its records, or another quarter of data, before a visit.</p>
 
   <!-- ============================================================= -->
   <h2>Where the method fails</h2>

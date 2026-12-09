@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Staffing forecast · Joseph Park</title>
-<meta name="description" content="A staffing forecast case study: backtested SARIMA, prediction intervals, and a scheduling rule that cut the expected cost of staffing mistakes by about a quarter.">
+<meta name="description" content="A staffing forecast case study: a backtested Holt-Winters forecast, prediction intervals checked against the backtest, and a scheduling rule that cut the expected cost of staffing mistakes by about a quarter.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Staff to the top of the forecast, not the middle">
 <meta property="og:description" content="A backtested forecast turned into a staffing schedule. Scheduling at the right point in the forecast range cut the expected cost of staffing mistakes by about a quarter.">
@@ -24,6 +24,7 @@
       <a href="/">Joseph Park</a>
       <a href="/tutoring/">Tutoring</a>
       <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
       <a href="/Blog/">Blog</a>
     </nav>
   </div>
@@ -38,11 +39,11 @@
 
   <div class="summary">
     <p><span class="k">Problem</span><span class="v">How many instructor hours to schedule each month, when enrollment swings with the school year.</span></p>
-    <p><span class="k">What I did</span><span class="v">Checked the center’s before-and-after numbers against the school calendar, compared four forecasting methods on 22 past starting points, and turned the best forecast into a schedule using the cost of an idle hour against the cost of an hour short.</span></p>
-    <p><span class="k">Decision</span><span class="v">Schedule to about the 77th percentile of each month’s forecast instead of the middle.  Over nine months that cut the expected cost of staffing mistakes from about $5,140 to about $3,880, using conservative costs.</span></p>
+    <p><span class="k">What I did</span><span class="v">Checked the center’s before-and-after numbers against the school calendar, compared six forecasting methods on 22 past starting points, widened the winner’s range after it proved too narrow, and turned the best forecast into a schedule using the cost of an idle hour against the cost of an hour short.</span></p>
+    <p><span class="k">Decision</span><span class="v">Schedule to about the 77th percentile of each month’s forecast instead of the middle.  Over nine months that cut the expected cost of staffing mistakes from about $6,840 to about $5,160, using conservative costs.</span></p>
   </div>
   <ul class="skills">
-    <li>Time series forecasting</li><li>SARIMA</li><li>STL decomposition</li><li>Rolling-origin backtesting</li><li>Prediction intervals</li><li>Decision analysis</li><li>Python</li><li>statsmodels</li><li>pandas</li>
+    <li>Time series forecasting</li><li>Exponential smoothing (Holt-Winters)</li><li>SARIMA</li><li>STL decomposition</li><li>Rolling-origin backtesting</li><li>Prediction intervals</li><li>Decision analysis</li><li>Python</li><li>statsmodels</li><li>pandas</li>
   </ul>
 
   <p class="notice">Client names and real figures are withheld.  The numbers here come from artificial data generated to match the real analysis.  Code and full write-up: <a href="https://github.com/Wassaw-io/tutoring-center-analytics/blob/main/FORECASTING.md">FORECASTING.md</a>.</p>
@@ -58,19 +59,19 @@
     </div>
     <div class="ours">
       <p class="k">This analysis</p>
-      <p>Tests four forecasting methods on past data and keeps the one that wins (SARIMA, 16% more accurate than “same month last year”).</p>
-      <p>It gives each month a range, then schedules to the point in that range where the cost of idle hours and the cost of short hours balance.  Over nine months that cuts the expected cost of staffing mistakes by about $1,260, or 25%.</p>
+      <p>Tests six forecasting methods on past data and keeps the one that wins (Holt-Winters, with less than half the error of the best simple method).  Checks how often its range held, and widens it.</p>
+      <p>It gives each month a range, then schedules to the point in that range where the cost of idle hours and the cost of short hours balance.  Over nine months that cuts the expected cost of staffing mistakes by about $1,680, or 25%.</p>
     </div>
   </div>
 
-  <p>When the simple method is enough: if an idle hour and a short hour cost about the same, the middle of the forecast is the right schedule, and a careful “same month last year” gets most of the way there.  The gain here comes from the two costs being different, which they usually are when being short means turning customers away.</p>
+  <p>When the simple method is enough: if an idle hour and a short hour cost about the same, the middle of the forecast is the right schedule.  The gain here comes from the two costs being different, which they usually are when being short means turning customers away.</p>
 
   <!-- ============================================================= -->
   <h2>The schedule</h2>
 
   <p>Staffing follows the active roster, so the forecast is of active students, converted to instructor hours at 5.2 sessions per student each month and three students per instructor hour.  An idle hour costs the instructor’s wage, $24.  An hour short costs at least the margin on three student sessions, about $82 ($315 monthly tuition over 5.2 sessions, at a 45% margin).  That is a conservative figure, since a family turned away in September may not come back at all.</p>
 
-  <p>With those two costs, the best schedule sits at the 77th <dfn tabindex="0" data-def="The level that demand stays under that share of the time. The 77th percentile is exceeded about 23% of the time.">percentile</dfn> of each month’s forecast.  If a short hour costs about $216 or more (2.6 times one session’s margin), the best schedule reaches the top of the <dfn tabindex="0" data-def="The forecast puts the true value inside this range about 8 times out of 10.">80% range</dfn>.</p>
+  <p>With those two costs, the best schedule sits at the 77th <dfn tabindex="0" data-def="The level that demand stays under that share of the time. The 77th percentile is exceeded about 23% of the time.">percentile</dfn> of each month’s forecast.  If a short hour costs about $216 or more (2.6 times the $82 above), the best schedule reaches the top of the <dfn tabindex="0" data-def="The forecast puts the true value inside this range about 8 times out of 10.">80% range</dfn>.</p>
 
   <div class="viz" id="v1">
     <h3>Scheduling above the middle of the forecast cuts the expected cost of mistakes by about a quarter</h3>
@@ -118,12 +119,14 @@
 
   <p style="margin-top:20px">The calendar was working against the result, so the raw comparison understated the improvement rather than inflating it.  The correction is small here because both windows cover more than a full year.  On a six-month comparison it could be much larger.</p>
 
-  <p>Then I compared four methods on 22 past starting points, each forecasting three months ahead with only the data available at that point (a <dfn tabindex="0" data-def="Testing a forecasting method on past data it was not allowed to see, the way it would have been used at the time.">backtest</dfn>).  “Same month last year” takes one line of code and beat the Fourier regression.  <dfn tabindex="0" data-def="A standard time series model that captures recent momentum and a yearly pattern.">SARIMA</dfn> beat it by 16%, which is a real gain and also a modest one, about what to expect from 54 months of monthly data.</p>
+  <p>Then I compared six methods on 22 past starting points, each forecasting the active roster three months ahead with only the data available at that point (a <dfn tabindex="0" data-def="Testing a forecasting method on past data it was not allowed to see, the way it would have been used at the time.">backtest</dfn>).  “Same month last year” came last, because the marketing work moved the whole roster up partway through, so last year’s month was the wrong level.  The fair simple baseline is drift (the last value plus the average monthly change).  <dfn tabindex="0" data-def="A forecasting method that keeps a running level, trend and yearly pattern, each updated as new months arrive.">Holt-Winters</dfn> had less than half its error (2.4 against 5.1 students) and did better at 18 of the 22 starting points.  A SARIMA model without a trend term lost to drift.</p>
+
+  <p>The backtest also showed that Holt-Winters’ 80% range was too narrow: it held the actual value only 59% of the time.  So the schedule below uses a range widened by 1.45, the factor that brings it to 80% on the backtest.</p>
 
   <div class="viz" id="v2">
-    <h3>SARIMA beat “same month last year” by 16%, and the Fourier model lost to it</h3>
-    <p class="sub">Average forecast error over 22 past starting points, three months ahead, relative to “same month last year” (lower is better).</p>
-    <svg id="v2-svg" viewBox="0 0 720 210" role="img" aria-label="Relative error: SARIMA 0.84, same month last year 1.00, Fourier plus trend 1.05, drift 1.61."></svg>
+    <h3>Holt-Winters had less than half the error of the best simple method</h3>
+    <p class="sub">Average forecast error in active students over 22 past starting points, three months ahead (lower is better).</p>
+    <svg id="v2-svg" viewBox="0 0 720 250" role="img" aria-label="Average error in students: Holt-Winters 2.4, SARIMA with trend 3.9, drift 5.1, SARIMA 9.2, Fourier plus trend 17.9, same month last year 26.3."></svg>
     <details class="tablefall">
       <summary>Table view</summary>
       <table class="data" id="v2-table"></table>
@@ -137,7 +140,7 @@
 
   <p>The rule for where to schedule holds for any business: the best level is the percentile equal to the cost of being short divided by the sum of both costs.  It is a standard result (the newsvendor rule), not a feature of this data, and it means scheduling to the middle of a forecast is only right when the two costs are equal.  The habit of comparing every forecast with a simple baseline carries over as well.</p>
 
-  <p>The sizes are specific to this center.  The 16% gain over “same month last year”, the 77th percentile, and the $1,260 saving all depend on its costs and its history.</p>
+  <p>The sizes are specific to this center.  The gap between Holt-Winters and drift, the widening factor of 1.45, the 77th percentile, and the $1,680 saving all depend on its costs and its history.</p>
 
   <h2>Where else this applies</h2>
 
@@ -147,9 +150,9 @@
   <details class="tech">
     <summary>Details for technical readers</summary>
 
-    <p><strong>Forecast.</strong>  SARIMA(1,0,1)(1,1,0)[12] fitted to 54 months of active students, with an 80% interval.  Hours are students × 5.2 ÷ 3.</p>
+    <p><strong>Forecast.</strong>  Holt-Winters with additive trend and seasonality (ETS A,A,A) fitted to 54 months of active students.  Its 80% interval is widened by 1.45, the factor that made 80% of the 66 backtest forecasts fall inside it.  Hours are students × 5.2 ÷ 3.</p>
 
-    <p><strong>Backtest.</strong>  Rolling origin, 22 origins, three-month horizon, at least 30 months of training data, scored on monthly new enrollments.  MAE and RMSE are in the table under the chart above.</p>
+    <p><strong>Backtest.</strong>  Rolling origin, 22 origins, three-month horizon, at least 30 months of training data, scored on the active roster.  The winner was picked on the same backtest it is scored on, so its error is slightly optimistic.  MAE and RMSE are in the table under the chart above.</p>
 
     <p><strong>Seasonality check.</strong>  STL with a 12-month period and a robust fit, so that one unusual enrollment season does not bend the seasonal component around itself.</p>
 
@@ -160,7 +163,7 @@
     <p>With <i>D</i> approximately normal with mean μ and standard deviation σ (the 80% half-width divided by 1.2816), and <i>z</i> = (<i>s</i> − μ)/σ, the expected hours short and idle are</p>
     <p class="math">E[(<i>D</i> − <i>s</i>)<sup>+</sup>] = σ[φ(<i>z</i>) − <i>z</i>(1 − Φ(<i>z</i>))] &nbsp;&nbsp; E[(<i>s</i> − <i>D</i>)<sup>+</sup>] = σ[φ(<i>z</i>) + <i>z</i>Φ(<i>z</i>)]</p>
 
-    <p><strong>Caveats.</strong>  Each month is treated on its own, with no carry-over of staff between months.  SARIMA’s intervals assume the model is correct, and intervals from a model fitted to 54 months are often too narrow in practice.  A wider range moves the best schedule further above the middle, not below it.</p>
+    <p><strong>Caveats.</strong>  Each month is treated on its own, with no carry-over of staff between months.  The widening factor comes from forecasts one to three months ahead, and the trend term carries the roster’s recent decline forward, so the later months are the least reliable.  A wider range moves the best schedule further above the middle, not below it.</p>
   </details>
 
   <div class="cta">
@@ -179,7 +182,7 @@
 
 <script src="/chart.js"></script>
 <script>
-const D = {"start":"2021-01","hist":[159.5,162.9,164.7,164.7,161.2,157.7,154.3,161.2,168.1,168.1,166.4,161.2,162.9,162.9,161.2,161.2,157.7,152.5,149.1,154.3,157.7,156.0,154.3,149.1,150.8,154.3,159.5,169.9,173.3,175.1,182.0,199.3,213.2,218.4,221.9,223.6,232.3,235.7,239.2,240.9,240.9,237.5,234.0,246.1,254.8,253.1,249.6,244.4,246.1,244.4,242.7,239.2,234.0,227.1],"fcMonths":["2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03"],"mu":[224.53,239.12,250.25,251.83,251.69,249.81,254.86,255.59,256.32],"sd":[3.864,8.037,10.654,12.716,14.463,15.998,17.377,18.637,19.8],"bt":[["seasonal naive",3.74,5.2,1.0],["drift",6.04,7.48,1.61],["Fourier + trend",3.91,4.59,1.05],["SARIMA",3.13,4.4,0.84]]};
+const D = {"start":"2021-01","hist":[159.5,162.9,164.7,164.7,161.2,157.7,154.3,161.2,168.1,168.1,166.4,161.2,162.9,162.9,161.2,161.2,157.7,152.5,149.1,154.3,157.7,156.0,154.3,149.1,150.8,154.3,159.5,169.9,173.3,175.1,182.0,199.3,213.2,218.4,221.9,223.6,232.3,235.7,239.2,240.9,240.9,237.5,234.0,246.1,254.8,253.1,249.6,244.4,246.1,244.4,242.7,239.2,234.0,227.1],"fcMonths":["2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03"],"mu":[221.95,228.21,232.41,228.91,224.23,217.06,216.93,214.82,212.46],"sd":[2.568,5.35,8.668,12.457,16.666,21.259,26.206,31.485,37.074],"bt":[["seasonal naive",26.33,30.46,1.0],["drift",5.11,6.74,0.19],["Fourier + trend",17.91,20.53,0.68],["SARIMA",9.23,14.12,0.35],["SARIMA with trend",3.92,5.09,0.15],["Holt-Winters",2.4,3.16,0.09]]};
 const $ = id => document.getElementById(id);
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const t0 = (() => { const [y, m] = D.start.split("-").map(Number); return y * 12 + m - 1; })();
@@ -273,24 +276,23 @@ function costs(mu, sd, s, co, cs) {
 
 /* ---------- v2: backtest ---------- */
 (() => {
-  const svg = $("v2-svg"), W = 720, H = 210, m = { l: 160, r: 60, t: 16, b: 34 };
-  const names = { "SARIMA": "SARIMA", "seasonal naive": "same month last year", "Fourier + trend": "Fourier + trend", "drift": "drift" };
-  const rows = D.bt.slice().sort((a, b) => a[3] - b[3]);
-  const x = V.scale(0, 1.8, m.l, W - m.r), bh = 26, gap = (H - m.t - m.b - rows.length * bh) / (rows.length - 1);
-  [0, 0.5, 1, 1.5].forEach(v => {
+  const svg = $("v2-svg"), W = 720, H = 250, m = { l: 160, r: 60, t: 16, b: 34 };
+  const names = { "Holt-Winters": "Holt-Winters", "SARIMA with trend": "SARIMA with trend", "SARIMA": "SARIMA", "seasonal naive": "same month last year", "Fourier + trend": "Fourier + trend", "drift": "drift" };
+  const rows = D.bt.slice().sort((a, b) => a[1] - b[1]);
+  const x = V.scale(0, 30, m.l, W - m.r), bh = 24, gap = (H - m.t - m.b - rows.length * bh) / (rows.length - 1);
+  [0, 10, 20, 30].forEach(v => {
     svg.appendChild(V.el("line", { class: "gridline", x1: x(v), x2: x(v), y1: m.t, y2: H - m.b }));
-    svg.appendChild(V.el("text", { class: "axis-text", x: x(v), y: H - m.b + 18, "text-anchor": "middle" }, v.toFixed(1)));
+    svg.appendChild(V.el("text", { class: "axis-text", x: x(v), y: H - m.b + 18, "text-anchor": "middle" }, v));
   });
   rows.forEach((r, i) => {
     const yy = m.t + i * (bh + gap);
     svg.appendChild(V.el("text", { class: "axis-text", x: m.l - 10, y: yy + bh / 2 + 4, "text-anchor": "end" }, names[r[0]]));
-    svg.appendChild(V.el("rect", { x: x(0), y: yy, width: x(r[3]) - x(0), height: bh,
-      fill: r[0] === "SARIMA" ? "var(--s1)" : "#3d464d" }));
-    svg.appendChild(V.el("text", { class: "mark-label", x: x(r[3]) + 6, y: yy + bh / 2 + 4, fill: "#e9ecef" }, r[3].toFixed(2)));
+    svg.appendChild(V.el("rect", { x: x(0), y: yy, width: x(r[1]) - x(0), height: bh,
+      fill: r[0] === "Holt-Winters" ? "var(--s1)" : "#3d464d" }));
+    svg.appendChild(V.el("text", { class: "mark-label", x: x(r[1]) + 6, y: yy + bh / 2 + 4, fill: "#e9ecef" }, r[1].toFixed(1)));
   });
-  svg.appendChild(V.el("line", { x1: x(1), x2: x(1), y1: m.t - 4, y2: H - m.b, stroke: "#8ec7c1", "stroke-dasharray": "4 3" }));
-  svg.appendChild(V.el("text", { class: "axis-text", x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle" }, "error relative to same month last year"));
-  V.table($("v2-table"), ["Method", "MAE", "RMSE", "Relative error"],
+  svg.appendChild(V.el("text", { class: "axis-text", x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle" }, "average error, active students, three months ahead"));
+  V.table($("v2-table"), ["Method", "MAE (students)", "RMSE (students)", "Relative to same month last year"],
     rows.map(r => [names[r[0]], r[1].toFixed(2), r[2].toFixed(2), r[3].toFixed(2)]));
 })();
 

@@ -24,6 +24,7 @@
       <a href="/">Joseph Park</a>
       <a href="/tutoring/">Tutoring</a>
       <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
       <a href="/Blog/">Blog</a>
     </nav>
   </div>
@@ -38,7 +39,7 @@
 
   <div class="summary">
     <p><span class="k">Problem</span><span class="v">Whether review sentiment for 40 products could forecast demand, and if not, what it is useful for.</span></p>
-    <p><span class="k">What I did</span><span class="v">Scored 11,751 written reviews with a sentiment model, compared the relationship with sales across products and within each product over time, and built an alarm for months when a product’s sentiment falls far below its own history.</span></p>
+    <p><span class="k">What I did</span><span class="v">Scored 11,751 artificial reviews with a sentiment model, compared the relationship with sales across products and within each product over time, and built an alarm for months when a product’s sentiment falls far below its own history.</span></p>
     <p><span class="k">Decision</span><span class="v">Do not use sentiment to forecast sales.  Use it as a product-problem alarm: at the chosen setting it flagged the bad batch in the month it reached customers, a month before sales fell 45%, with 4 false alarms in 714 product-months.</span></p>
   </div>
   <ul class="skills">
@@ -106,7 +107,7 @@
   <!-- ============================================================= -->
   <details class="tech">
     <summary>Details for technical readers</summary>
-    <p><strong>Scoring.</strong>  VADER compound score per review, averaged per product-month.  Months with no reviews are left missing rather than filled.</p>
+    <p><strong>Scoring.</strong>  VADER compound score per review, averaged per product-month.  The artificial reviews are built from 16 stock sentences (good, neutral and bad), so the scoring step is much easier here than on real review text, where sarcasm, mixed opinions and product-specific words lower a lexicon model’s accuracy.  The comparisons and the alarm work the same way on real scores.  Months with no reviews are left missing rather than filled.</p>
     <p><strong>Within-product test.</strong>  First differences of monthly sentiment against the next month’s first difference of log units, which removes each product’s fixed level.  The product with the bad batch is left out so one event does not drive the estimate.  Slope 0.001, 95% interval −0.074 to 0.072 from a bootstrap that resamples whole products, since months of the same product are not independent.</p>
     <p><strong>Alarm.</strong>  For each product-month, <i>z</i> = (sentiment − mean of earlier months) / standard deviation of earlier months, with at least six earlier months and five reviews in the current month.  An alarm fires when <i>z</i> falls at or below the setting.</p>
   </details>

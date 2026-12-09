@@ -24,6 +24,7 @@
       <a href="/">Joseph Park</a>
       <a href="/tutoring/">Tutoring</a>
       <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
       <a href="/Blog/">Blog</a>
     </nav>
   </div>
@@ -39,7 +40,7 @@
   <div class="summary">
     <p><span class="k">Problem</span><span class="v">Whether a traffic classifier would catch attacks, including kinds it was not trained on, without burying the team in alerts.</span></p>
     <p><span class="k">What I did</span><span class="v">Trained a random forest on labelled denial-of-service traffic with network identifiers removed, tested it on seven other attack types, compared it with an anomaly detector trained only on normal traffic, and turned every threshold into alerts per day.</span></p>
-    <p><span class="k">Decision</span><span class="v">Judge a detector on attack types held out from training, set its threshold from the number of alerts the team can review, and label about 100 examples of each attack type that matters.  That took a held-out port scan from 0% to 99% caught, at about 85 to 100 alerts a day.</span></p>
+    <p><span class="k">Decision</span><span class="v">Judge a detector on attack types held out from training, set its threshold from the number of alerts the team can review, and label about 100 examples of each attack type that matters.  That took a held-out port scan from 0% to 99% caught, at about 100 alerts a day.</span></p>
   </div>
   <ul class="skills">
     <li>Classification</li><li>Random forests</li><li>Anomaly detection</li><li>Isolation forest</li><li>Out-of-distribution evaluation</li><li>Threshold selection</li><li>Data leakage checks</li><li>Python</li><li>scikit-learn</li>
@@ -110,7 +111,7 @@
   <details class="tech">
     <summary>Details for technical readers</summary>
     <p><strong>Data.</strong>  CIC-IDS2017 (Sharafaldin, Lashkari, and Ghorbani, ICISSP 2018), the labelled flow CSVs for Monday (normal only), Tuesday, Thursday morning, and the three Friday captures.  Up to 120,000 normal and 60,000 attack flows were sampled per file.  Dropped: flow ID, source and destination IP and port, timestamp.  The remaining 78 features get a signed log transform, since they span nine orders of magnitude.</p>
-    <p><strong>Models.</strong>  Random forest with 120 trees and a minimum of 2 samples per leaf, trained on the Friday afternoon denial-of-service capture.  Isolation forest with 200 trees, fitted on half of Monday’s normal traffic, with thresholds set on the other half.  For the forest, each alert budget uses the lowest threshold whose actual rate on normal traffic from the test days stays within the budget, because many normal flows score exactly 0.</p>
+    <p><strong>Models.</strong>  Random forest with 120 trees and a minimum of 2 samples per leaf, trained on the Friday afternoon denial-of-service capture.  Isolation forest with 200 trees, fitted on half of Monday’s normal traffic.  For both models, each alert budget uses the lowest threshold whose actual rate on normal traffic from the test days stays within the budget (many normal flows score exactly 0 for the forest).  Normal traffic from the Friday afternoon training capture is left out of every alert count, since the forest has already seen it.</p>
     <p><strong>Labelled examples.</strong>  For each attack type with at least 600 flows, 100 randomly chosen flows are added to the training set and the rest are the test set.  SQL injection had only 21 flows, too few to test this way.</p>
   </details>
 
@@ -130,7 +131,7 @@
 
 <script src="/chart.js"></script>
 <script>
-const D = {"fpr":[0.0001,0.0003,0.001,0.003,0.01,0.02,0.05,0.1],"rfFpr":[9e-05,0.000299,0.000997,0.002993,0.009685,0.019861,0.04968,0.074031],"flows":529918,"cv":{"f1":0.9997249385252122,"recall":0.9995333333333333,"precision":0.9999166347042714},"defFpr":0.0001575162968784078,"fsFpr":0.000182,"att":[{"name":"port scan","n":60000,"rf0":0.0003,"rf":[0.0003,0.0005,0.0033,0.1415,0.9334,0.9936,0.9997,0.9997],"iso":[0.0,0.0,0.0,0.0009,0.0018,0.0076,0.5139,0.9999],"fs":0.9905},{"name":"FTP password guessing","n":7938,"rf0":0.0,"rf":[0.0,0.0,0.0016,0.0447,0.5777,0.6552,0.8404,0.8404],"iso":[0.0,0.0,0.0,0.0,0.0,0.0,0.5025,0.8075],"fs":0.9929},{"name":"SSH password guessing","n":5897,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0008,0.0017,0.0022,0.0063,0.0063],"iso":[0.0,0.0,0.0,0.0,0.0,0.0029,0.0044,0.0081],"fs":0.8427},{"name":"web login brute force","n":1507,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0,0.0,0.8029,0.8062,0.8062],"iso":[0.0,0.0,0.0,0.0,0.0,0.0464,0.0478,0.2077],"fs":0.7861},{"name":"cross-site scripting","n":652,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0,0.023,0.9402,0.9525,0.9525],"iso":[0.0,0.0,0.0,0.0,0.0031,0.0245,0.0245,0.1718],"fs":0.9312},{"name":"SQL injection","n":21,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0,0.0,0.0,0.0952,0.0952],"iso":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"fs":null},{"name":"botnet traffic","n":1966,"rf0":0.0,"rf":[0.0,0.0,0.001,0.0046,0.0071,0.0158,0.0819,0.1536],"iso":[0.0,0.0,0.0,0.0041,0.0173,0.2711,0.2716,0.2721],"fs":0.3767}]};
+const D = {"fpr":[0.0001,0.0003,0.001,0.003,0.01,0.02,0.05,0.1],"rfFpr":[0.0001,0.0003,0.001,0.002962,0.009869,0.019617,0.049979,0.07221],"flows":529918,"cv":{"f1":0.9997249385252122,"recall":0.9995333333333333,"precision":0.9999166347042714},"defFpr":0.0001833,"fsRange":[96,113],"att":[{"name":"port scan","n":60000,"rf0":0.0003,"rf":[0.0003,0.0005,0.0006,0.0456,0.9071,0.9936,0.9997,0.9997],"iso":[0.0,0.0,0.0,0.0001,0.0017,0.0051,0.5085,0.9999],"fs":0.9905},{"name":"FTP password guessing","n":7938,"rf0":0.0,"rf":[0.0,0.0,0.0015,0.0447,0.5776,0.6552,0.8404,0.8404],"iso":[0.0,0.0,0.0,0.0,0.0,0.0,0.5004,0.5214],"fs":0.9929},{"name":"SSH password guessing","n":5897,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0008,0.0017,0.0022,0.0061,0.0063],"iso":[0.0,0.0,0.0,0.0,0.0,0.0029,0.0041,0.0064],"fs":0.8427},{"name":"web login brute force","n":1507,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0,0.0,0.8029,0.8062,0.8062],"iso":[0.0,0.0,0.0,0.0,0.0,0.0325,0.0478,0.1407],"fs":0.7861},{"name":"cross-site scripting","n":652,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0,0.023,0.9402,0.9525,0.9525],"iso":[0.0,0.0,0.0,0.0,0.0,0.0215,0.0245,0.1181],"fs":0.9312},{"name":"SQL injection","n":21,"rf0":0.0,"rf":[0.0,0.0,0.0,0.0,0.0,0.0,0.0952,0.0952],"iso":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"fs":null},{"name":"botnet traffic","n":1966,"rf0":0.0,"rf":[0.0,0.0,0.001,0.0046,0.0071,0.0153,0.0717,0.1536],"iso":[0.0,0.0,0.0,0.0005,0.0173,0.2706,0.2716,0.2721],"fs":0.3767}]};
 const $ = id => document.getElementById(id);
 const pctTxt = v => v >= 0.995 ? "99%+" : v < 0.001 && v > 0 ? "<0.1%" : V.pct(v);
 
@@ -191,7 +192,7 @@ function bars(svg, rows, W, H, draw) {
     V.readout($("v2-out"), [
       ["Alerts a day from normal traffic", Math.round(f * D.flows).toLocaleString("en-US")],
       ["Default threshold, for comparison", Math.round(D.defFpr * D.flows) + " <small>a day</small>"],
-      ["With 100 labelled examples", "about " + Math.round(D.fsFpr * D.flows) + " <small>a day</small>"]
+      ["With 100 labelled examples", D.fsRange[0] + " to " + D.fsRange[1] + " <small>a day</small>"]
     ]);
   }
   $("fp").addEventListener("input", draw);

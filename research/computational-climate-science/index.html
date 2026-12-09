@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational climate science · Research · Joseph Park</title>
+<meta name="description" content="Forecasting local air temperature and modelling lightning frequency at NASA Wallops, where the residuals turned out to be about a sensor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Computational climate science</p>
+  <h1>Computational climate science</h1>
+
+  <p class="lede">My published work is here.  It is also the first time I found that the interesting thing in a model was not the model.</p>
+
+  <ul class="facts">
+    <li><span class="k">NASA Wallops</span><span class="v">Forecasting local air temperature and modelling the dependence of lightning frequency on local climate change, in R, on data that did not behave the way the textbooks assume.</span></li>
+    <li><span class="k">Published</span><span class="v">First author on the forecasting work, and certain results went into a NASA Technical Memorandum.</span></li>
+  </ul>
+
+  <h2>The residuals</h2>
+
+  <p>Working through the residuals turned up something that was not a modelling problem at all.  A NOAA sensor was malfunctioning.  The model had been quietly absorbing the fault into its error term, which is what a model does when nobody looks at what it is failing on, and the fault was legible once the errors were plotted against the thing that caused them rather than against the fitted values.</p>
+
+  <p class="back"><a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+</body>
+</html>

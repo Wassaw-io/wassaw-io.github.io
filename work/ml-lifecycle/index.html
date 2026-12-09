@@ -24,6 +24,7 @@
       <a href="/">Joseph Park</a>
       <a href="/tutoring/">Tutoring</a>
       <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
       <a href="/Blog/">Blog</a>
     </nav>
   </div>
@@ -70,7 +71,9 @@
 
   <p>Each student becomes one row per month enrolled, with the outcome 1 in the month they left, so any classifier estimates the monthly chance of leaving.  The 1,400 students become 11,675 rows.  The split into training and test sets is by student (1,050 and 350), because splitting rows at random puts the same student on both sides and makes the test score look better than it is.</p>
 
-  <p>Logistic regression beat gradient boosting on both <dfn tabindex="0" data-def="How well a model ranks people who leave above people who stay. 0.5 is a coin flip and 1.0 is perfect.">AUC</dfn> and calibration.  Because the published data is artificial, each student’s true risk is known, so the ceiling can be computed rather than guessed.  A model that knew the true effect of every recorded feature would score 0.591, which the logistic model already passes (it also sees how long each student has stayed, which says something about them).  A model that knew each student’s true risk would score 0.721.  That gap is 56% of all the signal above chance, and it comes from differences between students that the center never recorded.</p>
+  <p>Logistic regression beat gradient boosting on both <dfn tabindex="0" data-def="How well a model ranks people who leave above people who stay. 0.5 is a coin flip and 1.0 is perfect.">AUC</dfn> and calibration.  The gap held up: a bootstrap over the 350 test students puts it between 0.011 and 0.093, and logistic regression also won on 20 other random splits.  Part of the gap came from the boosting settings, though.  A shallower boosting model with early stopping averaged 0.597 against 0.611 over those 20 splits, so the fair summary is that the simpler model was at least as good, not that boosting is bad.</p>
+
+  <p>Because the published data is artificial, each student’s true risk is known, so the ceiling can be computed rather than guessed.  A model that knew the true effect of every recorded feature would score 0.591, which the logistic model already passes (it also sees how long each student has stayed, which says something about them).  A model that knew each student’s true risk would score 0.721.  That gap is 56% of all the signal above chance, and it comes from differences between students that the center never recorded.</p>
 
   <div class="viz" id="v1">
     <h3>Most of the missing signal was never recorded, so no model could reach it</h3>

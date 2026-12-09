@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational biophysics · Research · Joseph Park</title>
+<meta name="description" content="How a substitution changes a protein, and whether the shape around a position says anything about it.  Current work separates the effect on folding from the effect on binding.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Computational biophysics</p>
+  <h1>Computational biophysics</h1>
+
+  <p class="lede">Proteins are the case where a structural question has a number attached to it.  A substitution at one position changes how stable the fold is and how tightly the protein binds its partner, both measurable, and the two are not the same quantity.  What interests me is the gap between them, because that gap is where a position influences a site it does not touch.</p>
+
+  <h2>Current</h2>
+  <ul class="facts">
+    <li><span class="k">In progress</span><span class="v">Whether topological descriptors of a wild-type structure predict the effect of a substitution at a position the model has never seen, and whether they do it better for binding than for folding.  The design, the feature blocks, and the validation are written and tested.  No measured data has been run through it yet.  <a href="https://github.com/Wassaw-io/allostery-tda">Code</a>.</span></li>
+  </ul>
+
+  <h2>What the question is</h2>
+
+  <p>The standard descriptors for this are local.  Relative solvent accessibility and a count of neighbouring residues within eight angstroms both describe a sphere around one position.  At a position far from the binding site, that sphere does not contain the ligand, so neither descriptor has anything to say about binding, and yet substitutions at such positions do change binding.  That is what allostery means in this setting.</p>
+
+  <p>The alternative I am testing is persistent homology, which summarizes shape across a range of scales rather than at one radius.  The same machinery applies twice: to the heavy-atom coordinates around a position, and to the coupling network derived from an elastic model of the structure, where two residues are close when their motions are correlated regardless of sign.</p>
+
+  <p>The validation matters more than the features.  Every substitution at a position shares that position's structural descriptors, so a model that is allowed to see one substitution at a position has effectively seen the others.  Positions are held out whole, the penalty is chosen on grouped folds of the training part alone, and the uncertainty is resampled over positions rather than rows.  Writing that code turned up a leak I had put in myself, where the penalty was being selected by an ungrouped inner loop while the outer loop looked correct.</p>
+
+  <h2>Earlier</h2>
+  <ul class="facts">
+    <li><span class="k">UNC Chapel Hill</span><span class="v">Computational biophysics with Nikolay Dokholyan.</span></li>
+  </ul>
+
+  <p class="back"><a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+</body>
+</html>

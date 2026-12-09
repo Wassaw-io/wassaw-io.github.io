@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied category theory · Research · Joseph Park</title>
+<meta name="description" content="Catena: a database whose schema is a category, where a retrieval system proposes a correspondence and the structure decides whether to accept it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Applied category theory</h1>
+
+  <p class="lede">This is my doctoral research direction.  The bet is that a good deal of what we currently ask a language model to infer is structure that could be represented exactly instead, and that the useful division of labour is to let an approximate method propose and an exact one dispose.</p>
+
+  <h2>Catena</h2>
+
+  <p>A database whose schema is a category, where the maps between physical systems are typed morphisms that carry what they preserve, and where composing a path through the graph composes the guarantees along with it.</p>
+
+  <p>Spivak solved the exact case in 2010 and CQL implements it.  Markov categories handle the probabilistic case.  What neither does is let an approximate retrieval system propose a structural correspondence and then verify it against the categorical constraints before accepting it.  That is the part I am building.</p>
+
+  <p>It is early.  The first working slice is a verifier rather than a database, and the interesting output is the plausible-looking analogy it rejects.  Across all 55 pairs of 11 physical systems, similarity scoring alone gets the top twelve right half the time.  With the verifier every accepted pair is correct.  The second-highest similarity score on the board belongs to a pair the verifier throws out.</p>
+
+  <ul class="facts">
+    <li><span class="k">Verifier</span><span class="v">Similarity proposes, structure disposes, and the rejected pair is the result worth reading.  <a href="/work/match-checker/">Case study</a>.  <a href="https://github.com/Wassaw-io/catena-verifier">Code</a>.</span></li>
+    <li><span class="k">Scaling degree</span><span class="v">Plain functoriality accepts a mass on a spring and a planet in orbit, and is wrong to.  Grading every generator by how it scales fixes it, and nothing else in the results moves.  That grading is the smallest useful addition to Spivak's presentation I have found.</span></li>
+  </ul>
+
+  <p class="back"><a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied and computational mathematics · Research · Joseph Park</title>
+<meta name="description" content="Numerical linear algebra, optimization, and the parts of statistics where the answer depends on how the data was split.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied and computational mathematics</p>
+  <h1>Applied and computational mathematics</h1>
+
+  <p class="lede">Most of what goes wrong in an applied model is not a modelling mistake.  It is an arithmetic or a design mistake that the model obediently reproduces, and it usually shows up as a result that is better than it should be.</p>
+
+  <h2>What I keep coming back to</h2>
+
+  <div class="subjects">
+    <div class="group">
+      <p class="k">Validation design</p>
+      <p class="v">When rows share a hidden unit, a random split puts the same unit on both sides and every number afterwards is optimistic.  In the biophysics work the unit is a residue position, and in a customer model it is the customer.  The fix is the same and so is the failure, which is that the leaked version looks fine.</p>
+    </div>
+    <div class="group">
+      <p class="k">Uncertainty with the right unit</p>
+      <p class="v">A bootstrap over rows when the rows are clustered gives an interval several times too narrow.  Resampling the cluster instead is a one-line change and often reverses the conclusion.</p>
+    </div>
+    <div class="group">
+      <p class="k">Counting parameters</p>
+      <p class="v">When the number of parameters that vary only across groups exceeds the number of groups, a penalized model cannot recover a scale.  The symptom is a badly negative coefficient of determination sitting beside a respectable rank correlation, which reads as predictions that are mis-scaled rather than uninformative.</p>
+    </div>
+    <div class="group">
+      <p class="k">Numerical linear algebra</p>
+      <p class="v">Pseudo-inverses, near-null spaces, and knowing which small eigenvalue is a rigid-body motion and which is a disconnected graph.</p>
+    </div>
+  </div>
+
+  <p class="note">The applied versions of these, with the business consequence attached, are in <a href="/work/">Work</a>.</p>
+
+  <p class="back"><a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+</body>
+</html>
