@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local models that borrow from each other · Joseph Park</title>
+<meta name="description" content="A research case study: one model per location, tied together where locations overlap.  Locations with little data borrowed from their neighbors and cut their error 3.6 times, and a sign mismatch between pieces showed up as a 503-times floor in disagreement.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Small locations can borrow from big ones, up to a point">
+<meta property="og:description" content="One model per location, tied together where locations overlap, with a measure of how much to borrow and a test for records that cannot be reconciled.">
+<meta property="og:image" content="https://wassaw.io/work/local-models/og.png">
+<meta property="og:url" content="https://wassaw.io/work/local-models/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<style>
+  .ill text { font-family: var(--mono); font-size: 12px; fill: #c9d0d5; }
+  .ill .h { font-size: 11px; fill: #6d777e; letter-spacing: .08em; }
+  figure.shot { margin: 24px 0; }
+  figure.shot img { width: 100%; height: auto; border: 1px solid var(--border); }
+  figure.shot figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Case study · ML engineering · Research code</p>
+  <h1>Small locations can borrow from big ones, up to a point</h1>
+
+  <p class="lede">A business with several locations usually forecasts in one of two ways: one model for everyone, which ignores what makes each location different, or one model per location, which leaves a new or quiet location with too little data.  This project fits one model per location and ties them together only where the locations overlap.  The locations with little data cut their error 3.6 times by borrowing from their neighbors, and when two pieces of the data could not be made to agree, it reported that instead of averaging it away.</p>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">How to build one consistent model out of local models when some pieces have very little data, and how to tell a model that has not finished fitting from data that cannot be reconciled.</span></p>
+    <p><span class="k">What I did</span><span class="v">Split a test data set into six overlapping pieces, fit a separate model on each, and added a penalty for disagreement where pieces overlap.  Starved two of the six pieces of data, varied how strongly the pieces were tied together, and repeated the fit with one piece’s records sign-flipped.</span></p>
+    <p><span class="k">Result</span><span class="v">A light tie cut the starved pieces’ error from 0.115 to 0.032 (3.6 times) at almost no cost to the others.  A tie 1,000 times stronger made every piece worse than the light tie did.  The sign flip left a disagreement 503 times larger that no amount of fitting removed.</span></p>
+  </div>
+  <ul class="skills">
+    <li>Forecasting across locations</li><li>Partial pooling</li><li>Data consistency checks</li><li>Optimization with stopping guarantees</li><li>Sheaf theory</li><li>Applied category theory</li><li>Python</li><li>PyTorch</li><li>NumPy</li><li>pytest</li>
+  </ul>
+
+  <p class="notice">This is research code, not a client project.  The test data is synthetic: points on a knotted loop in three dimensions, split into six overlapping arcs that stand in for six locations.  The business examples are illustrations of where the same method applies, not results from a client.  Code: <a href="https://github.com/Wassaw-io/categorical-ml">github.com/Wassaw-io/categorical-ml</a>.</p>
+
+  <!-- ============================================================= -->
+  <h2>Where this comes up in a small business</h2>
+
+  <p>The method needs two things: data that naturally splits into pieces, and some overlap between neighboring pieces where both of them have something to say.  That describes a lot of companies with more than one location, region, or product line.</p>
+
+  <p><strong>A new or quiet location.</strong>  A store that opened six weeks ago, or a branch that sees a few customers a day, does not have enough history for its own forecast.  Pooling it with everyone else hides what is different about it.  Tying it to the locations it overlaps with (shared customers, nearby zip codes, the same delivery routes) lets it borrow where the overlap justifies it and keep its own shape elsewhere.</p>
+
+  <p><strong>Deciding how much to borrow.</strong>  Borrowing has a price, and the ablation below shows it.  A light tie helps the thin locations.  A heavy tie forces every location toward one compromise and makes all of them worse, including the ones with plenty of data.  The strength of the tie is a setting to choose on held-out data, not a default.</p>
+
+  <p><strong>Records that do not line up.</strong>  When two locations record the same thing differently (returns as negative sales at one store and as separate positive lines at another, or a region that books revenue on shipment while another books it on order), a combined model cannot make them agree.  An ordinary model averages the conflict and reports a slightly worse fit.  This method reports a floor in the disagreement, which is a sign to go and fix the records rather than tune the model.</p>
+
+  <p><strong>Knowing when to stop.</strong>  The solver reports, at every step, a guaranteed bound on how far its answer is from the best possible one.  That answers the question of whether more computing time is worth paying for with a number instead of a guess.</p>
+
+  <div class="viz">
+    <h3>Illustration: six locations, each with its own model, tied together where they overlap</h3>
+    <p class="sub">The test data has this shape.  Each arc is one piece with its own model.  Where two arcs overlap, their predictions are compared, and disagreement is penalized.  Two arcs (dashed) get only 6% of their data.</p>
+    <svg class="ill" viewBox="0 0 720 300" role="img" aria-label="Six overlapping arcs arranged in a ring, two of them dashed to show they have little data, with overlaps marked between neighbors.">
+      <g transform="translate(360,150)" fill="none" stroke-width="10" stroke-linecap="round">
+        <path d="M 0 -110 A 110 110 0 0 1 95.3 -55" stroke="#8ec7c1"/>
+        <path d="M 95.3 -55 A 110 110 0 0 1 95.3 55" stroke="#8ec7c1" stroke-dasharray="10 9"/>
+        <path d="M 95.3 55 A 110 110 0 0 1 0 110" stroke="#8ec7c1"/>
+        <path d="M 0 110 A 110 110 0 0 1 -95.3 55" stroke="#8ec7c1"/>
+        <path d="M -95.3 55 A 110 110 0 0 1 -95.3 -55" stroke="#8ec7c1" stroke-dasharray="10 9"/>
+        <path d="M -95.3 -55 A 110 110 0 0 1 0 -110" stroke="#8ec7c1"/>
+        <g fill="#c98500" stroke="none">
+          <circle cx="0" cy="-110" r="7"/><circle cx="95.3" cy="-55" r="7"/><circle cx="95.3" cy="55" r="7"/>
+          <circle cx="0" cy="110" r="7"/><circle cx="-95.3" cy="55" r="7"/><circle cx="-95.3" cy="-55" r="7"/>
+        </g>
+      </g>
+      <text x="505" y="155">little data</text>
+      <text x="138" y="155">little data</text>
+      <text class="h" x="540" y="40">● overlap, compared</text>
+      <text class="h" x="540" y="60">arc, one model</text>
+    </svg>
+  </div>
+
+  <!-- ============================================================= -->
+  <h2>Separate models, one model, and this method</h2>
+
+  <div class="compare">
+    <div>
+      <p class="k">The usual choices</p>
+      <p>One model per location (the thin locations get unreliable forecasts) or one pooled model (every location gets the same shape).  Conflicting records show up only as a slightly worse fit.</p>
+    </div>
+    <div class="ours">
+      <p class="k">This method</p>
+      <p>One model per location, tied together on the overlaps with a strength chosen on held-out data.  Thin locations borrow where they overlap, and records that cannot be reconciled show up as a floor in the disagreement.</p>
+    </div>
+  </div>
+
+  <p>When the usual choices are enough: if every location has a few years of history, separate models are fine.  If the locations really do behave the same, one pooled model is simpler and just as good.  The method earns its keep when the amount of data is uneven across locations and the locations overlap.</p>
+
+  <!-- ============================================================= -->
+  <h2>How much to borrow</h2>
+
+  <div class="viz" id="v1">
+    <h3>A light tie helps the thin pieces, and a heavy tie hurts everyone</h3>
+    <p class="sub">Error against the true values (RMSE, lower is better) for the two starved pieces and the four healthy ones, at five strengths of the tie between overlapping pieces.  Strength 0 means separate models.</p>
+    <svg id="v1-svg" viewBox="0 0 720 320" role="img" aria-label="RMSE by tie strength: starved pieces fall from 0.115 to 0.032 at strength 0.05, and both groups rise to about 0.10 to 0.12 at strength 50."></svg>
+    <div class="readout" id="v1-out"></div>
+    <details class="tablefall">
+      <summary>Table view</summary>
+      <table class="data" id="v1-table"></table>
+    </details>
+  </div>
+
+  <p>With no tie, the starved pieces have nearly four times the error of the healthy ones (0.115 against 0.030).  At a strength of 0.05 the two groups land in the same place, about 0.032, and the healthy pieces give up very little to get there.  Past that point, every increase makes both groups worse, and at a strength of 50 the healthy pieces have four times the error they had on their own.</p>
+
+  <!-- ============================================================= -->
+  <h2>Records that cannot be reconciled</h2>
+
+  <p>To test the third use case, the data was replaced with a version that has a twist in it: going once around the loop flips the sign of the values.  The fit was then run twice with the same data and the same solver.  The first run was told about the twist.  The second run was not, which is the situation of a business that does not know one location records returns with the opposite sign.</p>
+
+  <div class="viz" id="v2">
+    <h3>A sign mismatch leaves a floor that fitting does not remove</h3>
+    <p class="sub">Disagreement on the overlaps and error against the true values, for the run that knows about the sign flip and the run that does not.  Same data, same solver.  Each pair of bars has its own scale.</p>
+    <svg id="v2-svg" viewBox="0 0 720 220" role="img" aria-label="Disagreement is 503 times larger and error is 51 times larger when the sign flip is not accounted for."></svg>
+    <div class="readout" id="v2-out"></div>
+  </div>
+
+  <p>The second run cannot reach agreement at any price, because carrying a value once around the loop requires it to equal its own negative.  That is a property of the data and the assumptions, not a fitting problem, and the size of the floor is what tells the two apart.  The disagreement is a sum over the overlaps, so in a business setting it can be broken down by overlap to show which pair of locations to check in the records.</p>
+
+  <!-- ============================================================= -->
+  <h2>What holds generally, and what is specific to this data</h2>
+
+  <p>Three lessons hold beyond this data.  Thin pieces can borrow from neighbors only through overlap, so the first question for any client is what the locations actually share.  The strength of the tie has to be chosen, since the best setting and the worst one here differ by a factor of three to four in error.  And a disagreement that stops falling no matter how long the model fits is usually a problem in the records rather than in the model.</p>
+
+  <p>The sizes are specific to this data: the 3.6 times, the 503 times, the six pieces, and the 6% starvation.  The test data is a smooth curve with known true values, which is cleaner than any sales history, so a real project would see smaller gains and noisier floors.</p>
+
+  <h2>What else is in the code</h2>
+
+  <p>Two more results are useful to know about even though they are not a small-business tool on their own.  The model grows itself one simple piece at a time and stops on its own, and it reached slightly lower error with 96 pieces than a standard kernel model did with 200 coefficients, which matters when a model has to be fast or explained to someone.  The code also includes a quantum-computing kernel, mostly to show a known failure: past a certain setting, the kernel treats every pair of points as equally different and the model memorizes instead of predicting (error 0.011 at the best setting, 0.59 at a bad one).  The pipeline reports that rather than hiding it, which is the same habit as the checks below.</p>
+
+  <p>Before any fitting runs, the code checks that the mathematical assumptions behind the method hold (the gluing rules, the identities the diagrams rely on, and that the quantum circuits match their simulation to 14 decimal places).  If a check fails, nothing is fitted.  That costs about 12 seconds of a 4-minute run, and it means a broken assumption stops the pipeline instead of producing a confident wrong answer.</p>
+
+  <!-- ============================================================= -->
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Setting.</strong>  720 points on a trefoil knot in R³, covered by six arcs with 45% overlap and 12 anchor points per overlap.  The nerve of the cover is a 6-cycle with Betti numbers (1, 1).  Each piece is a model in the variation-norm space of ReLU ridge functions, fitted by fully corrective Frank-Wolfe with a particle-gradient oracle, under a total-variation budget of 2.0.</p>
+    <p><strong>The tie.</strong>  A cellular sheaf on the nerve, with stalks equal to model values on the anchors.  The penalty is (λ/2)<i>x</i>ᵀ<i>Lx</i>, where <i>L</i> is the sheaf Laplacian, so it is zero exactly on consistent sections.  λ is annealed upward during training, which is equivalent to running imaginary-time evolution under <i>L</i> for longer.</p>
+    <p><strong>The twist.</strong>  The Möbius line bundle over the cover, encoded as a Čech cocycle with product −1 around the cycle.  The wrong run uses the trivial cocycle on the same data.  A capacity-restricted sheaf (stalks equal to local affine coefficients) has dim H⁰ of 4 without the twist and 0 with it, since a non-orientable line bundle has no non-zero global section.</p>
+    <p><strong>Certificate.</strong>  The objective is convex in the measures even though the atom family is not, so the Frank-Wolfe duality gap bounds the distance to the optimum.  Final gap 8.7 × 10⁻³, and the bound held at every iteration.</p>
+    <p><strong>Checks before fitting.</strong>  Snake identities, symbolically and numerically.  The left Kan extension adjunction, by enumerating both hom-sets on three finite cases.  String-diagram semantics against a statevector simulator (largest difference 4.7 × 10⁻¹⁵) and the Born rule (8.3 × 10⁻¹⁷).  The test suite has 47 checks.</p>
+    <p><strong>Limits.</strong>  The identification of the fit with a left Kan extension is verified on finite categories and is an interpretation in the Banach setting, not a theorem.  The duality gap is a lower estimate when the oracle is inexact.  The sheaf Laplacian is a dense matrix, fine for hundreds of anchors and not for a distributed system.</p>
+    <figure class="shot">
+      <img src="dashboard.png" alt="Twelve-panel dashboard from the repository showing the fit, the disagreement over training, the obstruction comparison, and the quantum kernel sweep.">
+      <figcaption>The dashboard the repository produces (<code>python main.py</code>).</figcaption>
+    </figure>
+  </details>
+
+  <div class="cta">
+    <p>Have locations, regions, or product lines with very different amounts of data, or numbers from different sites that never quite reconcile?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of how the data is split and, if you can, a sample.  I will tell you whether it is a few hours of work or a few weeks.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script>
+const D = {
+  lam: ["0", "0.05", "0.5", "5", "50"],
+  starved: [0.11456, 0.03216, 0.03955, 0.05611, 0.10083],
+  healthy: [0.02950, 0.03237, 0.04051, 0.06413, 0.11782],
+  discord: [0.6206, 0.01441, 0.0008236, 0.0001176, 0.0001187],
+  twist: { right: { discord: 4.0625e-05, rmse: 0.00588 }, wrong: { discord: 2.0430e-02, rmse: 0.30186 }, ratio: 502.9 }
+};
+const $ = id => document.getElementById(id);
+
+(() => {
+  const svg = $("v1-svg"), W = 720, H = 320, m = { l: 60, r: 20, t: 52, b: 44 };
+  const y = V.scale(0, 0.13, H - m.b, m.t), slot = (W - m.l - m.r) / D.lam.length;
+  V.frame(svg, { W, H, m, y, yt: [0, 0.03, 0.06, 0.09, 0.12], yfmt: v => v.toFixed(2),
+    xt: D.lam.map((l, i) => ({ v: i, label: l })), x: i => m.l + slot * (i + 0.5),
+    xlab: "strength of the tie (0 = separate models)", ylab: "RMSE" });
+  D.lam.forEach((l, i) => {
+    const cx = m.l + slot * (i + 0.5), bw = slot * 0.3;
+    [["starved", "var(--s1)", -1], ["healthy", "#7f888f", 0]].forEach(([k, fill, off]) => {
+      const v = D[k][i], x0 = cx + off * bw + (off ? -2 : 2);
+      svg.appendChild(V.el("rect", { x: x0, y: y(v), width: bw, height: y(0) - y(v), fill }));
+      svg.appendChild(V.el("text", { class: "mark-label", x: x0 + bw / 2, y: y(v) - 5, "text-anchor": "middle", fill: "#99a3ab" }, (Math.round(v * 1000) / 1000).toFixed(3)));
+    });
+  });
+  svg.appendChild(V.el("rect", { x: m.l + 120, y: 6, width: 10, height: 10, fill: "var(--s1)" }));
+  svg.appendChild(V.el("text", { class: "mark-label", x: m.l + 136, y: 15, fill: "#99a3ab" }, "two starved pieces (6% of data)"));
+  svg.appendChild(V.el("rect", { x: m.l + 400, y: 6, width: 10, height: 10, fill: "#7f888f" }));
+  svg.appendChild(V.el("text", { class: "mark-label", x: m.l + 416, y: 15, fill: "#99a3ab" }, "four healthy pieces"));
+  V.readout($("v1-out"), [
+    ["Starved, separate models", "0.115"],
+    ["Starved, best tie", "0.032 <small>3.6× lower</small>"],
+    ["Healthy, best tie", "0.032 <small>from 0.030</small>"],
+    ["Healthy, heaviest tie", "0.118 <small>4× higher</small>"]
+  ]);
+  V.table($("v1-table"), ["Tie strength", "RMSE, starved", "RMSE, healthy", "Disagreement on overlaps"],
+    D.lam.map((l, i) => [l, (Math.round(D.starved[i] * 1000) / 1000).toFixed(3), (Math.round(D.healthy[i] * 1000) / 1000).toFixed(3), D.discord[i].toExponential(1)]));
+})();
+
+(() => {
+  const svg = $("v2-svg"), W = 720, H = 220, m = { l: 230, r: 90, t: 16, b: 10 };
+  const rows = [
+    ["disagreement, knows the flip", D.twist.right.discord, "#199e70"],
+    ["disagreement, does not know", D.twist.wrong.discord, "#d95926"],
+    ["error, knows the flip", D.twist.right.rmse, "#199e70"],
+    ["error, does not know", D.twist.wrong.rmse, "#d95926"]
+  ];
+  const top = i => i < 2 ? D.twist.wrong.discord : D.twist.wrong.rmse;
+  const h = (H - m.t - m.b) / rows.length;
+  rows.forEach(([lab, v, col], i) => {
+    const y0 = m.t + i * h;
+    svg.appendChild(V.el("text", { class: "axis-text", x: m.l - 10, y: y0 + h / 2 + 4, "text-anchor": "end" }, lab));
+    svg.appendChild(V.el("rect", { x: m.l, y: y0 + h * 0.22, width: Math.max(2, v / top(i) * (W - m.l - m.r)), height: h * 0.56, fill: col }));
+    svg.appendChild(V.el("text", { class: "mark-label", x: m.l + Math.max(2, v / top(i) * (W - m.l - m.r)) + 6, y: y0 + h / 2 + 4, fill: "#e9ecef" }, v < 0.001 ? v.toExponential(1) : v.toFixed(3)));
+  });
+  V.readout($("v2-out"), [
+    ["Disagreement, ratio", "503×"],
+    ["Error, ratio", "51× <small>0.006 against 0.302</small>"]
+  ]);
+})();
+</script>
+
+</body>
+</html>

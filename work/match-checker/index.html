@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking AI-suggested matches · Joseph Park</title>
+<meta name="description" content="A research case study: an AI similarity score ranked a wrong match second out of 55, and a structural check rejected it.  Where the same check applies in a small business: data migrations, supplier catalogs, and reusing what worked elsewhere.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The match that looked second-best was wrong">
+<meta property="og:description" content="Letting AI suggest matches between two systems, then checking each suggestion against the structure it has to preserve before anyone relies on it.">
+<meta property="og:image" content="https://wassaw.io/work/match-checker/og.png">
+<meta property="og:url" content="https://wassaw.io/work/match-checker/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<style>
+  .ill text { font-family: var(--mono); font-size: 12px; fill: #c9d0d5; }
+  .ill .h { font-size: 11px; fill: #6d777e; letter-spacing: .08em; }
+  .ill rect.box { fill: var(--surface); stroke: var(--border); }
+  .ill .ok { stroke: #199e70; }
+  .ill .no { stroke: #d95926; stroke-dasharray: 5 4; }
+  .ill text.okt { fill: #199e70; }
+  .ill text.not { fill: #d95926; }
+  figure.shot { margin: 24px 0; }
+  figure.shot img { width: 100%; height: auto; border: 1px solid var(--border); }
+  figure.shot figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Case study · AI engineering · Research code</p>
+  <h1>The match that looked second-best was wrong</h1>
+
+  <p class="lede">AI is good at suggesting that two things go together: this column is that field, this supplier’s part is our part, this fix will work over there too.  It gives no guarantee that the suggestion is right, and the confident wrong ones are the expensive ones.  This project lets a similarity score propose matches and then checks each one against the structure it has to preserve, before anyone relies on it.</p>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">Whether a similarity score alone can be trusted to say which pairs of systems correspond, and what a structural check adds when it cannot.</span></p>
+    <p><span class="k">What I did</span><span class="v">Wrote down 11 physical systems as small mathematical structures (their quantities, the relationships between them, and the rules those relationships must obey), scored all 55 pairs by text similarity, and checked every pair for a structure-preserving map with consistent units.</span></p>
+    <p><span class="k">Result</span><span class="v">The top 12 pairs by similarity were right half the time.  With the check added, every accepted pair was right (9 of the 12 real matches, no false accepts).  The second-highest similarity score on the board belonged to a pair the check correctly threw out.</span></p>
+  </div>
+  <ul class="skills">
+    <li>LLM and embedding evaluation</li><li>Data mapping</li><li>Schema matching</li><li>Validation rules</li><li>Applied category theory</li><li>Linear algebra</li><li>Python</li><li>NumPy</li><li>pytest</li>
+  </ul>
+
+  <p class="notice">This is research code, not a client project.  The test data is 11 systems from physics and population biology, written down by hand.  The business examples below are illustrations of where the same check applies, not results from a client.  Code: <a href="https://github.com/Wassaw-io/catena-verifier">github.com/Wassaw-io/catena-verifier</a>.</p>
+
+  <!-- ============================================================= -->
+  <h2>Where this comes up in a small business</h2>
+
+  <p>Any time software suggests that one thing corresponds to another, someone has to decide whether to believe it.  Three situations come up often in companies of 10 to 500 people.</p>
+
+  <p><strong>Moving to a new system.</strong>  Switching CRMs, merging the books of an acquired company, or loading a vendor’s export into your own database all start with a field mapping.  An AI tool will happily propose one, and most of it will be right.  The fields it gets wrong tend to be the ones whose names look right: two date fields, two price fields, two customer IDs that mean different things.</p>
+
+  <p><strong>Matching supplier catalogs.</strong>  A distributor’s product list has to be matched to your own item numbers before you can compare prices or switch suppliers.  Descriptions match on words, and the costly errors are in the numbers behind the words, such as a price per case read as a price per unit.</p>
+
+  <p><strong>Reusing what worked somewhere else.</strong>  A scheduling rule that cut overtime at one location, or a follow-up sequence that worked for one product line, gets proposed for another.  Whether it transfers depends on whether the second setting has the same structure the rule relied on, which a similarity score does not look at.</p>
+
+  <div class="viz">
+    <h3>Illustration: an AI-proposed field mapping, checked before the data moves</h3>
+    <p class="sub">Two order tables from two systems.  Solid green lines are suggestions the check accepts.  Dashed orange lines are suggestions that look right by name and fail a rule.</p>
+    <svg class="ill" viewBox="0 0 720 340" role="img" aria-label="Illustration of a field mapping between an old and a new order table, with three accepted suggestions and two rejected ones.">
+      <text class="h" x="20" y="22">OLD SYSTEM  ·  orders</text>
+      <text class="h" x="470" y="22">NEW SYSTEM  ·  sales_orders</text>
+      <rect class="box" x="20" y="34" width="230" height="300" rx="3"/>
+      <rect class="box" x="470" y="34" width="230" height="300" rx="3"/>
+      <text x="36" y="70">order_id</text>
+      <text x="36" y="122">cust_no</text>
+      <text x="36" y="174">order_date</text>
+      <text x="36" y="226">ship_date</text>
+      <text x="36" y="278">price  ($ per case of 12)</text>
+      <text x="486" y="70">id</text>
+      <text x="486" y="122">customer_id</text>
+      <text x="486" y="174">created_at</text>
+      <text x="486" y="226">fulfilled_at</text>
+      <text x="486" y="278">unit_price  ($ per item)</text>
+      <line class="ok" x1="250" y1="66" x2="470" y2="66" stroke-width="2"/>
+      <line class="ok" x1="250" y1="118" x2="470" y2="118" stroke-width="2"/>
+      <line class="ok" x1="250" y1="170" x2="470" y2="170" stroke-width="2"/>
+      <line class="no" x1="250" y1="222" x2="470" y2="170" stroke-width="2"/>
+      <line class="no" x1="250" y1="274" x2="470" y2="274" stroke-width="2"/>
+      <text class="not" x="300" y="250">ship_date → created_at</text>
+      <text class="not" x="262" y="300">price → unit_price</text>
+    </svg>
+  </div>
+
+  <p>The two rejections are the same kinds of failure the research code catches on physical systems, which is why the illustration uses them.  The first breaks a rule that ties two fields together.  The old system says an order ships on or after the day it is placed, and sending <code>ship_date</code> to <code>created_at</code> puts both dates in one field, so that rule has nowhere to go.  The second breaks a scaling rule, where both fields are prices but one of them is twelve times the other.  Neither problem shows up in the field names, and both would load without an error.</p>
+
+  <!-- ============================================================= -->
+  <h2>A similarity score against this check</h2>
+
+  <div class="compare">
+    <div>
+      <p class="k">Similarity alone</p>
+      <p>Ranks every pair by how alike the descriptions are and takes the top of the list.  On these 55 pairs, the top 12 were right 6 times out of 12, and the second-highest score was a wrong match.</p>
+    </div>
+    <div class="ours">
+      <p class="k">Similarity, then the check</p>
+      <p>Uses the score only to decide what to check first, then accepts a pair only if a structure-preserving map exists and the units agree.  It accepted 9 pairs, all of them real, and missed 3 real matches.</p>
+    </div>
+  </div>
+
+  <p>When similarity alone is enough: if a wrong match costs little and someone looks at every suggestion anyway, a ranked list is fine.  The check earns its keep when suggestions are acted on without review, or when a wrong one is expensive to undo.</p>
+
+  <!-- ============================================================= -->
+  <h2>The test on 55 pairs</h2>
+
+  <p>Each system is written down the way an engineer would sketch it: its quantities (position, velocity, charge, temperature), the relationships between them (one is the rate of change of another, one is proportional to another), and the rules those relationships have to satisfy together.  Mathematically, each sketch is a small category, and a correct match between two systems is a functor between them, which is a map that sends quantities to quantities and relationships to relationships without breaking any rule.  The similarity score comes from the one-paragraph text description of each system.</p>
+
+  <div class="viz" id="v1">
+    <h3>Similarity does not separate real matches from false ones</h3>
+    <p class="sub">All 55 pairs, sorted by similarity score.  Filled dots are real matches, hollow dots are not.  Green means the check accepted the pair.  Hover or tap a dot for the pair.</p>
+    <svg id="v1-svg" viewBox="0 0 720 300" role="img" aria-label="Similarity scores for 55 pairs, with real and false matches interleaved along the whole range."></svg>
+    <div class="readout" id="v1-out"></div>
+    <details class="tablefall">
+      <summary>Table view</summary>
+      <table class="data" id="v1-table"></table>
+    </details>
+  </div>
+
+  <p>Real and false matches are mixed along the whole range.  Picking a cutoff on the score cannot fix that, because a cutoff high enough to drop the false matches also drops most of the real ones.</p>
+
+  <!-- ============================================================= -->
+  <h2>The demo case: a near-identical description, a different structure</h2>
+
+  <p>Heat spreading through a metal bar and a wave travelling along a string have descriptions that differ by about one phrase (“first order in time” against “second order in time”).  The pair scored 0.640, second highest of the 55 and above 11 of the 12 real matches.  The check rejects it, and the reason does not depend on the score.  The wave equation needs a chain of two rates of change (position, velocity, acceleration), whereas heat has only one.  A map from waves to heat has nowhere to send the second one, so no structure-preserving map exists.</p>
+
+  <p>A better text model would not fix this.  The descriptions really are almost the same text, so a stronger embedding scores the pair higher rather than lower.</p>
+
+  <h2>The case that changed the design: the same shape, a different scale</h2>
+
+  <p>A mass on a spring and a planet in orbit have the same parts: a position, two rates of change, a force, an energy, and a rule from position to force.  The first version of the check accepted the pair, which was wrong.  A spring pushes back in proportion to distance, while gravity falls off with the square of distance, so doubling the distance doubles one force and cuts the other to a quarter.</p>
+
+  <p>The fix was to record how each relationship scales (a spring has degree +1, gravity has degree −2) and to require a match to keep it.  With that one addition the pair was rejected and no other result changed.  That is the same rule that catches the price per case against the price per item in the illustration above.</p>
+
+  <figure class="shot">
+    <img src="verifier.png" alt="Chart from the repository: similarity score for each pair, colored by whether it is a real match, with the verifier's verdict marked.">
+    <figcaption>The chart the repository produces (<code>python chart.py</code>).</figcaption>
+  </figure>
+
+  <!-- ============================================================= -->
+  <h2>What holds generally, and what is specific to this data</h2>
+
+  <p>Two lessons hold for any project that lets AI suggest matches.  A similarity score measures how alike two descriptions are, not whether one thing can stand in for the other, so it should decide what to check first rather than what to accept.  And the check can only enforce the rules someone wrote down.  Before the scaling rule existed, gravity and the spring were the same structure and the check was correct to accept them.  Every rejection is downstream of a choice about what to record.</p>
+
+  <p>The sizes are specific to this data: the 11 systems, the 50% and 100% precision, and the 75% recall.  The three missed matches come from the search being simple (it takes the first relationship that fits instead of trying the others, and it never maps two quantities to one), which is fixable without new mathematics.</p>
+
+  <h2>What a project looks like</h2>
+
+  <p>For a migration or a catalog match, most of the work is writing the rules down: which fields are keys, which ones refer to other tables, which ones carry units or currency, and which ones have to stay in order.  Most of that can be read out of the existing database and a few conversations with the people who use it.  After that, the AI suggests the mapping, the check accepts or rejects each suggestion with a stated reason, and a person reviews only the rejections and the pairs nothing matched.</p>
+
+  <!-- ============================================================= -->
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Presentations.</strong>  Each system is a finitely presented category: objects are state quantities decorated with a dimension vector over (M, L, T, I, K), generators are primitive relationships (a time derivative, a constitutive law, a conservation closure), and relations are path equations.  Mass-spring, for example, asserts that the composite of the two time derivatives and inertia equals Hooke’s law, which is <i>m</i>ẍ = −<i>kx</i> written as a commuting square.  Every generator carries a scaling degree <i>d</i>: scale the source by λ and the target scales by λ<sup><i>d</i></sup>.</p>
+    <p><strong>Functor search.</strong>  Backtracking over object assignments, pruned by in-degree and out-degree, injective on objects.  Each generator whose endpoints are assigned must find an image with matching endpoints and matching scaling degree, and every path equation of the source must hold in the target.</p>
+    <p><strong>Units.</strong>  Stack the source dimension vectors as the rows of <i>X</i> and their images as the rows of <i>Y</i>, then solve <i>XM</i> = <i>Y</i> by least squares.  A real analogy admits one change of units <i>M</i> carrying every quantity across at once, and the residual says whether it does.</p>
+    <p><strong>Similarity.</strong>  TF-IDF over the one-paragraph descriptions, cosine similarity.  It is deliberately a weak embedding, and the argument does not need a strong one, since a stronger model scores the heat and wave pair higher.</p>
+    <p><strong>Prior work.</strong>  Schemas as categories and migrations as functors are Spivak’s functorial data migration (2010), implemented in CQL.  Morphisms carrying probabilities are Markov categories (Fritz, 2019).  ACSets (Patterson, Lynch and Fairbanks) make the construction fast in Julia.  The step this code adds is letting an approximate retrieval system propose the correspondence and checking it against the categorical structure before it is accepted.</p>
+    <p><strong>Tests.</strong>  Nine pytest checks, including that every system is well formed, that heat and wave have no functor, that gravity and the spring fail on scaling degree, and that the dimensional residual is zero for the accepted pairs.</p>
+  </details>
+
+  <div class="cta">
+    <p>Planning a system migration, a catalog match, or an AI tool that suggests matches someone will act on?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of the two systems and, if you can, a sample of each.  I will tell you whether it is a few hours of work or a few weeks.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script>
+const D = {"pairs":[["Newtonian two-body gravity","Coulomb two-body",0.8184,1,1,"structure-preserving map, units agree"],["heat diffusion","wave equation",0.6399,0,0,"no structure-preserving map"],["RLC circuit","damped mass-spring",0.593,1,1,"structure-preserving map, units agree"],["mass-spring oscillator","small-angle pendulum",0.3309,1,1,"structure-preserving map, units agree"],["mass-spring oscillator","LC circuit",0.2919,1,1,"structure-preserving map, units agree"],["mass-spring oscillator","damped mass-spring",0.2524,1,1,"structure-preserving map, units agree"],["LC circuit","RLC circuit",0.2432,1,1,"structure-preserving map, units agree"],["RC circuit","RLC circuit",0.2277,0,0,"no structure-preserving map"],["LC circuit","RC circuit",0.1982,0,0,"no structure-preserving map"],["mass-spring oscillator","wave equation",0.1868,0,0,"no structure-preserving map"],["LC circuit","wave equation",0.1552,0,0,"no structure-preserving map"],["mass-spring oscillator","logistic population growth",0.1404,0,0,"no structure-preserving map"],["RLC circuit","small-angle pendulum",0.1386,0,1,"map exists, units do not agree"],["mass-spring oscillator","Newtonian two-body gravity",0.1316,0,0,"no structure-preserving map"],["LC circuit","heat diffusion",0.1313,0,0,"no structure-preserving map"],["RLC circuit","wave equation",0.1222,0,0,"no structure-preserving map"],["wave equation","small-angle pendulum",0.1202,0,0,"no structure-preserving map"],["mass-spring oscillator","Coulomb two-body",0.12,0,0,"no structure-preserving map"],["mass-spring oscillator","RLC circuit",0.1147,1,1,"structure-preserving map, units agree"],["heat diffusion","logistic population growth",0.1129,0,0,"no structure-preserving map"],["damped mass-spring","small-angle pendulum",0.1125,0,1,"map exists, units do not agree"],["damped mass-spring","wave equation",0.1085,0,0,"no structure-preserving map"],["small-angle pendulum","logistic population growth",0.1007,0,0,"no structure-preserving map"],["RLC circuit","heat diffusion",0.0977,0,0,"no structure-preserving map"],["RC circuit","wave equation",0.0941,0,0,"no structure-preserving map"],["LC circuit","logistic population growth",0.0929,0,0,"no structure-preserving map"],["RC circuit","heat diffusion",0.0909,0,0,"no structure-preserving map"],["mass-spring oscillator","heat diffusion",0.0883,0,0,"no structure-preserving map"],["damped mass-spring","heat diffusion",0.0868,0,0,"no structure-preserving map"],["RLC circuit","logistic population growth",0.0807,0,0,"no structure-preserving map"],["LC circuit","damped mass-spring",0.0757,1,1,"structure-preserving map, units agree"],["mass-spring oscillator","RC circuit",0.0722,0,0,"no structure-preserving map"],["damped mass-spring","logistic population growth",0.0717,0,0,"no structure-preserving map"],["LC circuit","Newtonian two-body gravity",0.0702,0,0,"no structure-preserving map"],["heat diffusion","small-angle pendulum",0.0649,0,0,"no structure-preserving map"],["LC circuit","Coulomb two-body",0.0639,0,0,"no structure-preserving map"],["wave equation","logistic population growth",0.0605,0,0,"no structure-preserving map"],["RC circuit","logistic population growth",0.0584,0,1,"map exists, units do not agree"],["wave equation","Newtonian two-body gravity",0.055,0,0,"no structure-preserving map"],["LC circuit","small-angle pendulum",0.0546,1,1,"structure-preserving map, units agree"],["wave equation","Coulomb two-body",0.0502,0,0,"no structure-preserving map"],["RC circuit","Newtonian two-body gravity",0.0482,0,0,"no structure-preserving map"],["RC circuit","damped mass-spring",0.0454,0,0,"no structure-preserving map"],["RC circuit","Coulomb two-body",0.0439,0,0,"no structure-preserving map"],["Newtonian two-body gravity","logistic population growth",0.0274,0,0,"no structure-preserving map"],["RC circuit","small-angle pendulum",0.0265,0,0,"no structure-preserving map"],["Coulomb two-body","logistic population growth",0.025,0,0,"no structure-preserving map"],["RLC circuit","Newtonian two-body gravity",0.0174,0,0,"no structure-preserving map"],["RLC circuit","Coulomb two-body",0.0159,0,0,"no structure-preserving map"],["damped mass-spring","Newtonian two-body gravity",0.0155,0,0,"no structure-preserving map"],["heat diffusion","Newtonian two-body gravity",0.0151,0,0,"no structure-preserving map"],["damped mass-spring","Coulomb two-body",0.0141,0,0,"no structure-preserving map"],["heat diffusion","Coulomb two-body",0.0138,0,0,"no structure-preserving map"],["Newtonian two-body gravity","small-angle pendulum",0.0,0,0,"no structure-preserving map"],["Coulomb two-body","small-angle pendulum",0.0,0,0,"no structure-preserving map"]]};
+const $ = id => document.getElementById(id);
+
+(() => {
+  const svg = $("v1-svg"), W = 720, H = 300, m = { l: 52, r: 20, t: 20, b: 40 };
+  const n = D.pairs.length;
+  const x = V.scale(0, n - 1, m.l + 8, W - m.r - 8), y = V.scale(0, 0.9, H - m.b, m.t);
+  V.frame(svg, { W, H, m, x, y, yt: [0, 0.2, 0.4, 0.6, 0.8], yfmt: v => v.toFixed(1),
+    xt: [{ v: 0, label: "highest" }, { v: n - 1, label: "lowest" }], xlab: "pairs, sorted by similarity", ylab: "similarity" });
+  svg.appendChild(V.el("line", { class: "gridline", x1: x(11.5), x2: x(11.5), y1: m.t, y2: H - m.b, "stroke-dasharray": "4 4" }));
+  svg.appendChild(V.el("text", { class: "mark-label", x: x(11.5) + 6, y: m.t + 12, fill: "#99a3ab" }, "top 12"));
+  const dots = D.pairs.map((p, i) => {
+    const col = p[3] ? "#199e70" : "#d95926";
+    const c = V.el("circle", { cx: x(i), cy: y(p[2]), r: 5.5, fill: p[4] ? col : "none", stroke: col, "stroke-width": 1.8 });
+    svg.appendChild(c);
+    return c;
+  });
+  const layer = V.el("g"); svg.appendChild(layer);
+  V.hover(svg, W, px => {
+    layer.textContent = "";
+    if (px === null) return;
+    let best = 0; D.pairs.forEach((p, i) => { if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i; });
+    const p = D.pairs[best];
+    const g = V.el("g"); layer.appendChild(g);
+    V.tip(g, x(best), Math.min(Math.max(y(p[2]), 60), H - 80), [p[0] + " / " + p[1], "similarity " + p[2].toFixed(3),
+      (p[4] ? "real match" : "not a match") + ", " + (p[3] ? "accepted" : "rejected"), p[5]], W);
+  });
+  V.readout($("v1-out"), [
+    ["Top 12 by similarity, right", "6 <small>of 12</small>"],
+    ["Accepted by the check, right", "9 <small>of 9</small>"],
+    ["Real matches found", "9 <small>of 12</small>"],
+    ["Heat / wave rank", "2nd <small>of 55, rejected</small>"]
+  ]);
+  V.table($("v1-table"), ["Pair", "Similarity", "Real match", "Check"],
+    D.pairs.map(p => [p[0] + " / " + p[1], p[2].toFixed(3), p[4] ? "yes" : "no", p[3] ? "accepted" : "rejected"]));
+})();
+</script>
+
+</body>
+</html>
