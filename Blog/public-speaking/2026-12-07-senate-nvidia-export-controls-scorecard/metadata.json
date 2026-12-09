@@ -1,0 +1,14 @@
+{
+  "slug": "2026-12-07-senate-nvidia-export-controls-scorecard",
+  "title": "Public Speaking Score Card: The December 3, 2026 Senate Banking NVIDIA Export Controls Hearing",
+  "date_iso": "2026-12-07",
+  "date_label": "December 7, 2026",
+  "subsection": "public-speaking",
+  "lenses_label": "Logic, Computational Linguistics & Multi-Agent Auditing",
+  "summary": "A pre-December 7, 2026 cumulative multi-entity evaluation of NVIDIA CEO Jensen Huang's December 3, 2026 Senate Banking testimony on chip smuggling, Singapore billing disclosures, Megaspeed, and political spending, alongside updated 2-hearing rollups for returning Senators.",
+  "as_of_cutoff": "2026-12-07",
+  "expected_figures": [
+    "figures/nvidia_hearing_scorecard.png",
+    "figures/nvidia_audit_and_cross_hearing.png"
+  ]
+}

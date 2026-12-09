@@ -476,7 +476,9 @@ def render_rss_feed(by_sub: dict[str, list[dict[str, Any]]]) -> None:
     ET.SubElement(channel, "link").text = "https://wassaw.io/Blog/"
     ET.SubElement(channel, "description").text = "Formal evaluations across media claims, The Traitors, South Park, and public speaking score cards."
     ET.SubElement(channel, "language").text = "en-us"
-    ET.SubElement(channel, "lastBuildDate").text = "Mon, 30 Nov 2026 12:00:00 GMT"
+    latest_iso = str(all_posts[0].get("date_iso", "2026-12-07"))[:10] if all_posts else "2026-12-07"
+    latest_dt = datetime.strptime(latest_iso, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc)
+    ET.SubElement(channel, "lastBuildDate").text = email.utils.format_datetime(latest_dt, usegmt=True)
 
     for p in all_posts:
         item = ET.SubElement(channel, "item")
