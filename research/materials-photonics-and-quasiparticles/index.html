@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materials, photonics, and quasiparticles · Research · Joseph Park</title>
-<meta name="description" content="A direction rather than a record: where the structural methods from the other sections would transfer to condensed matter.">
+<meta name="description" content="Elastodynamic bound states in the continuum on rolled-up graphene cylinders with double 13C isotopic defect rings, alongside structural transfer directions.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/viz.css">
@@ -29,7 +29,65 @@
   <p class="label">Research &middot; Materials, photonics, and quasiparticles</p>
   <h1>Materials, photonics, and quasiparticles</h1>
 
-  <p class="lede">I have no published work in this area.  The section exists because the methods from the topology and category theory work have an obvious target here, and I would rather name the direction than let it look like a result.</p>
+  <p class="lede">One computational study in progress, not yet peer-reviewed, alongside the structural directions that motivated the section.  The study adapts double-array bound states in the continuum (BICs) from planar dielectric and elastic lattices to a rolled-up monolayer graphene cylinder with <sup>13</sup>C isotopic defect rings.</p>
+
+  <div class="notice">
+    <strong>Computational study:</strong> All frequencies, quality factors, and convergence checks below come from a dimensionless FEniCSx / SLEPc complex-scalar finite-element solver (<a href="https://github.com/Wassaw-io/graphene-bic">Wassaw-io/graphene-bic</a>).  It is a continuum PDE model of an idealized monolayer shell rather than a molecular-dynamics or experimental measurement.
+  </div>
+
+  <h2>1. Elastodynamic BICs on rolled-up graphene cylinders</h2>
+
+  <p>Planar double-array BICs (Marinica, Borisov, and Shabanov 2008; Haq and Shabanov 2022) rely on infinite periodicity along the array.  Truncating a flat array introduces edge scattering that turns a true BIC into a leaky quasi-BIC.  Rolling monolayer graphene (<code>R = 50 nm</code>, <code>h = 0.335 nm</code>, <code>E = 1 TPa</code>, <code>&nu; = 0.165</code>, <code>&rho;<sub>0</sub> = 2267 kg/m&sup3;</code>) into a cylinder enforces Born&ndash;von K&aacute;rm&aacute;n periodic boundary conditions azimuthally without physical edges, while a symmetric pair of <sup>13</sup>C isotopic rings (<code>&Delta;&rho;/&rho;<sub>0</sub> = 1/12</code>, width <code>w<sub>d</sub>/R = 0.6</code>) scatters phonons purely through mass contrast.</p>
+
+  <p>In dimensionless 1D harmonic-reduced Donnell&ndash;Mushtari thin-shell theory (scaled by <code>R</code> and the ring frequency <code>f<sub>0</sub> = 67.783 GHz</code>), the axisymmetric mode (<code>m = 0</code>) couples axial (<code>u</code>) and radial (<code>w</code>) motion through curvature and Poisson's ratio while decoupling torsional motion (<code>v</code>).  Sweeping the ring separation <code>d/R &isin; [1.5, 9.5]</code> produces a sharp quality-factor divergence at <code>d<sub>BIC</sub>/R = 6.1155</code> (<code>305.78 nm</code>) and <code>&Omega;<sub>BIC</sub> = 0.957874</code> (<code>64.927 GHz</code>), reaching <code>Q = 6.63 &times; 10<sup>7</sup></code> with complete spatial confinement in the physical domain (<code>f<sub>phys</sub> = 1.0000</code>).  Under the same solver, the <code>m = 1</code> mixed-polarization sweep reaches only a leaky resonance (<code>Q = 693.4</code> at <code>d/R = 1.5172</code>, <code>&Omega; = 0.646083</code>, <code>43.793 GHz</code>).</p>
+
+  <figure>
+    <img src="/research/materials-photonics-and-quasiparticles/fig1_q_factor.png" alt="Quality factor Q versus normalized defect separation d/R for m=0 and m=1">
+    <figcaption>Quality factor Q (log scale) vs. normalized ring separation d/R.  The m = 0 axisymmetric branch peaks at Q = 6.63 &times; 10<sup>7</sup> at d<sub>BIC</sub>/R = 6.1155 (305.78 nm), whereas m = 1 remains leaky around Q &approx; 693.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/research/materials-photonics-and-quasiparticles/fig2_mode_profile.png" alt="Normalized radial and axial displacement profiles at d_BIC/R for m=0">
+    <figcaption>Normalized radial |w| and axial |u| displacement profiles at d<sub>BIC</sub>/R = 6.1155 (m = 0).  The trapped state localizes on and between the two <sup>13</sup>C rings and vanishes before reaching the outer PMLs (f<sub>phys</sub> = 1.0000).</figcaption>
+  </figure>
+
+  <h3>Continuum embedding and biharmonic PML check</h3>
+
+  <p>A high-<code>Q</code> mode is only a BIC if it coexists with propagating radiation channels of the unperturbed cylinder.  The bare-shell Donnell&ndash;Mushtari dispersion confirms that <code>&Omega;<sub>BIC</sub> = 0.957874</code> at <code>m = 0</code> intersects two open propagating channels (flexural-radial <code>u&ndash;w</code> and decoupled torsional <code>v</code>).</p>
+
+  <figure>
+    <img src="/research/materials-photonics-and-quasiparticles/fig3_dispersion.png" alt="Bare graphene cylinder dispersion Omega(k_z R) for m=0 and m=1 with Omega_BIC overlaid">
+    <figcaption>Bare-cylinder dispersion &Omega;(k<sub>z</sub>R) for m = 0 (left) and m = 1 (right).  At m = 0, &Omega;<sub>BIC</sub> = 0.9579 intersects two propagating channels inside the shaded continuum.</figcaption>
+  </figure>
+
+  <p>A numerical check mattered here: because the thin-shell bending operator is fourth-order, a standard purely imaginary PML (<code>s = 1 + i&sigma;&xi;&sup2;</code>, <code>arg(s) &rarr; &pi;/2</code>) amplifies evanescent flexural roots and created a spurious PML-sensitive peak at <code>m = 1</code>.  Switching to a biharmonic-stable complex stretch <code>s = 1 + (1.5 + 0.8i)&sigma;<sub>max</sub>&xi;&sup2;</code> (<code>arg(s) &le; 28.1&deg; &lt; 45&deg;</code>) eliminated the artifact and left the <code>m = 0</code> BIC invariant across every tested mesh and PML strength.</p>
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Mesh N</th>
+        <th>&sigma;<sub>max</sub></th>
+        <th class="num">Re(&Omega;)</th>
+        <th class="num">Q</th>
+        <th class="num">f<sub>phys</sub></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>300</td><td>10.0</td><td class="num">0.958027</td><td class="num">7.95e+06</td><td class="num">1.0000</td></tr>
+      <tr><td>300</td><td>15.0</td><td class="num">0.958027</td><td class="num">7.95e+06</td><td class="num">1.0000</td></tr>
+      <tr><td>300</td><td>25.0</td><td class="num">0.958027</td><td class="num">7.95e+06</td><td class="num">1.0000</td></tr>
+      <tr><td>600</td><td>10.0</td><td class="num">0.957874</td><td class="num">6.63e+07</td><td class="num">1.0000</td></tr>
+      <tr><td>600</td><td>15.0</td><td class="num">0.957874</td><td class="num">6.63e+07</td><td class="num">1.0000</td></tr>
+      <tr><td>600</td><td>25.0</td><td class="num">0.957874</td><td class="num">6.63e+07</td><td class="num">1.0000</td></tr>
+      <tr><td>1200</td><td>10.0</td><td class="num">0.957835</td><td class="num">1.25e+07</td><td class="num">1.0000</td></tr>
+      <tr><td>1200</td><td>15.0</td><td class="num">0.957835</td><td class="num">1.25e+07</td><td class="num">1.0000</td></tr>
+      <tr><td>1200</td><td>25.0</td><td class="num">0.957835</td><td class="num">1.25e+07</td><td class="num">1.0000</td></tr>
+    </tbody>
+  </table>
+
+  <ul class="facts">
+    <li><span class="k">Implementation</span><span class="v">Dimensionless FEniCSx v0.11.0 / SLEPc complex-scalar eigensolver, dispersion proof, convergence suite, and REVTeX 4.2 manuscript.  <a href="https://github.com/Wassaw-io/graphene-bic">Code</a>.</span></li>
+  </ul>
 
   <h2>Where the transfer would be</h2>
 
@@ -43,8 +101,6 @@
       <p class="v">A quasiparticle is defined by what it preserves and how it composes, which is the same shape of statement the Catena verifier is built to check.  Whether a correspondence between two systems is a real one is then a structural question rather than a matter of how alike the descriptions read.</p>
     </div>
   </div>
-
-  <p class="note">If and when there is work here rather than an argument, it will say so and link to code.</p>
 
   <p class="back"><a href="/research/">All research</a></p>
 
