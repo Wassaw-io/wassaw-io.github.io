@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a customer worth? · Tutoring · Joseph Park</title>
+<meta name="description" content="Customer lifetime value explained by stacking months of margin, with sliders for churn, margin and discounting.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is a customer worth?">
+<meta property="og:description" content="Customer lifetime value explained by stacking months of margin, with sliders for churn, margin and discounting.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/customer-value/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/customer-value/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>What is a customer worth?</h1>
+  <p class="lede">The dashboard formula is revenue divided by churn.  It makes three assumptions, and turning them off one at a time shows which ones matter for a decision.</p>
+  <p class="seen">Used on this site in <a href="/work/tutoring-retention/">The churn rate is the wrong number</a>, <a href="/">Home</a>.</p>
+
+<div class="viz">
+  <h3>Stack the months</h3>
+  <p class="sub">One customer pays $100 a month.  Each bar is what that month is worth today: the chance they are still here, times the margin, shrunk a little for waiting.  The dashed line is the same customer under the dashboard formula.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Three questions for every month</h3>
+<p>Say you run a lawn-mower rental that charges $100 a month.  What is a new customer worth?  Walk forward one month at a time and ask three things.</p>
+<ul class="plain">
+  <li>What is the chance they are still a customer?</li>
+  <li>Of the $100, how much is left after fuel, parts and wages?</li>
+  <li>How much is a dollar in that month worth to me now?  (If you could earn 1% a month elsewhere, a dollar next month is worth about 99 cents.)</li>
+</ul>
+<p>Multiply the three, then add up the months.  That is all it is.</p>
+<p>The shortcut formula skips the second and third questions and assumes a steady rate of leaving.  In the case study on this site, it said an ad campaign returned $3.09 for each dollar spent.  Doing the sum properly gave $2.70.  The cutoff was $3, so the shortcut kept a campaign running that should have stopped.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>A geometric series with two reasons to shrink</h3>
+<p>Let \(m\) be monthly margin, \(S(t)\) the chance of still being a customer in month \(t\), and \(r\) the monthly discount rate.  Then</p>
+<p>\[ V = \sum_{t=0}^{\infty} \frac{m\,S(t)}{(1+r)^t} . \]</p>
+<p>If churn is a constant \(c\), then \(S(t) = (1-c)^t\), the series is geometric, and for small rates</p>
+<p>\[ V = \frac{m}{1 - \frac{1-c}{1+r}} \approx \frac{m}{c + r} . \]</p>
+<p>So discounting behaves like extra churn.  A customer who leaves at 5% a month, valued at a 1% discount, is worth about the same as one who leaves at 6% and is not discounted.  Setting \(r = 0\) and using revenue in place of \(m\) gives back the dashboard formula.</p>
+<p>When churn starts high and falls, no single \(c\) is right.  Dividing by the early rate undervalues the customer, and dividing by a late rate overvalues them.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Value is a Laplace transform</h3>
+<p>In continuous time with force of interest \(\delta\), \(V(\delta) = m\int_0^\infty S(t)\,e^{-\delta t}\,dt\), the Laplace transform of the survival curve at the discount rate.  Under gamma frailty, \(S(t) = (1+\theta\lambda t)^{-1/\theta}\), and the undiscounted value is</p>
+<p>\[ V(0) = \frac{m}{\lambda(1-\theta)} \quad (\theta < 1), \]</p>
+<p>which diverges as \(\theta \to 1\).  For strongly mixed customers the answer is then set by the discount rate and the horizon, not by the churn estimate, and it should be reported with both.  At \(\theta = 0.48\) the factor \(1/(1-\theta)\) is already 1.9.</p>
+<p>Uncertainty deserves the same care.  \(V\) is a nonlinear functional of \(S\), most of the variance comes from the tail where few customers have been observed, and any extrapolation past the last departure is a modeling choice.  A restricted value over a fixed horizon, which is what the case study reports (30 months), avoids pretending otherwise.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A customer brings $40 of margin a month, leaves with a constant 5% chance each month, and you discount at 1% a month.  About what is the customer worth today?</p>
+    <button type="button" data-say="That is 40 divided by 0.05, which leaves the discount out.">$800</button>
+    <button type="button" data-ok data-say="40 divided by 0.05 + 0.01 is $667, and the exact series gives $673.">$670</button>
+    <button type="button" data-say="That is 40 divided by the discount rate alone, as if the customer stayed forever.">$4,000</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The map from a survival curve to its value is linear and positive, and it is the pairing of \(S\) with the kernel \(e^{-\delta t}\).  Two customers with the same average stay can have different values, since the kernel weighs early months more.  With \(\delta = 0\) the pairing returns the mean length of stay, and that is the only case in which the mean is enough.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Two independent ways to disappear have rates that add.  An atom that can decay or be absorbed disappears at the sum of the two rates, and its mean life is one over the sum.  Here a dollar can disappear because the customer left (rate \(c\)) or because it arrived too late to matter (rate \(r\)), so the total is \(m/(c+r)\).</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is the discounted return from reinforcement learning, with \(\gamma = (1-c)/(1+r)\) and a constant reward \(m\), so \(V = m/(1-\gamma)\).  The recursion \(V = m + \gamma V\) also gives a way to compute it when churn depends on the month: start at the horizon and work backward.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Is our customer value computed from revenue or from margin, and does it assume the churn rate stays the same?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/customers-and-money/falling-churn/">The churn rate falls, and nobody changed</a></span><span><a href="/tutoring/customers-and-money/who-to-call/">Pick six customers to call</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 290 }); let c0 = .12, c1 = .03, mar = .45, dr = .15;
+function draw() {
+  const H = 48, rm = (1 + dr) ** (1 / 12) - 1, S = [1]; for (let t = 1; t < 400; t++) S.push(S[t - 1] * (1 - (c1 + (c0 - c1) * Math.exp(-(t - 1) / 6)))); let left = 0, seen = 0; for (let t = 0; t < 12; t++) { left += S[t] - S[t + 1]; seen += S[t]; } const avg = left / seen;
+  const v = T.range(H, t => 100 * S[t] * mar / (1 + rm) ** t), V = T.sum(v), dash = 100 / avg; p.clear();
+  const A = T.axes(p, { x: [-.6, H - .4], y: [0, 105], yt: [0, 25, 50, 75, 100], yf: v => "$" + v, xt: [0, 12, 24, 36, 47], xl: "month", yl: "worth today" }), w = A.X(1) - A.X(0);
+  T.range(H, t => { const x = A.X(t) - w * .4; p.rect(x, A.Y(100 * S[t]), w * .8, A.Y(0) - A.Y(100 * S[t]), C.blue, { opacity: .2 }); p.rect(x, A.Y(v[t]), w * .8, A.Y(0) - A.Y(v[t]), C.blue); });
+  A.line(T.range(H, t => [t, 100 * (1 - avg) ** t]), C.orange, 2, { "stroke-dasharray": "5 4" }); A.label(17, 62, "dashboard formula", { c: "#ee8a61" }); p.rect(A.X(17), A.Y(80), 11, 11, C.blue, { opacity: .3 }); p.text(A.X(17) + 17, A.Y(80) + 10, "revenue if still here"); p.rect(A.X(17), A.Y(92), 11, 11, C.blue); p.text(A.X(17) + 17, A.Y(92) + 10, "margin, discounted");
+  T.read("a-r", [["dashboard: $100 ÷ churn", "$" + T.num(dash)], ["stacked, over 4 years", "$" + T.num(V)], ["ratio", (dash / V).toFixed(1) + "×"], ["first-year churn", (avg * 100).toFixed(1) + "% a month"]]);
+  T.say("a-s", Math.abs(c0 - c1) < .006 && mar > .99 && dr < .005 ? "Steady churn, no costs, no waiting: now the dashboard formula and the stack describe the same customer.  (The stack stops at four years.)" : "The formula counts revenue and not margin, gives full value to late dollars, and spreads first-year churn over the whole life.  To make it agree, set margin to 100%, discount to 0%, and the two churn rates equal.");
+}
+const pc = v => (v * 100).toFixed(1).replace(".0", "") + "%"; T.slider("a-c", { label: "churn in the first months", min: .02, max: .25, step: .005, value: c0, fmt: pc }, v => { c0 = v; draw(); }); T.slider("a-c", { label: "churn after they settle", min: .02, max: .25, step: .005, value: c1, fmt: pc }, v => { c1 = v; draw(); }); T.slider("a-c", { label: "margin", min: .1, max: 1, step: .05, value: mar, fmt: pc }, v => { mar = v; draw(); }); T.slider("a-c", { label: "discount rate, yearly", min: 0, max: .5, step: .01, value: dr, fmt: pc }, v => { dr = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

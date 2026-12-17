@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could you hear a speck of dust? · Tutoring · Joseph Park</title>
+<meta name="description" content="Decibels, link budgets and thermal noise explained with an adjustable microscopic radio.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Could you hear a speck of dust?">
+<meta property="og:description" content="Decibels, link budgets and thermal noise explained with an adjustable microscopic radio.">
+<meta property="og:image" content="https://wassaw.io/tutoring/waves-and-signals/whisper-budget/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/waves-and-signals/whisper-budget/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/waves-and-signals/">Waves, signals, and units</a></p>
+  <h1>Could you hear a speck of dust?</h1>
+  <p class="lede">A claim that a tiny device can be tracked by radio can be checked with addition.  Write down the power it sends, take off the losses, and compare with the hiss of a receiver.</p>
+  <p class="seen">Used on this site in <a href="/Blog/2026-11-09-smart-dust-tracking-evaluation/">Limits on microscopic radio tracking (blog)</a>.</p>
+
+<div class="viz">
+  <h3>The budget, step by step</h3>
+  <p class="sub">A node 0.2 mm across at 915 MHz, starting from the 40 pW it could harvest from ambient radio.  The dashed line is the weakest signal this receiver can read.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Counting zeros</h3>
+<p>Radio signals shrink by huge factors, so engineers count zeros.  Ten times weaker is minus 10 decibels.  A hundred times weaker is minus 20.  A million times weaker is minus 60.  Instead of multiplying long decimals, you add small numbers.</p>
+<p>A whisper is easy to hear in a library and lost at a concert.  Radio has a background hiss as well.  It comes from the warmth of the receiver itself, so it does not go away when the room is quiet.</p>
+<p>So the question about a speck of dust is simple to ask: how loud is it, how far away are you, and how loud is the hiss?</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Friis, in decibels</h3>
+<p>\[ P_r = P_t\,\eta\,D\,G_r\left(\frac{\lambda}{4\pi d}\right)^2 . \]</p>
+<p>At 915 MHz the wavelength is 32.8 cm, so at \(d=1\) m the last factor is \((0.328/12.57)^2 = 6.8\times10^{-4}\), or \(-31.7\) dB.  Every factor of ten in distance costs another 20 dB.</p>
+<p>The noise in a 10 kHz channel at 290 K is \(k_BTB = 4.0\times10^{-17}\) W, or \(-134\) dBm.  A receiver adds about 4 dB, and reliable reading needs about 10 dB above that, so the threshold is near \(-120\) dBm.</p>
+<p>The efficiency \(\eta\) is the uncertain entry.  A very small antenna radiates poorly because its radiation resistance, \(20(ka)^2\) ohms, becomes tiny next to the resistance of its metal and its tuning parts.  Slide it, and see how much the conclusion depends on it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>What is a bound and what is an estimate</h3>
+<p>For an antenna inside a sphere of radius \(a\), the Chu limit is \(Q \ge (ka)^{-3}+(ka)^{-1}\).  With \(a=100\,\mu\)m at 915 MHz, \(ka=1.92\times10^{-3}\) and \(Q\gtrsim 1.4\times10^{8}\) for a lossless antenna, so the bandwidth would be a few hertz.  That is a limit on bandwidth.  It is not a limit on efficiency, and the two are sometimes run together.</p>
+<p>Efficiency is limited by materials: \(\eta = Q_{\text{loss}}/(Q_{\text{loss}}+Q_{\text{rad}})\).  If tuning uses an on-chip coil with \(Q_L\approx 10\), then \(\eta\approx 10/(1.4\times10^8)\), about \(-71.5\) dB, whatever the metal of the radiating element.  This argument does not need a figure for the trace resistance.</p>
+<p>Shannon’s limit, \(C = B\log_2(1+S/N)\), tends to \(1.44\,S/N_0\) for large \(B\), where \(N_0\) is the noise per hertz.  A weak link can always be made to work at a low enough rate, so a fair statement of the result gives the bits per second and the energy they cost.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Two claims differ by 60 dB in received signal.  How big is that?</p>
+    <button type="button" data-say="Decibels count factors of ten.  Every 10 dB is one more factor.">60 times</button>
+    <button type="button" data-ok data-say="60 dB is six factors of ten.">A million times</button>
+    <button type="button" data-say="Decibels are ratios on a logarithmic scale rather than percentages.">60%</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The decibel is a logarithm, and a link budget is the statement that the logarithm turns a product into a sum.  Uncertainties add too.  If three factors are each known to within 3 dB, then the total is known to within 9 dB in the worst case and about 5 dB if the errors are independent.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Reciprocity means the same antenna is as poor at receiving as at sending.  A node that harvests ambient radio power with it pays the efficiency twice: once on the way in and once on the way out.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Where does the energy come from, and what is left of the signal at the receiver?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/waves-and-signals/trapped-wave/">A wave that stays put with the door open</a></span><span><a href="/tutoring/waves-and-signals/units-first/">Check the units before the arithmetic</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 330, h: 350 }); let ld = 0, eff = -40, pt = Math.log10(40e-12);
+const dist = v => { const d = 10 ** v; return d < 1 ? (d * 100).toFixed(d < .1 ? 1 : 0) + " cm" : d < 10 ? d.toFixed(1) + " m" : T.num(d) + " m"; }, pw = v => { const w = 10 ** v; return w < 1e-9 ? (w * 1e12).toFixed(0) + " pW" : w < 1e-6 ? (w * 1e9).toFixed(0) + " nW" : (w * 1e6).toFixed(w < 1e-5 ? 1 : 0) + " µW"; };
+function draw() {
+  const P0 = 10 * pt + 30, a = P0 + eff, b = a + 1.76, loss = 20 * Math.log10(4 * Math.PI * 10 ** ld / .3276), c = b - loss, TH = -120, lv = [["power", "fed in", P0], ["after the", "antenna", b], ["after the", "distance", c]]; p.clear();
+  const A = T.axes(p, { x: [0, 3], y: [-210, -10], xt: [], yt: [-200, -150, -100, -50], yl: "signal (dBm)", m: { l: 54, r: 14, b: 50 } }), w = (A.x1 - A.x0) / 3; p.rect(A.x0, A.Y(-134), A.x1 - A.x0, A.y0 - A.Y(-134), "#39424a", { opacity: .35 }); p.text(A.x0 + 8, A.y0 - 8, "noise", { size: 12 });
+  let prev = P0; lv.forEach(([t, u, v], i) => { const x = A.x0 + i * w + w * .18, V = T.clamp(v, -210, -10); if (i) { p.rect(x, A.Y(prev), w * .64, A.Y(V) - A.Y(prev), C.orange, { opacity: .35 }); p.text(x + w * .32, (A.Y(prev) + A.Y(V)) / 2 + 4, `${(v - prev).toFixed(0)} dB`, { at: "middle", c: "#ee8a61" }); } p.line(x, A.Y(V), x + w * .64, A.Y(V), i === 2 ? (v > TH ? C.green : C.orange) : C.blue, 5); p.text(x + w * .32, A.y0 + 18, t, { at: "middle" }); p.text(x + w * .32, A.y0 + 33, u, { at: "middle" }); prev = v; }); A.h(TH, C.text); p.text(A.x0 + 6, A.Y(TH) - 6, "readable above here", { size: 12, c: C.text });
+  const m = c - TH; T.read("a-r", [["signal that arrives", c.toFixed(0) + " dBm"], ["needed", TH + " dBm"], ["margin", (m > 0 ? "+" : "") + m.toFixed(0) + " dB"]]);
+  T.say("a-s", m >= 0 ? `It can be read, with ${m.toFixed(0)} dB to spare.  ${eff > -20 ? "That relies on an antenna efficiency a speck this size is not expected to reach." : "Short range or extra power makes this work."}` : `It falls short by a factor of about ${10 ** (-m / 10) < 1000 ? T.num(10 ** (-m / 10)) : "10 to the power " + (-m / 10).toFixed(0)}.`);
+}
+T.slider("a-c", { label: "distance", min: -2, max: 3, step: .05, value: ld, fmt: dist }, v => { ld = v; draw(); }); T.slider("a-c", { label: "antenna efficiency", min: -70, max: 0, step: 1, value: eff, fmt: v => v + " dB" }, v => { eff = v; draw(); }); T.slider("a-c", { label: "power fed in", min: -11, max: -5, step: .05, value: pt, fmt: pw }, v => { pt = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

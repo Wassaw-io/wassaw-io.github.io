@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far does one wrong fact travel? · Applied category theory · Joseph Park</title>
+<meta name="description" content="One false fact in an agent’s memory taints about 109 conclusions in the typical run, and only one of them actually has to go.  What provenance saves, measured on 200 random knowledge bases.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>How far does one wrong fact travel?</h1>
+
+  <p class="lede">An agent saves a wrong fact on Monday.  By Friday it has been used, the results have been saved, and those have been used too.  The question is how much of the memory has to be thrown away, and the answer depends on whether anybody kept track of where things came from.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">When one stored fact turns out to be false, what has to be deleted?</span></p>
+    <p><span class="k">Method</span><span class="v">200 random knowledge bases with 60 facts and 240 conclusions each, one fact made false in each</span></p>
+    <p><span class="k">Result</span><span class="v">In the median case the false fact was used somewhere behind 109 of the 240 conclusions, and 1 of them really needed it</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Agent memory that can be corrected without being wiped</span></p>
+  </div>
+  <ul class="skills"><li>agent memory</li><li>provenance</li><li>simulation</li><li>paraconsistent logic</li></ul>
+
+  <p class="source">Starts from section 20 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), on the notion of truth.  In ordinary logic one contradiction lets you prove anything, and he looks at what that explosion does to the space of statements.</p>
+
+<h2>Poison one fact</h2>
+
+  <p>The columns go from stored facts on the left to conclusions on the right.  Click a fact to make it false.  Orange conclusions have no other support and must go.  Yellow ones used the false fact somewhere, and they still stand because there is a second way to reach them.</p>
+
+  <div class="viz">
+    <h3>What a false fact touches, and what it takes down</h3>
+    <p class="sub">A small random example.  Every conclusion needs two earlier statements, and some have two separate derivations.</p>
+    <div class="controls" id="ctl"></div>
+    <svg id="g" viewBox="0 0 720 380" role="img" aria-label="Layered graph of facts and conclusions"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>Two hundred larger ones</h2>
+
+  <div class="viz">
+    <h3>Deleting everything the false fact touched, against deleting what it supported</h3>
+    <p class="sub">Simulated.  Each dot is one of 200 knowledge bases with 240 conclusions, sorted by the number touched.</p>
+    <svg id="dots" viewBox="0 0 720 300" role="img" aria-label="Dots for touched and truly lost conclusions"></svg>
+    <div id="leg"></div>
+    <details class="tablefall"><summary>Show the numbers</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <p>On average the false fact was behind 96 conclusions and 13 of them depended on it with no alternative.  The gap is the part that a system without provenance has to throw away for nothing, or worse, keep without knowing.  In the worst tenth of the cases more than 34 conclusions really had to go, so the problem is not always small.</p>
+
+  <h2>Explosion, and how to contain it</h2>
+
+  <p>In classical logic a single contradiction proves every statement.  A knowledge base with “the store opens at 8” and “the store opens at 9” would then entail any sentence at all.  Nobody’s software reasons like that, yet a language model with both lines in its context has no rule for what to do, and it will often pick one without saying so.</p>
+
+  <p>The script also looked at 400 small rule systems of the kind in the article, where the negation of a word swaps A and B.  7 of them reach some word together with its negation within eight letters.  Another 4 reach exactly one of each pair, and the other 389 leave some pairs undecided.  So consistency was common, and completeness was rare.</p>
+
+  <h2>The category theory</h2>
+
+  <p>Derivations form a category, and each conclusion carries the set of minimal supports behind it.  Deleting a fact deletes the supports that contain it, and a conclusion survives while one support is left.  This is the same formula as in the entry on <a href="/research/applied-category-theory/token-event/">receipts</a>, evaluated with one source set to false.</p>
+
+  <p>Containing a contradiction is done the same way.  Instead of asking what follows from everything, ask what follows from each largest consistent part of the memory.  A statement that follows from every such part is safe to use, and one that follows from some of them should be reported together with the conflict.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Memory entries with a source list</h3><p>Every saved note gets the ids of the notes and documents it was derived from.  When one is corrected, a query lists what depends on it alone (delete or recompute) and what merely used it (recheck when convenient).</p></div>
+    <div><h3>Prefer second sources for things that get reused</h3><p>The conclusions that survived had two derivations.  For facts behind many other facts, spend one more retrieval to find an independent confirmation when the fact is first saved.</p></div>
+    <div><h3>A contradiction gate</h3><p>Before saving a note, compare it with the notes about the same thing.  If both cannot be true, save the conflict as an open question and not the newer line as the truth.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The knowledge bases are random graphs, with 35% of conclusions having a second derivation.  Real memories have hubs, so a wrong fact in the right place does much more damage, and most wrong facts do less.  The share with a second derivation drives the result, so it is the first thing to measure in a real system.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Each conclusion has one or two derivations, and each derivation uses two statements drawn from the 90 before it.  “Touched” is reachability through any derivation.  “Needed it” compares the closure with and without the false fact.  10th, 50th and 90th percentiles of touched: 0, 109, 163.  Of needed it: 0, 1, 34.  In some draws the chosen fact was never used, which gives the zeros.  Code: <code>research/applied-category-theory/code/exp_blast_radius.py</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, rng } = L, el = V.el, D = {"t":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,3,14,26,27,29,30,30,36,40,45,51,57,57,61,62,63,71,72,73,73,74,75,77,79,80,81,84,85,86,86,86,89,89,90,90,90,91,91,92,92,93,94,95,96,96,97,98,98,98,98,99,99,100,102,103,106,107,107,108,109,109,110,112,112,113,117,119,119,121,122,123,123,124,125,125,125,125,126,126,127,128,128,128,130,130,131,132,133,135,135,136,136,136,136,139,139,140,141,142,142,142,143,143,143,143,144,145,146,146,146,147,147,148,149,149,150,150,151,151,152,153,153,154,154,155,155,156,156,157,158,158,158,158,159,159,160,161,161,162,163,163,166,166,167,169,170,170,171,171,171,172,173,173,173,176,177,181,182,182,186],"l":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,3,3,3,4,4,4,5,5,6,6,6,7,7,7,8,8,9,10,11,11,12,13,14,14,14,14,14,14,15,15,15,15,15,15,17,17,17,19,19,20,21,22,22,23,23,23,24,24,24,24,25,26,27,28,28,28,28,29,29,30,30,31,32,32,34,34,38,42,42,43,43,47,50,50,56,68,69,70,76,80,82,88,96,108,121,122]}; let seed = 7, bad = new Set([2]), F, svg = $("g");
+  function make() { const r = rng(seed), cols = [8, 8, 8, 7, 6], N = []; cols.forEach((n, c) => { for (let i = 0; i < n; i++) N.push({ id: N.length, c, x: 60 + c * 150, y: 28 + (i + .5) * 330 / n, der: [] }); }); N.forEach(n => { if (!n.c) return; const prev = N.filter(m => m.c === n.c - 1), any = N.filter(m => m.c < n.c); for (let k = 0; k < 1 + (r() < .4); k++) { const a = prev[Math.floor(r() * prev.length)]; let b; do b = (r() < .7 ? prev : any)[Math.floor(r() * (r() < .7 ? prev : any).length)] || prev[0]; while (b === a); n.der.push([a.id, b.id]); } }); F = N; }
+  const close = dead => { const S = new Set(F.filter(n => !n.c && !dead.has(n.id)).map(n => n.id)); F.forEach(n => { if (n.der.some(d => d.every(x => S.has(x)))) S.add(n.id); }); return S; };
+  function go() { const S = close(bad), T = new Set(bad); F.forEach(n => { if (n.der.some(d => d.some(x => T.has(x)))) T.add(n.id); }); svg.textContent = ""; const ge = el("g"), gn = el("g"); svg.append(ge, gn);
+    F.forEach(n => n.der.forEach((d, k) => d.forEach(x => { const a = F[x], dead = !d.every(q => S.has(q)), hot = T.has(x); ge.appendChild(el("path", { d: `M${a.x + 8},${a.y} C${a.x + 70},${a.y} ${n.x - 70},${n.y + (k ? 4 : -3)} ${n.x - 9},${n.y + (k ? 4 : -3)}`, fill: "none", stroke: hot ? (S.has(x) ? C.s4 : C.s2) : C.line, "stroke-width": hot ? 1.7 : 1, opacity: hot ? .95 : .55, "stroke-dasharray": k ? "4 3" : "none" })); })));
+    F.forEach(n => { const st = bad.has(n.id) ? "false" : !S.has(n.id) ? "lost" : T.has(n.id) ? "used" : "ok", c = el("circle", { cx: n.x, cy: n.y, r: n.c ? 8 : 10, fill: { false: C.s2, lost: C.s2, used: C.s4, ok: C.s3 }[st], stroke: C.surface, "stroke-width": 2 }); gn.appendChild(c); if (st === "false") gn.appendChild(el("path", { d: `M${n.x - 4},${n.y - 4} l8,8 m0,-8 l-8,8`, stroke: "#fff", "stroke-width": 1.8 })); if (!n.c) { c.style.cursor = "pointer"; c.setAttribute("tabindex", 0); c.setAttribute("role", "button"); c.setAttribute("aria-label", "fact " + (n.id + 1)); const f = () => { bad.has(n.id) ? bad.delete(n.id) : bad.add(n.id); go(); }; c.onclick = f; c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; } else L.hint(svg, c, [{ lost: "must go", used: "used it, still supported", ok: "not affected" }[st], n.der.length + (n.der.length > 1 ? " derivations" : " derivation")], 720, [n.x, n.y - 26 < 20 ? n.y + 30 : n.y - 26]); });
+    ["stored facts", "conclusions"].forEach((t, i) => svg.appendChild(el("text", { class: "axis-text", x: i ? 435 : 60, y: 14, "text-anchor": "middle" }, t))); const con = F.filter(n => n.c), lost = con.filter(n => !S.has(n.id)).length, used = con.filter(n => S.has(n.id) && T.has(n.id)).length; V.readout($("out"), [["Facts made false", bad.size], ["Touched", lost + used + ` <small>of ${con.length}</small>`], ["Must go", `<span class="${lost ? "fail" : "pass"}">${lost}</span>`], ["Can stay", `${used} <small>kept by a second route</small>`]]);
+    $("say").innerHTML = !bad.size ? "Everything is supported.  Click a fact on the left to make it false." : `Without records, the safe choice is to delete all ${lost + used} touched conclusions.  With them, ${lost} go and ${used} stay.`; }
+  make(); go(); $("ctl").append(L.btn("Another knowledge base", () => { seed++; bad = new Set([Math.floor(rng(seed * 31)() * 8)]); make(); go(); }), L.btn("Restore all facts", () => { bad = new Set(); go(); }));
+  const s = $("dots"), W = 720, H = 300, m = { l: 48, r: 20, t: 26, b: 40 }, n = D.t.length, x = V.scale(0, n - 1, m.l + 6, W - m.r), y = V.scale(0, 200, H - m.b, m.t); V.frame(s, { W, H, m, x, y, yt: [0, 50, 100, 150, 200], xt: [0, 50, 100, 150, 199].map(v => ({ v, label: v + 1 })), xlab: "knowledge bases, each color sorted from least to most", ylab: "conclusions" });
+  D.t.forEach((v, i) => s.appendChild(el("circle", { cx: x(i), cy: y(v), r: 2.6, fill: C.s4 }))); D.l.forEach((v, i) => s.appendChild(el("circle", { cx: x(i), cy: y(v), r: 2.6, fill: C.s2 }))); s.appendChild(el("text", { class: "nlabel", x: x(130), y: y(D.t[130]) - 14, "text-anchor": "end" }, "used the false fact")); s.appendChild(el("text", { class: "nlabel", x: x(172), y: y(D.l[172]) - 14, "text-anchor": "end" }, "needed it"));
+  L.legend($("leg"), [[C.s4, "used the false fact somewhere", "round"], [C.s2, "had no other support", "round"]]); V.table($("tab"), ["Share of knowledge bases", "Touched, at most", "Needed it, at most"], [.1, .25, .5, .75, .9, 1].map(p => [V.pct(p), D.t[Math.floor(p * (n - 1))], D.l[Math.floor(p * (n - 1))]]));
+})();
+</script>
+
+</body>
+</html>

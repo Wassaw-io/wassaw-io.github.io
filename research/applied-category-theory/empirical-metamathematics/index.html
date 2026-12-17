@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A library of 48,615 proofs, seen from above · Applied category theory · Joseph Park</title>
+<meta name="description" content="Every proof in Metamath is checked down to the axioms.  Read as a citation network, it shows how mathematics is built up, and it gives a retrieval benchmark that needs no hand labels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>A library of 48,615 proofs, seen from above</h1>
+
+  <p class="lede">In the Metamath library every proof is checked by computer down to the axioms, and every step names what it uses.  Read as a network, it shows how much a theorem rests on.  It is also a clean test for retrieval: hide one citation from a proof and see whether a search can find it again.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">What does a real body of knowledge look like as a network, and can its own links train a search?</span></p>
+    <p><span class="k">Method</span><span class="v">Parse all 904,729 citations, then hide one citation from each of 2,000 proofs and rank everything stated before it</span></p>
+    <p><span class="k">Result</span><span class="v">Ranking by popularity finds the hidden citation in the top 10 for 13% of proofs.  Looking at proofs that cite similar things finds it for 37%</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Testing retrieval on the links a company already has, with no hand labelling</span></p>
+  </div>
+  <ul class="skills"><li>network analysis</li><li>retrieval evaluation</li><li>citation graphs</li><li>bootstrap</li></ul>
+
+  <p class="source">Starts from section 26 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), “Empirical Metamathematics”, which studies Euclid’s <i>Elements</i> and the Metamath library as networks.</p>
+
+<h2>How much does one theorem rest on?</h2>
+
+  <p>Follow the citations of a theorem backward until nothing new appears.  The Pythagorean theorem for triangles needs 7,311 other theorems and 46 axioms.  The article counted 6,970 theorems in 2022, when the library had about 42,000, so the count has grown along with the library.</p>
+
+  <div class="viz">
+    <h3>What lies behind a famous theorem</h3>
+    <p class="sub">Metamath’s <code>set.mm</code>, downloaded December 16, 2026</p>
+    <div class="controls" id="fb"></div>
+    <svg id="fam" viewBox="0 0 720 452" role="img" aria-label="Bars for fourteen theorems"></svg>
+    <p class="say short" id="fsay"></p>
+  </div>
+
+  <div class="viz">
+    <h3>How many steps from the axioms?</h3>
+    <p class="sub">Number of theorems by the length of the longest chain of citations below them.  Click a theorem above to mark it here.</p>
+    <svg id="dep" viewBox="0 0 720 260" role="img" aria-label="Histogram of depth"></svg>
+  </div>
+
+  <p>The deepest chain has 464 steps.  Another 7,953 theorems are never cited (the end results, and some loose ends), and 14,035 are cited exactly once, which is 29% of the library.  In the <a href="/research/applied-category-theory/">proof operad</a> work, a lemma that is used once is treated as glue and folded into the place that uses it.  This count says how much of the network that step could remove.</p>
+
+  <h2>Hide a citation and look for it</h2>
+
+  <p>Here is the idea on a small scale.  Each row is a document and each column is something it can cite.  Click a filled square to hide that citation.  Two searches then rank the columns using only the rest of the table.</p>
+
+  <div class="viz">
+    <h3>Two searches for one missing link</h3>
+    <p class="sub">A made-up table with two subjects and two columns that nearly everything cites.  It opens on the case where the two searches differ the most.</p>
+    <svg id="toy" viewBox="0 0 720 336" role="img" aria-label="Table of documents and citations"></svg>
+    <p class="say" id="tsay"></p>
+  </div>
+
+  <p>The same test on the real library hides one citation from each of 2,000 proofs.  The search has to find it among everything stated earlier in the file (a median of 45,569 statements).</p>
+
+  <div class="viz">
+    <h3>Share of hidden citations found</h3>
+    <p class="sub">Higher is better</p>
+    <svg id="rec" viewBox="0 0 720 300" role="img" aria-label="Recall against list length for three rankings"></svg>
+    <div class="legend" id="rleg"></div>
+    <details><summary>Show the numbers</summary><table id="rtab"></table></details>
+    <p class="say">With a list of 10, popularity finds 13%, and proofs with similar citations find 37%.  The middle rank of the hidden citation goes from 356 to 25.</p>
+  </div>
+
+  <p>Giving less weight to citations that everything shares is a common improvement.  Here it moved the share found in the top 10 from 36.3% to 37.2%.  The difference is 0.95 percentage points with a 95% interval from −0.25 to 2.20, so this test cannot separate the two.</p>
+
+  <h2>The category theory</h2>
+
+  <p>A theorem with its citations is an operation with several inputs and one output, and a proof plugs operations into each other.  This is an operad.  “Everything it rests on” is a closure, so asking twice gives nothing new, and the closure of two theorems together contains both closures.</p>
+
+  <p>Two proofs that share citations are two operations that share inputs.  The search above uses only this and never reads a formula.  It proposes candidates, and the proof checker decides whether one of them completes the proof.  This is the same division of work as in <a href="/research/applied-category-theory/">Catena</a>: an approximate method proposes, and an exact one disposes.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>A retrieval test from links you already have</h3><p>Support tickets link to help articles, quotes cite price sheets, and reports cite earlier reports.  Hide one link from each, ask the search for it, and measure how often it is in the top 10.  This gives thousands of test questions with no labelling.</p></div>
+    <div><h3>Report the popularity score too</h3><p>A search that always returns the most popular pages gets 13% here.  Any retrieval score should be shown beside this baseline, since a system can look useful while doing little more than that.</p></div>
+    <div><h3>Know what an answer rests on</h3><p>If every generated statement names its sources, the closure of a statement lists everything that could make it wrong.  It also shows which source to re-check first, because the most widely used ones are known by count.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>A hidden citation is one right answer, and other statements might have worked as well, so these numbers are a lower bound on usefulness.  Metamath’s style (many small, reusable inferences) also makes its network different from that of a textbook or a company’s documents.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Only proved statements count as theorems, and each statement is counted once per proof.  Test proofs are drawn from the last 12,000 theorems and have at least four citations.  Only earlier statements and earlier proofs are used, so nothing leaks from the future.  Similarity is the number of shared citations divided by the square root of the proof’s citation count, over the 100 nearest proofs.  The weighted version multiplies each shared citation by log(<i>N</i>/uses).  The interval is a paired bootstrap over the 2,000 proofs.</p>
+    <p>Code: <code>research/applied-category-theory/code/setmm.py</code>, <code>exp_library.py</code> and <code>exp_premise.py</code>.  The library itself is in the public domain at <a href="https://github.com/metamath/set.mm">github.com/metamath/set.mm</a>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick } = L, el = V.el, D = {"fam":[["2 + 2 = 4",540,15,90],["Cantor's theorem",1154,18,108],["Schröder–Bernstein theorem",1232,17,108],["Infinitely many primes",3338,44,179],["√2 is irrational",3767,43,201],["Binomial theorem",4564,45,206],["Ramsey's theorem",4903,45,208],["Königsberg bridges",4987,44,215],["Quadratic reciprocity",6585,47,225],["Pythagorean theorem (triangle form)",7311,46,250],["Heron's formula",7327,46,250],["Fundamental theorem of algebra",7575,46,256],["Prime number theorem",8758,46,289],["Dirichlet's theorem on primes",10319,47,281]],"depth":[[0,297],[10,242],[20,322],[30,1520],[40,1278],[50,662],[60,1452],[70,2625],[80,1673],[90,2708],[100,2791],[110,4728],[120,2745],[130,2673],[140,1644],[150,1759],[160,2365],[170,3360],[180,3512],[190,1931],[200,2421],[210,1681],[220,1108],[230,712],[240,375],[250,746],[260,304],[270,75],[280,59],[290,65],[300,71],[310,16],[320,28],[330,15],[340,71],[350,47],[360,88],[370,74],[380,70],[390,50],[400,252]],"thm":48615,"top":[["syl",15369],["eqid",11706],["adantr",10527],["a1i",8444],["syl2anc",8269],["adantl",7340],["simpr",7329],["eqtrd",6039],["syl3anc",5967],["ex",5325]],"P":{"k":[1,5,10,20,50,100],"r":{"popular":[0.035,0.0975,0.134,0.1775,0.2555,0.3455],"neighbors":[0.1225,0.271,0.3625,0.454,0.5755,0.655],"weighted":[0.1275,0.2905,0.372,0.4705,0.5985,0.694]}}}, W = 720; let mode = 0, sel = D.fam.findIndex(f => f[0].startsWith("Pythag")); const NM = ["theorems used", "axioms used", "longest chain"];
+  const dep = () => { const H = 260, m = { l: 60, r: 20, t: 26, b: 44 }, s = $("dep"), x = V.scale(0, 470, m.l, W - m.r), y = V.scale(0, 5000, H - m.b, m.t); V.frame(s, { W, H, m, x, y, yt: [0, 1000, 2000, 3000, 4000, 5000], yfmt: v => v.toLocaleString(), xt: [0, 100, 200, 300, 400].map(v => ({ v, label: v })), xlab: "longest chain of citations down to the axioms", ylab: "theorems" }); const at = D.fam[sel][3]; D.depth.forEach(([d, n], i) => { const hit = at >= d && at < (i + 1 < D.depth.length ? D.depth[i + 1][0] : 1e9), last = i === D.depth.length - 1, r = el("rect", { x: x(d) + 1, y: y(n), width: Math.max(1, x(d + 10) - x(d) - 2), height: y(0) - y(n), rx: 2, fill: hit ? C.s4 : C.s1 }); s.appendChild(r); L.hint(s, r, [last ? `${d} steps or more` : `${d} to ${d + 9} steps`, `${n.toLocaleString()} theorems`], W, [x(d + 5), y(n)]); if (hit) { const tx = Math.min(x(d + 5) + 14, 520); s.append(el("line", { x1: x(d + 5), x2: x(d + 5), y1: y(n) - 3, y2: y(4300), stroke: C.s4, "stroke-dasharray": "3 4" }), el("text", { class: "bval", x: tx, y: y(4300) + 5 }, D.fam[sel][0].replace(/ \(.*/, ""))); } }); };
+  const fam = () => { const o = D.fam.map((f, i) => [f, i]).sort((a, b) => a[0][mode + 1] - b[0][mode + 1]), g = $("fam"); g.textContent = ""; const max = Math.max(...D.fam.map(f => f[mode + 1])), l = 270, w = 370; o.forEach(([f, i], k) => { const y = 6 + k * 32, b = el("rect", { x: l, y, width: Math.max(2, f[mode + 1] / max * w), height: 22, rx: 3, fill: i === sel ? C.s4 : C.s1, style: "cursor:pointer" }), hit = el("rect", { x: 0, y: y - 4, width: W, height: 30, fill: "transparent", style: "cursor:pointer" }); g.append(b, el("text", { class: "blabel", x: l - 10, y: y + 15, "text-anchor": "end" }, f[0].replace("(triangle form)", "").trim()), el("text", { class: "bval", x: l + f[mode + 1] / max * w + 8, y: y + 15 }, f[mode + 1].toLocaleString()), hit); hit.addEventListener("click", () => { sel = i; fam(); dep(); }); }); const f = D.fam[sel]; $("fsay").innerHTML = `<strong>${f[0]}</strong> rests on ${f[1].toLocaleString()} theorems, which is ${V.pct(f[1] / D.thm)} of the library, and on ${f[2]} axioms.  Its longest chain has ${f[3]} steps.`; };
+  pick($("fb"), NM, (v, i) => { mode = i; fam(); }, 0); dep();
+  // toy
+  const COLS = ["logic", "equality", "triangles", "angles", "circles", "area", "primes", "factors", "remainders", "powers"], T = ["1100000000", "1111000000", "1101100000", "1110010000", "1111100000", "1101110000", "1100001100", "1100001110", "1000001011", "1100000111", "1100001101", "0100001110"].map(r => [...r].map(Number)), t = $("toy"); let hid = [2, 3]; const X0 = 130, cw = 56, ch = 21, Y0 = 26;
+  const drawT = () => { t.textContent = ""; COLS.forEach((c, j) => t.appendChild(el("text", { class: "elabel", x: X0 + j * cw + cw / 2, y: 16, "text-anchor": "middle" }, c))); const M = T.map(r => r.slice()); M[hid[0]][hid[1]] = 0; const q = M[hid[0]], pop = COLS.map((_, j) => M.reduce((a, r) => a + r[j], 0)), sc = COLS.map((_, j) => M.reduce((a, r, i) => i === hid[0] ? a : a + r[j] * r.reduce((b, v, k) => b + v * q[k] / (1 + pop[k]), 0) / Math.sqrt(r.reduce((b, v) => b + v, 0)), 0)); T.forEach((r, i) => { t.appendChild(el("text", { class: i === hid[0] ? "nlabel" : "elabel", x: X0 - 12, y: Y0 + i * ch + 14, "text-anchor": "end" }, "document " + (i + 1))); r.forEach((v, j) => { const h = i === hid[0] && j === hid[1], b = el("rect", { x: X0 + j * cw, y: Y0 + i * ch, width: cw - 3, height: ch - 3, rx: 3, fill: v && !h ? (i === hid[0] ? C.s4 : C.s1) : C.bg, stroke: h ? C.s2 : C.line, "stroke-width": h ? 2.5 : 1, style: v ? "cursor:pointer" : "" }); if (v) b.addEventListener("click", () => { hid = [i, j]; drawT(); }); t.appendChild(b); if (h) t.appendChild(el("text", { class: "bval", x: X0 + j * cw + cw / 2 - 1, y: Y0 + i * ch + 14, "text-anchor": "middle" }, "?")); }); }); const rank = s => COLS.map((_, j) => j).filter(j => !q[j]).sort((a, b) => s[b] - s[a]), A = rank(pop), B = rank(sc); [["by popularity", A, Y0 + 12 * ch + 24], ["by similar documents", B, Y0 + 12 * ch + 50]].forEach(([n, o, y]) => { t.appendChild(el("text", { class: "elabel", x: X0 - 12, y, "text-anchor": "end" }, n)); o.slice(0, 6).forEach((j, k) => t.appendChild(el("text", { class: j === hid[1] ? "bval" : "elabel", x: X0 + k * 92, y, fill: j === hid[1] ? C.s4 : null }, `${k + 1}. ${COLS[j]}`))); }); const a = A.indexOf(hid[1]) + 1, b = B.indexOf(hid[1]) + 1; $("tsay").innerHTML = `The hidden citation is <strong>${COLS[hid[1]]}</strong>.  Popularity ranks it ${V.ord ? V.ord(a) : a}, and similar documents rank it ${V.ord ? V.ord(b) : b}.`; return [A.indexOf(hid[1]), B.indexOf(hid[1])]; }; { let best = [-99, hid]; T.forEach((r, i) => r.forEach((v, j) => { if (!v) return; hid = [i, j]; const [a, b] = drawT(); if (a - b > best[0]) best = [a - b, [i, j]]; })); hid = best[1]; drawT(); }
+  // recall
+  const s = $("rec"), H = 300, m = { l: 56, r: 130, t: 26, b: 44 }, K = D.P.k, x = V.scale(0, 2, m.l, W - m.r), y = V.scale(0, .8, H - m.b, m.t), S = [["weighted", "similar, weighted", C.s1], ["neighbors", "similar proofs", C.s3], ["popular", "popularity", C.s2]]; const rec = at => { V.frame(s, { W, H, m, x, y, yt: [0, .2, .4, .6, .8], yfmt: v => V.pct(v), xt: K.map(v => ({ v: Math.log10(v), label: v })), xlab: "length of the list", ylab: "found" }); S.forEach(([k, n, c]) => { s.appendChild(el("path", { class: "series", stroke: c, d: V.line(D.P.r[k].map((v, i) => [Math.log10(K[i]), v]), x, y) })); D.P.r[k].forEach((v, i) => s.appendChild(el("circle", { cx: x(Math.log10(K[i])), cy: y(v), r: at === i ? 5.5 : 4, fill: c, stroke: C.surface, "stroke-width": 2 }))); s.appendChild(el("text", { class: "blabel", x: x(2) + 12, y: y(D.P.r[k][5]) + (k === "neighbors" ? 12 : k === "weighted" ? -2 : 4) }, n)); }); if (at != null) V.tip(s, x(Math.log10(K[at])), y(D.P.r.weighted[at]) - 8, [`top ${K[at]}`, ...S.map(([k, n]) => `${n} ${V.pct(D.P.r[k][at], 1)}`)], W); }; rec(); V.hover(s, W, p => rec(p == null ? null : K.map((v, i) => i).reduce((a, b) => Math.abs(x(Math.log10(K[b])) - p) < Math.abs(x(Math.log10(K[a])) - p) ? b : a))); L.legend($("rleg"), S.map(([, n, c]) => [c, n, "line"])); V.table($("rtab"), ["List length", ...S.map(q => q[1])], K.map((k, i) => [k, ...S.map(([q]) => V.pct(D.P.r[q][i], 1))]));
+})();
+</script>
+
+</body>
+</html>

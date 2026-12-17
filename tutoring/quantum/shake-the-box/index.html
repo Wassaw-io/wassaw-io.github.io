@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shake the box until it settles · Tutoring · Joseph Park</title>
+<meta name="description" content="Simulated annealing, constraints and exact solvers explained with a marble on a bumpy track.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shake the box until it settles">
+<meta property="og:description" content="Simulated annealing, constraints and exact solvers explained with a marble on a bumpy track.">
+<meta property="og:image" content="https://wassaw.io/tutoring/quantum/shake-the-box/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/quantum/shake-the-box/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/quantum/">Quantum computing</a></p>
+  <h1>Shake the box until it settles</h1>
+  <p class="lede">Some machines search for the best choice by shaking hard at first and then less and less.  It works well.  Before paying for it, check whether an exact method on a laptop already finishes.</p>
+  <p class="seen">Used on this site in <a href="/research/quantum-computation/">Quantum computation</a>.</p>
+
+<div class="viz">
+  <h3>Find the lowest valley</h3>
+  <p class="sub">The marble tries a random step each time.  It takes every step down, and takes a step up with a chance that shrinks as the shaking dies away.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The cereal box</h3>
+<p>Pour cereal into a jar, and it stops before everything is in.  Tap the jar and the pieces shift and settle lower.  Tap gently from the start, and they stay stuck.  Shake hard and then ease off, and the whole box may fit.</p>
+<p>The marble works the same way.  With no shaking, it rolls into the nearest dip and stays there.  With a lot of shaking that is slowly reduced, it can climb out of a shallow dip and find a deeper one.  Run 200 marbles at different settings.  Even at a good one, the marble ends in the lowest valley only about half the time, so people run it many times and keep the best.</p>
+<p>There is also the boring way, which is to look at every spot on the track.  This track has 120 spots, so a computer does that at once, and it <em>knows</em> it found the lowest.  The marble does not know.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>The acceptance rule, and the honest comparison</h3>
+<p>From energy \(E\), a proposed move to \(E'\) is accepted with probability \(\min(1, e^{-(E'-E)/T})\).  At a fixed \(T\) the marble visits spot \(i\) in proportion to \(e^{-E_i/T}\).  Lower \(T\) slowly, and that distribution piles up at the lowest point.</p>
+<p>In the study on this site, the problem was to choose 5 of 60 data columns under a monthly budget of $500.  There are \(\binom{60}{5}=5{,}461{,}512\) choices.  An exact solver took 0.55 seconds on average and proved its answer was best.  Simulated annealing with 200 tries also kept to the budget, and its answers scored worse (−1.451 against −2.008, where lower is better).</p>
+<p>The same study shows where the value was: in writing down the budget as a hard rule.  Methods that ignored the cost went over it on 90% to 100% of the runs.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Schedules, barriers and tunneling</h3>
+<p>Simulated annealing converges to the global minimum if \(T_k\ge c/\log k\) with \(c\) at least the depth of the deepest non-global valley (Hajek, 1988).  That schedule is slower than enumeration in general, so practical schedules are geometric and come without a guarantee.  Success per run \(p\) is then turned into a time to solution, \(\mathrm{TTS}_{99} = t_{\text{run}}\,\ln(0.01)/\ln(1-p)\), which is the number to compare across solvers.</p>
+<p>A quantum annealer evolves \(H(s) = -A(s)\sum_i\sigma^x_i + B(s)H_{\text{problem}}\), and the adiabatic condition needs a run time of order \(1/\Delta_{\min}^2\), where \(\Delta_{\min}\) is the smallest spectral gap.  Tunneling helps with barriers that are tall and thin.  Hard instances can have exponentially small gaps.</p>
+<p>On the exact side, a product of binary variables \(z=xy\) is linearized by \(z\le x,\ z\le y,\ z\ge x+y-1\), which turns the quadratic selection into a MILP.  Branch and bound then gives a certificate.  At larger sizes the comparison can change, which is a reason to measure it and not to assume it.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A scheduling tool uses a “quantum-inspired” optimizer.  What would show that it earns its price?</p>
+    <button type="button" data-say="Many methods do that.  It says nothing about how far the answer is from the best.">It returns an answer that satisfies every rule</button>
+    <button type="button" data-ok data-say="An exact solver gives the standard to measure against, and for modest sizes it often finishes in seconds.">On your problems, it beats an exact solver or reaches the same answer faster</button>
+    <button type="button" data-say="That is a cost.">It uses a great deal of computing power</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>The method is metallurgy.  Cool molten metal fast and the atoms freeze in a disordered arrangement.  Cool it slowly and they find the low-energy crystal.  The formula \(e^{-\Delta E/T}\) is the Boltzmann factor, taken over without change.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is hill climbing that sometimes accepts a worse result.  Random restarts are the usual rival, and they run in parallel with no communication.  Any claim for annealing should include restarts as a baseline.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Has an exact solver been tried on this, and how long did it take?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/quantum/similarity-by-circuit/">Does this problem suit a quantum computer?  Check first</a></span><span><a href="/tutoring/quantum/">All of Quantum computing</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, n = 120, r = T.rng(15), E = T.range(n, i => { const x = i / (n - 1); return .5 + .13 * Math.cos(2 * Math.PI * 3.5 * x + .4) + .08 * Math.sin(2 * Math.PI * 8.3 * x) + 1.3 * (x - .72) ** 2; }), best = E.indexOf(Math.min(...E)), p = T.pen("a", { H: 300, h: 320 }), STEPS = 3000, START = 14; let heat = .3, pos = START, t = 0, seen = new Set([START]), tally = null;
+const Tm = k => heat * .02 ** (k / STEPS), move = (x, k, q) => { const y = T.clamp(x + (q() < .5 ? -1 : 1) * (1 + Math.floor(q() * 3)), 0, n - 1), d = E[y] - E[x], tt = Tm(k); return d <= 0 || (tt > 1e-4 && q() < Math.exp(-d / tt)) ? y : x; };
+function draw() {
+  p.clear(); const A = T.axes(p, { x: [0, n - 1], y: [0, 1.4], xt: [], yt: [], xl: "120 possible choices", yl: "cost (lower is better)", m: { l: 18, r: 18 } }); A.area(E.map((v, i) => [i, v]), "#39424a", .5); A.line(E.map((v, i) => [i, v]), C.muted, 1.8); p.arrow(A.X(best), A.Y(E[best]) + 34, A.X(best), A.Y(E[best]) + 6, C.green, 2); p.text(A.X(best), A.Y(E[best]) + 50, "best", { at: "middle", c: "#4fc597" }); p.dot(A.X(pos), A.Y(E[pos]) - 9, 8, C.orange); const tt = Tm(t) / .6; p.rect(p.W - 130, 10, 110, 8, C.grid, { rx: 4 }); p.rect(p.W - 130, 10, 110 * Math.min(1, tt), 8, C.orange, { rx: 4 }); p.text(p.W - 136, 18, "shaking", { at: "end", size: 12 });
+  T.read("a-r", [["marble's cost now", E[pos].toFixed(3)], ["lowest cost there is", E[best].toFixed(3)], ["found the best in 200 runs", tally == null ? "not tried yet" : `${tally} times`]]);
+  T.say("a-s", t >= STEPS || (t > 400 && heat < .005) ? (E[pos] - E[best] < .003 ? "It settled in the lowest valley.  The marble has no way to know that, and checking every spot does." : "It settled in a valley that is not the lowest.") : heat < .005 ? "With no shaking, the marble rolls into the nearest dip." : "Press play.  Early on, the marble climbs as well as falls.");
+}
+const reset = () => { pos = START; t = 0; }; T.player("a-b", { label: "Play", ms: 30, before: reset, step: () => { for (let j = 0; j < 15; j++) pos = move(pos, t++, r); draw(); return t < STEPS; } }); T.button("a-b", "Run 200 marbles", () => { tally = 0; for (let j = 0; j < 200; j++) { let x = START; for (let k = 0; k < STEPS; k++) x = move(x, k, r); tally += E[x] - E[best] < .003; } draw(); }); T.slider("a-c", { label: "shaking at the start", min: 0, max: .6, step: .01, value: heat, fmt: v => v.toFixed(2) }, v => { heat = v; tally = null; reset(); draw(); }); draw();
+})();
+</script>
+</body>
+</html>

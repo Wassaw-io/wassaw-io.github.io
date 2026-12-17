@@ -1,0 +1,783 @@
+{
+ "statements": 51709,
+ "theorems": 48615,
+ "axioms": 126,
+ "citations": 904729,
+ "never_cited": 7953,
+ "cited_once": 14035,
+ "share_top_10": 0.09540425917595213,
+ "share_top_100": 0.3054925839671327,
+ "share_top_1pct": 0.5337001466737553,
+ "median_uses": 2,
+ "rank_curve": [
+  [
+   1,
+   15369
+  ],
+  [
+   2,
+   11706
+  ],
+  [
+   3,
+   10527
+  ],
+  [
+   4,
+   8444
+  ],
+  [
+   5,
+   8269
+  ],
+  [
+   6,
+   7340
+  ],
+  [
+   7,
+   7329
+  ],
+  [
+   8,
+   6039
+  ],
+  [
+   10,
+   5325
+  ],
+  [
+   12,
+   4575
+  ],
+  [
+   15,
+   4019
+  ],
+  [
+   18,
+   3609
+  ],
+  [
+   22,
+   2923
+  ],
+  [
+   26,
+   2828
+  ],
+  [
+   32,
+   2579
+  ],
+  [
+   38,
+   2425
+  ],
+  [
+   46,
+   2129
+  ],
+  [
+   56,
+   1905
+  ],
+  [
+   68,
+   1599
+  ],
+  [
+   83,
+   1335
+  ],
+  [
+   100,
+   1173
+  ],
+  [
+   121,
+   1017
+  ],
+  [
+   147,
+   827
+  ],
+  [
+   178,
+   707
+  ],
+  [
+   215,
+   594
+  ],
+  [
+   261,
+   511
+  ],
+  [
+   316,
+   438
+  ],
+  [
+   383,
+   373
+  ],
+  [
+   464,
+   311
+  ],
+  [
+   562,
+   251
+  ],
+  [
+   681,
+   209
+  ],
+  [
+   825,
+   172
+  ],
+  [
+   1000,
+   139
+  ],
+  [
+   1212,
+   110
+  ],
+  [
+   1468,
+   89
+  ],
+  [
+   1778,
+   71
+  ],
+  [
+   2154,
+   57
+  ],
+  [
+   2610,
+   45
+  ],
+  [
+   3162,
+   35
+  ],
+  [
+   3831,
+   27
+  ],
+  [
+   4642,
+   21
+  ],
+  [
+   5623,
+   16
+  ],
+  [
+   6813,
+   12
+  ],
+  [
+   8254,
+   9
+  ],
+  [
+   10000,
+   7
+  ],
+  [
+   12115,
+   6
+  ],
+  [
+   14678,
+   4
+  ],
+  [
+   17783,
+   3
+  ],
+  [
+   21544,
+   2
+  ],
+  [
+   26102,
+   2
+  ],
+  [
+   31623,
+   1
+  ],
+  [
+   38312,
+   1
+  ]
+ ],
+ "depth_hist": [
+  [
+   0,
+   297
+  ],
+  [
+   10,
+   242
+  ],
+  [
+   20,
+   322
+  ],
+  [
+   30,
+   1520
+  ],
+  [
+   40,
+   1278
+  ],
+  [
+   50,
+   662
+  ],
+  [
+   60,
+   1452
+  ],
+  [
+   70,
+   2625
+  ],
+  [
+   80,
+   1673
+  ],
+  [
+   90,
+   2708
+  ],
+  [
+   100,
+   2791
+  ],
+  [
+   110,
+   4728
+  ],
+  [
+   120,
+   2745
+  ],
+  [
+   130,
+   2673
+  ],
+  [
+   140,
+   1644
+  ],
+  [
+   150,
+   1759
+  ],
+  [
+   160,
+   2365
+  ],
+  [
+   170,
+   3360
+  ],
+  [
+   180,
+   3512
+  ],
+  [
+   190,
+   1931
+  ],
+  [
+   200,
+   2421
+  ],
+  [
+   210,
+   1681
+  ],
+  [
+   220,
+   1108
+  ],
+  [
+   230,
+   712
+  ],
+  [
+   240,
+   375
+  ],
+  [
+   250,
+   746
+  ],
+  [
+   260,
+   304
+  ],
+  [
+   270,
+   75
+  ],
+  [
+   280,
+   59
+  ],
+  [
+   290,
+   65
+  ],
+  [
+   300,
+   71
+  ],
+  [
+   310,
+   16
+  ],
+  [
+   320,
+   28
+  ],
+  [
+   330,
+   15
+  ],
+  [
+   340,
+   71
+  ],
+  [
+   350,
+   47
+  ],
+  [
+   360,
+   88
+  ],
+  [
+   370,
+   74
+  ],
+  [
+   380,
+   70
+  ],
+  [
+   390,
+   50
+  ],
+  [
+   400,
+   252
+  ]
+ ],
+ "max_depth": 464,
+ "top": [
+  {
+   "label": "syl",
+   "uses": 15369,
+   "statement": "|- ( ph -> ch )",
+   "about": "An inference version of the transitive laws for implication ~ imim2 and        ~ imim1 (and ~ imim1i and ~ imim2i ), which Russell and White"
+  },
+  {
+   "label": "eqid",
+   "uses": 11706,
+   "statement": "|- A = A",
+   "about": "Law of identity (reflexivity of class equality).  Theorem 6.4 of [Quine]        p. 41.         This is part of Frege's eighth axiom per Prop"
+  },
+  {
+   "label": "adantr",
+   "uses": 10527,
+   "statement": "|- ( ( ph /\\ ch ) -> ps )",
+   "about": "Inference adding a conjunct to the right of an antecedent.  (Contributed        by NM, 30-Aug-1993.)"
+  },
+  {
+   "label": "a1i",
+   "uses": 8444,
+   "statement": "|- ( ps -> ph )",
+   "about": "Inference introducing an antecedent.  Inference associated with ~ ax-1 .        Its associated inference is ~ a1ii .  See ~ conventions for "
+  },
+  {
+   "label": "syl2anc",
+   "uses": 8269,
+   "statement": "|- ( ph -> th )",
+   "about": "Syllogism inference combined with contraction.  (Contributed by NM,        16-Mar-2012.)"
+  },
+  {
+   "label": "adantl",
+   "uses": 7340,
+   "statement": "|- ( ( ch /\\ ph ) -> ps )",
+   "about": "Inference adding a conjunct to the left of an antecedent.  (Contributed        by NM, 30-Aug-1993.)  (Proof shortened by Wolf Lammen, 23-Nov"
+  },
+  {
+   "label": "simpr",
+   "uses": 7329,
+   "statement": "|- ( ( ph /\\ ps ) -> ps )",
+   "about": "Elimination of a conjunct.  Theorem *3.27 (Simp) of [WhiteheadRussell]      p. 112.  (Contributed by NM, 3-Jan-1993.)  (Proof shortened by W"
+  },
+  {
+   "label": "eqtrd",
+   "uses": 6039,
+   "statement": "|- ( ph -> A = C )",
+   "about": "An equality transitivity deduction.  (Contributed by NM,        21-Jun-1993.)"
+  },
+  {
+   "label": "syl3anc",
+   "uses": 5967,
+   "statement": "|- ( ph -> ta )",
+   "about": "Syllogism combined with contraction.  (Contributed by NM,          11-Mar-2012.)"
+  },
+  {
+   "label": "ex",
+   "uses": 5325,
+   "statement": "|- ( ph -> ( ps -> ch ) )",
+   "about": "Exportation inference.  (This theorem used to be labeled \"exp\" but was        changed to \"ex\" so as not to conflict with the math token \"exp"
+  },
+  {
+   "label": "fveq2d",
+   "uses": 4583,
+   "statement": "|- ( ph -> ( F ` A ) = ( F ` B ) )",
+   "about": "Equality deduction for function value.  (Contributed by NM,        29-May-1999.)"
+  },
+  {
+   "label": "oveq2d",
+   "uses": 4575,
+   "statement": "|- ( ph -> ( C F A ) = ( C F B ) )",
+   "about": "Equality deduction for operation value.  (Contributed by NM,        13-Mar-1995.)"
+  },
+  {
+   "label": "mpbird",
+   "uses": 4327,
+   "statement": "|- ( ph -> ps )",
+   "about": "A deduction from a biconditional, related to modus ponens.  (Contributed        by NM, 5-Aug-1993.)"
+  },
+  {
+   "label": "mpbid",
+   "uses": 4021,
+   "statement": "|- ( ph -> ch )",
+   "about": "A deduction from a biconditional, related to modus ponens.  (Contributed        by NM, 21-Jun-1993.)"
+  },
+  {
+   "label": "oveq1d",
+   "uses": 4019,
+   "statement": "|- ( ph -> ( A F C ) = ( B F C ) )",
+   "about": "Equality deduction for operation value.  (Contributed by NM,        13-Mar-1995.)"
+  },
+  {
+   "label": "fveq2",
+   "uses": 3868,
+   "statement": "|- ( A = B -> ( F ` A ) = ( F ` B ) )",
+   "about": "Equality theorem for function value.  (Contributed by NM,        29-Dec-1996.)"
+  },
+  {
+   "label": "sylibr",
+   "uses": 3657,
+   "statement": "|- ( ph -> ch )",
+   "about": "A mixed syllogism inference from an implication and a biconditional.        Useful for substituting a consequent with a definition.  (Contri"
+  },
+  {
+   "label": "sylib",
+   "uses": 3609,
+   "statement": "|- ( ph -> ch )",
+   "about": "A mixed syllogism inference from an implication and a biconditional.        (Contributed by NM, 3-Jan-1993.)"
+  },
+  {
+   "label": "jca",
+   "uses": 3380,
+   "statement": "|- ( ph -> ( ps /\\ ch ) )",
+   "about": "Deduce conjunction of the consequents of two implications (\"join        consequents with 'and'\").  Deduction form of ~ pm3.2 and ~ pm3.2i . "
+  },
+  {
+   "label": "simpl",
+   "uses": 3330,
+   "statement": "|- ( ( ph /\\ ps ) -> ph )",
+   "about": "Elimination of a conjunct.  Theorem *3.26 (Simp) of [WhiteheadRussell]      p. 112.  (Contributed by NM, 3-Jan-1993.)  (Proof shortened by W"
+  }
+ ],
+ "famous": [
+  {
+   "label": "pm2.43",
+   "title": "pm2.43 (a lemma of logic)",
+   "theorems": 10,
+   "axioms": 3,
+   "definitions": 0,
+   "log10_unrolled": 1.7,
+   "depth": 8
+  },
+  {
+   "label": "2p2e4",
+   "title": "2 + 2 = 4",
+   "theorems": 540,
+   "axioms": 15,
+   "definitions": 29,
+   "log10_unrolled": 10.2,
+   "depth": 90
+  },
+  {
+   "label": "canth",
+   "title": "Cantor's theorem",
+   "theorems": 1154,
+   "axioms": 18,
+   "definitions": 47,
+   "log10_unrolled": 12.1,
+   "depth": 108
+  },
+  {
+   "label": "sbth",
+   "title": "Schröder–Bernstein theorem",
+   "theorems": 1232,
+   "axioms": 17,
+   "definitions": 47,
+   "log10_unrolled": 12.6,
+   "depth": 108
+  },
+  {
+   "label": "infpn2",
+   "title": "Infinitely many primes",
+   "theorems": 3338,
+   "axioms": 44,
+   "definitions": 99,
+   "log10_unrolled": 22.0,
+   "depth": 179
+  },
+  {
+   "label": "ruc",
+   "title": "The reals are uncountable",
+   "theorems": 3447,
+   "axioms": 44,
+   "definitions": 101,
+   "log10_unrolled": 22.4,
+   "depth": 180
+  },
+  {
+   "label": "sqrt2irr",
+   "title": "√2 is irrational",
+   "theorems": 3767,
+   "axioms": 43,
+   "definitions": 109,
+   "log10_unrolled": 25.1,
+   "depth": 201
+  },
+  {
+   "label": "divalg",
+   "title": "Division algorithm",
+   "theorems": 3779,
+   "axioms": 43,
+   "definitions": 111,
+   "log10_unrolled": 25.5,
+   "depth": 203
+  },
+  {
+   "label": "bezout",
+   "title": "Bézout's identity",
+   "theorems": 3807,
+   "axioms": 43,
+   "definitions": 112,
+   "log10_unrolled": 25.4,
+   "depth": 205
+  },
+  {
+   "label": "ballotth",
+   "title": "Ballot problem",
+   "theorems": 4225,
+   "axioms": 43,
+   "definitions": 112,
+   "log10_unrolled": 24.0,
+   "depth": 189
+  },
+  {
+   "label": "binom",
+   "title": "Binomial theorem",
+   "theorems": 4564,
+   "axioms": 45,
+   "definitions": 122,
+   "log10_unrolled": 25.8,
+   "depth": 206
+  },
+  {
+   "label": "1arith",
+   "title": "Unique factorization of integers",
+   "theorems": 4587,
+   "axioms": 44,
+   "definitions": 121,
+   "log10_unrolled": 28.0,
+   "depth": 222
+  },
+  {
+   "label": "lagsubg",
+   "title": "Lagrange's theorem (groups)",
+   "theorems": 4738,
+   "axioms": 45,
+   "definitions": 138,
+   "log10_unrolled": 25.9,
+   "depth": 210
+  },
+  {
+   "label": "pythi",
+   "title": "Pythagorean theorem (inner product form)",
+   "theorems": 4764,
+   "axioms": 47,
+   "definitions": 134,
+   "log10_unrolled": 26.8,
+   "depth": 218
+  },
+  {
+   "label": "ramsey",
+   "title": "Ramsey's theorem",
+   "theorems": 4903,
+   "axioms": 45,
+   "definitions": 129,
+   "log10_unrolled": 26.2,
+   "depth": 208
+  },
+  {
+   "label": "konigsberg",
+   "title": "Königsberg bridges",
+   "theorems": 4987,
+   "axioms": 44,
+   "definitions": 148,
+   "log10_unrolled": 25.6,
+   "depth": 215
+  },
+  {
+   "label": "efeul",
+   "title": "Euler's formula",
+   "theorems": 5214,
+   "axioms": 45,
+   "definitions": 132,
+   "log10_unrolled": 27.3,
+   "depth": 215
+  },
+  {
+   "label": "sylow1",
+   "title": "Sylow's first theorem",
+   "theorems": 5476,
+   "axioms": 45,
+   "definitions": 153,
+   "log10_unrolled": 28.0,
+   "depth": 224
+  },
+  {
+   "label": "wilth",
+   "title": "Wilson's theorem",
+   "theorems": 5646,
+   "axioms": 46,
+   "definitions": 180,
+   "log10_unrolled": 27.6,
+   "depth": 219
+  },
+  {
+   "label": "lgsquad",
+   "title": "Quadratic reciprocity",
+   "theorems": 6585,
+   "axioms": 47,
+   "definitions": 218,
+   "log10_unrolled": 27.6,
+   "depth": 225
+  },
+  {
+   "label": "cayleyhamilton",
+   "title": "Cayley–Hamilton theorem",
+   "theorems": 6686,
+   "axioms": 45,
+   "definitions": 235,
+   "log10_unrolled": 28.4,
+   "depth": 218
+  },
+  {
+   "label": "pythag",
+   "title": "Pythagorean theorem (triangle form)",
+   "theorems": 7311,
+   "axioms": 46,
+   "definitions": 231,
+   "log10_unrolled": 32.9,
+   "depth": 250
+  },
+  {
+   "label": "heron",
+   "title": "Heron's formula",
+   "theorems": 7327,
+   "axioms": 46,
+   "definitions": 231,
+   "log10_unrolled": 33.0,
+   "depth": 250
+  },
+  {
+   "label": "ftc1",
+   "title": "Fundamental theorem of calculus, part 1",
+   "theorems": 7416,
+   "axioms": 47,
+   "definitions": 226,
+   "log10_unrolled": 31.3,
+   "depth": 249
+  },
+  {
+   "label": "2logb9irr",
+   "title": "log₂ 9 is irrational",
+   "theorems": 7506,
+   "axioms": 46,
+   "definitions": 236,
+   "log10_unrolled": 33.3,
+   "depth": 253
+  },
+  {
+   "label": "pntlem3",
+   "title": "pntlem3",
+   "theorems": 7574,
+   "axioms": 46,
+   "definitions": 239,
+   "log10_unrolled": 32.7,
+   "depth": 255
+  },
+  {
+   "label": "fta",
+   "title": "Fundamental theorem of algebra",
+   "theorems": 7575,
+   "axioms": 46,
+   "definitions": 238,
+   "log10_unrolled": 32.9,
+   "depth": 256
+  },
+  {
+   "label": "bpos",
+   "title": "Bertrand's postulate",
+   "theorems": 8002,
+   "axioms": 46,
+   "definitions": 242,
+   "log10_unrolled": 34.2,
+   "depth": 255
+  },
+  {
+   "label": "pnt",
+   "title": "Prime number theorem",
+   "theorems": 8758,
+   "axioms": 46,
+   "definitions": 253,
+   "log10_unrolled": 36.5,
+   "depth": 289
+  },
+  {
+   "label": "dirith",
+   "title": "Dirichlet's theorem on primes",
+   "theorems": 10319,
+   "axioms": 47,
+   "definitions": 318,
+   "log10_unrolled": 35.6,
+   "depth": 281
+  }
+ ]
+}

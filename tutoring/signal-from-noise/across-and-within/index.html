@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better reviews, higher sales, and no forecast · Tutoring · Joseph Park</title>
+<meta name="description" content="Between-unit and within-unit correlation explained with simulated products, reviews and sales.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Better reviews, higher sales, and no forecast">
+<meta property="og:description" content="Between-unit and within-unit correlation explained with simulated products, reviews and sales.">
+<meta property="og:image" content="https://wassaw.io/tutoring/signal-from-noise/across-and-within/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/signal-from-noise/across-and-within/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/signal-from-noise/">Signal from noise</a></p>
+  <h1>Better reviews, higher sales, and no forecast</h1>
+  <p class="lede">Products with better reviews sell more.  That does not mean a product sells more after its reviews improve, and a forecast needs the second statement.</p>
+  <p class="seen">Used on this site in <a href="/work/review-sentiment/">Review sentiment</a>, <a href="/work/customer-segments/">Customer segments and pairings</a>.</p>
+
+<div class="viz">
+  <h3>Eight products, twelve months each</h3>
+  <p class="sub">Each color is one product.  Quality is hidden, and it raises both reviews and sales.  The slider sets how much a change in reviews really changes next month’s sales.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Tall people and basketball shoes</h3>
+<p>People with big shoes tend to be better at reading than people with tiny shoes.  The reason is that people with tiny shoes are mostly five years old.  Buying a five-year-old bigger shoes does not help with reading.</p>
+<p>Age is pushing both numbers.  Reviews and sales work the same way: a good product gets good reviews <em>and</em> sells well.  If you want to know whether better reviews would cause better sales, compare a product with itself, in a month when its reviews were up and a month when they were down.</p>
+<p>In the figure, press “each against itself.”  The big trend goes away, because it came from the products being different from each other.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Two regressions on one table</h3>
+<p>Write sales as \(y_{it} = \alpha_i + \beta x_{i,t-1} + \varepsilon_{it}\), where \(\alpha_i\) is everything permanent about product \(i\).  Regress \(y\) on \(x\) and ignore \(\alpha_i\), and the slope settles at</p>
+<p>\[ \beta + \frac{\operatorname{Cov}(\alpha_i, x_{i,t-1})}{\operatorname{Var}(x_{i,t-1})}, \]</p>
+<p>so a good product’s popularity is credited to its reviews.  Subtract each product’s own average, or take month-to-month differences, and \(\alpha_i\) cancels.</p>
+<p>In the case study on this site, the correlation across 40 products was 0.61 and the month-to-month one was 0.00.  Both numbers are correct.  They answer different questions.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>What the within comparison still assumes</h3>
+<p>Fixed effects remove confounders that do not move.  Identification of \(\beta\) then needs strict exogeneity, \(\mathbb E[\varepsilon_{it}\mid x_{i1},\dots,x_{iT},\alpha_i]=0\), which fails if sales feed back into later reviews.  If a lagged outcome is added to the model, demeaning correlates it with the error, and the bias is of order \(1/T\) (Nickell, 1981).  Twelve months is short enough for that to matter.</p>
+<p>The units also set the precision.  Months of one product share shocks, so standard errors should be clustered by product, or bootstrapped by resampling whole products.  Measurement error deserves a thought as well: differencing removes much of the real variation in \(x\) and keeps the noise, so it biases the slope toward zero.  A flat within result can mean no effect or a noisy score, and the size of the interval helps tell them apart.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Across cities, more ice cream shops go with more swimming accidents.  What would tell you whether opening a shop causes accidents?</p>
+    <button type="button" data-say="More cities sharpen the same comparison between different places.">Adding more cities to the chart</button>
+    <button type="button" data-ok data-say="That compares each city with itself and uses the others to account for things like a hot summer.">Following cities before and after a shop opens, next to similar cities where none did</button>
+    <button type="button" data-say="A strong correlation between cities is still a comparison between cities.">A higher correlation</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The total covariance splits into a covariance of group means plus an average covariance inside groups.  It is the Pythagorean theorem for the projection onto functions that are constant on each group.  The two parts can have opposite signs, and that case is called Simpson’s paradox.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Services with more log lines have more outages, because big services have more of everything.  Deleting logs does not improve uptime.  Compare each service with its own history before acting on the trend.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Is this trend a comparison between different customers, or the same customers over time?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/signal-from-noise/small-samples/">The worst branch is usually a small one</a></span><span><a href="/tutoring/signal-from-noise/counting-opinions/">A thousand rows, ten opinions</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, pal = ["#3987e5", "#d95926", "#199e70", "#c98500", "#8ec7c1", "#b07cc6", "#99a3ab", "#e08fa0"], p = T.pen("a", { H: 340, h: 360 }), r0 = T.rng(21), Q = T.range(8, i => -1 + 2 * i / 7), nx = T.range(8, () => T.range(13, () => T.randn(r0))), ny = T.range(8, () => T.range(13, () => T.randn(r0))); let b = 0, own = false;
+function draw() {
+  const pts = []; Q.forEach((q, i) => { const x = nx[i].map(e => .25 + .3 * q + .1 * e); for (let t = 1; t < 13; t++) pts.push([i, x[t - 1], 100 + 45 * q + b * (x[t - 1] - .25 - .3 * q) * 100 + 9 * ny[i][t]]); });
+  const m = Q.map((_, i) => { const a = pts.filter(z => z[0] === i); return [T.mean(a.map(z => z[1])), T.mean(a.map(z => z[2]))]; }), inn = pts.map(z => [z[0], z[1] - m[z[0]][0], z[2] - m[z[0]][1]]), use = own ? inn : pts;
+  p.clear(); const A = T.axes(p, own ? { x: [-.4, .4], y: [-60, 60], xl: "review score, against the product's own average", yl: "next month's sales, against its own average" } : { x: [-.4, .9], y: [0, 200], xl: "average review score this month", yl: "units sold next month" }), X = use.map(z => z[1]), Y = use.map(z => z[2]), mx = T.mean(X), my = T.mean(Y), s = T.corr(X, Y) * T.sd(Y) / T.sd(X);
+  use.forEach(z => A.dot(T.clamp(z[1], ...(own ? [-.4, .4] : [-.4, .9])), T.clamp(z[2], ...(own ? [-60, 60] : [0, 200])), 4, pal[z[0]], { opacity: .85 })); const lo = Math.min(...X), hi = Math.max(...X); A.line([[lo, my + s * (lo - mx)], [hi, my + s * (hi - mx)]], C.text, 2);
+  const ra = T.corr(pts.map(z => z[1]), pts.map(z => z[2])), rw = T.corr(inn.map(z => z[1]), inn.map(z => z[2]));
+  T.read("a-r", [["correlation, all dots", ra.toFixed(2)], ["each against itself", rw.toFixed(2)], ["true effect of reviews", b === 0 ? "none" : b > 0 ? "positive" : "negative"]]);
+  T.say("a-s", b === 0 ? `Reviews have no effect on sales here, and the correlation across products is still ${ra.toFixed(2)}.  Quality explains it.` : b > 0 ? "Now reviews do move sales, and the comparison of each product with itself picks it up." : "Better reviews now lower the next month's sales.  The trend across products can still point up, and the comparison within products points down.");
+}
+T.choose("a-b", [{ label: "all products together", value: 0 }, { label: "each against itself", value: 1 }], v => { own = !!v; draw(); }); T.slider("a-c", { label: "true effect of reviews", min: -1.5, max: 1.5, step: .1, value: 0, fmt: v => v.toFixed(1) }, v => { b = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

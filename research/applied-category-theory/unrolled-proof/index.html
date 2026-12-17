@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A proof with 10³³ steps that a laptop checks in seconds · Applied category theory · Joseph Park</title>
+<meta name="description" content="The Pythagorean theorem in Metamath rests on 7,311 earlier theorems.  Written out without reusing any of them it would need more than 10 to the 32 steps.  The same arithmetic decides what an AI pipeline should cache.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>A proof with 10³³ steps that a laptop checks in seconds</h1>
+
+  <p class="lede">In the Metamath library the Pythagorean theorem uses 7,311 earlier theorems, each proved once.  Written out with nothing reused, the proof would have about 10<sup>33</sup> steps.  The difference is reuse, and it is also the difference between a cheap AI pipeline and an expensive one.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How much work does reuse save, and when is it risky?</span></p>
+    <p><span class="k">Method</span><span class="v">Count every step of 48,615 proofs twice, once with earlier results shared and once with everything written out</span></p>
+    <p><span class="k">Result</span><span class="v">2 + 2 = 4 goes from 540 theorems to 10<sup>10</sup> steps.  Dirichlet’s theorem on primes goes from 10,319 to 10<sup>36</sup></span></p>
+    <p><span class="k">Use in AI</span><span class="v">Choosing which steps of a pipeline to cache, and knowing what a wrong cached step will touch</span></p>
+  </div>
+  <ul class="skills"><li>caching</li><li>cost modelling</li><li>dependency graphs</li><li>Metamath</li></ul>
+
+  <p class="source">Starts from sections 14 and 26 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which compares the size of proofs with and without their lemmas.</p>
+
+<h2>The same proof, shared and unrolled</h2>
+
+  <p>On the left is a small result that uses two earlier ones, which use two earlier ones, and so on, with everything shared.  On the right is the same thing with nothing shared, so each use needs its own copy.  Add levels and watch both.</p>
+
+  <div class="viz">
+    <h3>Add a level</h3>
+    <p class="sub">Every result uses both results of the level below</p>
+    <div id="sl"></div>
+    <svg id="two" viewBox="0 0 720 300" role="img" aria-label="Shared graph on the left and unrolled tree on the right"></svg>
+    <div class="readout" id="out"></div>
+  </div>
+
+  <h2>Real proofs</h2>
+
+  <div class="viz">
+    <h3>28 well-known theorems in Metamath</h3>
+    <p class="sub">Steps if nothing were reused, on a log scale.  Hover for the number of theorems actually proved.</p>
+    <svg id="famous" role="img" aria-label="Bar chart of unrolled proof sizes"></svg>
+    <details class="tablefall"><summary>Show the numbers</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <p>For scale, the universe is about 4 × 10<sup>17</sup> seconds old.  The unrolled proof is not something that anybody could check, and the shared one is checked by a laptop in seconds.  Nothing about the theorem changed between the two.</p>
+
+  <h2>The category theory</h2>
+
+  <p>A shared proof is an arrow built out of named arrows, and unrolling replaces every name by its definition.  Both describe the same composite.  Logicians call the unrolling cut elimination, and the blow-up is well known.  What I take from it for engineering is a rule about names: a step that is used in many places should be computed once, given a name, and checked carefully, since every copy depends on it.</p>
+
+  <p>The reverse operation is also useful.  The <a href="/research/applied-category-theory/proof-operad/">proof operad</a> tool contracts lemmas that are used only once, because a name that is used once adds reading and saves nothing.</p>
+
+  <h2>What to cache in a pipeline</h2>
+
+  <div class="viz">
+    <h3>A cost model for shared steps</h3>
+    <p class="sub">Monthly cost of model calls for a set of reports that share some steps.  Change the numbers to your own.</p>
+    <div class="calc">
+      <label>Reports per month <input type="number" id="c1" value="400" min="1"></label>
+      <label>Steps per report <input type="number" id="c2" value="12" min="1"></label>
+      <label>Steps shared by all <input type="number" id="c3" value="8" min="0"></label>
+      <label>Cost per step ($) <input type="number" id="c4" value="0.03" step="0.01" min="0"></label>
+      <label>Shared steps change every (days) <input type="number" id="c5" value="1" min="1"></label>
+      <label>Wrong shared steps (%) <input type="number" id="c6" value="2" min="0" step="0.5"></label>
+    </div>
+    <div class="readout" id="cost"></div>
+    <p class="say" id="csay"></p>
+  </div>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Cache the steps that many outputs use</h3><p>Summaries of the same policy, the same table profile, or the same customer history are often computed again for every question.  Key the cache on the inputs and on the prompt version, so that a change to either one makes a new entry.</p></div>
+    <div><h3>Check in proportion to reuse</h3><p>A shared step that is wrong is wrong everywhere at once.  So review effort should follow the number of outputs that depend on a step, and the dependency graph gives that number directly.</p></div>
+    <div><h3>Prompt caching</h3><p>Long instructions that are the same in every call are the simplest shared step.  Put the fixed part first and the changing part last, since providers that cache prompts match from the beginning.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The unrolled size is computed and not written out, and it counts one step for every use of a statement, including definitions and axioms.  A different proof of the same theorem would give a different number.  The cost model leaves out storage and the work of deciding when a cached step is stale.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>With <i>u</i>(<i>t</i>) the unrolled size of statement <i>t</i>, <i>u</i> = 1 for axioms and definitions, and otherwise <i>u</i>(<i>t</i>) = 1 + Σ <i>u</i>(<i>s</i>) over the distinct statements <i>s</i> cited in its proof.  It is computed in logarithms.  Since repeated citations inside one proof are counted once, the true figure is larger.  The library is <code>set.mm</code> as of December 16, 2026.  Code: <code>research/applied-category-theory/code/exp_library.py</code>.</p>
+    <p>In the cost model, the shared steps are recomputed once per change and the rest once per report.  A wrong shared step affects every report made while it is in the cache.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider } = L, el = V.el, D = {"famous":[["2 + 2 = 4",540,15,10.2,90],["Cantor's theorem",1154,18,12.1,108],["Schröder–Bernstein theorem",1232,17,12.6,108],["Infinitely many primes",3338,44,22.0,179],["The reals are uncountable",3447,44,22.4,180],["√2 is irrational",3767,43,25.1,201],["Division algorithm",3779,43,25.5,203],["Bézout's identity",3807,43,25.4,205],["Ballot problem",4225,43,24.0,189],["Binomial theorem",4564,45,25.8,206],["Unique factorization of integers",4587,44,28.0,222],["Lagrange's theorem (groups)",4738,45,25.9,210],["Pythagorean theorem (inner product form)",4764,47,26.8,218],["Ramsey's theorem",4903,45,26.2,208],["Königsberg bridges",4987,44,25.6,215],["Euler's formula",5214,45,27.3,215],["Sylow's first theorem",5476,45,28.0,224],["Wilson's theorem",5646,46,27.6,219],["Quadratic reciprocity",6585,47,27.6,225],["Cayley–Hamilton theorem",6686,45,28.4,218],["Pythagorean theorem (triangle form)",7311,46,32.9,250],["Heron's formula",7327,46,33.0,250],["Fundamental theorem of calculus, part 1",7416,47,31.3,249],["log₂ 9 is irrational",7506,46,33.3,253],["Fundamental theorem of algebra",7575,46,32.9,256],["Bertrand's postulate",8002,46,34.2,255],["Prime number theorem",8758,46,36.5,289],["Dirichlet's theorem on primes",10319,47,35.6,281]]};
+  const sup = n => String(n).replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+  function draw(n) { const g = $("two"); g.textContent = ""; const top = 40, dy = Math.min(48, 230 / n), dot = (x, y, r, c) => g.appendChild(el("circle", { cx: x, cy: y, r, fill: c, stroke: C.surface, "stroke-width": 1.5 })), ln = (a, b, c, d) => g.appendChild(el("line", { x1: a, y1: b, x2: c, y2: d, stroke: C.line, "stroke-width": 1.2 }));
+    const P = [[[130, top]]]; for (let i = 1; i <= n; i++) P.push([[85, top + i * dy], [175, top + i * dy]]); for (let i = 1; i <= n; i++) P[i - 1].forEach(a => P[i].forEach(b => ln(...a, ...b))); P.flat().forEach(p => dot(...p, 8, C.s3));
+    let row = [[480, top]]; const R = [row]; for (let i = 1; i <= n; i++) { const w = 440, k = 2 ** i; row = [...Array(k).keys()].map(j => [480 - w / 2 + w * (j + .5) / k, top + i * dy]); row.forEach((p, j) => ln(...R[i - 1][j >> 1], ...p)); R.push(row); } R.forEach((r, i) => r.forEach(p => dot(...p, Math.max(1.6, 8 - i * 1.1), C.s2)));
+    g.appendChild(el("text", { class: "blabel", x: 130, y: 18, "text-anchor": "middle" }, "shared")); g.appendChild(el("text", { class: "blabel", x: 480, y: 18, "text-anchor": "middle" }, "unrolled"));
+    V.readout($("out"), [["Levels", n], ["Results computed, shared", 1 + 2 * n], ["Steps written out, unrolled", (2 ** (n + 1) - 1).toLocaleString()], ["Same thing at 100 levels", "201 <small>against 10" + sup(30) + "</small>"]]); }
+  slider($("sl"), { label: "Levels", min: 1, max: 8, value: 5 }, draw);
+  const F = D.famous, s = $("famous"); L.bars(s, F.map(f => [f[0].replace(" (triangle form)", "").replace(" (inner product form)", ", inner product").replace("Fundamental theorem of", "Fund. theorem of"), f[3], f[0].startsWith("Pythagorean") ? C.s2 : C.s1, [f[1].toLocaleString() + " theorems proved once", `10^${f[3]} steps if unrolled`, `${f[2]} axioms, depth ${f[4]}`]]), { l: 262, h: 23, r: 60, fmt: v => "10" + sup(Math.round(v)) });
+  V.table($("tab"), ["Theorem", "Theorems used", "Axioms", "Depth", "Unrolled steps"], F.map(f => [f[0], f[1].toLocaleString(), f[2], f[4], "10<sup>" + f[3] + "</sup>"]));
+  const ids = ["c1", "c2", "c3", "c4", "c5", "c6"]; function cost() { const [N, S, H0, c, d, w] = ids.map(i => Math.max(0, +$(i).value || 0)), H = Math.min(S, H0), all = N * S * c, sh = (30 / Math.max(1, d)) * H * c + N * (S - H) * c, per = N * Math.max(1, d) / 30; V.readout($("cost"), [["Nothing shared", V.usd(all)], ["Shared steps cached", V.usd(sh)], ["Saved", all ? V.pct(1 - sh / all) : "0%"], ["Reports using one cached step", Math.max(1, Math.round(per)).toLocaleString()]]); const bad = 1 - (1 - w / 100) ** H; $("csay").innerHTML = `With ${w}% of shared steps wrong, the chance that a given day's shared part contains an error is <strong>${V.pct(bad)}</strong>, and then about ${Math.max(1, Math.round(per))} reports carry the same error.  Without caching, errors would be spread out and harder to notice, so the cached step is also the easiest place to check.`; }
+  ids.forEach(i => $(i).addEventListener("input", cost)); cost();
+})();
+</script>
+
+</body>
+</html>

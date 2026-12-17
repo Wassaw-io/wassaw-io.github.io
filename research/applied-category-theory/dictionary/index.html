@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dictionary between three languages · Applied category theory · Joseph Park</title>
+<meta name="description" content="Wolfram’s terms for the physics of mathematics, the category theory that says the same thing exactly, and the problem in AI engineering where each one shows up.  Searchable, with a quiz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>A dictionary between three languages</h1>
+
+  <p class="lede">The article invents many words, category theory has its own, and people who build AI systems have a third set.  Often they mean the same thing.  This page puts 30 terms side by side, with a link to the entry where each one is used.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">What are these terms called in the other two fields?</span></p>
+    <p><span class="k">Method</span><span class="v">One row per term, with the idea in plain words and the entry that works it out</span></p>
+    <p><span class="k">Result</span><span class="v">30 rows, of which 21 are close matches and 9 are looser analogies, marked as such</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Finding the known result behind a problem that seems new</span></p>
+  </div>
+  <ul class="skills"><li>category theory</li><li>vocabulary</li><li>translation</li></ul>
+
+  <p class="source">Starts from the glossary of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022).  The category theory and AI columns are added here.</p>
+
+<h2>Look something up</h2>
+
+  <div class="viz">
+    <h3>Three columns, one idea per row</h3>
+    <p class="sub">Type in any of the three languages, such as “cache”, “functor” or “ruliad”</p>
+    <div class="field"><input type="text" id="q" placeholder="Search" aria-label="Search the dictionary"></div>
+    <div class="controls" id="f"></div>
+    <div style="overflow-x:auto"><table id="t"></table></div>
+    <p class="say short" id="cnt"></p>
+  </div>
+
+  <h2>Match the pairs</h2>
+
+  <div class="viz">
+    <h3>Which one means the same?</h3>
+    <p class="sub">A term from the article on top, and four problems from AI engineering below</p>
+    <svg id="quiz" viewBox="0 0 720 250" role="img" aria-label="Quiz with one term and four answers"></svg>
+    <div class="controls" id="qb"></div>
+    <p class="say" id="qs"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>A dictionary is a functor when it translates sentences as well as words: if two ideas fit together in one language, their translations have to fit together in the same way in the other.  The rows marked “close” pass this test in at least one worked example on these pages.  The rows marked “loose” share a picture, and nothing on these pages shows more than that.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Search with more than one vocabulary</h3><p>A support team writes “login loop” and the documentation says “session refresh failure”.  A small table like this one, used to expand queries, often fixes retrieval faster than a new embedding model, and everybody can read it.</p></div>
+    <div><h3>Make loose matches visible</h3><p>When a model maps fields between two systems, ask it to mark every match as close or loose, and say what would have to be true for a close one.  The loose ones go to a person.</p></div>
+    <div><h3>Find the old result</h3><p>“My agent’s steps depend on each other in a graph” is a problem from the 1960s under another name.  Asking a model for the same problem in three other fields is one of the better uses of its wide reading, as long as each answer is checked.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The matches in the first two columns are a reading of the article and not its author’s own.  Several of the article’s terms belong to a research program that is still open, so a close match here means that the toy version on these pages behaves the same way.</p>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, esc } = L, el = V.el, U = "/research/applied-category-theory/"; const R = [
+    ["accumulative system", "rewriting that also acts on its own rules", "an agent that learns new tools as it works", "Every result becomes a rule for later steps.", "lemma-library", 1],
+    ["axiomatic level", "generators and relations", "machine code under a high-level library", "The small set of parts from which the rest is built.", "observer-functor", 1],
+    ["bisubstitution", "unification, a most general common instance", "tool call where both the schema and the request have blanks", "Both sides are filled in until they match.", "ask-or-assume", 1],
+    ["branchial graph", "spans with a common source", "answers that came from the same prompt", "Two things are close if they were one thing a moment ago.", "metamathematical-space", 1],
+    ["causal graph", "partial order of events", "dependencies between agent steps", "What had to happen before what.", "token-event", 1],
+    ["coarse graining", "quotient functor", "summary, embedding, aggregation", "Forget details on purpose and keep a structure that still works.", "observer-functor", 1],
+    ["coherence of an observer", "compatible sections that glue", "sources that agree on every overlap", "Local views that fit into one global view.", "entailment-fabric", 1],
+    ["cosubstitution", "change of the context", "an assumption added to the user's request", "The statement is made more specific so that a rule applies.", "ask-or-assume", 1],
+    ["critical pair", "span that may not close", "two pipeline steps that do not commute", "The smallest case where the order matters.", "order-of-cleaning", 1],
+    ["emes", "points before any structure", "raw tokens", "Units with no content of their own, only identity.", "counting-up-to-sameness", 0],
+    ["entailment cone", "everything reachable from an object", "all conclusions an agent could draw", "Grows quickly, so it has to be sampled.", "droplets", 1],
+    ["entailment fabric", "colimit of overlapping pieces", "knowledge base merged from several sources", "Small cones knitted together where they overlap.", "entailment-fabric", 1],
+    ["event horizon", "region with no arrows out", "terminal state, or a decidable sub-task", "Once inside, everything that follows is settled.", "droplets", 0],
+    ["geodesic", "shortest composite", "cheapest plan", "The least costly route between two statements.", "proof-gravity", 1],
+    ["gravity in metamathematics", "enriched distances bent by cheap arrows", "popular documents that enter every answer", "Shortcuts attract routes.", "proof-gravity", 0],
+    ["lemma", "a named composite", "skill, macro, cached plan", "Costs something to keep and saves steps.", "lemma-library", 1],
+    ["mathematical observer", "functor to a smaller category", "dashboard or summarizer with limited memory", "Sees classes of states and not single ones.", "observer-functor", 1],
+    ["metamathematical space", "category with a distance on its arrows", "embedding space of statements", "Where near should mean provably close.", "metamathematical-space", 0],
+    ["model of an axiom system", "structure-preserving functor", "test database, or any small instance", "A world in which all the rules hold.", "tiny-models", 1],
+    ["multiway graph", "free category on a graph", "tree of sampled continuations", "All outcomes and not just one.", "bracketing-truth", 1],
+    ["principle of explosion", "the category collapses to a point", "one false fact in a knowledge base", "From a contradiction, everything follows.", "blast-radius", 1],
+    ["proof graph", "string diagram", "execution trace of an agent", "What was used to get there, without the order of writing.", "token-event", 1],
+    ["proof path", "composite of arrows", "chain of tool calls", "One way from here to there.", "unrolled-proof", 1],
+    ["pure motion", "natural isomorphism", "reuse of a pipeline for another client", "Moving something without changing it.", "moving-without-shredding", 0],
+    ["ruliad", "colimit of all rule systems", "everything any model could output", "The collection of all possible computations.", "rules-on-rules", 0],
+    ["rulial space", "category of theories and translations", "space of prompts and system designs", "Different rules as different places.", "two-rulebooks", 0],
+    ["shredding of an observer", "quotient that is not a congruence", "context that splits into unrelated threads", "Cases treated as equal drift apart.", "observer-functor", 0],
+    ["time dilation", "cost of change of base", "tokens spent on hand-offs", "Effort for translating is not left for working.", "translation-dilation", 0],
+    ["token-event graph", "Petri net, or a symmetric monoidal category", "log of agent steps with inputs and outputs", "Things and the events that use and make them.", "token-event", 1],
+    ["uniquification", "renaming apart, α-equivalence", "entity resolution and fresh IDs", "Names from different places must not collide.", "generated-names", 1]];
+  let only = null; const HD = ["In the article", "In category theory", "In AI engineering", "In plain words", "Match"]; const draw = () => { const q = $("q").value.trim().toLowerCase(), S = R.filter(r => (only === null || r[5] === only) && (!q || r.slice(0, 4).join(" ").toLowerCase().includes(q))), t = $("t"); t.innerHTML = `<thead><tr>${HD.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${S.map(r => `<tr><td><a href="${U}${r[4]}/">${esc(r[0])}</a></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[5] ? "close" : "loose"}</td></tr>`).join("")}</tbody>`; $("cnt").textContent = `${S.length} of ${R.length} terms`; }; $("q").addEventListener("input", draw); L.pick($("f"), ["All", "Close matches", "Loose analogies"], (v, i) => { only = [null, 1, 0][i]; draw(); }, 0);
+  let sc = [0, 0], cur; const qz = $("quiz"); const ask = () => { const i = Math.floor(Math.random() * R.length), o = L.shuffle([i, ...L.shuffle(R.map((_, k) => k).filter(k => k !== i && R[k][4] !== R[i][4]), Math.random).slice(0, 3)], Math.random); cur = { i, o, done: false }; $("qs").textContent = sc[1] ? `${sc[0]} of ${sc[1]} so far.` : "Choose an answer."; paint(null); }; const paint = p => { qz.textContent = ""; qz.append(el("rect", { x: 160, y: 4, width: 400, height: 50, rx: 8, fill: C.bg, stroke: C.s4, "stroke-width": 1.5 }), el("text", { class: "bval", x: 360, y: 35, "text-anchor": "middle", style: "font-size:16px" }, R[cur.i][0])); cur.o.forEach((k, j) => { const y = 74 + j * 43, good = k === cur.i, c = cur.done ? (good ? C.s3 : k === p ? C.s2 : C.line) : C.line, r = el("rect", { x: 80, y, width: 560, height: 36, rx: 6, fill: C.bg, stroke: c, "stroke-width": c === C.line ? 1 : 2.5, style: "cursor:pointer" }), t = el("text", { class: "nlabel", x: 360, y: y + 23, "text-anchor": "middle", "pointer-events": "none" }, R[k][2]); r.addEventListener("click", () => { if (cur.done) return; cur.done = true; sc[1]++; if (good) sc[0]++; paint(k); $("qs").innerHTML = `${good ? "<strong>Right.</strong>" : "<strong>Not this one.</strong>"}  ${esc(R[cur.i][3])}  In category theory: ${esc(R[cur.i][1])}.  <a href="${U}${R[cur.i][4]}/">See the entry</a>.  ${sc[0]} of ${sc[1]} so far.`; }); qz.append(r, t); }); }; $("qb").appendChild(L.btn("Next term", ask)); ask();
+})();
+</script>
+
+</body>
+</html>

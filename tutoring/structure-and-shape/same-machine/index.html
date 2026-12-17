@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is one thing really like another? · Tutoring · Joseph Park</title>
+<meta name="description" content="Functors and structure-preserving maps explained by matching a mass on a spring to three other systems.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When is one thing really like another?">
+<meta property="og:description" content="Functors and structure-preserving maps explained by matching a mass on a spring to three other systems.">
+<meta property="og:image" content="https://wassaw.io/tutoring/structure-and-shape/same-machine/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/structure-and-shape/same-machine/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/structure-and-shape/">Structure and shape</a></p>
+  <h1>When is one thing really like another?</h1>
+  <p class="lede">“This is just like that” is a useful thing to say when the parts match, the relationships match, and the rules still hold after the swap.  Those are three checks, and a computer can run them.</p>
+  <p class="seen">Used on this site in <a href="/work/match-checker/">The match that looked second-best was wrong</a>, <a href="/research/applied-category-theory/">Applied category theory</a>, <a href="/research/materials-photonics-and-quasiparticles/">Materials, photonics, and quasiparticles</a>.</p>
+
+<div class="viz">
+  <h3>Match the spring</h3>
+  <p class="sub">The left side is a mass on a spring.  Choose something to match it with, then pull the spring out and compare how the two push back.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="log" id="a-l"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Swapping the pieces of a board game</h3>
+<p>You lose the pieces of a chess set and play with bottle caps.  It is still chess, as long as each cap stands for one piece and moves the way that piece moves.  What the caps look like is not important.  If somebody decides that two different pieces are both “the red cap”, a rule breaks, and it is no longer chess.</p>
+<p>A mass on a spring and a certain kind of electric circuit are the same game with different pieces.  Position becomes charge, speed becomes current, and the spring’s pull becomes a voltage.  Anything you work out about one is true of the other.</p>
+<p>A planet going around the sun has the same list of pieces, and it fails on a rule.  Pull a spring twice as far and it pulls back twice as hard.  Move a planet twice as far away and the pull drops to a quarter.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>The same equation, read two ways</h3>
+<p>Spring: \(m\ddot x = -kx\).  Circuit with a coil \(L\) and a capacitor \(C\): \(L\ddot q = -q/C\).  The dictionary is</p>
+<p>\[ x\mapsto q,\quad \dot x \mapsto \dot q = i,\quad m\mapsto L,\quad k\mapsto 1/C, \]</p>
+<p>and it carries \(\omega=\sqrt{k/m}\) to \(\omega = 1/\sqrt{LC}\) with no further work.</p>
+<p>For heat, \(\partial_t T = \alpha\,\partial_x^2 T\) has one time derivative.  The spring’s rule needs two in a row (position to velocity to acceleration), and there is nowhere to send the second.  So no map exists, however similar the descriptions sound.</p>
+<p>For gravity the parts and arrows match.  The check that catches it is the scaling: replace \(r\) by \(\lambda r\), and the spring force is multiplied by \(\lambda^{1}\) and gravity by \(\lambda^{-2}\).</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Finitely presented categories and graded generators</h3>
+<p>Present each system as a category: objects are state quantities, generators are primitive relations, and relations are path equations.  For the oscillator, Newton’s law composed with the two time derivatives equals Hooke’s law, as one commuting square.  A candidate correspondence is a functor \(F\colon \mathcal C\to\mathcal D\).  Functoriality on a presentation is a finite check, since it is enough that every defining equation of \(\mathcal C\) holds in \(\mathcal D\) after substitution.</p>
+<p>Plain functoriality accepts oscillator to Kepler, because the two presentations have the same shape.  The distinction is in how the force map behaves under dilation.  Give each generator a degree in \(\mathbb Z\), so that composition adds degrees, and ask \(F\) to preserve it.  In other words, the presentations live over the one-object category \(B\mathbb Z\), and \(F\) must commute with the projections.  On the 55 pairs studied here, this one addition rejected the false match and changed nothing else.</p>
+<p>The general lesson is that an equivalence is always relative to what was written into the presentation.  A sound check cannot reject a difference that nobody recorded.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A scheduling rule cut overtime at your busiest store, where shifts can be swapped the same day.  What decides whether it transfers to another store?</p>
+    <button type="button" data-say="That is a reason to consider it, and it does not test what the rule relies on.">Whether the stores have similar descriptions and sales</button>
+    <button type="button" data-ok data-say="The rule relies on that relationship.  If it is missing, the rule has nowhere to go.">Whether the other store also allows same-day swaps, if the rule depends on them</button>
+    <button type="button" data-say="It may run in both places and only work in one.">Whether the software supports both stores</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>It is the idea of a homomorphism, with many sorts of elements.  The logarithm carries multiplication to addition: \(\log(ab)=\log a+\log b\).  That is why a slide rule works.  A slide rule is a functor one can hold.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Analog computers were built on this.  Engineers studied car suspensions and bridges by wiring up a circuit with the same equation and reading voltages off a meter.  The analogy was trusted because the equation was checked first.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a schema migration with constraints.  Every table maps to a table and every foreign key maps to a path of foreign keys, and any equation between paths in the source must still hold in the target.  A migration that maps names well and breaks a constraint loads without an error and corrupts the data.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Which rules does this analogy have to keep, and has anyone checked them?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/structure-and-shape/">All of Structure and shape</a></span><span><a href="/tutoring/structure-and-shape/around-the-loop/">Every pair agrees, and the whole does not</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 300, h: 330 }); let k = "circuit", x = 1.5;
+const M = { circuit: { n: "circuit (coil and capacitor)", f: v => v, rows: [["position → charge", 1], ["velocity → current", 1], ["force → voltage", 1], ["two rates of change in a row", 1], ["push grows as distance × 1", 1]], s: "Every check holds.  What you learn about the spring is also true of the circuit." }, orbit: { n: "planet and sun", f: v => 1 / v / v, rows: [["position → distance", 1], ["velocity → velocity", 1], ["force → gravity", 1], ["two rates of change in a row", 1], ["push grows as distance × 1", 0, "gravity: degree -2"]], s: "All the parts match, and the last rule fails.  Doubling the distance doubles one force and cuts the other to a quarter." }, heat: { n: "heat in a metal bar", f: null, rows: [["position → temperature", 1], ["velocity → rate of warming", 1], ["acceleration → ?", 0, "nothing to send it to"], ["two rates of change in a row", 0, "heat has only one"]], s: "Heat has no second rate of change, so part of the spring has no partner.  No map keeps the rules." } };
+function draw() {
+  const m = M[k]; p.clear(); const A = T.axes(p, { x: [.5, 3], y: [0, 4], xt: [1, 2, 3], yt: [1, 2, 3, 4], xf: v => v + "×", yf: v => v + "×", xl: "how far it is pulled", yl: "how hard it pushes back" }), g = T.range(90, i => .5 + i * 2.5 / 89); A.line(g.map(v => [v, v]), C.blue, 6, { opacity: .45 }); if (m.f) A.line(g.map(v => [v, m.f(v)]), C.orange, 2.2); A.v(x, C.dim); A.dot(x, x, 6, C.blue); if (m.f) A.dot(x, m.f(x), 5, C.orange); A.label(2.95, 3.3, "spring", { at: "end", c: "#7fb0ee" }); if (m.f) A.label(2.95, k === "orbit" ? .32 : 2.35, k === "orbit" ? "gravity" : "voltage", { at: "end", c: "#ee8a61" }); else p.text((A.x0 + A.x1) / 2, A.y1 + 16, "no matching force to draw", { at: "middle", c: "#ee8a61" });
+  T.$("a-l").innerHTML = m.rows.map(([t, ok, why]) => `<span class="${ok ? "g" : "b"}">${ok ? "✓" : "✗"}</span> ${t}${why ? `  <span class="b">${why}</span>` : ""}`).join("\n"); T.say("a-s", m.s);
+}
+T.choose("a-b", Object.entries(M).map(([v, m]) => ({ label: m.n, value: v })), v => { k = v; draw(); }); T.slider("a-c", { label: "pull to", min: .5, max: 3, step: .05, value: x, fmt: v => v.toFixed(2) + "×" }, v => { x = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

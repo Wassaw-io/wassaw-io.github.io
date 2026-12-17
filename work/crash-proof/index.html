@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull the plug on an order, and see who gets charged twice · Joseph Park</title>
+<meta name="description" content="An order workflow was killed at all 15 possible moments.  Starting over charged the card twice in 11 of them.  A journal and a key on every call brought that to zero.  Pick the moment and watch.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pull the plug on an order, and see who gets charged twice">
+<meta property="og:description" content="An order workflow was killed at all 15 possible moments.  Starting over charged the card twice in 11 of them.  A journal and a key on every call brought that to zero.  Pick the moment and watch.">
+<meta property="og:image" content="https://wassaw.io/work/crash-proof/og.png">
+<meta property="og:url" content="https://wassaw.io/work/crash-proof/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/demo.css">
+<style>
+  #track g[role=button], #grid g[role=button] { cursor: pointer; }
+  #track g[role=button]:focus-visible circle, #grid g[role=button]:focus-visible rect { stroke: #8ec7c1; stroke-width: 2; }
+  #track, #grid { outline: none; }
+  #track g:focus, #grid g:focus { outline: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Interactive case study · AI engineering</p>
+  <h1>Pull the plug on an order, and see who gets charged twice</h1>
+
+  <p class="lede">Automations and AI agents now charge cards, buy labels and send emails.  The programs that run them get restarted in the middle of the job, by a deploy, a timeout or a full disk.  Choose the moment this one dies, and see what the customer gets.</p>
+
+  <div class="viz" id="run-viz">
+    <h3>One order, five steps, one crash</h3>
+    <p class="sub">Click a dot to kill the program at that moment.  It then starts again, and the way it was written decides what happens next.</p>
+    <div class="controls" id="mode" role="group" aria-label="How the workflow is written">
+      <button class="chip" data-v="restart" aria-pressed="true">start over</button>
+      <button class="chip" data-v="giveup" aria-pressed="false">never retry</button>
+      <button class="chip" data-v="journal" aria-pressed="false">journal</button>
+      <button class="chip" data-v="keyed" aria-pressed="false">journal + key</button>
+    </div>
+    <svg id="track" role="group" aria-label="Timeline of five steps with fifteen moments to crash"></svg>
+    <pre class="term" id="log" aria-live="off" style="min-height:17em"></pre>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">A workflow that acts on the outside world can stop between any two lines.  Retrying may repeat an action, and not retrying may leave it half done.</span></p>
+    <p><span class="k">Method</span><span class="v">Write the same order workflow in four ways, end its process at each of 15 moments, start it again, and count what the outside world recorded.  That is 60 killed processes, followed by 20,000 simulated orders with random crashes.</span></p>
+    <p><span class="k">Result</span><span class="v">Starting over charged the card twice at 11 of the 15 moments.  A journal of finished steps left one such moment, and a key sent with every call removed it.</span></p>
+    <p><span class="k">Decision</span><span class="v">Before an agent or a script may spend money, give it a journal and a key per action, and test it by killing it.</span></p>
+  </div>
+  <ul class="skills"><li>Durable workflows</li><li>Idempotency</li><li>Agent reliability</li><li>Fault injection</li><li>SQLite</li><li>Python</li></ul>
+
+  <p class="notice">This is a demonstration, not a client project.  The shop, the card company and the orders are made up.  The crashes are real ones: <a href="experiment.py">experiment.py</a> starts a separate process and ends it without warning, and the numbers on this page are read from its output, <a href="results.json">results.json</a>.</p>
+
+  <h2>Four ways to write it</h2>
+
+  <div class="compare">
+    <div><p class="k">Start over</p><p>After a crash, the order runs again from the first step.  This is what a plain retry does, and every step that was already done is done twice.</p></div>
+    <div><p class="k">Never retry</p><p>After a crash, the order is marked as failed and left alone.  Nothing happens twice, and some customers have paid for a parcel that nobody will send.</p></div>
+    <div><p class="k">Journal</p><p>Each finished step is written to a table, and finished steps are skipped after a crash.  One gap is left per step: the call went out, and the program died before writing it down.</p></div>
+    <div class="ours"><p class="k">Journal + key</p><p>Every call also carries a key made from the order and the step.  If the same key arrives twice, the other side answers “already done” and does nothing.  This closes the gap.</p></div>
+  </div>
+
+  <div class="viz">
+    <h3>Every version, killed at every moment</h3>
+    <p class="sub">Each cell is one crash.  Click a cell to replay it above.</p>
+    <svg id="grid" role="group" aria-label="Outcome of sixty crashes, four versions by fifteen moments"></svg>
+    <div class="legend"><span><i style="background:#199e70"></i>✓ each step once</span><span><i style="background:#d95926"></i>2 something repeated</span><span><i style="background:#c98500"></i>– something missing</span></div>
+  </div>
+
+  <h2>What it costs at volume</h2>
+
+  <p>In practice a crash comes at a random time, and most orders see none.  For the figure below, each of the 15 moments had a 2% chance of a crash.  This is far higher than a healthy system would have, and the order of the four versions does not depend on it.</p>
+
+  <div class="viz">
+    <h3>What went wrong in 20,000 orders</h3>
+    <p class="sub">Orders with each problem, for the four versions.</p>
+    <div class="controls" id="prob" role="group" aria-label="Problem to show">
+      <button class="chip" data-v="double charge" aria-pressed="true">charged twice</button>
+      <button class="chip" data-v="charged, never shipped" aria-pressed="false">paid, not shipped</button>
+      <button class="chip" data-v="never charged" aria-pressed="false">never charged</button>
+      <button class="chip" data-v="repeat email" aria-pressed="false">repeated email</button>
+    </div>
+    <svg id="vol" role="img" aria-label="Number of orders with the chosen problem, by version"></svg>
+    <details class="tablefall"><summary>Table view</summary><table class="data" id="vol-t"></table></details>
+  </div>
+
+  <p>The journal alone reduced double charges from 4,028 to 404.  That is a large gain, and it is also the stage at which a problem becomes hard to find, since it is rare enough to pass a test and common enough to reach customers.</p>
+
+  <h2>Why this matters more for AI agents</h2>
+
+  <p>An agent runs longer than an ordinary script, calls more outside services, and is often told to try again when something fails.  It may also word its second attempt differently, so comparing the text of two requests will not show that they are the same action.  The key has to come from the job (this order, this step) and not from what the model wrote.</p>
+
+  <p>Here is the part that does the work, shortened from the experiment:</p>
+
+  <pre class="cmd">for i, step in enumerate(steps):
+    if journal.has(order, i): continue          <span class="c"># finished before the crash</span>
+    vendor.call(step, key=f"{order}/{i}")       <span class="c"># a repeat of this key is refused</span>
+    journal.write(order, i)</pre>
+
+  <h2>Limits</h2>
+
+  <p>The key only helps if the other side checks it.  Many payment services accept one, and a plain email server does not, so a repeated email may remain possible.  In that case it is worth choosing which error is cheaper, since a second receipt is a smaller problem than a second charge.  The experiment also has one worker per order and a database that keeps what it was told to keep.  Two workers on the same order need a lock as well.</p>
+
+  <p class="source">The idea comes from open projects that do this at full scale.  <a href="https://github.com/dbos-inc/dbos-transact-py">dbos-inc/dbos-transact-py</a> keeps the journal in Postgres and resumes a workflow from the last finished step.  None of its code is used here, and for real work I would start from a library like it.</p>
+
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Crash points.</strong>  Each step has three: before the call, after the call and before the journal entry, and after the journal entry.  The process ends with <code>os._exit</code>, so no cleanup code runs.</p>
+    <p><strong>State.</strong>  One SQLite file per run contains the journal and the vendor’s ledger.  They are separate tables with separate commits, as they would be in two companies.</p>
+    <p><strong>Random crashes.</strong>  The 20,000 orders run in memory and not as processes.  A retry can crash again, so some orders repeat a step more than once.</p>
+    <p><strong>This page.</strong>  The replay is computed in your browser, and it gives the same counts as the 60 real runs.</p>
+  </details>
+
+  <div class="cta">
+    <p>Is a script or an agent about to act on your orders, invoices or accounts?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with the steps it takes.  I will tell you which of them can repeat, and how to test for it.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/demo.js"></script>
+<script>
+const R = {"ex":{"restart":{"0:0":[1,1,1,1,1],"0:1":[2,1,1,1,1],"0:2":[2,1,1,1,1],"1:0":[2,1,1,1,1],"1:1":[2,2,1,1,1],"1:2":[2,2,1,1,1],"2:0":[2,2,1,1,1],"2:1":[2,2,2,1,1],"2:2":[2,2,2,1,1],"3:0":[2,2,2,1,1],"3:1":[2,2,2,2,1],"3:2":[2,2,2,2,1],"4:0":[2,2,2,2,1],"4:1":[2,2,2,2,2],"4:2":[2,2,2,2,2]},"giveup":{"0:0":[0,0,0,0,0],"0:1":[1,0,0,0,0],"0:2":[1,0,0,0,0],"1:0":[1,0,0,0,0],"1:1":[1,1,0,0,0],"1:2":[1,1,0,0,0],"2:0":[1,1,0,0,0],"2:1":[1,1,1,0,0],"2:2":[1,1,1,0,0],"3:0":[1,1,1,0,0],"3:1":[1,1,1,1,0],"3:2":[1,1,1,1,0],"4:0":[1,1,1,1,0],"4:1":[1,1,1,1,1],"4:2":[1,1,1,1,1]},"journal":{"0:0":[1,1,1,1,1],"0:1":[2,1,1,1,1],"0:2":[1,1,1,1,1],"1:0":[1,1,1,1,1],"1:1":[1,2,1,1,1],"1:2":[1,1,1,1,1],"2:0":[1,1,1,1,1],"2:1":[1,1,2,1,1],"2:2":[1,1,1,1,1],"3:0":[1,1,1,1,1],"3:1":[1,1,1,2,1],"3:2":[1,1,1,1,1],"4:0":[1,1,1,1,1],"4:1":[1,1,1,1,2],"4:2":[1,1,1,1,1]},"keyed":{"0:0":[1,1,1,1,1],"0:1":[1,1,1,1,1],"0:2":[1,1,1,1,1],"1:0":[1,1,1,1,1],"1:1":[1,1,1,1,1],"1:2":[1,1,1,1,1],"2:0":[1,1,1,1,1],"2:1":[1,1,1,1,1],"2:2":[1,1,1,1,1],"3:0":[1,1,1,1,1],"3:1":[1,1,1,1,1],"3:2":[1,1,1,1,1],"4:0":[1,1,1,1,1],"4:1":[1,1,1,1,1],"4:2":[1,1,1,1,1]}},"rnd":{"restart":{"crashes":7149,"finished":20000,"double charge":4028,"charged, never shipped":0,"never charged":0,"repeat email":1964,"all five exactly once":14988},"giveup":{"crashes":5217,"finished":14783,"double charge":0,"charged, never shipped":1077,"never charged":1537,"repeat email":0,"all five exactly once":15402},"journal":{"crashes":6138,"finished":20000,"double charge":404,"charged, never shipped":0,"never charged":0,"repeat email":356,"all five exactly once":18087},"keyed":{"crashes":6138,"finished":20000,"double charge":0,"charged, never shipped":0,"never charged":0,"repeat email":0,"all five exactly once":20000}},"steps":["reserve stock","charge card","buy shipping label","email receipt","post to the books"]};
+const { $, chart, pick, esc, fmt } = Demo;
+const MODES = ["restart", "giveup", "journal", "keyed"], NAME = { restart: "start over", giveup: "never retry", journal: "journal", keyed: "journal + key" };
+const SHORT = ["stock", "charge", "label", "email", "books"], WHEN = ["before the call", "after the call, before the journal entry", "after the journal entry"];
+const C = { ok: "#199e70", twice: "#d95926", none: "#c98500" };
+// The same four versions as experiment.py, for one crash at step s, point p.
+function replay(mode, s, p) {
+  const led = [0, 0, 0, 0, 0], done = new Set(), ev = []; const J = mode === "journal" || mode === "keyed";
+  const life = die => {
+    for (let i = 0; i < 5; i++) {
+      if (J && done.has(i)) { ev.push({ i, t: "skip", m: `${R.steps[i]}: in the journal, skipped` }); continue; }
+      if (die && i === s && p === 0) return ev.push({ i, t: "die", m: "CRASH" });
+      if (mode === "keyed" && led[i]) ev.push({ i, t: "skip", m: `${R.steps[i]}: sent again, vendor says already done` });
+      else { led[i]++; ev.push({ i, t: led[i] > 1 ? "again" : "do", m: R.steps[i] + (led[i] > 1 ? ": done AGAIN" : ": done") }); }
+      if (die && i === s && p === 1) return ev.push({ i, t: "die", m: "CRASH" });
+      done.add(i);
+      if (die && i === s && p === 2) return ev.push({ i, t: "die", m: "CRASH" });
+    }
+    ev.push({ i: 4, t: "end", m: "order finished" });
+  };
+  life(true); ev.push({ i: 0, t: "boot", m: "program starts again" });
+  if (mode === "giveup") ev.push({ i: s, t: "end", m: "order marked as failed, nothing more is done" }); else life(false);
+  return { led, ev };
+}
+function selfTest() { let bad = 0, n = 0; for (const m of MODES) for (const k in R.ex[m]) { n++; const [s, p] = k.split(":").map(Number); if (replay(m, s, p).led.join() !== R.ex[m][k].join()) bad++; } return [bad, n]; }
+const kind = l => l.some(v => v > 1) ? "twice" : l.some(v => v === 0) ? "none" : "ok";
+const button = (g, label, go) => { g.setAttribute("role", "button"); g.setAttribute("tabindex", "0"); g.setAttribute("aria-label", label); g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); };
+
+let at = [1, 1], mode = "restart", shown = [0, 0, 0, 0, 0], live = -1, timer = 0;
+const track = chart("track", 178, (svg, w) => {
+  svg.textContent = ""; const cw = w / 5, y = 34;
+  svg.appendChild(V.el("line", { x1: 4, x2: w - 4, y1: y, y2: y, stroke: "#3d464d", "stroke-width": 2 }));
+  for (let s = 0; s < 5; s++) {
+    const x = s * cw, n = shown[s], col = n === 1 ? C.ok : n > 1 ? C.twice : "#3d464d";
+    svg.appendChild(V.el("rect", { x: x + 3, y: 66, width: cw - 6, height: 84, rx: 4, fill: "#0c0e10", stroke: live === s ? "#8ec7c1" : col, "stroke-width": live === s ? 2.5 : 1.5 }));
+    svg.appendChild(V.el("text", { class: "mark-label", x: x + cw / 2, y: 86, "text-anchor": "middle", fill: "#e9ecef" }, SHORT[s]));
+    svg.appendChild(V.el("text", { x: x + cw / 2, y: 122, "text-anchor": "middle", fill: "#e9ecef", "font-size": 26 }, n));
+    svg.appendChild(V.el("text", { class: "axis-text", x: x + cw / 2, y: 141, "text-anchor": "middle" }, n === 1 ? "time" : "times"));
+    for (let p = 0; p < 3; p++) {
+      const px = x + cw * (p + .5) / 3, on = at[0] === s && at[1] === p, g = V.el("g");
+      button(g, `Crash in step ${s + 1}, ${R.steps[s]}, ${WHEN[p]}`, () => go(s, p));
+      g.appendChild(V.el("rect", { x: px - cw / 6, y: 8, width: cw / 3, height: 52, fill: "transparent" }));
+      g.appendChild(V.el("circle", { cx: px, cy: y, r: on ? 9 : 6, fill: on ? "#d95926" : "#14171a", stroke: on ? "#d95926" : "#99a3ab", "stroke-width": 2 }));
+      if (on) g.appendChild(V.el("text", { x: px, y: y + 4.5, "text-anchor": "middle", fill: "#0c0e10", "font-size": 13, "font-weight": 700 }, "×"));
+      svg.appendChild(g);
+    }
+  }
+  svg.appendChild(V.el("text", { class: "axis-text", x: w / 2, y: 172, "text-anchor": "middle" }, "times the outside world did each step"));
+});
+const COL = { do: "good", again: "bad", die: "bad", skip: "quiet", boot: "warm", end: "" };
+function sentence(l) {
+  const a = [], list = v => v.map(i => R.steps[i]).join(", "), two = l.flatMap((v, i) => v > 1 ? [i] : []), no = l.flatMap((v, i) => v ? [] : [i]);
+  if (!two.length && !no.length) return mode === "giveup" ? "<strong>The customer got what they paid for</strong>, by luck of the moment.  The shop’s own record still says the order failed." : "<strong>Every step happened once.</strong>  The customer never finds out about the crash.";
+  if (two.length) a.push(`<strong>Done twice:</strong> ${list(two)}.`); if (no.length) a.push(`<strong>Never done:</strong> ${list(no)}.`);
+  if (l[1] > 1) a.push("The customer paid twice."); else if (l[1] && !l[2]) a.push("The customer paid, and nothing will be sent."); else if (l[0] && !l[1]) a.push("The stock is reserved for an order that nobody will finish.");
+  return a.join("  ");
+}
+function go(s, p, jump) {
+  clearTimeout(timer); at = [s, p]; const { led, ev } = replay(mode, s, p); let k = 0; shown = [0, 0, 0, 0, 0]; const lines = [];
+  const step = () => {
+    const e = ev[k++]; live = e.t === "end" || e.t === "boot" ? -1 : e.i; if (e.t === "do" || e.t === "again") shown[e.i]++;
+    lines.push(`<span class="${COL[e.t]}">${esc(e.m)}</span>`);
+  };
+  const end = () => { live = -1; track(); grid(); $("log").innerHTML = lines.join("\n"); $("say").innerHTML = sentence(led); };
+  if (jump || Demo.calm) { while (k < ev.length) step(); end(); return; }
+  $("say").textContent = "Running…"; const focus = document.activeElement && document.activeElement.getAttribute("aria-label");
+  const tick = () => { step(); track(); $("log").innerHTML = lines.join("\n"); if (k < ev.length) timer = setTimeout(tick, ev[k - 1].t === "die" ? 900 : 330); else timer = setTimeout(() => { end(); }, 250); };
+  tick(); grid(); if (focus) { const f = [...document.querySelectorAll("#track g[role=button]")].find(g => g.getAttribute("aria-label") === focus); if (f) f.focus({ preventScroll: true }); }
+}
+const grid = chart("grid", 196, (svg, w) => {
+  svg.textContent = ""; const L = w < 480 ? 0 : 104, cw = (w - L) / 15, top = w < 480 ? 34 : 26, rh = 40;
+  SHORT.forEach((t, s) => svg.appendChild(V.el("text", { class: "axis-text", x: L + cw * (3 * s + 1.5), y: 12, "text-anchor": "middle" }, t)));
+  MODES.forEach((m, r) => {
+    const y = top + r * rh; svg.appendChild(V.el("text", { class: "axis-text", x: L ? L - 10 : 0, y: L ? y + 19 : y - 3, "text-anchor": L ? "end" : "start" }, NAME[m]));
+    for (let s = 0; s < 5; s++) for (let p = 0; p < 3; p++) {
+      const k = kind(R.ex[m][s + ":" + p]), i = s * 3 + p, on = m === mode && at[0] === s && at[1] === p, g = V.el("g");
+      button(g, `${NAME[m]}, crash in ${R.steps[s]} ${WHEN[p]}: ${{ ok: "each step once", twice: "something repeated", none: "something missing" }[k]}`, () => { version.set(m); go(s, p); $("run-viz").scrollIntoView({ behavior: Demo.calm ? "auto" : "smooth", block: "start" }); });
+      g.appendChild(V.el("rect", { x: L + i * cw + 1 + (p === 0 ? 2 : 0), y: y + 2, width: cw - 2 - (p === 0 ? 2 : 0), height: L ? 28 : 20, rx: 3, fill: C[k], opacity: on ? 1 : .78, stroke: on ? "#e9ecef" : "none", "stroke-width": 2 }));
+      g.appendChild(V.el("text", { x: L + (i + .5) * cw + 1, y: y + (L ? 21 : 17), "text-anchor": "middle", fill: "#0c0e10", "font-size": 13, "font-weight": 700 }, { ok: "✓", twice: "2", none: "–" }[k]));
+      svg.appendChild(g);
+    }
+  });
+});
+const version = pick("mode", v => { mode = v; go(at[0], at[1]); });
+let prob = "double charge";
+const vol = chart("vol", 164, (svg, w) => {
+  svg.textContent = ""; const x = V.scale(0, 4200, 108, w - 56);
+  MODES.forEach((m, i) => { const v = R.rnd[m][prob] || 0, y = 8 + i * 38; svg.appendChild(V.el("text", { class: "axis-text", x: 98, y: y + 18, "text-anchor": "end" }, NAME[m])); svg.appendChild(V.el("rect", { x: 108, y: y + 2, width: Math.max(2, x(v) - 108), height: 22, rx: 3, fill: v ? C.twice : C.ok })); svg.appendChild(V.el("text", { class: "mark-label", x: x(v) + 8, y: y + 18, fill: "#e9ecef" }, fmt(v))); });
+});
+pick("prob", v => { prob = v; vol(); });
+V.table($("vol-t"), ["Version", "Charged twice", "Paid, not shipped", "Never charged", "Repeated email", "All five once"], MODES.map(m => [NAME[m], ...["double charge", "charged, never shipped", "never charged", "repeat email", "all five exactly once"].map(k => fmt(R.rnd[m][k] || 0))]));
+go(1, 1, true);
+</script>
+
+</body>
+</html>

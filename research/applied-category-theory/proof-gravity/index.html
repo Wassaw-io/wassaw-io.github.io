@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortcuts bend every route · Applied category theory · Joseph Park</title>
+<meta name="description" content="Put a well-developed area in the middle of a map of proofs and the shortest routes curve toward it.  An interactive field of shortest paths, and what it says about popular documents in a search index.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Shortcuts bend every route</h1>
+
+  <p class="lede">When one area has many ready-made results, the shortest way between two other places often goes through it.  The same thing happens in a search index with a few very popular documents, and in an agent with one favorite tool.  The effect can be measured, and it is worth knowing about before the popular thing turns out to be wrong.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How much does one dense area change routes that have nothing to do with it?</span></p>
+    <p><span class="k">Method</span><span class="v">Shortest paths on a grid where steps are cheaper near a chosen point</span></p>
+    <p><span class="k">Result</span><span class="v">With the default settings, <span id="sumr">most</span> of 21 straight routes bend to use the cheap area</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Measuring how much of a retrieval system or an agent depends on a few hubs</span></p>
+  </div>
+  <ul class="skills"><li>shortest paths</li><li>geodesics</li><li>retrieval hubs</li><li>concentration risk</li></ul>
+
+  <p class="source">Starts from section 25 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which compares the density of proofs to mass and the bending of shortest proofs to gravity.</p>
+
+<h2>Drag the dense area</h2>
+
+  <p>Read the map as a space of statements, where one step to a neighbor costs one unit of effort.  Around the bright point many results are already proved, so steps there cost less.  Each line is a cheapest route from the left side to the right side.</p>
+
+  <div class="viz">
+    <h3>Routes near a well-developed area</h3>
+    <p class="sub">Drag the point, or click anywhere to move it.  Thin dashed lines show where the routes would run without it.</p>
+    <div id="s1"></div><div id="s2"></div>
+    <svg id="f" viewBox="0 0 720 420" role="img" aria-label="Field of shortest paths bending toward a dense area" style="touch-action:none;cursor:crosshair"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say short" id="say"></p>
+  </div>
+
+  <p>Nothing pulls on the routes.  Each one is only looking for the least total cost, and the bend is what that looks like from a distance.  This much of the comparison with gravity is computed here.  The article goes further and suggests an analog of Einstein’s equations, and that part is a proposal which this page does not test.</p>
+
+  <h2>Hubs in a real library</h2>
+
+  <div class="viz">
+    <h3>How often each Metamath theorem is cited</h3>
+    <p class="sub">48,615 theorems ranked by number of citations, both scales logarithmic</p>
+    <svg id="rank" viewBox="0 0 720 280" role="img" aria-label="Citations against rank on logarithmic scales"></svg>
+    <p class="say short">The ten most cited theorems receive 9.5% of all citations, and the top 1% receive 53%.</p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>A category in which every arrow has a cost, and where the cost of a composite is at most the sum of its parts, is the same thing as a space with distances (Lawvere, 1973).  Shortest paths are then the best composites.  Adding a lemma adds a cheap arrow.  Since costs compose, one cheap arrow changes the distance between every pair of places whose best route can use it, including pairs that are far from the lemma.</p>
+
+  <p>So a local change has effects that are not local, and they can be listed.  They are the pairs whose best route goes through the new arrow.  In graph terms this is called betweenness.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Popular documents in retrieval</h3><p>Log which chunks end up in the context over a week, and compute the share of answers that contain each of the top ten.  If one overview page is behind a third of the answers, it deserves a careful review and an owner.  It may also be hiding more exact pages that never rank above it.</p></div>
+    <div><h3>An agent’s favorite tool</h3><p>Agents learn (from examples, or from what has worked before) to go through one general tool, such as a web search or a large SQL view.  Routes through it are short, and they are also the routes that fail together.  Remove the tool in a test and count the tasks that still succeed.</p></div>
+    <div><h3>Placing a cache</h3><p>The same count says where to spend effort.  A cached step helps in proportion to the number of routes that pass through it, so rank the steps by that number and cache from the top.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The map is a flat grid with an invented cost, so it shows how the effect works and says nothing about the actual shape of mathematics.  The citation counts are real, and they count every distinct statement cited in a proof once.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Grid of 90 × 52 points with 8 neighbors plus knight moves, so that directions are not limited to 45 degrees.  The cost of a step is its length times 1 − <i>s</i>·exp(−<i>r</i><sup>2</sup>/2<i>w</i><sup>2</sup>), taken at the middle of the step, where <i>s</i> is the strength, <i>w</i> the width and <i>r</i> the distance to the point.  Routes are computed with Dijkstra’s algorithm from each of 21 starting points to the point straight across.  A route counts as bent if it leaves its straight line by more than two grid units.</p>
+    <p>Metamath counts: <code>research/applied-category-theory/code/exp_library.py</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider } = L, el = V.el, D = {"curve":[[1,15369],[2,11706],[3,10527],[4,8444],[5,8269],[6,7340],[7,7329],[8,6039],[10,5325],[12,4575],[15,4019],[18,3609],[22,2923],[26,2828],[32,2579],[38,2425],[46,2129],[56,1905],[68,1599],[83,1335],[100,1173],[121,1017],[147,827],[178,707],[215,594],[261,511],[316,438],[383,373],[464,311],[562,251],[681,209],[825,172],[1000,139],[1212,110],[1468,89],[1778,71],[2154,57],[2610,45],[3162,35],[3831,27],[4642,21],[5623,16],[6813,12],[8254,9],[10000,7],[12115,6],[14678,4],[17783,3],[21544,2],[26102,2],[31623,1],[38312,1]],"tot":904729}; const NX = 90, NY = 52, W = 720, H = 420, sx = W / (NX - 1), sy = H / (NY - 1); let P = [45, 26], st = .6, wd = 8, G = $("f"); const MV = []; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const m = Math.max(Math.abs(a), Math.abs(b)); if (m === 1 || (m === 2 && Math.abs(a) !== Math.abs(b) && a && b)) MV.push([a, b, Math.hypot(a, b)]); }
+  const cost = (x, y) => 1 - st * Math.exp(-((x - P[0]) ** 2 + (y - P[1]) ** 2) / (2 * wd * wd));
+  function dij(y0) { const n = NX * NY, d = new Float64Array(n).fill(1e9), from = new Int32Array(n).fill(-1), done = new Uint8Array(n), B = [], step = .25; const push = (i, v) => { const k = Math.floor(v / step); (B[k] = B[k] || []).push(i); }; const s = y0 * NX; d[s] = 0; push(s, 0); for (let k = 0; k < B.length; k++) { const q = B[k]; if (!q) continue; for (let h = 0; h < q.length; h++) { const i = q[h]; if (done[i]) continue; done[i] = 1; const x = i % NX, y = (i - x) / NX; for (const [a, b, l] of MV) { const u = x + a, v = y + b; if (u < 0 || v < 0 || u >= NX || v >= NY) continue; const j = v * NX + u, c = d[i] + l * cost(x + a / 2, y + b / 2); if (c < d[j] - 1e-12) { d[j] = c; from[j] = i; done[j] = 0; push(j, c); } } } } return (t) => { const p = []; let i = t * NX + NX - 1; while (i >= 0) { const x = i % NX; p.unshift([x, (i - x) / NX]); i = from[i]; } return [p, d[t * NX + NX - 1]]; }; }
+  const rows = [...Array(21).keys()].map(i => Math.round(1 + i * (NY - 3) / 20)), heat = el("g"), base = el("g"), rt = el("g"), dot = el("circle", { r: 11, fill: C.s4, stroke: "#fff", "stroke-width": 2 }); G.append(heat, base, rt, dot); const rings = [3, 2, 1].map(k => { const c = el("circle", { fill: C.s4, opacity: .09 }); heat.appendChild(c); return c; }); rows.forEach(y => base.appendChild(el("line", { x1: 0, x2: W, y1: y * sy, y2: y * sy, stroke: C.line, "stroke-dasharray": "2 6" }))); const ln = rows.map(() => { const p = el("path", { fill: "none", stroke: C.s1, "stroke-width": 1.7, "stroke-linejoin": "round" }); rt.appendChild(p); return p; });
+  const sm = p => { const q = p.map((_, i) => { let a = 0, b = 0, n = 0; for (let k = -3; k <= 3; k++) if (p[i + k]) { a += p[i + k][0]; b += p[i + k][1]; n++; } return i === 0 || i === p.length - 1 ? p[i] : [a / n, b / n]; }); return q.map((v, i) => (i ? "L" : "M") + (v[0] * sx).toFixed(1) + "," + (v[1] * sy).toFixed(1)).join(" "); };
+  function go() { let bent = 0, save = 0; rows.forEach((y, i) => { const [p, c] = dij(y)(y), off = Math.max(...p.map(q => Math.abs(q[1] - y))); if (off > 2) bent++; let straight = 0; for (let x = 0; x < NX - 1; x++) straight += cost(x + .5, y); save += 1 - c / (NX - 1); ln[i].setAttribute("d", sm(p)); ln[i].setAttribute("stroke", off > 2 ? C.s4 : C.s1); }); rings.forEach((c, k) => { c.setAttribute("cx", P[0] * sx); c.setAttribute("cy", P[1] * sy); c.setAttribute("r", (3 - k) * wd * sx * .8); c.setAttribute("opacity", .05 + .16 * st); }); dot.setAttribute("cx", P[0] * sx); dot.setAttribute("cy", P[1] * sy);
+    V.readout($("out"), [["Routes that bend", bent + " <small>of 21</small>"], ["Average cost saved", V.pct(save / 21)], ["Cheapest step near the point", (1 - st).toFixed(2) + " <small>units</small>"]]); $("say").innerHTML = bent ? `<strong>${bent} routes</strong> now pass through or lean toward the dense area.  Their two ends did not move and none of the statements at the ends changed.` : "With no discount near the point, every route is straight."; return bent; }
+  let ready = false; slider($("s1"), { label: "Strength", min: 0, max: .9, step: .05, value: .6, fmt: v => V.pct(v) + " off" }, v => { st = v; ready && go(); }); slider($("s2"), { label: "Width of the area", min: 3, max: 16, step: 1, value: 8 }, v => { wd = v; ready && go(); }); ready = true; const n0 = go(); $("sumr").textContent = n0 + " of 21 routes; that is, " + n0; $("sumr").parentNode.innerHTML = `With the default settings, ${n0} of 21 straight routes bend to use the cheap area`;
+  let on = false, busy = false; const mv = e => { const b = G.getBoundingClientRect(); P = [Math.max(0, Math.min(NX - 1, (e.clientX - b.left) / b.width * (NX - 1))), Math.max(0, Math.min(NY - 1, (e.clientY - b.top) / b.height * (NY - 1)))]; if (!busy) { busy = true; requestAnimationFrame(() => { go(); busy = false; }); } }; G.addEventListener("pointerdown", e => { on = true; G.setPointerCapture(e.pointerId); mv(e); }); G.addEventListener("pointermove", e => on && mv(e)); G.addEventListener("pointerup", () => on = false);
+  const s = $("rank"), m = { l: 60, r: 20, t: 26, b: 44 }, RH = 280, x = V.scale(0, 5, m.l, W - m.r), y = V.scale(0, 4.5, RH - m.b, m.t), lg = Math.log10; const draw = at => { V.frame(s, { W, H: RH, m, x, y, yt: [0, 1, 2, 3, 4], yfmt: v => (10 ** v).toLocaleString(), xt: [0, 1, 2, 3, 4].map(v => ({ v, label: (10 ** v).toLocaleString() })), xlab: "rank of the theorem", ylab: "citations" }); s.appendChild(el("path", { class: "series", stroke: C.s1, d: V.line(D.curve.map(([r, c]) => [lg(r), lg(c)]), x, y) })); if (at) { s.appendChild(el("circle", { cx: x(lg(at[0])), cy: y(lg(at[1])), r: 5, fill: C.s1, stroke: C.surface, "stroke-width": 2 })); V.tip(s, x(lg(at[0])), y(lg(at[1])) - 6, [`rank ${at[0].toLocaleString()}`, `cited ${at[1].toLocaleString()} times`], W); } }; draw(); V.hover(s, W, p => draw(p == null ? null : D.curve.reduce((a, b) => Math.abs(x(lg(b[0])) - p) < Math.abs(x(lg(a[0])) - p) ? b : a)));
+})();
+</script>
+
+</body>
+</html>

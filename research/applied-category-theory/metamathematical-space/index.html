@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nearest statement is usually not one you can reach · Applied category theory · Joseph Park</title>
+<meta name="description" content="Text similarity and provability are two different distances.  In five of six small systems, none of the 703 closest pairs are connected, and a weight that costs almost nothing rejects most of the bad ones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>The nearest statement is usually not one you can reach</h1>
+
+  <p class="lede">Retrieval systems rank by how alike two pieces of text look.  What matters afterwards is usually something else, such as whether one follows from the other.  In a small world where both distances can be computed exactly, they have little to do with each other.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Is the closest match a good guess at a true connection?</span></p>
+    <p><span class="k">Method</span><span class="v">Every pair of words up to six letters, under six small rule sets, compared by edit distance and by shortest proof</span></p>
+    <p><span class="k">Result</span><span class="v">In five of the six systems, none of the 703 pairs that differ by one edit are connected.  A letter weight rejects 67% to 100% of all unconnected pairs at no cost</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Reranking search results by what must agree, after ranking by similarity</span></p>
+  </div>
+  <ul class="skills"><li>retrieval</li><li>reranking</li><li>graph search</li><li>invariants</li></ul>
+
+  <p class="source">Starts from sections 5 and 13 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where statements are laid out in a space and the distance between two of them is the length of the shortest proof.</p>
+
+<h2>Two distances on the same words</h2>
+
+  <p>A rule such as AA ↔ B says that the two pieces may be swapped anywhere inside a word.  Two words are connected if some chain of swaps leads from one to the other, and the chain is the proof.  Edit distance is the number of letters you would change to turn one word into the other without caring about the rule.</p>
+
+  <div class="viz">
+    <h3>Look for a proof</h3>
+    <p class="sub">Type two words in A and B, up to eight letters each.  The search uses words up to eleven letters.</p>
+    <div class="controls" id="sets"></div>
+    <div class="field"><input type="text" id="w1" value="AAAAB" maxlength="8" aria-label="first word"><span>to</span><input type="text" id="w2" value="BBB" maxlength="8" aria-label="second word"></div>
+    <svg id="map" viewBox="0 0 720 340" role="img" aria-label="Words reachable from the first word, drawn as a graph"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>All 7,875 pairs</h2>
+
+  <div class="viz">
+    <h3>How often are two words connected, by how alike they look?</h3>
+    <p class="sub">All pairs of words with one to six letters.  Pick a rule set.</p>
+    <div class="controls" id="sets2"></div>
+    <svg id="bars" viewBox="0 0 720 260" role="img" aria-label="Bar chart of the share of connected pairs by edit distance"></svg>
+    <p class="say short" id="bsay"></p>
+    <details class="tablefall"><summary>Show all six systems</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Each rule set generates a category: words are objects and chains of swaps are arrows.  Similarity is not part of that category at all, which is why it can fail.  A letter weight is different.  Under AA ↔ B, give A the weight 1 and B the weight 2.  Both sides of the rule weigh 2, so every word in a chain weighs the same.  The weight is a functor to the numbers, and two words with different weights cannot be connected by any proof.</p>
+
+  <p>That is the same idea as the <a href="/research/applied-category-theory/">scaling degree</a> in my work on physical systems.  There, a generator is graded by how it scales, and a proposed analogy is thrown out when the grades disagree.  The test is cheap, it has no false rejections, and it does not need to find the proof.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Reranking with fields that must agree</h3><p>Attach a few exact attributes to every chunk: the date it was in force, product line, state, currency, and contract party.  Let the embedding search propose fifty chunks, and drop the ones whose attributes disagree with the question before any model reads them.  In the toy, this kind of check rejects most of the wrong neighbors.</p></div>
+    <div><h3>Retrieval evaluation</h3><p>Report two numbers for a search system: how similar the top results are, and how many of them support the answer.  A system can score well on the first and poorly on the second, and only the second one matters to the person asking.</p></div>
+    <div><h3>Matching systems and schemas</h3><p>In the <a href="/work/match-checker/">match checker</a>, the second highest similarity score among 55 pairs belonged to a pair that the structure check threw out.  This page is the same result in a world small enough to check every pair.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Words in two letters are far from documents, and a good embedding model knows much more than edit distance does.  The point that carries over is narrower: a similarity score has no way to represent a hard requirement, so hard requirements need their own check.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Connection was tested by breadth-first search through words of at most nine letters, so “not connected” means “no proof found that stays within nine letters”.  For AA ↔ B and AB ↔ BA the weights alone settle every pair.  For the other four systems some pairs could in principle be connected through longer words.</p>
+    <p>The weights are the integer solutions of <i>a</i>·ΔA + <i>b</i>·ΔB = 0 for every rule, where ΔA and ΔB are the changes in letter counts.  The script asserts that no connected pair is rejected.  Code: <code>research/applied-category-theory/code/exp_space.py</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick } = L, el = V.el;
+  const D = [["AA ↔ B", [["AA", "B"]], [[1, 2]], { 1: [0, 703], 2: [690, 2470], 3: [202, 2969], 4: [169, 1387], 5: [7, 330], 6: [2, 16] }, 6805, 6805, .2245], ["AB ↔ BA", [["AB", "BA"]], [[1, 0], [0, 1]], { 1: [0, 703], 2: [411, 2470], 3: [77, 2969], 4: [83, 1387], 5: [2, 330], 6: [1, 16] }, 7301, 7301, .5469],
+    ["AB ↔ B", [["AB", "B"]], [[0, 1]], { 1: [129, 703], 2: [320, 2470], 3: [97, 2969], 4: [27, 1387], 5: [1, 330], 6: [0, 16] }, 7301, 6229, .7979], ["BA ↔ AAB", [["BA", "AAB"]], [[0, 1]], { 1: [0, 703], 2: [49, 2470], 3: [17, 2969], 4: [1, 1387], 5: [1, 330], 6: [0, 16] }, 7807, 6229, .9976],
+    ["ABA ↔ BB", [["ABA", "BB"]], [[1, 2]], { 1: [0, 703], 2: [97, 2470], 3: [15, 2969], 4: [10, 1387], 5: [0, 330], 6: [1, 16] }, 7752, 6805, .6598], ["AAB ↔ BBA", [["AAB", "BBA"]], [[1, 1]], { 1: [0, 703], 2: [0, 2470], 3: [49, 2969], 4: [11, 1387], 5: [1, 330], 6: [0, 16] }, 7814, 5208, .9982]];
+  const ed = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q.push(Math.min(q[j - 1] + 1, p[j] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]))); p = q; } return p[b.length]; };
+  const wt = (w, [a, b]) => a * (w.split("A").length - 1) + b * (w.split("B").length - 1), name = ([a, b]) => b === 0 ? "number of A's" : a === 0 ? "number of B's" : a === b ? "length" : `weight (A is ${a}, B is ${b})`;
+  let k = 0;
+  function go() {
+    const ok = s => s.toUpperCase().replace(/[^AB]/g, "").slice(0, 8), s = ok($("w1").value) || "A", t = ok($("w2").value) || "B", R = L.rules(D[k][1]), p = L.path(s, t, R, 11, 60000), B = L.bfs(s, R, 11, 46);
+    const keep = new Set(B.order.slice(0, 40)); (p || []).slice(0, 14).forEach(w => keep.add(w)); const on = new Set(p || []), nodes = [...keep].map(w => ({ id: w, label: w === s || w === t || on.has(w) || keep.size < 16 ? w : "", r: w === s || w === t ? 9 : on.has(w) ? 7 : 5, hint: [w, "weight " + wt(w, D[k][2][0])] })), edges = [], seen = new Set();
+    if (!keep.has(t)) { nodes.push({ id: t, label: t, r: 9, color: C.s2, x: 640, y: 300, fixed: true, hint: [t, "not connected"] }); }
+    keep.forEach(w => L.steps(w, R, 11).forEach(([v]) => { const q = [w, v].sort().join(); if (keep.has(v) && !seen.has(q)) { seen.add(q); edges.push({ a: w, b: v }); } }));
+    const G = L.graph($("map"), { W: 720, H: 340, nodes, edges, len: keep.size < 18 ? 88 : 50, charge: keep.size < 18 ? 4600 : 1500, iter: 300 }); const pe = new Set((p || []).slice(1).map((w, i) => [w, p[i]].sort().join()));
+    G.paint(n => ({ color: n.id === s ? C.s1 : n.id === t ? (p ? C.s3 : C.s2) : on.has(n.id) ? C.accent : C.dim }), e => pe.has([e.a, e.b].sort().join()) ? { color: C.accent, w: 2.6 } : {});
+    const ws = D[k][2], diff = ws.find(w => wt(s, w) !== wt(t, w));
+    V.readout($("out"), [["Edit distance", ed(s, t)], ["Shortest proof", p ? p.length - 1 + " <small>steps</small>" : "none found"], ["Weight check", diff ? '<span class="fail">rejected</span>' : '<span class="pass">passes</span>']]);
+    $("say").innerHTML = p ? (p.length > 1 ? `Proof: <span class="word">${p.slice(0, 12).join(" → ")}${p.length > 12 ? " → …" : ""}</span>` : "The two words are the same.") : diff ? `No proof can exist.  The ${name(diff)} never changes under ${D[k][0]}, and it is <strong>${wt(s, diff)}</strong> on the left and <strong>${wt(t, diff)}</strong> on the right.` : `The weight agrees, and no proof was found through words of up to eleven letters.  So the check passed a pair that the search could not connect.`;
+  }
+  const a = pick($("sets"), D.map(d => d[0]), (v, i) => { k = i; go(); }); ["w1", "w2"].forEach(i => $(i).addEventListener("input", go));
+  function bars(i) { const d = D[i][3], s = $("bars"), W = 720, H = 260, m = { l: 48, r: 16, t: 28, b: 46 }, x = V.scale(.5, 6.5, m.l, W - m.r), y = V.scale(0, .3, H - m.b, m.t); V.frame(s, { W, H, m, x, y, yt: [0, .1, .2, .3], yfmt: v => V.pct(v), xt: [1, 2, 3, 4, 5, 6].map(v => ({ v, label: v + (v === 1 ? " edit" : " edits") })), xlab: "how different the two words look", ylab: "share of pairs connected" });
+    for (let e = 1; e <= 6; e++) { const [n, t] = d[e], v = n / t, h = y(0) - y(Math.min(.3, v)), b = el("rect", { x: x(e) - 22, y: y(0) - Math.max(1.5, h), width: 44, height: Math.max(1.5, h), rx: 3, fill: C.s1 }); s.appendChild(b); s.appendChild(el("text", { class: "bval", x: x(e), y: y(0) - h - 7, "text-anchor": "middle" }, `${n} of ${t.toLocaleString()}`)); L.hint(s, b, [`${e} edit${e > 1 ? "s" : ""} apart`, V.pct(v, 1) + " connected"], W, [x(e), y(0) - h / 2]); }
+    $("bsay").innerHTML = `Under ${D[i][0]}, <strong>${d[1][0]} of 703</strong> closest pairs are connected.  The weight check rejects <strong>${D[i][5].toLocaleString()} of ${D[i][4].toLocaleString()}</strong> unconnected pairs (${V.pct(D[i][5] / D[i][4])}).`; }
+  pick($("sets2"), D.map(d => d[0]), (v, i) => bars(i));
+  V.table($("tab"), ["Rules", "Closest pairs connected", "Unconnected pairs rejected by weight", "Rank correlation, edits and proof length"], D.map(d => [d[0], d[3][1][0] + " of 703", `${d[5].toLocaleString()} of ${d[4].toLocaleString()}`, d[6].toFixed(2)]));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The formula is right and the answer is zero · Tutoring · Joseph Park</title>
+<meta name="description" content="Floating point cancellation and conditioning explained with two versions of one formula.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The formula is right and the answer is zero">
+<meta property="og:description" content="Floating point cancellation and conditioning explained with two versions of one formula.">
+<meta property="og:image" content="https://wassaw.io/tutoring/computing/right-formula-wrong-answer/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/computing/right-formula-wrong-answer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/computing/">Making a computer get it right</a></p>
+  <h1>The formula is right and the answer is zero</h1>
+  <p class="lede">Computers keep about sixteen digits.  Subtract two numbers that agree in the first fifteen, and one digit is left.  The formula can be right on paper and the result can be useless.</p>
+  <p class="seen">Used on this site in <a href="/research/applied-and-computational-mathematics/">Applied and computational mathematics</a>, <a href="/research/theoretical-physics/">Theoretical physics</a>.</p>
+
+<div class="viz">
+  <h3>Two ways to write one formula</h3>
+  <p class="sub">Both lines compute (1 − cos x) ÷ x², which gets close to 0.5 as x shrinks.  Algebra says they are equal.  Your browser is doing the arithmetic now.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="log" id="a-l"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Weighing the captain</h3>
+<p>You want the weight of a ship’s captain.  You weigh the ship with the captain aboard, weigh it again without, and subtract.  The method is correct.  The ship weighs 50,000 tons and the scale is good to about a ton, so your answer for the captain is somewhere between minus one ton and plus one ton.</p>
+<p>Computers do the same thing when they subtract two nearly equal numbers.  The big parts cancel, and what remains is mostly rounding.  The cure is to weigh the captain directly, which here means rearranging the formula so that it has no such subtraction.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Half-angle to the rescue</h3>
+<p>For small \(x\), \(\cos x\approx 1-x^2/2\).  At \(x=10^{-8}\) that is \(1-5\times10^{-17}\), and the nearest number the computer can store is 1.  So \(1-\cos x\) comes out as zero.  The identity \(1-\cos x = 2\sin^2(x/2)\) has no subtraction:</p>
+<p>\[ \frac{1-\cos x}{x^2} = \frac12\left(\frac{\sin(x/2)}{x/2}\right)^{2} . \]</p>
+<p>The rounding error in the first form is about \(10^{-16}/x^2\), so it loses two digits each time \(x\) drops by a factor of ten.  The second form keeps nearly all of them.</p>
+<p>The quadratic formula has the same weakness when \(b^2\) is much larger than \(4ac\).  So do the textbook shortcut for variance and any profit computed as one large total minus another.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Conditioning belongs to the problem, stability to the method</h3>
+<p>The function above is well conditioned near 0, so the failure is the algorithm’s.  A backward stable method returns the exact answer to a nearby problem, and then the forward error is at most about the condition number times \(\varepsilon\approx10^{-16}\).</p>
+<p>For linear systems, \(\kappa(A)=\sigma_{\max}/\sigma_{\min}\).  Forming \(X^\top X\) squares it, so least squares by normal equations loses twice as many digits as a QR factorization.  When some \(\sigma_i\) is near zero, the pseudo-inverse divides by it, and the cutoff becomes a modeling choice.  A small singular value might be a real weak direction, a symmetry that should be exactly zero, or rounding noise, and the number alone does not say which.  Looking at the singular vector often does: a rigid shift of the whole system or the indicator of a disconnected part is easy to recognize.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A spreadsheet computes a fund’s small daily gain as one ten-digit balance minus another, both rounded to the nearest dollar.  The gain comes out as $1.  What can you say?</p>
+    <button type="button" data-say="Each balance may be off by up to 50 cents, so the difference may be off by up to a dollar.">The gain was $1</button>
+    <button type="button" data-ok data-say="Two rounding errors of up to 50 cents each can add up to a dollar either way.">The gain was somewhere between $0 and $2</button>
+    <button type="button" data-say="The subtraction is correct.  The digits that mattered had been rounded away before it.">The spreadsheet has a bug</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Significant figures in the laboratory are the same lesson.  Two lengths of 1.000 m and 1.001 m, each good to a millimeter, have a difference of 1 mm, give or take more than 1 mm.  Experimenters therefore measure small differences directly, with an interferometer, instead of subtracting two long measurements.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Numerical libraries ship <code>expm1(x)</code> and <code>log1p(x)</code> for this reason.  They compute \(e^x-1\) and \(\ln(1+x)\) without the cancellation.  If a log probability turns into <code>-inf</code> for no clear reason, look for one of these patterns.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Was this checked against a case where the answer is known?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/computing/">All of Making a computer get it right</a></span><span><a href="/tutoring/computing/how-far-from-best/">How far am I from the best answer?</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 300, h: 320 }); let e = 2; const f1 = x => (1 - Math.cos(x)) / (x * x), f2 = x => { const s = Math.sin(x / 2) / (x / 2); return .5 * s * s; }, tr = x => x > .05 ? f2(x) : .5 - x * x / 24 + x ** 4 / 720 - x ** 6 / 40320;
+const dg = (v, x) => { const d = Math.abs(v - tr(x)) / tr(x); return d < 1e-16 ? 16 : T.clamp(-Math.log10(d), 0, 16); };
+function draw() {
+  const x = 10 ** -e; p.clear(); const A = T.axes(p, { x: [0, 9], y: [0, 17], yt: [0, 4, 8, 12, 16], xt: [0, 2, 4, 6, 8], xf: v => v === 0 ? "1" : v === 2 ? "0.01" : "1e-" + v, xl: "x, getting smaller to the right", yl: "correct digits" }), g = T.range(181, i => i / 20); A.line(g.map(v => [v, dg(f2(10 ** -v), 10 ** -v)]), C.green, 2); A.line(g.map(v => [v, dg(f1(10 ** -v), 10 ** -v)]), C.orange, 2); A.v(e, C.muted); A.label(.3, 1.2, "with the subtraction", { c: "#ee8a61" }); A.label(8.9, 13, "rearranged", { c: "#4fc597", at: "end" });
+  const a = f1(x), b = f2(x); T.$("a-l").innerHTML = `<span class="d">x            </span> ${x.toPrecision(3)}\n<span class="d">1 − cos x    </span> ${(1 - Math.cos(x)).toPrecision(6)}\n<span class="b">subtraction   ${a.toFixed(16)}</span>\n<span class="g">rearranged    ${b.toFixed(16)}</span>`;
+  const d = dg(a, x); T.say("a-s", a === 0 ? "To the computer cos x is now exactly 1, so the first version returns 0.  The answer should be 0.5." : d > 12 ? "Both versions agree to at least a dozen digits." : `The first version has about ${Math.round(d)} correct digits left.  The second still has nearly all of them.`);
+}
+T.slider("a-c", { label: "size of x", min: 0, max: 9, step: .1, value: e, fmt: v => v < 3 ? (10 ** -v).toFixed(4) : (10 ** -v).toExponential(1) }, v => { e = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

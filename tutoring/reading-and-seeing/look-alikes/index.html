@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearly the same words, and a different thing · Tutoring · Joseph Park</title>
+<meta name="description" content="Cosine similarity between texts explained with word counts, arrows and two descriptions you can edit.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nearly the same words, and a different thing">
+<meta property="og:description" content="Cosine similarity between texts explained with word counts, arrows and two descriptions you can edit.">
+<meta property="og:image" content="https://wassaw.io/tutoring/reading-and-seeing/look-alikes/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/reading-and-seeing/look-alikes/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/reading-and-seeing/">How machines read and see</a></p>
+  <h1>Nearly the same words, and a different thing</h1>
+  <p class="lede">Software that matches records, documents or products often reports a similarity score.  The score says how alike two descriptions are, which is a different question from whether the two things are the same.</p>
+  <p class="seen">Used on this site in <a href="/work/match-checker/">The match that looked second-best was wrong</a>, <a href="/research/applied-category-theory/">Applied category theory</a>.</p>
+
+<div class="viz">
+  <h3>Two descriptions, one angle</h3>
+  <p class="sub">Each description becomes an arrow, with one direction for each word.  The score is the cosine of the angle between them.</p>
+  <div class="field"><input id="a-x" type="text" aria-label="First description"></div>
+  <div class="field"><input id="a-y" type="text" aria-label="Second description"></div>
+  <div class="controls" id="a-b"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Two recipes</h3>
+<p>“Bake for 20 minutes at 350 with a cup of sugar” and “Bake for 20 minutes at 350 with a cup of salt” share almost every word.  By word count they are nearly the same recipe.  You would only serve one of them.</p>
+<p>A similarity score is good at gathering the recipes that are about baking.  It is bad at noticing that one word decides everything.  So use the score to choose what to look at, and use something else to decide.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>An angle in many dimensions</h3>
+<p>Let \(u\) and \(v\) list how often each word appears in the two texts.  The cosine similarity is</p>
+<p>\[ \cos\theta = \frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}. \]</p>
+<p>Two ten-word descriptions with nine words in common and no repeats have \(u\cdot v=9\) and lengths \(\sqrt{10}\), so the score is 0.9 whatever the tenth word is.  Weighting rare words more (TF-IDF) helps, and learned embeddings place “couch” near “sofa.”  Neither one knows which difference matters for your purpose.</p>
+<p>In the match-checker study, the second-highest of 55 similarity scores belonged to heat in a metal bar and a wave on a string.  Their descriptions differ by about one phrase, and the physics is different.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Similarity is not a certificate</h3>
+<p>A score \(s(a,b)\) can rank candidates and still not justify a threshold.  If positives and negatives overlap in \(s\), every threshold trades false accepts for misses, and a better encoder moves the whole overlap rather than separating it when the texts themselves are near-duplicates.</p>
+<p>The remedy is a second test whose errors have a different cause: a key constraint, a unit check, a type check, or a structure-preserving map.  If that test is sound (it accepts only true matches), precision no longer depends on the encoder.  The encoder then affects recall and cost, since it decides what gets tested first.</p>
+<p>In high dimension, also remember that random directions are nearly orthogonal, so the scale of cosine scores depends on the encoder.  A 0.64 from one model and a 0.64 from another are not comparable.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A tool matches supplier parts to yours with 0.97 similarity.  Which pair would worry you most?</p>
+    <button type="button" data-say="Those look like the same part written two ways.">“steel bolt M8 40mm” and “bolt, steel, M8, 40 mm”</button>
+    <button type="button" data-ok data-say="Nearly identical text, and one price is for a box.  The word that differs sets the quantity.">“steel bolt M8 40mm box” and “steel bolt M8 40mm each”</button>
+    <button type="button" data-say="No similarity score would put those at 0.97.">“steel bolt M8” and “wool blanket”</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Cosine similarity is the inner product after projecting to the unit sphere, so it ignores length.  It satisfies no useful transitivity: \(a\) can be close to \(b\), and \(b\) to \(c\), with \(a\) and \(c\) far apart.  Being the same thing is an equivalence relation.  That mismatch is why chains of “similar” records merge customers who have nothing to do with each other.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is the relation between a hash and an equality check.  A hash table uses the hash to find candidates fast and then calls <code>equals</code>.  Matching by similarity alone is a hash table that skips the second step.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>When this score is high and wrong, what does that cost us, and who catches it?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/reading-and-seeing/word-scores/">“The battery does not last” scores zero</a></span><span><a href="/tutoring/reading-and-seeing/sliding-window/">How a computer finds an edge</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 260, h: 280 }), x = T.$("a-x"), y = T.$("a-y"), bag = s => { const m = new Map(); (s.toLowerCase().slice(0, 300).match(/[a-z0-9]+/g) || []).forEach(w => m.set(w, (m.get(w) || 0) + 1)); return m; };
+const S = [["heat and wave", "heat spreading along a metal bar changing at first order in time", "a wave travelling along a metal string changing at second order in time"], ["two recipes", "bake twenty minutes at 350 with one cup of sugar", "bake twenty minutes at 350 with one cup of salt"], ["same thing, new words", "couch in good condition", "lightly used sofa"], ["box or each", "steel bolt M8 40mm box", "steel bolt M8 40mm each"]];
+function draw() {
+  const u = bag(x.value), v = bag(y.value), n = m => Math.sqrt(T.sum([...m.values()].map(k => k * k))), dot = T.sum([...u].map(([w, k]) => k * (v.get(w) || 0))), c = u.size && v.size ? Math.min(1, dot / n(u) / n(v)) : 0, th = Math.acos(c), both = [...u.keys()].filter(w => v.has(w)), o1 = [...u.keys()].filter(w => !v.has(w)), o2 = [...v.keys()].filter(w => !u.has(w)); p.clear();
+  const ox = 30, oy = p.H - 34, R = 180; p.arrow(ox, oy, ox + R, oy, C.blue, 3); p.arrow(ox, oy, ox + R * Math.cos(th), oy - R * Math.sin(th), C.orange, 3); if (th > .05) p.path(`M${ox + 60},${oy} A60,60 0 0 0 ${(ox + 60 * Math.cos(th)).toFixed(1)},${(oy - 60 * Math.sin(th)).toFixed(1)}`, C.muted, 1.5); p.text(ox, oy + 24, `angle ${Math.round(th * 180 / Math.PI)}°`, { c: C.text }); const tx = p.small ? 216 : 270, cut = (a, k) => a.slice(0, k).join(" ") + (a.length > k ? " …" : ""); p.text(tx, 26, "similarity", {}); p.text(tx, 62, c.toFixed(2), { size: 32, c: C.text }); const row = (yy, h, a, col) => { p.text(tx, yy, h); const k = p.small ? 2 : 6; p.text(tx, yy + 18, (cut(a, k) || "(none)").slice(0, p.small ? 24 : 54), { c: col }); }; row(96, "in both", both, C.text); row(146, "only in the first", o1, "#7fb0ee"); row(196, "only in the second", o2, "#ee8a61");
+  T.say("a-s", `${both.length} words in common, ${o1.length + o2.length} not.  ` + (c > .6 ? "The score is high.  Read the words that differ before believing it." : c < .1 ? "The score is near zero.  Word counting cannot see that two different words may mean the same thing." : "The score is somewhere in the middle, and it does not say which of the differing words matter."));
+}
+x.addEventListener("input", draw); y.addEventListener("input", draw); const go = s => { x.value = s[1]; y.value = s[2]; draw(); }; S.forEach(s => T.button("a-b", s[0], () => go(s))); go(S[0]);
+})();
+</script>
+</body>
+</html>

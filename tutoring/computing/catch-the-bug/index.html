@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick three tests and catch eight bugs · Tutoring · Joseph Park</title>
+<meta name="description" content="Software testing, boundary cases and fault seeding explained as a short game.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pick three tests and catch eight bugs">
+<meta property="og:description" content="Software testing, boundary cases and fault seeding explained as a short game.">
+<meta property="og:image" content="https://wassaw.io/tutoring/computing/catch-the-bug/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/computing/catch-the-bug/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/computing/">Making a computer get it right</a></p>
+  <h1>Pick three tests and catch eight bugs</h1>
+  <p class="lede">A test can pass because the code is right, or because the test did not look in the right place.  Choosing tests well is a skill, and this is a small game about it.</p>
+  <p class="seen">Used on this site in <a href="/work/local-models/">Small locations can borrow from big ones</a>, <a href="/work/customer-segments/">Customer segments and pairings</a>, <a href="/research/applied-category-theory/proof-operad/">Compressing Lean 4 proofs</a>.</p>
+
+<div class="viz">
+  <h3>The rule: orders of $100 or more get 10% off</h3>
+  <p class="sub">Choose up to three orders to test.  The eight programs below each contain one mistake.  A caught one gives the wrong total on at least one of your orders.</p>
+  <div class="deck" id="a-d"></div>
+  <p class="cap">the eight broken programs</p>
+  <div class="log" id="a-l"></div>
+  <div class="controls" id="a-b" style="margin-top:14px"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Check the corners</h3>
+<p>A friend programs a vending machine to give change.  You test it with $5 for a $2 drink, and you get $3.  Then with $10 for a $2 drink, and you get $8.  Those two tests are nearly the same test.  What about exact change?  What about a drink that costs more than you put in?</p>
+<p>Mistakes gather at corners: zero, one, the exact limit, the very large, the empty.  In the game, an order of exactly $100 catches a mistake that an order of $500 cannot.  “More than 100” and “100 or more” differ at one number.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>What makes a test strong</h3>
+<p>Think of each test as splitting the set of wrong programs into those it catches and those it lets through.  A good suite is a small set of tests whose caught sets cover everything.  Choosing it is the set cover problem, and a greedy choice (take the test that catches the most new bugs) does reasonably well.</p>
+<p>Two habits help.  Test on both sides of each boundary as well as on it.  And use inputs where different mistakes give different answers.  With a quantity of 1, forgetting to multiply by the quantity is invisible.</p>
+<p>The same idea applies to data work.  The tests in the customer-segments study check that lift is symmetric and that confidence is not, so swapping the two formulas would make a test fail.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Adequacy, oracles and properties</h3>
+<p>Fault seeding makes small wrong changes to the code and scores a suite by the share it catches.  It rests on two hypotheses: that programmers write programs close to correct ones, and that tests which catch simple faults tend to catch compound ones.  Some of these changes do not alter what the program does, and deciding which ones is undecidable in general, so a score under 100% needs a person to look at what got through.</p>
+<p>For numerical code there is often no oracle, meaning nobody knows the right output.  Metamorphic relations stand in for it: rescale the input and the output should rescale, permute the rows and nothing should change, shrink the step size and the error should fall at the expected order.  The local-models pipeline runs checks of this kind before fitting and refuses to fit if one fails.</p>
+<p>Tests show the presence of faults on the inputs tried.  A proof covers all inputs, for the property that was stated.  Both depend on someone stating the right property.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A test suite has 400 tests, and all of them pass.  What would tell you the most about its quality?</p>
+    <button type="button" data-say="More tests of the same kind may look at the same places again.">Adding 400 more tests</button>
+    <button type="button" data-ok data-say="That measures what the tests can detect, which the number of passing tests does not.">Breaking the code on purpose in several ways and counting how many breaks are noticed</button>
+    <button type="button" data-say="That is pleasant, and it says nothing about what they catch.">Checking that they run quickly</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Each test is a hyperplane that separates the right program from some wrong ones.  Polynomials make this exact: a polynomial of degree \(d\) is pinned down by \(d+1\) points, so \(d+1\) tests suffice if you know the degree.  Without a bound on how complicated the code can be, no finite number does.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Physicists test a formula in its limits.  Set the mass to zero, the speed to zero, the angle to ninety degrees, and see whether it reduces to something known.  A wrong formula usually fails in some limit, and checking takes a minute.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>If someone broke this rule tomorrow, which test would fail?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/computing/how-far-from-best/">How far am I from the best answer?</a></span><span><a href="/tutoring/computing/">All of Making a computer get it right</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const right = (q, u) => { const s = q * u; return s >= 100 ? .9 * s : s }, O = [[1, 40], [1, 100], [2, 60], [1, 250], [4, 25], [0, 50], [1, 99.99], [4, 300]], M = [["uses > 100 where it should be ≥ 100", (q, u) => { const s = q * u; return s > 100 ? .9 * s : s; }], ["forgets to multiply by the quantity", (q, u) => u >= 100 ? .9 * u : u], ["gives the discount to everyone", (q, u) => .9 * q * u], ["gives the discount to nobody", (q, u) => q * u], ["checks the unit price and not the total", (q, u) => u >= 100 ? .9 * q * u : q * u], ["takes off $10 where it should be 10%", (q, u) => { const s = q * u; return s >= 100 ? s - 10 : s; }], ["discounts only the part above $100", (q, u) => { const s = q * u; return s >= 100 ? 100 + .9 * (s - 100) : s; }], ["drops the cents from the total", (q, u) => Math.floor(right(q, u))]];
+const pick = new Set(), money = v => "$" + v.toFixed(2).replace(/\.00$/, ""), hit = (m, o) => Math.abs(m(...o) - right(...o)) > .001; let show = false, note = "";
+const B = O.map((o, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.innerHTML = `${o[0]} × ${money(o[1])}<small>should be ${money(right(...o))}</small>`; b.onclick = () => { note = ""; if (pick.has(i)) pick.delete(i); else if (pick.size < 3) pick.add(i); else note = "Three is the limit.  Take one back first.  "; draw(); }; T.$("a-d").appendChild(b); return b; });
+function draw() {
+  B.forEach((b, i) => b.setAttribute("aria-pressed", pick.has(i))); const c = M.map(([, m]) => [...pick].filter(i => hit(m, O[i]))), n = c.filter(a => a.length).length; T.$("a-l").innerHTML = M.map(([t], i) => c[i].length ? `<span class="g">caught</span>  ${t}` : `<span class="b">missed</span>  ${show ? t : '<span class="d">something is wrong in here</span>'}`).join("\n");
+  T.say("a-s", note + (!pick.size ? "Nothing tested yet, so all eight would ship." : `<strong>${n} of 8</strong> caught with ${pick.size} test${pick.size > 1 ? "s" : ""}.  ` + (n === 8 ? "Every one of them.  Notice which corners you had to visit." : pick.size === 3 ? "Some bugs got through.  Swap one test and try again." : "Add another.")));
+}
+T.toggle("a-b", "show what is wrong with each", false, v => { show = v; draw(); }); T.button("a-b", "Show one good set", () => { let best = [[], -1]; for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) for (let d = b + 1; d < 8; d++) { const n = M.filter(([, m]) => [a, b, d].some(i => hit(m, O[i]))).length; if (n > best[1]) best = [[a, b, d], n]; } pick.clear(); best[0].forEach(i => pick.add(i)); note = ""; draw(); }); T.button("a-b", "Clear", () => { pick.clear(); note = ""; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1162 @@
+{
+ "pairs": 60,
+ "accuracy_single": 0.7125,
+ "accuracy_by_form": [
+  0.8166666666666667,
+  0.5333333333333333,
+  0.6666666666666666,
+  0.8333333333333334
+ ],
+ "consistent": 7,
+ "accuracy_when_consistent": 1.0,
+ "inconsistent": 53,
+ "accuracy_first_form_when_inconsistent": 0.7924528301886793,
+ "forms": [
+  "Is {a} more than {b}?",
+  "Is {b} less than {a}?",
+  "Is {a} less than {b}?",
+  "Is {b} more than {a}?"
+ ],
+ "rows": [
+  {
+   "a": 2571.84,
+   "b": 2559.75,
+   "answers": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 9.05,
+   "b": 1.12,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 72.73,
+   "b": 72.16,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 82.74,
+   "b": 80.72,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 4844.19,
+   "b": 4862.88,
+   "answers": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "truth": false,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 25.48,
+   "b": 25.13,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 10.8,
+   "b": 21.6,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 7524.39,
+   "b": 7524.32,
+   "answers": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 91.74,
+   "b": 91.39,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 7453.78,
+   "b": 7459.97,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 2590.54,
+   "b": 2590.06,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 9243.44,
+   "b": 9262.59,
+   "answers": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 1633.61,
+   "b": 1633.9,
+   "answers": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "truth": false,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 5172.37,
+   "b": 5173.6,
+   "answers": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 47.64,
+   "b": 52.95,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 6619.64,
+   "b": 6637.36,
+   "answers": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 7153.91,
+   "b": 7153.54,
+   "answers": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 89.2,
+   "b": 81.02,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 64.34,
+   "b": 82.48,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 9378.17,
+   "b": 9378.89,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 984.88,
+   "b": 997.14,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 63.25,
+   "b": 63.09,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 58.44,
+   "b": 39.2,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 1762.79,
+   "b": 1742.49,
+   "answers": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 4232.78,
+   "b": 4216.6,
+   "answers": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 8027.11,
+   "b": 8036.62,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 90.27,
+   "b": 73.39,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 1591.67,
+   "b": 1591.47,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 3750.82,
+   "b": 3750.29,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 99.52,
+   "b": 99.95,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 8580.46,
+   "b": 8571.61,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 3272.58,
+   "b": 3272.93,
+   "answers": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 48.14,
+   "b": 55.62,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 131.84,
+   "b": 131.45,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 2064.92,
+   "b": 2050.82,
+   "answers": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 1521.6,
+   "b": 1521.52,
+   "answers": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 12.17,
+   "b": 17.79,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 7871.2,
+   "b": 7871.71,
+   "answers": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 1
+  },
+  {
+   "a": 4.68,
+   "b": 4.96,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 57.04,
+   "b": 38.42,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 9018.17,
+   "b": 9018.08,
+   "answers": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 7606.65,
+   "b": 7606.17,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 69.57,
+   "b": 69.24,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 21.61,
+   "b": 21.8,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 1111.88,
+   "b": 1111.67,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 63.32,
+   "b": 46.58,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 73.57,
+   "b": 73.42,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 66.89,
+   "b": 83.32,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 8672.72,
+   "b": 8672.26,
+   "answers": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 19.51,
+   "b": 5.1,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 29.2,
+   "b": 29.92,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 2442.18,
+   "b": 2429.63,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 22.91,
+   "b": 22.56,
+   "answers": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 5656.26,
+   "b": 5657.44,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 7614.91,
+   "b": 7631.09,
+   "answers": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 16.11,
+   "b": 7.97,
+   "answers": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": true,
+   "right": 4
+  },
+  {
+   "a": 7018.52,
+   "b": 7018.2,
+   "answers": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "votes": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 9448.9,
+   "b": 9442.55,
+   "answers": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 2
+  },
+  {
+   "a": 11.82,
+   "b": 11.12,
+   "answers": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "votes": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "truth": true,
+   "consistent": false,
+   "right": 3
+  },
+  {
+   "a": 12.34,
+   "b": 30.54,
+   "answers": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "votes": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "truth": false,
+   "consistent": false,
+   "right": 3
+  }
+ ]
+}

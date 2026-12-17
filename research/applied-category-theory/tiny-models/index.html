@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny example can prove you wrong, and it can’t prove you right · Applied category theory · Joseph Park</title>
+<meta name="description" content="Small test worlds refute a wrong claim in one row and never confirm a right one.  A playground for two- and three-element models, with the same move applied to code written by a language model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>A tiny example can prove you wrong, and it can’t prove you right</h1>
+
+  <p class="lede">To show that a claim is wrong, one small counterexample is enough.  To show that it is right, no number of small examples will do.  This is why generated code that passes your sample data can still be wrong, and also why a tiny artificial data set is often the fastest way to find out.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">What can a small test tell you, and what can’t it?</span></p>
+    <p><span class="k">Method</span><span class="v">Check every operation table with two or three elements, 16 and 19,683 of them</span></p>
+    <p><span class="k">Result</span><span class="v">Of 2,116 claims about small algebraic laws, tables with two elements refute 1,209, tables with three refute 26 more, and one table with four refutes the last 6 false ones</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Finding the smallest input on which generated code goes wrong</span></p>
+  </div>
+  <ul class="skills"><li>model finding</li><li>counterexamples</li><li>property testing</li><li>generated code</li></ul>
+
+  <p class="source">Starts from section 16 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), on the model-theoretic perspective.  His running example is the law x∘y = (y∘x)∘y.</p>
+
+<h2>Build a two-element world</h2>
+
+  <p>An operation on two elements is a table with four entries.  Click the entries to change them, and the page checks nine laws.  A green law is true for every choice of its letters in this world.</p>
+
+  <div class="viz">
+    <h3>Sixteen worlds, nine laws</h3>
+    <p class="sub">Click an entry in the table to flip it</p>
+    <div class="two"><div><table class="grid" id="t"></table><div class="controls" id="pre" style="margin-top:12px"></div></div><div id="laws"></div></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>Does one law imply another?</h2>
+
+  <p>Pick two laws.  The page looks for a world in which the first is true and the second is false.  If it finds one, then no proof from the first to the second can exist, and the search is over.  If it finds none, then the question is still open, since the counterexample might need four elements.</p>
+
+  <div class="viz">
+    <h3>Look for a counterexample</h3>
+    <p class="sub">Searches all 16 tables with two elements, then all 19,683 with three</p>
+    <div class="field"><span>If</span><select id="p" aria-label="first law"></select><span>then</span><select id="q" aria-label="second law"></select></div>
+    <div class="two"><div id="cx"></div><p class="say" id="csay" style="margin-top:8px"></p></div>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>A set of laws generates a small category, and a world in which the laws are true is a functor from it into sets.  Functors carry equations along.  If two expressions are provably equal, then they are equal in every world, so a single world where they differ settles the matter.  The converse fails for any one world, because the functor may send two different things to the same place.  Small worlds identify too much.  The entry on <a href="/research/applied-category-theory/bracketing-truth/">proofs from below and models from above</a> uses both sides at once.</p>
+
+  <h2>The same move on generated code</h2>
+
+  <p>When a language model writes a query or a function, most people try it on the data they have.  That data is one world, and usually a polite one.  A better test is a few thousand tiny worlds with ties, blanks, duplicates, zero rows and boundary dates, kept in order of size, so that the first failure is also the smallest.</p>
+
+  <div class="viz">
+    <h3>Find the smallest table that breaks the query</h3>
+    <p class="sub">The question is “Which customers have no orders?”  Each query is run on tiny tables until its answer is wrong.</p>
+    <div class="controls" id="qs"></div>
+    <pre class="log" id="sql"></pre>
+    <div class="two" style="margin-top:12px"><div class="panel" id="w1"></div><div class="panel" id="w2"></div></div>
+    <p class="say" id="qsay"></p>
+  </div>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Reviewing generated SQL and Python</h3><p>The <a href="/work/sql-checker/">SQL checker</a> does this for 40 questions.  A query is compared with a trusted one on thousands of tiny databases, and the reviewer sees the smallest one that separates them.</p></div>
+    <div><h3>Two models, one referee</h3><p>When there is no trusted version, ask for two independent solutions and search for an input on which they disagree.  At least one is wrong there, and the input is the question to bring to a person.</p></div>
+    <div><h3>Counterexamples in the prompt</h3><p>“Your function fails on an empty list” is a better repair message than “try again”.  The smallest failing input also takes the fewest tokens.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Passing every small world is evidence and not proof.  Some bugs need size, such as slow queries, overflow, or a page limit at 1,000 rows.  Those need their own tests.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The nine laws are drawn from the 46 laws with at most two operations.  The counts in the summary are for all 46 × 46 ordered pairs, including each law with itself.  The last six false claims are settled by one four-element table, found by a search over rotating triples.  Code: <code>exp_bracketing.py</code> and <code>exp_last_six.py</code> in <code>research/applied-category-theory/code/</code>.</p>
+    <p>The number of two-element worlds for x∘y = (y∘x)∘y is 6 and the number of three-element worlds is 221, which agree with the article.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick } = L;
+  const LW = [["x∘y = y∘x", "commutative"], ["x∘(y∘z) = (x∘y)∘z", "associative"], ["x∘x = x", "idempotent"], ["x∘y = (y∘x)∘y", "the running example"], ["x∘y = x", "left projection"], ["x = y∘(x∘y)", "semisymmetric"], ["x = (x∘y)∘y", "undo on the right"], ["x∘x = y∘y", "all squares equal"], ["x∘y = z∘w", "constant"]].map(([s, n]) => { const [l, r] = s.split("=").map(L.parse), v = [...L.vars([l, r])]; return { s, n, l, r, v }; });
+  const ev = (t, T, e) => L.isv(t) ? e[t] : T[ev(t[0], T, e)][ev(t[1], T, e)];
+  const fails = (w, T) => { const n = T.length, k = w.v.length; for (let i = 0; i < n ** k; i++) { const e = {}; let q = i; w.v.forEach(v => { e[v] = q % n; q = Math.floor(q / n); }); if (ev(w.l, T, e) !== ev(w.r, T, e)) return e; } return null; };
+  const all = n => { const out = []; for (let c = 0; c < n ** (n * n); c++) { let q = c; const T = []; for (let a = 0; a < n; a++) { const r = []; for (let b = 0; b < n; b++) { r.push(q % n); q = Math.floor(q / n); } T.push(r); } out.push(T); } return out; };
+  const A2 = all(2); let A3 = null, T = [[0, 1], [1, 0]];
+  const grid = (T, hi, click) => { const t = document.createElement("table"); t.className = "grid"; fill(t, T, hi, click); return t; };
+  function fill(t, T, hi, click) { t.innerHTML = "<tr><th>∘</th>" + T.map((_, b) => `<th>${b}</th>`).join("") + "</tr>" + T.map((r, a) => `<tr><th>${a}</th>` + r.map((v, b) => `<td${hi ? ' class="hit"' : ""}>${click ? `<button data-a="${a}" data-b="${b}" aria-label="entry ${a} ${b} is ${v}">${v}</button>` : v}</td>`).join("") + "</tr>").join(""); if (click) t.querySelectorAll("button").forEach(x => x.onclick = () => click(+x.dataset.a, +x.dataset.b)); }
+  const asg = e => Object.entries(e).map(([k, v]) => `${k} = ${v}`).join(", ");
+  function world() { fill($("t"), T, true, (a, b) => { T[a][b] = 1 - T[a][b]; world(); }); const R = LW.map(w => [w, fails(w, T)]); $("laws").innerHTML = R.map(([w, f]) => `<p style="margin:0 0 5px;font-size:14px"><span class="tag ${f ? "bad" : "good"}">${f ? "false" : "true"}</span> <span class="word" style="font-size:13.5px">${w.s}</span> <span style="color:var(--dim);font-size:12.5px">${f ? asg(f) : w.n}</span></p>`).join(""); const same = A2.filter(Q => LW.every((w, i) => !fails(w, Q) === !R[i][1])).length; $("say").innerHTML = `${R.filter(r => !r[1]).length} of the nine laws are true in this world.  ${same > 1 ? `${same} of the 16 worlds satisfy exactly the same ones, so these nine laws cannot tell them apart.` : "No other two-element world satisfies exactly the same ones."}`; }
+  [["and", [[0, 0], [0, 1]]], ["exclusive or", [[0, 1], [1, 0]]], ["nand", [[1, 1], [1, 0]]], ["first", [[0, 0], [1, 1]]]].forEach(([n, t]) => $("pre").appendChild(L.btn(n, () => { T = t.map(r => r.slice()); world(); }))); world();
+  LW.forEach((w, i) => ["p", "q"].forEach(id => $(id).add(new Option(w.s, i)))); $("p").value = 0; $("q").value = 1;
+  function seek() { const a = LW[$("p").value], b = LW[$("q").value]; A3 = A3 || all(3); let n = 0, hit = null, models = 0; for (const S of [A2, A3]) { for (const Q of S) { n++; if (!fails(a, Q)) { models++; if (fails(b, Q)) { hit = Q; break; } } } if (hit) break; } $("cx").innerHTML = ""; if (hit) { $("cx").appendChild(grid(hit, true)); const f = fails(b, hit); $("csay").innerHTML = `<strong>No.</strong>  In this world "${a.s}" is always true, and "${b.s}" fails at ${asg(f)}.  Found after ${n.toLocaleString()} tables.`; } else { $("cx").innerHTML = `<p class="panel">No counterexample among ${n.toLocaleString()} tables.</p>`; $("csay").innerHTML = `<strong>Not refuted.</strong>  ${models.toLocaleString()} tables satisfy "${a.s}", and "${b.s}" is true in all of them.  That is evidence, and it is not a proof.`; } }
+  ["p", "q"].forEach(i => $(i).addEventListener("change", seek)); seek();
+  // tiny databases for three versions of one query
+  const Q = [["NOT IN", "SELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders)", (c, o) => o.some(x => x == null) ? [] : c.filter(x => !o.includes(x))], ["LEFT JOIN, inner filter", "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'open' AND o.id IS NULL", () => []], ["INNER JOIN count", "SELECT c.name FROM customers c JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id HAVING COUNT(o.id) = 0", () => []], ["NOT EXISTS", "SELECT name FROM customers c\nWHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)", (c, o) => c.filter(x => !o.includes(x))]];
+  pick($("qs"), Q.map(q => q[0]), (v, i) => { $("sql").textContent = Q[i][1]; let w = null, n = 0; out: for (let size = 0; size <= 4; size++) for (let nc = 0; nc <= Math.min(2, size); nc++) { const no = size - nc, ids = [...Array(nc).keys()].map(k => k + 1), opts = [...ids, null]; for (let k = 0; k < opts.length ** no; k++) { const o = []; let q = k; for (let j = 0; j < no; j++) { o.push(opts[q % opts.length]); q = Math.floor(q / opts.length); } n++; const right = ids.filter(x => !o.includes(x)), got = Q[i][2](ids, o); if (right.join() !== got.join()) { w = { ids, o, right, got }; break out; } } }
+    const nm = x => ["", "Ana", "Ben"][x], li = a => a.length ? a.map(nm).join(", ") : "nobody"; if (w) { $("w1").innerHTML = `<p class="k">customers (${w.ids.length} row${w.ids.length === 1 ? "" : "s"})</p><p>${w.ids.map(x => `id ${x}, ${nm(x)}`).join("<br>")}</p><p class="k">orders (${w.o.length} row${w.o.length === 1 ? "" : "s"})</p><p>${w.o.map((x, j) => `order ${j + 1}, customer_id ${x ?? "NULL"}`).join("<br>") || "empty"}</p>`; $("w2").innerHTML = `<p class="k">right answer</p><p>${li(w.right)}</p><p class="k">this query returns</p><p class="fail">${li(w.got)}</p>`; } else { $("w1").innerHTML = '<p class="k">no failing table found</p><p>All tables with up to four rows agree.</p>'; $("w2").innerHTML = '<p class="k">result</p><p class="pass">matches everywhere we looked</p>'; }
+    $("qsay").innerHTML = [`One order with no customer id makes <code>NOT IN</code> return nothing, because a comparison with NULL is never true.  Many sample tables have no such row, so the query looks right.`, `The filter on <code>o.status</code> removes exactly the rows the query is looking for.  It fails on one customer and no orders.`, `An inner join never produces a customer with zero orders, so the query always returns nobody.`, `${n} tables were tried and none of them breaks it.`][i]; });
+})();
+</script>
+
+</body>
+</html>

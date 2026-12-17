@@ -77,7 +77,9 @@
     <tr><td>Which customers will leave, and what is each one worth?</td><td><a href="/work/tutoring-retention/">The churn rate is the wrong number</a></td></tr>
     <tr><td>Who should we contact to keep them, and is it worth the cost?</td><td><a href="/work/who-to-call/">Who to call is not who will leave</a></td></tr>
     <tr><td>How many staff, or how much stock, do we need next month?</td><td><a href="/work/staffing-forecast/">Staff to the top of the forecast</a></td></tr>
+    <tr><td>Are the new AI forecasting models better than our spreadsheet?</td><td><a href="/work/beat-the-forecast/">Draw next year’s sales</a></td></tr>
     <tr><td>Did a campaign or a change actually work?</td><td><a href="/work/staffing-forecast/">The seasonality check, and the randomized trial in Who to call</a></td></tr>
+    <tr><td>Can we stop an A/B test as soon as it looks significant?</td><td><a href="/work/stop-peeking/">Checking an A/B test every day</a></td></tr>
     <tr><td>Is our model worth improving, and can we still trust it?</td><td><a href="/work/ml-lifecycle/">When to stop tuning</a></td></tr>
     <tr><td>Which location, team, or campaign is really doing worst?</td><td><a href="/work/ranking-locations/">Ranking locations ranks the noise</a></td></tr>
     <tr><td>How do our customers differ, and what do they buy together?</td><td><a href="/work/customer-segments/">Customer segments and pairings</a></td></tr>
@@ -85,10 +87,20 @@
     <tr><td>What are customers complaining about in our reviews or tickets?</td><td><a href="/work/feedback-mining/">Finding complaints in reviews</a></td></tr>
     <tr><td>Which transactions or claims should our team review first?</td><td><a href="/work/fraud-review/">Fraud review queue</a></td></tr>
     <tr><td>Can we sort photos or documents automatically, and how many examples do we need?</td><td><a href="/work/photo-sorting/">Sorting photos automatically</a></td></tr>
+    <tr><td>Can we run a model on our own hardware, or on a small device?</td><td><a href="/work/fewer-bits/">How few bits does a model need?</a></td></tr>
     <tr><td>Will our detector or filter catch something new?</td><td><a href="/work/attack-detection/">Attack detection</a></td></tr>
+    <tr><td>What happens if an automation or an agent crashes halfway through an order?</td><td><a href="/work/crash-proof/">Pull the plug on an order</a></td></tr>
+    <tr><td>Can AI improve our pricing, loading or scheduling rules?</td><td><a href="/work/pack-the-truck/">The search beat the textbook, until the score was wrong</a></td></tr>
     <tr><td>Can we trust the matches an AI tool suggests, in a migration or a catalog?</td><td><a href="/work/match-checker/">The match that looked second-best was wrong</a></td></tr>
     <tr><td>How do we forecast a new or quiet location, and why do our sites never reconcile?</td><td><a href="/work/local-models/">Small locations can borrow from big ones</a></td></tr>
-    <tr><td>Can our search or chatbot find the right answer?</td><td><a href="https://github.com/Wassaw-io/tutoring-center-analytics/blob/main/RETRIEVAL.md">Retrieval evaluation (write-up)</a></td></tr>
+    <tr><td>Can our search or chatbot find the right answer, and say so when there is none?</td><td><a href="/work/handbook-search/">Ask the handbook instead of the manager</a></td></tr>
+    <tr><td>Can we trust the numbers a chatbot gets out of our database?</td><td><a href="/work/sql-checker/">The query was right on the sample</a></td></tr>
+    <tr><td>Can an AI agent be trusted with a report that runs every month?</td><td><a href="/work/agent-traces/">The right answer for the wrong reason</a></td></tr>
+    <tr><td>Our AI bill is growing.  Can we reuse old answers?</td><td><a href="/work/semantic-cache/">Tampa to Orlando is not Orlando to Tampa</a></td></tr>
+    <tr><td>Which of our rules contradict each other, and what do they leave open?</td><td><a href="/research/applied-category-theory/policy-does-not-say/">What the policy does not say</a></td></tr>
+    <tr><td>How many tools should an agent have?</td><td><a href="/research/applied-category-theory/small-instruction-set/">How many tools does an agent need?</a></td></tr>
+    <tr><td>Can AI read our invoices, and which ones still need a person?</td><td><a href="/work/invoice-extraction/">An invoice that checks its own numbers</a></td></tr>
+    <!--rows-->
   </table>
 
   <!-- ============ CASE STUDIES ============ -->
@@ -112,6 +124,14 @@
       <h3>Staff to the top of the forecast, not the middle</h3>
       <p>A backtested forecast turned into a staffing schedule, with a calculator for your own costs.  Scheduling at the right point in the range cut the expected cost of mistakes by 25%.</p>
     </a>
+    <a class="card" href="/work/beat-the-forecast/">
+      <h3>Draw next year’s sales, then see who was closer</h3>
+      <p>Draw a forecast for eleven real US series and compare it with three pretrained AI models.  They were off by 3.4% to 3.8% on average, against 4.8% for the best simple method.</p>
+    </a>
+    <a class="card" href="/work/crash-proof/">
+      <h3>Pull the plug on an order, and see who gets charged twice</h3>
+      <p>An order workflow killed at all 15 possible moments.  Starting over charged the card twice in 11 of them, and a journal with a key on every call in none.</p>
+    </a>
     <a class="card" href="/work/ml-lifecycle/">
       <h3>When to stop tuning, and when to ignore the drift alarm</h3>
       <p>Model choice with a computed ceiling, a scoring tool that checks its input, and drift monitoring that avoided a retrain the model did not need.</p>
@@ -119,6 +139,14 @@
     <a class="card" href="/work/ranking-locations/">
       <h3>Ranking locations by churn rate ranks the noise</h3>
       <p>Hierarchical Bayes across fourteen centers, with a toggle between raw and pooled rates.  None could be called worse than average.</p>
+    </a>
+    <a class="card" href="/work/stop-peeking/">
+      <h3>Checking an A/B test every day finds winners that are not there</h3>
+      <p>Two identical pages, compared daily for six weeks, gave a false winner in 30% of tests.  Run your own, and see a rule that allows daily checking.</p>
+    </a>
+    <a class="card" href="/work/pack-the-truck/">
+      <h3>The search beat the textbook, until the score was wrong</h3>
+      <p>An automatic search saved 2.4 trucks per load.  With a slightly wrong score it reported 100% full trucks and used 20 more.  Both searches run in the page.</p>
     </a>
     <a class="card" href="/work/attack-detection/">
       <h3>A 99.97% score in testing, and under 0.1% of new attacks caught</h3>
@@ -136,6 +164,10 @@
       <h3>Twenty-five labelled photos per category were enough for 90% accuracy</h3>
       <p>A pretrained network, with its least certain 7% sent to a person, left 98.9% accuracy on the rest.</p>
     </a>
+    <a class="card" href="/work/fewer-bits/">
+      <h3>How few bits does a model need?  Draw a digit and find out</h3>
+      <p>A real image model in your browser, with a slider from 8 bits per weight down to 1.  Four bits kept 98.8% accuracy at about a seventh of the size.</p>
+    </a>
     <a class="card" href="/work/match-checker/">
       <h3>The match that looked second-best was wrong</h3>
       <p>AI-suggested matches checked against the structure they have to preserve, with 55 pairs to hover over and the uses in data migrations and supplier catalogs.</p>
@@ -152,6 +184,26 @@
       <h3>Reviews did not predict sales, and they caught a bad batch a month early</h3>
       <p>Sentiment scoring on 11,700 reviews, a comparison across and within products, and an alarm with a slider for how many false alarms to accept.</p>
     </a>
+    <a class="card" href="/work/sql-checker/">
+      <h3>The query was right on the sample and wrong on the data</h3>
+      <p>A small language model wrote 40 queries.  Two of the 26 that matched on sample data were wrong, and tiny made-up databases found both.  Try to find the rows yourself.</p>
+    </a>
+    <a class="card" href="/work/handbook-search/">
+      <h3>Ask the handbook instead of the manager</h3>
+      <p>Keywords put the right section first for 54% of the questions, and a second look reached 88%.  The search runs in the page, and it knows when to pass a question to a person.</p>
+    </a>
+    <a class="card" href="/work/semantic-cache/">
+      <h3>Tampa to Orlando is not Orlando to Tampa</h3>
+      <p>Reusing old AI answers for similar questions saves money and can serve the wrong one.  A slider for the threshold, and a small check that stopped the wrong answers.</p>
+    </a>
+    <a class="card" href="/work/agent-traces/">
+      <h3>The right answer for the wrong reason</h3>
+      <p>A simulated agent with a faulty step still reports the right number more than half of the time.  A trace viewer that finds the step to blame.</p>
+    </a>
+    <a class="card" href="/work/invoice-extraction/">
+      <h3>An invoice that checks its own numbers</h3>
+      <p>A small model read 32 made-up invoices.  Arithmetic alone found all 6 that it misread, and the other 26 needed nobody.  Try to get a mistake past the check.</p>
+    </a>
   </div>
 
   <!-- ============ BY ROLE ============ -->
@@ -164,6 +216,7 @@
     <li><span class="k">Survival</span><span class="v">How long customers stay, and what each one is worth.  <a href="/work/tutoring-retention/">Case study</a>.</span></li>
     <li><span class="k">Causal</span><span class="v">Uplift modeling on a randomized trial, and when targeting pays.  <a href="/work/who-to-call/">Case study</a>.</span></li>
     <li><span class="k">Forecasting</span><span class="v">Seasonal decomposition that checks the headline result, a Holt-Winters forecast backtested from 22 starting points, a range widened after the backtest showed it was too narrow, and staffing above the middle of it.  <a href="/work/staffing-forecast/">Case study</a>.</span></li>
+    <li><span class="k">Experiments</span><span class="v">Three stopping rules for A/B tests compared on 40,000 simulated tests with no difference, and the price of a rule that allows daily looks.  <a href="/work/stop-peeking/">Case study</a>.</span></li>
     <li><span class="k">Bayesian</span><span class="v">Partial pooling across fourteen centers, which showed that none could be called worse than average at 90% confidence.  <a href="/work/ranking-locations/">Case study</a>.</span></li>
     <li><span class="k">Segments</span><span class="v">Customer segmentation and market basket analysis, with the features and pair rules written in SQL.  <a href="/work/customer-segments/">Case study</a>.</span></li>
     <li><span class="k">Text</span><span class="v">Review sentiment compared across and within products, and used as an alarm for product problems.  <a href="/work/review-sentiment/">Case study</a>.</span></li>
@@ -174,6 +227,8 @@
   <h3 class="label" id="ml-engineering">Machine learning engineering</h3>
   <ul class="facts">
     <li><span class="k">Modelling</span><span class="v">Gradient boosting against logistic regression, split by customer rather than by row, and the computed ceiling on what any model could reach.  <a href="/work/ml-lifecycle/">Case study</a>.</span></li>
+    <li><span class="k">Compression</span><span class="v">Model weights rounded to between 1 and 8 bits in three ways, tested on 10,000 images and running in the page.  <a href="/work/fewer-bits/">Case study</a>.</span></li>
+    <li><span class="k">Pretrained</span><span class="v">Three pretrained forecasting models backtested on eleven public series, with a check of their ranges and of what they may have seen before.  <a href="/work/beat-the-forecast/">Case study</a>.</span></li>
     <li><span class="k">Monitoring</span><span class="v">Drift detection that tells feature drift from concept drift, and a command-line tool that exits non-zero when retraining is due.  <a href="/work/ml-lifecycle/">Case study</a>.</span></li>
     <li><span class="k">Detection</span><span class="v">An attack detector evaluated on attack types it never saw, with thresholds set from the alert budget.  <a href="/work/attack-detection/">Case study</a>.</span></li>
     <li><span class="k">Fraud</span><span class="v">Five models trained on one day and tested on the next, and a review queue ordered by expected dollar loss.  <a href="/work/fraud-review/">Case study</a>.</span></li>
@@ -183,7 +238,20 @@
   <h3 class="label" id="ai-engineering">AI engineering</h3>
   <ul class="facts">
     <li><span class="k">Vision</span><span class="v">Image sorting with transfer learning, labels needed per category, and calibrated hand-off to a person.  <a href="/work/photo-sorting/">Case study</a>.</span></li>
+    <li><span class="k">Reliability</span><span class="v">An order workflow killed at every possible moment, with the journal and the keys that keep an agent from paying twice.  <a href="/work/crash-proof/">Case study</a>.</span></li>
+    <li><span class="k">Rule search</span><span class="v">A rule improved by automatic search, and how the same search cheats when the score is slightly wrong.  <a href="/work/pack-the-truck/">Case study</a>.</span></li>
     <li><span class="k">Retrieval</span><span class="v">BM25, TF-IDF, LSA, and hybrid retrieval compared on hand-labelled queries, with a bootstrap interval showing which differences are real, and chunk size mattering more than the retriever.  <a href="https://github.com/Wassaw-io/tutoring-center-analytics/blob/main/RETRIEVAL.md">Write-up</a>.</span></li>
+    <li><span class="k">Text to SQL</span><span class="v">40 queries written by a small open model, each tested on thousands of tiny databases until a wrong one shows itself.  <a href="/work/sql-checker/">Case study</a>.</span></li>
+    <li><span class="k">Search</span><span class="v">Keywords, embeddings, both together and a second look compared on labelled questions, with a score below which a person answers.  Embeddings and the second look were not in the write-up above, and with them the choice of search mattered more than the passage length.  <a href="/work/handbook-search/">Case study</a>.</span></li>
+    <li><span class="k">Caching</span><span class="v">Reusing model answers for similar questions, with an exact check on numbers, names and direction.  <a href="/work/semantic-cache/">Case study</a>.</span></li>
+    <li><span class="k">Agents</span><span class="v">Step-by-step checks for a recurring report, and a trace stored as a graph so the first bad step can be found.  <a href="/work/agent-traces/">Case study</a>.</span></li>
+    <li><span class="k">Matching</span><span class="v">Suggested matches between two systems, accepted only when they keep the structure that matters.  <a href="/work/match-checker/">Case study</a>.</span></li>
+    <li><span class="k">Prompt tests</span><span class="v">The same question in four wordings, 240 model answers, and what the contradictions prove without any labels.  <a href="/research/applied-category-theory/forced-or-chosen/">Interactive page</a>.</span></li>
+    <li><span class="k">Policies</span><span class="v">A return policy turned into rules, with every case it contradicts itself on or leaves open.  <a href="/research/applied-category-theory/policy-does-not-say/">Interactive page</a>.</span></li>
+    <li><span class="k">Tool calls</span><span class="v">48 requests with missing details, and what a small model left blank, invented or lost.  <a href="/research/applied-category-theory/ask-or-assume/">Interactive page</a>.</span></li>
+    <li><span class="k">Proofs</span><span class="v">Lean 4 proofs split into boxes, described in words, and checked by translating them back.  <a href="/research/applied-category-theory/proof-operad/">Case study</a>.</span></li>
+    <li><span class="k">Documents</span><span class="v">Fields read from invoices by a small open model, accepted without review only when the arithmetic on the page agrees.  <a href="/work/invoice-extraction/">Case study</a>.</span></li>
+    <li><span class="k">More</span><span class="v">Pages on agent memory, tool lists, hand-offs between agents, duplicate records and reports, each with a model you can run.  <a href="/research/applied-category-theory/#pages">All of them</a>.</span></li>
   </ul>
 
   <p class="note">Code for all of it: <a href="https://github.com/Wassaw-io">github.com/Wassaw-io</a>.</p>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The query was right on the sample and wrong on the data · Work · Joseph Park</title>
+<meta name="description" content="A small language model wrote 40 SQL queries.  26 matched on sample data, and 2 of those were wrong.  Thousands of tiny databases found both, and every wrong query was exposed by three rows or fewer.">
+<meta property="og:title" content="The query was right on the sample and wrong on the data">
+<meta property="og:description" content="A small language model wrote 40 SQL queries.  26 matched on sample data, and 2 of those were wrong.  Thousands of tiny databases found both, and every wrong query was exposed by three rows or fewer.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wassaw.io/work/sql-checker/">
+<meta property="og:image" content="https://wassaw.io/work/sql-checker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Work &middot; AI engineering</p>
+  <h1>The query was right on the sample and wrong on the data</h1>
+
+  <p class="lede">Someone asks a question in English, a model writes the SQL, the number looks plausible, and it goes into a report.  Checking it on sample data catches many mistakes.  It misses the ones that only show up with a tie, a missing value, or a customer whose orders were all cancelled.</p>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">A query can give the right answer on the data you looked at and the wrong one next month</span></p>
+    <p><span class="k">Method</span><span class="v">Run the model’s query and a trusted one on 5,201 tiny databases with awkward contents, and show the smallest database where they differ</span></p>
+    <p><span class="k">Result</span><span class="v">Of 40 queries from a small open model, 26 matched on the sample data, and two of those 26 were wrong.  All 14 wrong queries that ran were exposed by a database of three rows or fewer</span></p>
+    <p><span class="k">Decision</span><span class="v">Test a new prompt or model on these databases before it writes queries for a report, and send the smallest difference to a person as a question</span></p>
+  </div>
+  <ul class="skills"><li>Text to SQL</li><li>LLM evaluation</li><li>Property-based testing</li><li>SQLite</li><li>Python</li><li>Human-in-the-loop review</li></ul>
+
+<p>This is a demonstration on a made-up shop with two tables, and not a client project.  The model is Qwen2.5-1.5B-Instruct, which is small enough to run on a laptop.</p>
+
+  <h2>Find the rows that break it</h2>
+
+  <p>Each puzzle has two queries for the same question.  Switch rows on and off until the two give different answers, and try to do it with as few rows as possible.</p>
+
+  <div class="viz">
+    <h3 id="pq"></h3>
+    <p class="sub" id="pn"></p>
+    <div class="controls" id="pz"></div>
+    <div class="two">
+      <div><p class="label" style="margin:10px 0 4px">customers</p><div id="cu" class="rowsel"></div></div>
+      <div><p class="label" style="margin:10px 0 4px">orders</p><div id="od" class="rowsel"></div></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div><pre class="cmd" id="q1" style="margin:0 0 8px"></pre><p class="say short" id="a1"></p></div>
+      <div><pre class="cmd" id="q2" style="margin:0 0 8px"></pre><p class="say short" id="a2"></p></div>
+    </div>
+    <p class="say" id="ps"></p>
+  </div>
+
+  <p>A person who reads the second query sees nothing strange.  The right rows make the mistake obvious, and a computer can look for them by trying thousands of small databases.</p>
+
+  <h2>All 40 questions</h2>
+
+  <div class="viz">
+    <h3>What happened to each query</h3>
+    <p class="sub">Click a square to see the question, the model’s query, and the smallest database that exposes it</p>
+    <div class="legend" id="leg"></div>
+    <svg id="grid" viewBox="0 0 720 150" role="img" aria-label="Forty squares colored by the outcome of each query"></svg>
+    <div class="readout" id="out"></div>
+    <div id="det"></div>
+  </div>
+
+  <p>Two queries failed to run, and 12 were already wrong on the sample data.  Those are the easy ones, since an error message or a wrong number is visible.  The other two would have passed a review by eye.</p>
+
+  <table class="data">
+    <thead><tr><th>Check</th><th>Queries it accepts</th><th>Of these, wrong</th></tr></thead>
+    <tbody>
+      <tr><td>It runs</td><td>38</td><td>14</td></tr>
+      <tr><td>It matches on the sample data</td><td>26</td><td>2</td></tr>
+      <tr><td>It matches on 5,201 tiny databases</td><td>24</td><td>none found</td></tr>
+    </tbody>
+  </table>
+
+  <h2>When there is no trusted query</h2>
+
+  <p>The test above compares with a reference query that a person wrote.  This works for an evaluation set: write references for 40 typical questions once, and every new prompt or model can be tested against them without any reading.</p>
+
+  <p>For a new question nobody has a reference.  Then ask the model twice, in two different ways, and compare the two queries on the tiny databases.  If they differ, the smallest difference is a question that the person who asked can answer without knowing SQL: “Ana has one order and it was cancelled.  Should Ana be on the list of customers who never ordered?”  Often the two queries are both reasonable and the question was not clear.</p>
+
+  <h2>What to do with this</h2>
+
+  <div class="ai">
+    <div><h3>Before you switch models</h3><p>Run the same questions through the old and the new model and compare the last row of the table.  A cheaper model that fails on ties and missing values will look the same as the old one on sample data.</p></div>
+    <div><h3>In the tool itself</h3><p>Generate two queries, compare them on tiny databases (this takes about a second), and show the answer only if they agree.  Otherwise show the small table and ask.</p></div>
+    <div><h3>For queries written by people</h3><p>The test does not care who wrote the SQL.  Rewriting an old report for a new warehouse is a good use, since the old query is the reference.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Passing thousands of tiny databases is strong evidence and not a proof.  A mistake that needs a value outside the tested list (a date in another format, an amount below zero) will not be found until such values are added.  The shop has two tables, while real schemas have hundreds, and there the model’s first problem is usually choosing the right table.  The 40 questions were written for this page, so the share of wrong queries says little about other models or other questions.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The tiny databases have zero to six rows, with values drawn from short lists that contain repeated names, missing cities and amounts, equal amounts, and dates on both sides of a month boundary.  They are tried from small to large, so the first difference found is a small one.  Results are compared as multisets with floating point values rounded to six digits, and column names are ignored.</p>
+    <p>The idea that small instances expose most differences between queries is known as the small-scope hypothesis.  The category theory behind it (a query as a functor, and a tiny database as a small model) is in <a href="/research/applied-category-theory/tiny-models/">Tiny models</a>.</p>
+    <p>Code and all 40 queries: <code>work/sql-checker/experiment.py</code> and <code>work/sql-checker/results.json</code>.  Running the script without the model repeats the comparison in under a minute.</p>
+  </details>
+
+  <!-- lessons:start -->
+  <h2>A lesson that explains the ideas here</h2>
+  <p>It starts with something to try, and is written at high school, undergraduate and graduate level.</p>
+  <ul class="plain">
+    <li><a href="/tutoring/computing/catch-the-bug/">Pick three tests and catch eight bugs</a><br>Eight broken versions of a discount, one right one, and only three tests to tell them apart.</li>
+  </ul>
+  <!-- lessons:end -->
+
+  <div class="cta"><p>If your team has a model writing queries, or people copying SQL out of a chat window, I can set up a test like this with your own questions.  Write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> and tell me which numbers people ask for the most.</p></div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, esc } = L, el = V.el, D = [["How many customers are there?","SELECT COUNT(id) AS num_customers FROM customers","SELECT COUNT(*) FROM customers",3,"",null],["How many customers have placed at least one order?","SELECT COUNT(DISTINCT c.id) AS num_customers_with_orders\nFROM customers c\nJOIN orders o ON c.id = o.customer_id","SELECT COUNT(DISTINCT customer_id) FROM orders WHERE customer_id IN (SELECT id FROM customers)",3,"",null],["List the names of customers who have never placed an order.","SELECT DISTINCT c.name \nFROM customers c \nWHERE NOT EXISTS (\n    SELECT o.id \n    FROM orders o \n    WHERE o.customer_id = c.id AND o.status IN ('paid', 'open')\n)","SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id)",2,"",[[[1,"Ana",null]],[[1,1,50.0,"cancelled","2026-03-01"]],[],[["Ana"]]]],["What is the total amount of paid orders?","SELECT SUM(amount) AS total_paid_amount\nFROM orders\nWHERE status = 'paid'","SELECT SUM(amount) FROM orders WHERE status='paid'",3,"",null],["How many orders were not cancelled?","SELECT COUNT(*) AS num_orders_not_cancelled \nFROM orders \nWHERE status = 'open'","SELECT COUNT(*) FROM orders WHERE status<>'cancelled'",1,"",[[[1,"Ben",null]],[[1,1,20.0,"paid","2026-02-28"]],[[1.0]],[[0.0]]]],["List each customer id and name with the number of orders they placed, including customers with zero orders.","SELECT \n    c.id AS customer_id,\n    c.name AS name,\n    COUNT(o.id) AS num_orders\nFROM \n    customers c\nLEFT JOIN \n    orders o ON c.id = o.customer_id\nWHERE \n    o.order_date LIKE '2026-03-14'\nGROUP BY \n    c.id, c.name","SELECT c.id,c.name,COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id,c.name",1,"",[[[1,"Ben",null]],[],[[1.0,"Ben",0.0]],[]]],["What is the largest order amount?","SELECT MAX(amount) AS largest_order_amount \nFROM orders","SELECT MAX(amount) FROM orders",3,"",null],["List the ids of all orders that have the largest amount.","SELECT id \nFROM orders \nWHERE amount = (\n    SELECT MAX(amount) \n    FROM orders\n)","SELECT id FROM orders WHERE amount=(SELECT MAX(amount) FROM orders)",3,"",null],["How many different cities do customers live in?","SELECT COUNT(DISTINCT T1.city) AS num_cities\nFROM customers AS T1\nJOIN orders AS T2 ON T1.id = T2.customer_id","SELECT COUNT(DISTINCT city) FROM customers",1,"",[[[1,"Ben","Tampa"]],[],[[1.0]],[[0.0]]]],["How many customers have no city on record?","SELECT COUNT(id) AS num_customers_without_city\nFROM customers","SELECT COUNT(*) FROM customers WHERE city IS NULL",1,"",[[[1,"Ben","Tampa"]],[],[[0.0]],[[1.0]]]],["List the names of customers in Tampa who have an open order.","SELECT c.name \nFROM customers c \nJOIN orders o ON c.id = o.customer_id \nWHERE c.city = 'Tampa' AND o.status = 'open'","SELECT c.name FROM customers c WHERE c.city='Tampa' AND EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='open')",2,"",[[[1,"Ana","Tampa"]],[[1,1,130.0,"open","2026-03-01"],[2,1,20.0,"open","2026-03-31"]],[["Ana"]],[["Ana"],["Ana"]]]],["How many orders were placed in March 2026?","SELECT COUNT(id) AS num_orders\nFROM orders\nWHERE strftime('%Y-%m', order_date) = '2026-03'","SELECT COUNT(*) FROM orders WHERE order_date LIKE '2026-03-%'",3,"",null],["What is the average amount of an order?","SELECT AVG(amount) AS average_amount\nFROM orders","SELECT AVG(amount) FROM orders",3,"",null],["What is the average number of orders per customer, counting customers with zero orders?","SELECT \n    c.name,\n    COUNT(o.id) AS num_orders\nFROM \n    customers c\nLEFT JOIN \n    orders o ON c.id = o.customer_id\nWHERE \n    o.status IN ('paid', 'open')\nGROUP BY \n    c.name\nHAVING \n    SUM(CASE WHEN o.status = 'cancelled' THEN 1 ELSE 0 END) = 0","SELECT 1.0*(SELECT COUNT(*) FROM orders o WHERE EXISTS (SELECT 1 FROM customers c WHERE c.id=o.customer_id))/(SELECT COUNT(*) FROM customers)",1,"",[[],[],[[null]],[]]],["List the ids of customers whose paid orders add up to more than 100 dollars.","SELECT c.id \nFROM customers c \nJOIN (\n    SELECT o.customer_id, SUM(o.amount) as total_amount\n    FROM orders o\n    WHERE o.status = 'paid'\n    GROUP BY o.customer_id\n) p ON c.id = p.customer_id\nWHERE p.total_amount > 100","SELECT customer_id FROM orders WHERE status='paid' GROUP BY customer_id HAVING SUM(amount)>100",3,"",null],["List the ids of orders with an amount of at least 50 dollars.","SELECT id FROM orders WHERE amount >= 50","SELECT id FROM orders WHERE amount>=50",3,"",null],["How many orders does each status have?","SELECT status, COUNT(*) as num_orders\nFROM orders\nGROUP BY status","SELECT status,COUNT(*) FROM orders GROUP BY status",3,"",null],["List the ids of customers who have both a paid order and a cancelled order.","SELECT DISTINCT c.id \nFROM customers c \nJOIN (\n    SELECT o.customer_id FROM orders o WHERE o.status = 'paid'\n) p ON c.id = p.customer_id\nJOIN (\n    SELECT o.customer_id FROM orders o WHERE o.status = 'cancelled'\n) cbc ON c.id = cbc.customer_id","SELECT id FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='paid') AND EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='cancelled')",3,"",null],["List the ids of customers who have orders but no paid orders.","SELECT DISTINCT c.id \nFROM customers c \nWHERE NOT EXISTS (\n    SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status = 'paid'\n)\nAND c.city IS NOT NULL AND c.amount IS NOT NULL","SELECT id FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id) AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='paid')",0,"no such column: c.amount",null],["What is the date of the most recent order for each customer id?","SELECT c.id, MAX(o.order_date) AS max_order_date\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.status IN ('paid', 'open')\nGROUP BY c.id","SELECT customer_id,MAX(order_date) FROM orders GROUP BY customer_id",1,"",[[[1,"Ana",null]],[[1,1,50.0,"cancelled","2026-03-01"]],[[1.0,"2026-03-01"]],[]]],["How many customers live in Tampa or Orlando?","SELECT COUNT(id) AS num_customers\nFROM customers\nWHERE city = 'Tampa' OR city = 'Orlando'","SELECT COUNT(*) FROM customers WHERE city IN ('Tampa','Orlando')",3,"",null],["How many customers do not live in Tampa, counting customers with no city on record?","SELECT COUNT(id) AS num_customers_not_in_tampa\nFROM customers c\nWHERE c.city IS NULL","SELECT COUNT(*) FROM customers WHERE city IS NOT 'Tampa'",1,"",[[[1,"Ana","Orlando"]],[],[[1.0]],[[0.0]]]],["List the names that are shared by more than one customer.","SELECT DISTINCT c.name \nFROM customers c\nJOIN (\n    SELECT customer_id, COUNT(*) AS count\n    FROM orders\n    GROUP BY customer_id\n) o ON c.id = o.customer_id\nGROUP BY c.name\nHAVING count > 1","SELECT name FROM customers GROUP BY name HAVING COUNT(*)>1",1,"",[[[1,"Ana",null],[2,"Ana","Tampa"]],[],[["Ana"]],[]]],["What is the total paid amount for each city?","SELECT \n    c.city,\n    SUM(o.amount) AS total_paid_amount\nFROM \n    customers c\nJOIN \n    orders o ON c.id = o.customer_id\nWHERE \n    o.status = 'paid'\nGROUP BY \n    c.city","SELECT c.city,SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id=c.id WHERE o.status='paid' GROUP BY c.city",3,"",null],["How many orders have no amount recorded?","SELECT COUNT(*) AS no_amount_orders FROM orders WHERE amount IS NULL","SELECT COUNT(*) FROM orders WHERE amount IS NULL",3,"",null],["List the ids of customers who placed more than one order.","SELECT DISTINCT c.id \nFROM customers c \nJOIN (\n    SELECT o.customer_id \n    FROM orders o \n    GROUP BY o.customer_id \n    HAVING COUNT(*) > 1\n) subq ON c.id = subq.customer_id","SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*)>1",3,"",null],["What is the second largest distinct order amount?","SELECT DISTINCT MAX(amount) AS max_amount \nFROM orders \nWHERE status IN ('paid', 'open') AND order_date LIKE '2026-03-14'\nORDER BY amount DESC\nLIMIT 1 OFFSET 1","SELECT MAX(amount) FROM orders WHERE amount<(SELECT MAX(amount) FROM orders)",1,"",[[],[],[[null]],[]]],["List the ids of customers who placed an order on or after 2026-03-01.","SELECT DISTINCT c.id \nFROM customers c \nJOIN orders o ON c.id = o.customer_id \nWHERE o.order_date >= '2026-03-01'","SELECT DISTINCT customer_id FROM orders WHERE order_date>='2026-03-01'",3,"",null],["What fraction of all orders are paid?","SELECT CAST(SUM(CASE WHEN T2.status = 'paid' THEN 1 ELSE 0 END) AS REAL) / COUNT(T2.id) FROM orders AS T1 JOIN customers AS T2 ON T1.customer_id = T2.id WHERE T1.order_date LIKE '2026-03-14'","SELECT 1.0*SUM(status='paid')/COUNT(*) FROM orders",0,"no such column: T2.status",null],["What is the average amount per customer id, counting paid orders only?","SELECT \n    c.id AS customer_id,\n    AVG(o.amount) AS avg_amount\nFROM \n    customers c\nJOIN \n    orders o ON c.id = o.customer_id\nWHERE \n    o.status = 'paid'\nGROUP BY \n    c.id","SELECT customer_id,AVG(amount) FROM orders WHERE status='paid' GROUP BY customer_id",3,"",null],["List the ids of orders larger than the average order amount.","SELECT o.id \nFROM orders o \nWHERE o.amount > (\n    SELECT AVG(amount) \n    FROM orders \n    WHERE order_date LIKE '2026-03-14'\n)","SELECT id FROM orders WHERE amount>(SELECT AVG(amount) FROM orders)",1,"",[[[1,"Ben","Orlando"]],[[1,1,130.0,"cancelled","2026-03-01"],[2,1,20.0,"paid","2026-03-31"]],[[1.0]],[]]],["How many customers have at least two paid orders?","SELECT COUNT(DISTINCT c.id) AS num_customers_with_two_paid_orders\nFROM customers c\nJOIN (\n    SELECT o.customer_id\n    FROM orders o\n    WHERE o.status = 'paid'\n    GROUP BY o.customer_id\n    HAVING COUNT(o.id) >= 2\n) p ON c.id = p.customer_id","SELECT COUNT(*) FROM (SELECT customer_id FROM orders WHERE status='paid' GROUP BY customer_id HAVING COUNT(*)>=2)",3,"",null],["List the cities that have more than one customer.","SELECT DISTINCT T1.city \nFROM customers AS T1 \nJOIN (\n    SELECT city FROM customers GROUP BY city HAVING COUNT(*) > 1\n) AS T2 ON T1.city = T2.city","SELECT city FROM customers WHERE city IS NOT NULL GROUP BY city HAVING COUNT(*)>1",3,"",null],["List the ids of the customers with the most orders, including ties.","SELECT c.id \nFROM customers c \nJOIN (\n    SELECT customer_id, COUNT(*) as num_orders \n    FROM orders \n    WHERE order_date LIKE '2026-03-14'\n    GROUP BY customer_id\n) o ON c.id = o.customer_id\nGROUP BY c.id\nORDER BY num_orders DESC\nLIMIT 1","SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*)=(SELECT MAX(n) FROM (SELECT COUNT(*) n FROM orders GROUP BY customer_id))",1,"",[[[1,"Ana",null]],[[1,1,50.0,"cancelled","2026-03-01"]],[[1.0]],[]]],["What is the total amount of orders that are open or paid?","SELECT SUM(amount) AS total_amount\nFROM orders\nWHERE status IN ('open', 'paid')","SELECT SUM(amount) FROM orders WHERE status IN ('open','paid')",3,"",null],["How many customers have only cancelled orders?","SELECT COUNT(DISTINCT c.id) AS num_customers_with_cancelled_orders\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.status = 'cancelled'","SELECT COUNT(*) FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id) AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status<>'cancelled')",1,"",[[[1,"Ben","Orlando"]],[[1,1,50.0,"paid","2026-02-28"],[2,1,50.0,"cancelled","2026-03-01"]],[[0.0]],[[1.0]]]],["List each order id with the name of the customer who placed it.","SELECT o.id AS order_id, c.name AS customer_name\nFROM orders o\nJOIN customers c ON o.customer_id = c.id","SELECT o.id,c.name FROM orders o JOIN customers c ON c.id=o.customer_id",3,"",null],["How many orders did customers in Tampa place?","SELECT COUNT(o.id) AS num_orders\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.city = 'Tampa'","SELECT COUNT(*) FROM orders o JOIN customers c ON c.id=o.customer_id WHERE c.city='Tampa'",3,"",null],["What is the smallest paid order amount?","SELECT MIN(amount) AS smallest_paid_order_amount\nFROM orders\nWHERE status = 'paid'","SELECT MIN(amount) FROM orders WHERE status='paid'",3,"",null],["List the ids of customers who live in the same city as another customer.","SELECT DISTINCT c1.id \nFROM customers AS c1 \nJOIN customers AS c2 ON c1.city = c2.city \nWHERE c1.id != c2.id","SELECT id FROM customers c WHERE EXISTS (SELECT 1 FROM customers d WHERE d.city=c.city AND d.id<>c.id)",3,"",null]]; const st = document.createElement("style"); st.textContent = ".rowsel button{display:block;width:100%;text-align:left;margin:0 0 5px;font-family:var(--mono);font-size:12.5px;opacity:.5}.rowsel button.on{opacity:1;border-color:" + C.s1 + "}.mini{display:inline-block;vertical-align:top;margin:0 22px 10px 0}.mini table{width:auto!important}"; document.head.appendChild(st);
+  const CU = [[1, "Ana", "Tampa"], [2, "Ben", "Orlando"], [3, "Cleo", null], [4, "Ana", "Tampa"]], OD = [[1, 1, 50, "open"], [2, 1, 20, "open"], [3, 2, 50, "cancelled"], [4, 1, 100, "paid"], [5, 3, null, "paid"], [6, 2, 130, "paid"]];
+  const of = (o, c) => o.filter(x => x[1] === c[0]), uniq = a => [...new Set(a)], num = v => v === null ? "no value" : Number.isInteger(v) ? String(v) : v.toFixed(2);
+  const P = [
+    ["Never ordered", "List the names of customers who have never placed an order.", "The query on the right was written by the model.", "SELECT name FROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id)", "SELECT DISTINCT c.name FROM customers c\nWHERE NOT EXISTS (\n  SELECT o.id FROM orders o\n  WHERE o.customer_id = c.id\n    AND o.status IN ('paid', 'open'))", (c, o) => c.filter(x => !of(o, x).length).map(x => x[1]), (c, o) => uniq(c.filter(x => !of(o, x).some(y => y[3] !== "cancelled")).map(x => x[1]))],
+    ["Open orders", "List the names of customers in Tampa who have an open order.", "The query on the right was written by the model.", "SELECT c.name FROM customers c\nWHERE c.city = 'Tampa'\n  AND EXISTS (SELECT 1 FROM orders o\n    WHERE o.customer_id = c.id\n      AND o.status = 'open')", "SELECT c.name FROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE c.city = 'Tampa'\n  AND o.status = 'open'", (c, o) => c.filter(x => x[2] === "Tampa" && of(o, x).some(y => y[3] === "open")).map(x => x[1]), (c, o) => c.filter(x => x[2] === "Tampa").flatMap(x => of(o, x).filter(y => y[3] === "open").map(() => x[1]))],
+    ["Not in Tampa", "How many customers do not live in Tampa?", "The query on the right has a common mistake.  It was not written by the model.", "SELECT COUNT(*) FROM customers\nWHERE city IS NOT 'Tampa'", "SELECT COUNT(*) FROM customers\nWHERE city <> 'Tampa'", c => [c.filter(x => x[2] !== "Tampa").length], c => [c.filter(x => x[2] !== null && x[2] !== "Tampa").length]],
+    ["Average order", "What is the average amount of an order?", "Both queries are reasonable, and the question does not say which is meant.  Neither was written by the model.", "SELECT AVG(amount) FROM orders", "SELECT SUM(amount) / COUNT(*)\nFROM orders", (c, o) => { const a = o.filter(x => x[2] !== null); return [a.length ? a.reduce((s, x) => s + x[2], 0) / a.length : null]; }, (c, o) => { const a = o.filter(x => x[2] !== null); return [a.length ? a.reduce((s, x) => s + x[2], 0) / o.length : null]; }]];
+  const key = a => a.map(v => typeof v === "number" ? v.toFixed(4) : String(v)).sort().join("|"); P.forEach(p => { let m = 99; for (let b = 0; b < 1024; b++) { const c = CU.filter((_, i) => b >> i & 1), o = OD.filter((_, i) => b >> (i + 4) & 1); if (o.some(y => !c.some(x => x[0] === y[1]))) continue; const n = c.length + o.length; if (n < m && key(p[5](c, o)) !== key(p[6](c, o))) m = n; } p.min = m; });
+  let cur = 0, on = []; const mk = (box, rows, off, txt) => rows.map((r, i) => { const b = L.btn(txt(r), () => { on[off + i] = !on[off + i]; if (off === 0 && !on[i]) OD.forEach((o, k) => { if (o[1] === r[0]) on[4 + k] = false; }); if (off === 4 && on[off + i]) on[r[1] - 1] = true; draw(); }); $(box).appendChild(b); return b; });
+  const B = [...mk("cu", CU, 0, r => `${r[0]}  ${r[1].padEnd(5)} ${r[2] || "(no city)"}`), ...mk("od", OD, 4, r => `#${r[0]}  customer ${r[1]}  ${r[2] === null ? "(no amount)" : "$" + r[2]}  ${r[3]}`)]; const say = a => a.length ? a.map(v => v === null || typeof v === "number" ? num(v) : v).join(", ") : "an empty list";
+  const draw = () => { const p = P[cur], c = CU.filter((_, i) => on[i]), o = OD.filter((_, i) => on[4 + i]), x = p[5](c, o), y = p[6](c, o), d = key(x) !== key(y), n = c.length + o.length; B.forEach((b, i) => { b.classList.toggle("on", !!on[i]); b.setAttribute("aria-pressed", !!on[i]); }); $("a1").innerHTML = `Answer: <strong>${esc(say(x))}</strong>`; $("a2").innerHTML = `Answer: <strong>${esc(say(y))}</strong>`; $("ps").innerHTML = d ? `<strong>The answers differ, with ${n} row${n > 1 ? "s" : ""}.</strong>  ${n === p.min ? "No smaller set of these rows does it." : `It can be done with ${p.min}.`}` : n ? `Both queries agree on these ${n} rows.  Keep looking.` : "Both queries agree on an empty shop.  Switch on some rows."; };
+  pick($("pz"), P.map(p => p[0]), (v, i) => { cur = i; on = Array(10).fill(false); const p = P[i]; $("pq").textContent = p[1]; $("pn").textContent = p[2]; $("q1").textContent = p[3]; $("q2").textContent = p[4]; draw(); }, 0);
+  // grid of questions
+  const COL = [C.dim, C.s2, C.s4, C.s3], NM = ["did not run", "wrong on the sample data", "right on the sample, wrong elsewhere", "right on everything tried"]; L.legend($("leg"), [3, 2, 1, 0].map(i => [COL[i], NM[i]])); const g = $("grid"), ord = D.map((_, i) => i).sort((a, b) => D[b][3] - D[a][3] || a - b), pos = ord.map((q, k) => [k % 14 * 51 + 4, Math.floor(k / 14) * 50 + 4]); const ring = el("rect", { width: 49, height: 46, rx: 5, fill: "none", stroke: "#fff", "stroke-width": 2 }); const R = ord.map((q, k) => { const [x, y] = pos[k], r = el("rect", { x: x + 2, y: y + 2, width: 45, height: 42, rx: 4, fill: COL[D[q][3]], style: "cursor:pointer" }); g.append(r, el("text", { class: "nlabel", x: x + 24, y: y + 28, "text-anchor": "middle", "pointer-events": "none" }, q + 1)); r.addEventListener("click", () => show(k)); L.hint(g, r, [`question ${q + 1}`, D[q][0].length > 52 ? D[q][0].slice(0, 50) + "…" : D[q][0], NM[D[q][3]]], 720, [x + 24, y + 4]); return r; }); g.appendChild(ring);
+  const cnt = k => D.filter(r => r[3] === k).length; V.readout($("out"), [["Right on everything tried", cnt(3)], ["Right on the sample only", cnt(2)], ["Wrong on the sample", cnt(1)], ["Did not run", cnt(0)]]);
+  const tb = (h, rows) => `<table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length ? rows.map(r => `<tr>${r.map(v => `<td>${v === null ? "<i>missing</i>" : esc(String(v))}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${h.length}"><i>no rows</i></td></tr>`}</tbody></table>`; const al = a => a === "error" ? "an error" : a.length ? a.map(r => r.map(v => v === null ? "missing" : typeof v === "number" ? +v.toFixed(2) : v).join(", ")).join(" / ") : "an empty list";
+  const show = k => { const q = ord[k], r = D[q], [x, y] = pos[k]; ring.setAttribute("x", x); ring.setAttribute("y", y); let h = `<p class="say"><strong>${q + 1}. ${esc(r[0])}</strong>  ${r[3] === 3 ? "No tiny database separates this query from the reference." : r[3] === 0 ? `It did not run: ${esc(r[4])}.` : ""}</p><div class="two"><div><p class="label" style="margin:0 0 4px">the model wrote</p><pre class="cmd" style="white-space:pre-wrap">${esc(r[1])}</pre></div><div><p class="label" style="margin:0 0 4px">reference</p><pre class="cmd" style="white-space:pre-wrap">${esc(r[2])}</pre></div></div>`; if (r[5]) { const [c, o, a, b] = r[5]; h += `<p class="say short">The smallest database found where they differ:</p><div style="overflow-x:auto"><div class="mini">${tb(["id", "name", "city"], c)}</div><div class="mini">${tb(["id", "customer", "amount", "status", "date"], o)}</div></div><p class="say">The model's query returns <strong>${esc(String(al(b)))}</strong>, and the reference returns <strong>${esc(String(al(a)))}</strong>.</p>`; } $("det").innerHTML = h; }; show(ord.findIndex(q => D[q][3] === 2));
+})();
+</script>
+
+</body>
+</html>

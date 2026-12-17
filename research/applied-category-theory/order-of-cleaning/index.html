@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same seven cleaning steps, different order, different revenue · Applied category theory · Joseph Park</title>
+<meta name="description" content="Seven ordinary data cleaning steps run in all 5,040 orders.  A pairwise test finds the steps that do not commute, and a few ordering rules make the answer unique.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Same seven cleaning steps, different order, different revenue</h1>
+
+  <p class="lede">Here are seven reasonable cleaning steps, one small sales table, and every possible order of running them.  The reported revenue depends on the order.  A test on pairs of steps finds out why, and six ordering rules fix it.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Does it matter in which order the cleaning steps run?</span></p>
+    <p><span class="k">Method</span><span class="v">Run all 5,040 orders, then test every pair of steps on its own for a row where the two orders disagree</span></p>
+    <p><span class="k">Result</span><span class="v"><span id="r1">The seven steps give many different revenues, and six ordering rules leave one</span></span></p>
+    <p><span class="k">Use in AI</span><span class="v">Checking pipelines and agent tool calls that were written in no particular order, and measuring whether a model’s answer depends on the order of its context</span></p>
+  </div>
+  <ul class="skills"><li>data cleaning</li><li>confluence</li><li>pipeline testing</li><li>local language model</li></ul>
+
+  <p class="source">Starts from section 14 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), on automated theorem proving, where a rule system is completed by finding the places where two rules overlap and disagree.</p>
+
+<h2>Pick an order</h2>
+
+  <div class="viz">
+    <h3>Revenue from twelve rows</h3>
+    <p class="sub">Click a step to move it one place earlier.  The table shows the rows that are left at the end.</p>
+    <div class="controls" id="btns"></div>
+    <div class="two"><div id="steps"></div><div style="overflow-x:auto"><table class="data" id="tab" style="margin-top:0"></table></div></div>
+    <div class="readout" id="out"></div>
+  </div>
+
+  <div class="viz">
+    <h3>All 5,040 orders</h3>
+    <p class="sub">Each bar is a range of revenue, and its height is the number of orders that end up there</p>
+    <div class="controls" id="fix"></div>
+    <svg id="hist" viewBox="0 0 720 270" role="img" aria-label="Histogram of revenue across all orders of the cleaning steps"></svg>
+    <p class="say short" id="hsay"></p>
+  </div>
+
+  <h2>Which pairs of steps disagree</h2>
+
+  <p>Checking 5,040 orders works for seven steps and not for twenty.  However, there are only 21 pairs.  For each pair, the page runs the two steps in both orders (after every selection of the other five) and compares the results.</p>
+
+  <div class="viz">
+    <h3>Pairs that do not commute</h3>
+    <p class="sub">Click an orange box to see a row that comes out differently</p>
+    <div style="overflow-x:auto"><table class="grid" id="mat"></table></div>
+    <p class="say" id="msay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Each step is an arrow from tables to tables.  Two steps commute when the square made by running them in either order closes.  If every square closed, all orders would give the same table, and nobody would need to write the order down.  When a square does not close, there are two honest repairs: fix the order of that pair, or change one of the steps so that it closes.</p>
+
+  <p>In rewriting theory such a disagreement is called a critical pair, and adding what is missing until all of them close is called completion.  The article connects this to theorem provers, since much of what they do is find critical pairs and add them as lemmas.</p>
+
+  <h2>Is a language model’s answer order-free?</h2>
+
+  <p>The same question can be asked about a prompt.  Four supplier prices were given to a small open model in eight different orders, with the question of which supplier is cheapest.  The facts are the same every time, so the answer should be too.</p>
+
+  <div class="viz">
+    <h3>20 price lists, eight orders each</h3>
+    <p class="sub">Share of correct answers by where the cheapest supplier appeared in the prompt.  Qwen2.5-1.5B on a laptop.</p>
+    <svg id="pos" viewBox="0 0 720 150" role="img" aria-label="Accuracy by position of the correct answer"></svg>
+    <p class="say short">A single order was right 27% of the time.  For <strong>0 of the 20</strong> lists the model gave the same answer in all eight orders, and the most common answer over the eight orders was right for 40% of the lists.</p>
+  </div>
+
+  <p>A blind guess among four suppliers is right 25% of the time, so the prices hardly mattered.  That first run scored only the first token of each answer.  In a second run the model wrote its answers out, and it named the first supplier in the prompt 119 times out of 160 and the second one the other 41 times.  With one price per line it was 126 and 34.  It never named the third or the fourth.  A larger model would probably do better, and the same shuffle would show it.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Pipelines written by an assistant</h3><p>A coding assistant can write seven cleaning steps in a plausible order without saying that the order matters.  The pairwise test above can run on a sample of the real data and list the pairs a person has to decide on.</p></div>
+    <div><h3>Context order as a test</h3><p>Shuffle the retrieved passages and ask again.  If the answer changes while the passages did not, then the answer does not rest on them alone.  This needs no labels, so it can run on live questions.</p></div>
+    <div><h3>Parallel tool calls</h3><p>An agent that runs tools in parallel assumes that they commute.  Reads usually do.  A write followed by a read of the same record does not, and those pairs should be declared so that the runner keeps them in order.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Pairs are tested on this table only, so a pair marked as commuting could still disagree on rows that are not here.  Which order is the right one is also a business decision, such as whether a missing amount should be dropped or filled.  The test can only say that somebody has to make it.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>For rewriting systems that always stop, local confluence implies confluence (Newman’s lemma), so closing every critical pair is enough.  Cleaning steps are run once each and not repeatedly, so here the result is checked directly: among the orders that satisfy the six rules, the page counts the distinct final tables.</p>
+    <p>Language model runs: greedy decoding, eight orders in which every fact appears in every position twice.  Code: <code>exp_fact_order.py</code> and <code>exp_fact_order_check.py</code> in <code>research/applied-category-theory/code/</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, toggles } = L, el = V.el, D = {"pos":[0.875,0.2,0.0,0.0]};
+  const RAW = [["Ana@shop.com", 120, "usd", 1], ["ana@shop.com ", 120, "usd", 1], ["ben@shop.com", 8400, "cents", 2], ["cleo@shop.com", null, "usd", 2], ["CLEO@shop.com", 75, "usd", 5], ["dev@shop.com", 2500, "usd", 3], ["eli@shop.com", 60, "usd", 1], ["eli@shop.com", 90, "usd", 6], ["fay@shop.com", 15500, "cents", 4], ["gus@shop.com", null, "usd", 4], ["test@shop.com", 999, "usd", 3], ["ben@shop.com", 45, "usd", 1]].map(([e, a, u, d], i) => ({ i, e, a, u, d }));
+  const med = v => { v = v.filter(x => x != null).sort((a, b) => a - b); const n = v.length; return n ? (n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+  const ST = [["normalize emails", R => R.map(r => ({ ...r, e: r.e.trim().toLowerCase() }))], ["convert cents to dollars", R => R.map(r => r.u === "cents" ? { ...r, u: "usd", a: r.a == null ? null : r.a / 100 } : r)], ["fill missing amounts with the median", R => { const m = med(R.map(r => r.a)); return R.map(r => r.a == null ? { ...r, a: m } : r); }],
+    ["drop amounts over 1,000", R => R.filter(r => r.a == null || r.a <= 1000)], ["drop rows with no amount", R => R.filter(r => r.a != null)], ["keep the latest row per email", R => R.filter(r => !R.some(q => q.e === r.e && (q.d > r.d || (q.d === r.d && q.i < r.i))))], ["remove test accounts", R => R.filter(r => !r.e.startsWith("test@"))]];
+  const SH = ["emails", "cents", "fill", "over 1,000", "no amount", "latest", "test"], run = o => o.reduce((R, s) => ST[s][1](R), RAW), rev = R => Math.round(R.reduce((s, r) => s + (r.a || 0), 0) * 100) / 100, key = R => R.map(r => [r.i, r.e, r.a, r.u].join()).join("|"), money = v => "$" + v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  const perms = a => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(p => [x, ...p])), ALL = perms([0, 1, 2, 3, 4, 5, 6]).map(o => { const R = run(o); return { o, v: rev(R), k: key(R) }; });
+  const RULES = [[1, 3, "convert cents before dropping large amounts"], [1, 2, "convert cents before taking the median"], [0, 5, "normalize emails before keeping the latest"], [4, 2, "drop empty amounts before filling, so that nothing is invented"], [4, 5, "drop empty amounts before keeping the latest"], [3, 5, "drop large amounts before keeping the latest"]];
+  let ord = [2, 3, 1, 5, 0, 6, 4], fix = false;
+  const okay = o => RULES.every(([a, b]) => o.indexOf(a) < o.indexOf(b)), vals = [...new Set(ALL.map(x => x.v))].sort((a, b) => a - b), good = ALL.filter(x => okay(x.o)), tables = new Set(good.map(x => x.k)).size;
+  function show() { const R = run(ord); $("steps").innerHTML = ""; ord.forEach((s, i) => { const b = L.btn(`${i + 1}. ${ST[s][0]}`, () => { if (i) { [ord[i - 1], ord[i]] = [ord[i], ord[i - 1]]; show(); } }); b.style.cssText = "display:block;width:100%;text-align:left;margin-bottom:5px"; b.setAttribute("aria-pressed", "true"); $("steps").appendChild(b); });
+    V.table($("tab"), ["email", "amount"], R.map(r => [r.e, r.u === "cents" ? r.a.toLocaleString() + " cents" : r.a == null ? "none" : money(r.a)])); const g = ALL.filter(x => x.v === rev(R)).length; V.readout($("out"), [["Rows left", R.length], ["Revenue", money(rev(R))], ["Orders with this revenue", g.toLocaleString() + " <small>of 5,040</small>"]]); hist(); }
+  function hist() { const s = $("hist"), W = 720, H = 270, m = { l: 56, r: 24, t: 26, b: 44 }, src = fix ? good : ALL, top = vals[vals.length - 1], hi = V.ticks(0, top, 6).pop() + 0, hi2 = hi < top ? hi * 1.2 : hi, x = V.scale(0, hi2, m.l, W - m.r), bw = hi2 / 60, bins = new Map(); src.forEach(o => { const b = Math.floor(o.v / bw); bins.set(b, (bins.get(b) || 0) + 1); }); const mx = Math.max(...bins.values()), tk = V.ticks(0, mx, 4), y = V.scale(0, Math.max(mx, tk[tk.length - 1]), H - m.b, m.t); V.frame(s, { W, H, m, x, y, yt: tk, yfmt: v => v.toLocaleString(), xt: V.ticks(0, hi2, 6).map(v => ({ v, label: "$" + v.toLocaleString() })), xlab: "reported revenue", ylab: "orders" });
+    const cur = Math.floor(rev(run(ord)) / bw); bins.forEach((c, b) => { const h = Math.max(2, y(0) - y(c)), r = el("rect", { x: x(b * bw) + 1, y: y(0) - h, width: x(bw) - x(0) - 2, height: h, rx: 2, fill: b === cur ? C.s2 : C.s1 }); s.appendChild(r); L.hint(s, r, [`$${Math.round(b * bw).toLocaleString()} to $${Math.round(b * bw + bw).toLocaleString()}`, c.toLocaleString() + " orders"], W, [x(b * bw), y(0) - h / 2]); });
+    $("hsay").innerHTML = fix ? `${good.length.toLocaleString()} of the 5,040 orders follow the rules, and they give <strong>${tables} final table${tables > 1 ? "s" : ""}</strong> with revenue ${[...new Set(good.map(o => o.v))].map(money).join(" or ")}.` : `The seven steps produce <strong>${vals.length} different revenues</strong>, from ${money(vals[0])} to ${money(top)}.  Orange marks the order picked above.`; }
+  toggles($("fix"), [{ label: "Only orders that follow the six rules below", on: false }], o => { fix = o[0]; hist(); }); const ul = document.createElement("ul"); ul.className = "plain"; ul.style.cssText = "font-size:14.5px;color:var(--muted);margin:14px 0 0"; ul.innerHTML = RULES.map(r => `<li style="margin-bottom:3px">${r[2]}</li>`).join(""); $("hsay").after(ul);
+  $("btns").append(L.btn("Random order", () => { ord = L.shuffle(ord, Math.random); show(); }), L.btn("An order that follows the rules", () => { ord = good[0].o.slice(); show(); }));
+  $("r1").textContent = `The reported revenue takes ${vals.length} different values, from ${money(vals[0])} to ${money(vals[vals.length - 1])}.  With ${RULES.length} ordering rules, the ${good.length} orders that are left ${tables === 1 ? "all give " + money(good[0].v) : "give " + tables + " tables"}.`;
+  const bad = {}; for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) { const others = [0, 1, 2, 3, 4, 5, 6].filter(s => s !== a && s !== b); let w = null; for (let q = 0; q < 32 && !w; q++) { const pre = others.filter((_, i) => q >> i & 1), R = pre.reduce((t, s) => ST[s][1](t), RAW), p = ST[b][1](ST[a][1](R)), z = ST[a][1](ST[b][1](R)); if (key(p) !== key(z)) w = [p, z, pre]; } if (w) bad[a + "," + b] = w; }
+  const M = $("mat"); M.innerHTML = "<tr><th></th>" + SH.map(h => `<th>${h}</th>`).join("") + "</tr>" + SH.map((h, a) => `<tr><th style="text-align:right">${h}</th>` + SH.map((_, b) => { const k = Math.min(a, b) + "," + Math.max(a, b); return a === b ? "<td></td>" : bad[k] ? `<td class="bad"><button data-k="${k}" aria-label="${SH[a]} and ${SH[b]} disagree">≠</button></td>` : '<td class="hit">=</td>'; }).join("") + "</tr>").join("");
+  const tell = k => { const [a, b] = k.split(",").map(Number), [p, q, pre] = bad[k], f = R => new Map(R.map(r => [r.i, r])), P = f(p), Q = f(q), d = r => r ? (r.u === "cents" ? r.a.toLocaleString() + " cents" : r.a == null ? "no amount" : money(r.a)) : "dropped", i = RAW.map(r => r.i).find(i => { const x = P.get(i), y = Q.get(i); return !x !== !y || x && y && (x.a !== y.a || x.e !== y.e); }); $("msay").innerHTML = `<strong>${ST[a][0]}</strong> and <strong>${ST[b][0]}</strong>${pre.length ? ` (after: ${pre.map(s => ST[s][0]).join(", ")})` : ""}.  The row for ${RAW[i].e.trim()} on day ${RAW[i].d} ends as "${d(P.get(i))}" in that order and as "${d(Q.get(i))}" in the other.  ${Object.keys(bad).length} of the 21 pairs disagree somewhere.`; };
+  M.querySelectorAll("button").forEach(b => b.onclick = () => tell(b.dataset.k)); tell(Object.keys(bad)[0]); show();
+  L.bars($("pos"), D.pos.map((v, i) => [["first", "second", "third", "last"][i] + " in the prompt", v, C.s1]), { max: 1, fmt: v => V.pct(v) });
+})();
+</script>
+
+</body>
+</html>

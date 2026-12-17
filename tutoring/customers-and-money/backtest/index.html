@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing a forecast on a past it was not allowed to see · Tutoring · Joseph Park</title>
+<meta name="description" content="Backtesting explained by standing at past months, forecasting forward with four methods, and scoring each against what happened.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing a forecast on a past it was not allowed to see">
+<meta property="og:description" content="Backtesting explained by standing at past months, forecasting forward with four methods, and scoring each against what happened.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/backtest/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/backtest/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>Testing a forecast on a past it was not allowed to see</h1>
+  <p class="lede">Anyone can draw a line through the past.  The question is how a method would have done if you had used it at the time, and you can find out by pretending.</p>
+  <p class="seen">Used on this site in <a href="/work/staffing-forecast/">Staff to the top of the forecast</a>, <a href="/research/computational-climate-science/">Computational climate science</a>.</p>
+
+<div class="viz">
+  <h3>Pretend it is an earlier month</h3>
+  <p class="sub">A made-up tutoring center’s monthly students.  Everything right of the line is hidden from the method.  Colored dots are its forecast for the next three months, and hollow dots are what happened.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <svg id="b"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Guess, then look</h3>
+<p>Cover the right half of a chart with your hand and guess where the line goes next.  Then move your hand three months and check.  Do it from many different places and keep the average of how far off you were.  That is a backtest.</p>
+<p>The rule that matters is that your hand stays honest.  If you peek at next spring to work out “how busy springs usually are,” your guess for next spring will look better than it should.</p>
+<p>Also bring a very simple opponent.  “Next month will be like this month” takes no effort at all.  A complicated method has to beat that to be worth paying for.  In the case study on this site, a well-known method called SARIMA lost to an opponent about that simple, and another one cut its error by more than half.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Three running averages</h3>
+<p>Holt-Winters keeps a level \(\ell_t\), a trend \(b_t\) and a pattern \(s_t\) that repeats every 12 months.  Each is a weighted compromise between what it believed and what it just saw:</p>
+<p>\[ \begin{aligned} \ell_t &= \alpha\,(y_t - s_{t-12}) + (1-\alpha)(\ell_{t-1} + b_{t-1}) \\ b_t &= \beta\,(\ell_t - \ell_{t-1}) + (1-\beta)\,b_{t-1} \\ s_t &= \gamma\,(y_t - \ell_t) + (1-\gamma)\,s_{t-12} \end{aligned} \]</p>
+<p>The forecast \(h\) months ahead is \(\ell_t + h\,b_t + s_{t+h-12}\).  Unrolling the first line shows why it is called exponential smoothing: an observation \(k\) months old has a weight proportional to \((1-\alpha)^k\).</p>
+<p>The figure scores every method from 24 starting points.  Each one chooses its own settings using only the months before that point.  Report the baseline next to the winner, since an error of 2.4 students means nothing on its own.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>What a backtest estimates, and what it hides</h3>
+<p>A rolling-origin evaluation estimates the average loss over the origins you had, not the loss next quarter.  The errors at neighboring origins overlap (a three-month horizon shares months), so they are autocorrelated, and a Diebold-Mariano comparison needs a long-run variance.  With 22 origins it has little power.  “Better at 18 of 22 starting points” is a plainer statement of the same evidence.</p>
+<p>If the winner is chosen on the same backtest that is reported, its error is optimistic by selection.  Nested evaluation or a final untouched window removes that.</p>
+<p>Intervals have to be tested too.  Holt-Winters is the point forecast of an innovations state-space model, and its nominal 80% range assumes that model, its estimated parameters and Gaussian errors.  In the case study the range held 59% of the time.  Multiplying the width by the factor that restores coverage on the backtest is a split-conformal step in spirit.  Exchangeability fails for time series, so the new coverage is approximate and worth monitoring.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Before backtesting, someone computes each month’s typical seasonal bump from all five years of data, then backtests a method that uses those bumps.  What is wrong?</p>
+    <button type="button" data-say="They may be similar, but these bumps were computed partly from the months being forecast.">Nothing.  Seasonal patterns are the same every year</button>
+    <button type="button" data-ok data-say="At each starting point, the pattern has to be estimated from earlier months only.">The bumps contain information from the future, so the error will look too small</button>
+    <button type="button" data-say="Five repeats of each month are usually enough to estimate a pattern.  The problem is which months were used.">Five years is too short for seasonality</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The level is a linear filter applied to the past, \(\ell_t = \alpha\sum_k (1-\alpha)^k y_{t-k}\) when there is no trend or season.  The weights sum to one and forget at a geometric rate, so \(1/\alpha\) is a memory length in months.  Choosing \(\alpha\) is choosing how quickly you are willing to change your mind.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is a predictor and a corrector.  The state moves forward by its own dynamics, then a measurement arrives and pulls it part of the way.  With Gaussian noise and the pull chosen by the two noise levels, this is the steady-state Kalman filter for the same model.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a replay of production logs with a strict rule on event time: at simulated time \(t\), the job may read only rows stamped before \(t\).  Most backtest bugs are violations of that rule, often through a table that was updated later, such as revised figures stored under their original date.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>How would this forecast have done if we had started using it two years ago, and how would “same as last month” have done?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/customers-and-money/how-many-to-stock/">How many should you make, when too many and too few cost different amounts?</a></span><span><a href="/tutoring/customers-and-money/review-queue/">Five reviews, sixteen alarms</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(17), n = 72, Y = T.range(n, t => { const lift = 46 / (1 + Math.exp(-(t - 34) / 3)); return 118 + .25 * t + lift + 15 * Math.sin(2 * Math.PI * (t - 1) / 12) + 5 * Math.cos(4 * Math.PI * t / 12) + 2.6 * T.randn(r); }), p = T.pen("a", { H: 270 }), q = T.pen("b", { H: 150, h: 190 }), O = T.range(24, i => 45 + i), h = 3;
+function hw(y, a, b, g) { let l = T.mean(y.slice(0, 12)), tr = (T.mean(y.slice(12, 24)) - l) / 12, s = y.slice(0, 12).map((v, i) => v - l - tr * (i - 5.5)), e = 0, k = 0; l += tr * 5.5; for (let t = 12; t < y.length; t++) { const f = l + tr + s[t % 12]; e += (y[t] - f) ** 2; k++; const l0 = l; l = a * (y[t] - s[t % 12]) + (1 - a) * (l + tr); tr = b * (l - l0) + (1 - b) * tr; s[t % 12] = g * (y[t] - l) + (1 - g) * s[t % 12]; } return { e: e / k, f: T.range(h, i => l + (i + 1) * tr + s[(y.length + i) % 12]) }; }
+const M = { last: y => T.range(h, () => y[y.length - 1]), year: y => T.range(h, i => y[y.length + i - 12]), drift: y => T.range(h, i => y[y.length - 1] + (i + 1) * (y[y.length - 1] - y[0]) / (y.length - 1)), hw: y => { let best = null; for (const a of [.2, .4, .6, .8]) for (const b of [.02, .1, .25]) for (const g of [.1, .3, .6]) { const z = hw(y, a, b, g); if (!best || z.e < best.e) best = z; } return best.f; } };
+const names = [["last", "same as last month", C.gold], ["drift", "last month plus average change", C.orange], ["year", "same month last year", C.dim], ["hw", "Holt-Winters", C.blue]], F = {}, err = {}; names.forEach(([k]) => { F[k] = O.map(o => M[k](Y.slice(0, o))); err[k] = T.mean(F[k].flatMap((f, i) => f.map((v, j) => Math.abs(v - Y[O[i] + j])))); });
+let o = 52, key = "hw";
+function draw() {
+  p.clear(); const c = names.find(v => v[0] === key)[2], A = T.axes(p, { x: [24, 72], y: [100, 210], yt: [100, 140, 180], xt: [24, 36, 48, 60, 72], xl: "month", yl: "students" }); A.line(Y.slice(0, o).map((v, t) => [t, v]).slice(24), C.text, 2); p.rect(A.X(o - .5), A.y1, A.x1 - A.X(o - .5), A.y0 - A.y1, C.bg, { opacity: .6 }); A.v(o - .5, C.muted);
+  A.label(o - .5, 205, "hidden", { dx: 8, size: 12 }); const f = F[key][o - 45]; T.range(h, i => { p.ring(A.X(o + i), A.Y(Y[o + i]), 4.6, C.text, 1.6); p.line(A.X(o + i), A.Y(Y[o + i]), A.X(o + i), A.Y(f[i]), C.line, 1.5); A.dot(o + i, f[i], 5, c, { stroke: C.surface, "stroke-width": 1.5 }); });
+  q.clear(); const l = q.small ? 8 : 226, mx = Math.max(...Object.values(err)), hh = q.small ? 46 : 34; names.forEach(([k, t, c], i) => { const y = 10 + i * hh + (q.small ? 12 : 0), w = err[k] / mx * (q.W - l - 110); q.text(q.small ? l : l - 12, q.small ? y - 4 : y + 14, t, { at: q.small ? "start" : "end", c: k === key ? C.text : C.muted }); q.rect(l, y, w, 20, c, { rx: 3, opacity: k === key ? 1 : .55 }); q.text(l + w + 8, y + 15, err[k].toFixed(1) + (i ? "" : " off"), { c: C.text }); });
+  const now = T.mean(f.map((v, i) => Math.abs(v - Y[o + i]))); T.say("a-s", `From this month, the forecast misses by ${now.toFixed(1)} students on average.  The bars are the average miss over all 24 starting points.  One good month can be luck, so the bars are what to trust.`);
+}
+T.choose("a-b", names.map(v => ({ label: v[1], value: v[0] })), v => { key = v; draw(); }, 3); const sl = T.slider("a-c", { label: "stand at month", min: 45, max: 68, value: o }, v => { o = v; draw(); }); T.player("a-b", { label: "Walk forward", ms: 500, before: () => { if (o >= 68) o = 44; }, step: () => { sl.set(o + 1); return o < 68; } }); draw();
+})();
+</script>
+</body>
+</html>

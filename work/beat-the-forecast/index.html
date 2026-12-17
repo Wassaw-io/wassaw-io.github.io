@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw next year’s sales, then see who was closer · Joseph Park</title>
+<meta name="description" content="Draw your own forecast for eleven real US business series and compare it with three pretrained AI models and three spreadsheet rules.  The best model was off by 3.4% on average, against 4.8% for the best of the simple methods.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Draw next year’s sales, then see who was closer">
+<meta property="og:description" content="Draw your own forecast for eleven real US business series and compare it with three pretrained AI models and three spreadsheet rules.  The best model was off by 3.4% on average, against 4.8% for the best of the simple methods.">
+<meta property="og:image" content="https://wassaw.io/work/beat-the-forecast/og.png">
+<meta property="og:url" content="https://wassaw.io/work/beat-the-forecast/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Interactive case study · Data science and ML engineering</p>
+  <h1>Draw next year’s sales, then see who was closer</h1>
+
+  <p class="lede">There are now AI models that forecast a series they have never been trained on, the way a chatbot answers a question it has not seen.  Try to beat them.  Pick a real US series, draw the next twelve months, and compare your line with theirs and with what happened.</p>
+
+  <div class="viz" id="game">
+    <h3>Your forecast, November 2025 to October 2026</h3>
+    <p class="sub" id="unit"></p>
+    <div class="field"><label for="pick">series</label><select id="pick"></select></div>
+    <canvas id="pad" class="draw" role="img" aria-label="Four years of history and an area to draw twelve months of forecast"></canvas>
+    <div class="btns" style="margin-top:12px"><button class="btn go" id="check">Check my forecast</button><button class="btn" id="copy">Start from last year</button><button class="btn" id="next">Next series</button></div>
+    <div class="slider" id="keys"><label for="nudge">or move the whole line</label><input type="range" id="nudge" min="-20" max="20" step="1" value="0"><span class="val" id="nudge-v"></span></div>
+    <div class="legend"><span><i class="line" style="background:#7f888f"></i>history</span><span><i class="line" style="background:#c98500"></i>you</span><span><i class="line" style="background:#e9ecef"></i>what happened</span><span><i class="line" style="background:#3987e5"></i>best model on this series</span></div>
+    <table class="data" id="rank"></table>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">Decide if a pretrained forecasting model is worth adopting, or if last year’s numbers with a bit of growth are good enough.</span></p>
+    <p><span class="k">Method</span><span class="v">11 monthly series from the US Census Bureau and the Bureau of Economic Analysis, forecast twelve months ahead from five different Octobers, which makes 55 forecasts per method.  No model was tuned on them.</span></p>
+    <p><span class="k">Result</span><span class="v">The three pretrained models were off by 3.4% to 3.8% on average.  Holt-Winters, a method from 1960, was off by 4.8%, and repeating last year by 5.8%.</span></p>
+    <p><span class="k">Decision</span><span class="v">Try a small pretrained model first, keep a simple method beside it, and check its ranges on your own history before using them for stock or staff.</span></p>
+  </div>
+  <ul class="skills"><li>Forecasting</li><li>Foundation models</li><li>Backtesting</li><li>Prediction intervals</li><li>PyTorch</li><li>pandas</li></ul>
+
+  <p class="notice">This is a demonstration, not a client project.  The series are public, not seasonally adjusted, and were downloaded from <a href="https://fred.stlouisfed.org/">FRED</a>.  The numbers on this page are read from the output of <a href="experiment.py">experiment.py</a>, <a href="results.json">results.json</a>.</p>
+
+  <h2>Who won</h2>
+
+  <div class="viz">
+    <h3>Average error, twelve months ahead</h3>
+    <p class="sub">How far the forecast was from the real number, as a share of it.  Shorter is better.</p>
+    <div class="controls" id="which" role="group" aria-label="Which forecasts to average">
+      <button class="chip" data-v="all" aria-pressed="true">all five years</button>
+      <button class="chip" data-v="last" aria-pressed="false">only the last year</button>
+    </div>
+    <svg id="err" role="img" aria-label="Average error by method"></svg>
+    <details class="tablefall"><summary>Table view, by series</summary><div style="overflow-x:auto"><table class="data" id="err-t"></table></div></details>
+  </div>
+
+  <p>All three models had a lower average error than Holt-Winters on each of the 11 series, when the five years are put together.  The simple growth rule, which many budgets are built on, did worse than repeating last year.  Most of that comes from the first two starting points, where it carried the unusual growth after the pandemic into years that did not have it.</p>
+
+  <h2>Why the last year is shown separately</h2>
+
+  <p>A pretrained model has read a large amount of data, and public series like these may have been part of it.  In that case it would be partly remembering and not forecasting.  Chronos-2 was released on October 20, 2025, so it cannot have seen the months from November 2025 on.  On that year it was off by 3.5%, against 4.1% for Holt-Winters and 4.0% for the growth rule.</p>
+
+  <p>It is still ahead, and by less.  This is the figure I would plan with, though it comes from one year and eleven series, which is a small sample.  Chronos-3 and Timestral came out in late 2026, so for those two no year here is safe from the question.  Your own sales history does not have this problem, since nobody has published it.</p>
+
+  <h2>The range matters as much as the line</h2>
+
+  <p>Each model also gives a range that should contain the real number 80% of the time.  Staff and stock are planned from the range and not from the middle (the <a href="/work/staffing-forecast/">staffing case study</a> shows why), so it has to be honest.</p>
+
+  <div class="viz">
+    <h3>How often the 80% range contained the real number</h3>
+    <p class="sub">55 forecasts of twelve months each.  The dashed line is what was promised.</p>
+    <svg id="cov" role="img" aria-label="Coverage of the 80 percent range for three models"></svg>
+  </div>
+
+  <p>One model’s range was somewhat too narrow, and another’s was too wide.  Both can be corrected with past forecasts.  However, a range that nobody has checked should not decide how many people are scheduled.</p>
+
+  <h2>Limits</h2>
+
+  <p>These are national totals, which are much smoother than the sales of one store, and errors on a single store will be larger for each method.  The series also move together, so eleven of them count for less than eleven separate tests.  The published numbers are revised over time, and the forecasts here used today’s version of the history and not the one available back then.  The models also saw no price, promotion or holiday information, which they can use and which often helps.</p>
+
+  <p class="source">The models come from two open projects, <a href="https://github.com/amazon-science/chronos-forecasting">amazon-science/chronos-forecasting</a> (Chronos-2 and Chronos-3) and <a href="https://github.com/mistralai/timestral">mistralai/timestral</a>.  They were run as published, on an ordinary laptop without a graphics card.</p>
+
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Error.</strong>  Mean absolute percentage error over twelve months, averaged over series and starting points.  Compared with the growth rule, the paired difference is -3.5 points for Chronos-3 small (90% interval -4.8 to -2.3, resampling whole series).</p>
+    <p><strong>Simple methods.</strong>  The same month last year.  The same, multiplied by the growth of the last twelve months over the twelve before.  Holt-Winters on logs with a damped trend, fitted on the last twelve years by least squares.</p>
+    <p><strong>Models.</strong>  Chronos-2, Chronos-3 small and Timestral 28M, with the median as the forecast and the 10% and 90% quantiles as the range.  Time per forecast on the laptop was 0.6, 11.5 and 0.7 seconds, with other programs running.</p>
+    <p><strong>Starting points.</strong>  October of 2021 to 2025, each with the full history before it.  The game above uses the last one.</p>
+  </details>
+
+  <div class="cta">
+    <p>Do you plan stock, staff or cash from last year’s numbers?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a few years of monthly or weekly history.  I will run the same comparison on it and tell you if a model is worth it.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/demo.js"></script>
+<script>
+const R = {"names":{"RSXFSN":"Retail, total","MRTSSM4453USN":"Beer, wine and liquor stores","MRTSSM722USN":"Restaurants and bars","MRTSSM45111USN":"Sporting goods stores","MRTSSM448USN":"Clothing stores","MRTSSM444USN":"Building and garden stores","MRTSSM4541USN":"Online and mail order","MRTSSM452USN":"General merchandise stores","MRTSSM451211USN":"Book stores","TOTALNSA":"Vehicles sold","HOUSTNSA":"Housing starts"},"err":{"Same month last year":0.0583,"Last year plus growth":0.0692,"Holt-Winters":0.0483,"Chronos-2":0.0378,"Chronos-3 small":0.0342,"Timestral 28M":0.0358},"last":{"Same month last year":0.0516,"Last year plus growth":0.0401,"Holt-Winters":0.041,"Chronos-2":0.0354,"Chronos-3 small":0.0334,"Timestral 28M":0.0329},"by":{"Same month last year":{"RSXFSN":0.0406,"MRTSSM4453USN":0.0235,"MRTSSM722USN":0.0701,"MRTSSM45111USN":0.0386,"MRTSSM448USN":0.0452,"MRTSSM444USN":0.0456,"MRTSSM4541USN":0.0675,"MRTSSM452USN":0.0475,"MRTSSM451211USN":0.0851,"TOTALNSA":0.0896,"HOUSTNSA":0.0882},"Last year plus growth":{"RSXFSN":0.0401,"MRTSSM4453USN":0.0348,"MRTSSM722USN":0.0477,"MRTSSM45111USN":0.0745,"MRTSSM448USN":0.0766,"MRTSSM444USN":0.056,"MRTSSM4541USN":0.0364,"MRTSSM452USN":0.0454,"MRTSSM451211USN":0.1033,"TOTALNSA":0.1297,"HOUSTNSA":0.1168},"Holt-Winters":{"RSXFSN":0.0257,"MRTSSM4453USN":0.0283,"MRTSSM722USN":0.0291,"MRTSSM45111USN":0.0416,"MRTSSM448USN":0.0394,"MRTSSM444USN":0.0519,"MRTSSM4541USN":0.0352,"MRTSSM452USN":0.0443,"MRTSSM451211USN":0.0969,"TOTALNSA":0.0642,"HOUSTNSA":0.0752},"Chronos-2":{"RSXFSN":0.0245,"MRTSSM4453USN":0.0234,"MRTSSM722USN":0.0287,"MRTSSM45111USN":0.0369,"MRTSSM448USN":0.0229,"MRTSSM444USN":0.0411,"MRTSSM4541USN":0.0266,"MRTSSM452USN":0.0415,"MRTSSM451211USN":0.0672,"TOTALNSA":0.0422,"HOUSTNSA":0.0607},"Chronos-3 small":{"RSXFSN":0.0223,"MRTSSM4453USN":0.0234,"MRTSSM722USN":0.0185,"MRTSSM45111USN":0.0323,"MRTSSM448USN":0.0213,"MRTSSM444USN":0.0483,"MRTSSM4541USN":0.022,"MRTSSM452USN":0.0308,"MRTSSM451211USN":0.0681,"TOTALNSA":0.0384,"HOUSTNSA":0.0509},"Timestral 28M":{"RSXFSN":0.0224,"MRTSSM4453USN":0.0224,"MRTSSM722USN":0.0234,"MRTSSM45111USN":0.0274,"MRTSSM448USN":0.0278,"MRTSSM444USN":0.0464,"MRTSSM4541USN":0.0256,"MRTSSM452USN":0.0364,"MRTSSM451211USN":0.0647,"TOTALNSA":0.039,"HOUSTNSA":0.058}},"cov":{"Chronos-2":0.7455,"Chronos-3 small":0.9379,"Timestral 28M":0.8697},"game":{"RSXFSN":{"hist":[566972.0,618406.0,510565.0,501337.0,590737.0,588930.0,607591.0,600674.0,590359.0,602828.0,567101.0,584975.0,590933.0,638663.0,535871.0,516236.0,588747.0,572941.0,613691.0,594147.0,586678.0,607777.0,572898.0,586400.0,598630.0,645247.0,529976.0,534513.0,586713.0,582673.0,619145.0,580837.0,605196.0,608862.0,565772.0,607700.0,613721.0,671589.0,552246.0,529394.0,609429.0,609634.0,630997.0,601022.0,627499.0,624281.0,595443.0,623604.0],"actual":[620569.0,694088.0,560686.0,546173.0,637027.0,633425.0,664214.0,649437.0,655940.0,656992.0,637654.0,664718.0],"f":{"Same month last year":[613721.0,671589.0,552246.0,529394.0,609429.0,609634.0,630997.0,601022.0,627499.0,624281.0,595443.0,623604.0],"Last year plus growth":[633143.5,692842.8,569723.0,546147.8,628715.7,628927.1,650966.2,620042.6,647357.5,644037.7,614287.0,643339.2],"Holt-Winters":[627173.9,690697.8,561211.8,545710.2,623669.7,611364.8,652295.2,632546.1,643327.3,651422.7,614760.7,640747.1],"Chronos-2":[626735.5,697392.9,569351.9,560016.9,631843.5,621382.8,649902.6,636901.8,642852.7,646779.8,617450.2,633984.5],"Chronos-3 small":[624120.0,683974.0,564784.0,546857.0,625296.0,624306.0,647490.0,628982.0,640463.0,636555.0,609963.0,634464.0],"Timestral 28M":[632070.0,685523.4,565366.4,555861.9,627183.6,620637.2,654617.2,629270.4,645115.6,645658.1,616951.3,639747.8]}},"MRTSSM4453USN":{"hist":[6030.0,7652.0,4935.0,5049.0,5586.0,5695.0,5884.0,5994.0,6161.0,5914.0,5774.0,5899.0,6176.0,7848.0,5101.0,5083.0,5653.0,5634.0,6173.0,6130.0,6169.0,5883.0,5811.0,5741.0,6149.0,7819.0,4835.0,5131.0,5617.0,5373.0,6061.0,5936.0,6017.0,5952.0,5417.0,5725.0,6161.0,7493.0,4824.0,4807.0,5340.0,5351.0,6003.0,5659.0,5918.0,5822.0,5273.0,5639.0],"actual":[5820.0,7328.0,4979.0,4778.0,5253.0,5344.0,5967.0,5835.0,6096.0,5635.0,5449.0,5830.0],"f":{"Same month last year":[6161.0,7493.0,4824.0,4807.0,5340.0,5351.0,6003.0,5659.0,5918.0,5822.0,5273.0,5639.0],"Last year plus growth":[6007.7,7306.6,4704.0,4687.4,5207.2,5217.9,5853.7,5518.2,5770.8,5677.2,5141.8,5498.7],"Holt-Winters":[5903.7,7339.2,4715.9,4794.9,5346.4,5293.6,5864.1,5676.3,5854.8,5694.9,5294.3,5549.4],"Chronos-2":[5751.4,7458.5,4719.7,4753.1,5317.3,5246.0,5768.4,5699.2,5929.1,5716.3,5401.3,5594.0],"Chronos-3 small":[5927.0,7494.0,4786.0,4757.0,5275.0,5331.0,5867.0,5668.0,5956.0,5652.0,5363.0,5634.0],"Timestral 28M":[5913.8,7609.5,4752.4,4797.5,5345.5,5347.2,5875.2,5733.1,6025.1,5802.6,5474.0,5675.4]}},"MRTSSM722USN":{"hist":[66065.0,69796.0,62325.0,64702.0,75368.0,77013.0,80125.0,77611.0,79194.0,78784.0,76281.0,78644.0,72481.0,78089.0,73610.0,71752.0,81713.0,79114.0,82794.0,81506.0,82024.0,81384.0,79649.0,80346.0,76333.0,82897.0,73115.0,76863.0,84446.0,81742.0,86438.0,83360.0,83126.0,85763.0,80688.0,84072.0,81227.0,83362.0,76754.0,75757.0,89020.0,86486.0,92764.0,87956.0,88188.0,91266.0,85187.0,88541.0],"actual":[84189.0,86619.0,80204.0,79616.0,90251.0,88877.0,96336.0,91907.0,93281.0,94789.0,91786.0,96380.0],"f":{"Same month last year":[81227.0,83362.0,76754.0,75757.0,89020.0,86486.0,92764.0,87956.0,88188.0,91266.0,85187.0,88541.0],"Last year plus growth":[85182.4,87421.3,80491.6,79446.0,93354.9,90697.5,97281.2,92239.0,92482.3,95710.2,89335.2,92852.5],"Holt-Winters":[81257.7,83668.7,76875.0,76898.2,87959.7,85151.2,91898.4,87322.7,88051.8,90246.8,85551.5,90501.7],"Chronos-2":[84161.0,89130.7,83302.1,82373.3,92938.5,89975.5,93778.2,91678.6,93218.7,92856.9,89179.5,91967.4],"Chronos-3 small":[83898.0,87225.0,81650.0,81482.0,92107.0,90406.0,95561.0,91431.0,93103.0,93329.0,88911.0,92757.0],"Timestral 28M":[83968.4,88571.6,81892.5,81989.7,92224.0,90583.8,95445.1,92127.9,93153.4,93677.6,89426.6,92473.2]}},"MRTSSM45111USN":{"hist":[5185.0,6880.0,3721.0,3834.0,5026.0,4837.0,4860.0,5476.0,5202.0,5405.0,4540.0,4539.0,4972.0,6888.0,3683.0,3682.0,4752.0,4735.0,4892.0,5221.0,5173.0,5392.0,4529.0,4458.0,4938.0,6571.0,3876.0,3960.0,4803.0,4426.0,4979.0,5250.0,5088.0,5421.0,4491.0,4541.0,4946.0,6933.0,3845.0,3673.0,4890.0,4434.0,4964.0,5032.0,5175.0,5624.0,4465.0,4623.0],"actual":[5019.0,7270.0,3981.0,3970.0,5116.0,4921.0,5465.0,5706.0,5545.0,5807.0,4855.0,4788.0],"f":{"Same month last year":[4946.0,6933.0,3845.0,3673.0,4890.0,4434.0,4964.0,5032.0,5175.0,5624.0,4465.0,4623.0],"Last year plus growth":[4968.0,6963.9,3862.1,3689.4,4911.8,4453.8,4986.1,5054.4,5198.1,5649.1,4484.9,4643.6],"Holt-Winters":[5033.6,7126.8,3877.8,3854.1,4940.6,4628.4,5060.4,5485.5,5325.4,5644.5,4685.1,4687.7],"Chronos-2":[5113.3,6891.2,3903.6,3962.9,5053.9,4842.8,5105.9,5512.7,5372.4,5564.1,4729.9,4655.2],"Chronos-3 small":[5058.0,6994.0,3846.0,3801.0,4944.0,4708.0,5003.0,5306.0,5255.0,5440.0,4554.0,4574.0],"Timestral 28M":[5074.6,6912.8,3909.5,3944.6,4960.5,4786.9,5039.6,5388.0,5358.4,5621.6,4731.0,4678.6]}},"MRTSSM448USN":{"hist":[26508.0,36038.0,16484.0,18505.0,23302.0,23412.0,24267.0,22575.0,22765.0,23721.0,21410.0,22439.0,25883.0,36226.0,17604.0,18965.0,22550.0,22340.0,23966.0,22397.0,22924.0,24500.0,21445.0,21990.0,26116.0,37253.0,17405.0,19902.0,22718.0,21804.0,24934.0,22850.0,23110.0,24671.0,20888.0,22871.0,26942.0,37096.0,18203.0,19221.0,23360.0,23179.0,26171.0,23399.0,25024.0,26435.0,22369.0,24528.0],"actual":[28902.0,39105.0,19222.0,20874.0,24984.0,24191.0,27373.0,24586.0,26161.0,27309.0,23571.0,25718.0],"f":{"Same month last year":[26942.0,37096.0,18203.0,19221.0,23360.0,23179.0,26171.0,23399.0,25024.0,26435.0,22369.0,24528.0],"Last year plus growth":[28022.0,38583.0,18932.7,19991.5,24296.4,24108.1,27220.1,24336.9,26027.1,27494.6,23265.7,25511.2],"Holt-Winters":[27622.5,38410.7,18375.0,21067.0,24339.8,23593.0,26961.2,23909.0,24187.7,26453.2,22863.3,24528.0],"Chronos-2":[28304.7,39130.2,19426.6,21389.5,25126.1,24577.0,26699.7,24586.9,25239.8,26861.7,23580.7,25027.5],"Chronos-3 small":[28392.0,38785.0,19308.0,20752.0,24901.0,24623.0,26993.0,24614.0,25701.0,26812.0,23515.0,25021.0],"Timestral 28M":[27838.3,37099.5,19151.4,21632.2,25013.0,24725.9,25932.7,24497.0,25281.2,27121.4,23548.9,24900.7]}},"MRTSSM444USN":{"hist":[41011.0,39651.0,34840.0,34531.0,45819.0,47603.0,51815.0,49759.0,45021.0,46716.0,44162.0,44576.0,42162.0,40374.0,36402.0,35263.0,43501.0,45017.0,52820.0,48344.0,43838.0,45884.0,41707.0,43770.0,41604.0,38334.0,34281.0,35321.0,40470.0,46828.0,50729.0,45536.0,46138.0,44741.0,42053.0,46866.0,41945.0,38729.0,34429.0,32944.0,41665.0,47273.0,49214.0,45963.0,45372.0,42258.0,42128.0,44245.0],"actual":[39779.0,39985.0,35407.0,34164.0,44054.0,48855.0,49861.0,49977.0,47548.0,44578.0,43898.0,46274.0],"f":{"Same month last year":[41945.0,38729.0,34429.0,32944.0,41665.0,47273.0,49214.0,45963.0,45372.0,42258.0,42128.0,44245.0],"Last year plus growth":[41394.1,38220.4,33976.8,32511.3,41117.8,46652.2,48567.7,45359.4,44776.1,41703.0,41574.7,43663.9],"Holt-Winters":[40482.5,37862.2,34093.0,33630.6,41984.4,47305.7,50594.9,47239.4,46361.4,44459.1,43305.3,45784.6],"Chronos-2":[41015.3,39017.0,34769.6,34029.3,41794.6,46467.7,49056.9,47268.0,44940.7,43248.9,42023.9,43306.0],"Chronos-3 small":[39702.0,39034.0,34080.0,32963.0,42466.0,47793.0,49372.0,47814.0,45346.0,42675.0,42390.0,43517.0],"Timestral 28M":[41224.2,38833.2,34541.9,33714.5,42198.6,46488.2,50764.1,47568.9,44965.9,43650.9,42340.3,44047.8]}},"MRTSSM4541USN":{"hist":[98724.0,105113.0,81754.0,76611.0,86876.0,85080.0,88148.0,84399.0,85591.0,88776.0,84230.0,88164.0,102149.0,110642.0,88806.0,82567.0,93027.0,89968.0,97607.0,92326.0,95146.0,96160.0,89962.0,98470.0,112415.0,120194.0,93243.0,88353.0,94932.0,96468.0,100183.0,94474.0,101189.0,96950.0,94281.0,104903.0,114720.0,131582.0,96073.0,90909.0,100074.0,102295.0,104877.0,100942.0,108382.0,103290.0,102970.0,110171.0],"actual":[119186.0,139317.0,99996.0,97558.0,111218.0,110462.0,112301.0,114540.0,113591.0,113182.0,113443.0,120021.0],"f":{"Same month last year":[114720.0,131582.0,96073.0,90909.0,100074.0,102295.0,104877.0,100942.0,108382.0,103290.0,102970.0,110171.0],"Last year plus growth":[121301.0,139130.3,101584.3,96124.0,105814.8,108163.2,110893.3,106732.6,114599.4,109215.3,108876.9,116491.0],"Holt-Winters":[122848.1,138328.6,102774.9,98254.2,108584.0,110913.5,114811.3,110814.9,118665.3,113905.9,112860.6,121537.1],"Chronos-2":[125988.2,144955.6,108429.7,101176.3,113176.7,110873.8,114144.1,112382.3,114788.7,115194.0,113652.7,119083.8],"Chronos-3 small":[121181.0,138289.0,102570.0,97510.0,108706.0,108873.0,111018.0,109216.0,112234.0,110533.0,108701.0,115108.0],"Timestral 28M":[123828.4,136358.3,104864.7,98907.6,109327.6,109221.7,113451.4,109809.2,113812.6,112434.7,110631.9,117386.3]}},"MRTSSM452USN":{"hist":[76579.0,90301.0,66590.0,64798.0,72728.0,76299.0,79851.0,78176.0,78317.0,79145.0,74555.0,79031.0,81988.0,96014.0,69032.0,66395.0,71337.0,73503.0,75910.0,74219.0,74312.0,75948.0,71269.0,74102.0,78154.0,93247.0,66540.0,67880.0,76251.0,71292.0,78362.0,75941.0,75724.0,79312.0,72526.0,77313.0,82382.0,94879.0,70814.0,67323.0,76447.0,75229.0,80504.0,76961.0,77771.0,81276.0,73234.0,79499.0],"actual":[83496.0,95564.0,73042.0,69034.0,79392.0,77024.0,84242.0,79132.0,81243.0,83624.0,77329.0,83562.0],"f":{"Same month last year":[82382.0,94879.0,70814.0,67323.0,76447.0,75229.0,80504.0,76961.0,77771.0,81276.0,73234.0,79499.0],"Last year plus growth":[84528.5,97351.1,72659.1,69077.2,78438.9,77189.2,82601.6,78966.3,79797.4,83393.7,75142.2,81570.4],"Holt-Winters":[83724.4,98910.1,72055.8,70099.8,79007.5,77450.3,83013.3,79999.3,80282.1,82759.7,75779.2,80963.9],"Chronos-2":[83025.6,97018.9,71629.8,70993.6,78564.1,76769.6,81454.8,79594.1,79594.0,81463.9,75837.6,80540.9],"Chronos-3 small":[83545.0,95740.0,71925.0,69780.0,77882.0,76646.0,82076.0,78396.0,79673.0,81278.0,75298.0,80931.0],"Timestral 28M":[84251.7,97447.5,71447.2,71274.9,78412.9,76924.2,81236.9,79419.2,79944.6,81928.6,76096.2,80308.4]}},"MRTSSM451211USN":{"hist":[636.0,1079.0,828.0,530.0,552.0,604.0,633.0,576.0,611.0,1084.0,814.0,593.0,621.0,1087.0,911.0,544.0,574.0,556.0,620.0,552.0,553.0,822.0,674.0,514.0,546.0,981.0,728.0,504.0,536.0,534.0,565.0,527.0,522.0,782.0,684.0,521.0,534.0,928.0,751.0,511.0,539.0,547.0,606.0,526.0,569.0,735.0,632.0,570.0],"actual":[578.0,1041.0,779.0,541.0,579.0,579.0,655.0,572.0,613.0,964.0,688.0,623.0],"f":{"Same month last year":[534.0,928.0,751.0,511.0,539.0,547.0,606.0,526.0,569.0,735.0,632.0,570.0],"Last year plus growth":[535.3,930.2,752.8,512.2,540.3,548.3,607.5,527.3,570.4,736.8,633.5,571.4],"Holt-Winters":[553.6,942.5,760.6,505.9,515.9,478.6,501.7,464.9,498.2,761.7,690.3,556.5],"Chronos-2":[548.5,871.7,723.8,519.0,530.8,531.9,555.8,532.9,532.6,724.8,636.5,533.3],"Chronos-3 small":[569.0,892.0,722.0,518.0,544.0,547.0,584.0,540.0,556.0,746.0,647.0,550.0],"Timestral 28M":[574.7,873.3,743.6,531.2,546.0,562.1,584.0,541.4,549.9,738.5,636.7,547.4]}},"TOTALNSA":{"hist":[1049.6,1251.0,1022.3,1077.8,1299.2,1271.9,1145.6,1184.4,1164.7,1178.1,1166.0,1224.7,1176.6,1319.0,1083.4,1175.6,1419.7,1399.7,1409.6,1415.0,1339.9,1365.0,1383.4,1239.5,1273.5,1505.0,1106.8,1265.0,1471.0,1359.2,1472.6,1348.4,1328.9,1457.2,1213.4,1368.0,1403.8,1538.9,1141.6,1246.6,1631.6,1500.4,1498.4,1310.6,1425.7,1500.4,1299.2,1316.9],"actual":[1305.2,1498.9,1116.6,1206.1,1430.7,1421.8,1522.5,1423.0,1413.7,1416.6,1359.4,1373.5],"f":{"Same month last year":[1403.8,1538.9,1141.6,1246.6,1631.6,1500.4,1498.4,1310.6,1425.7,1500.4,1299.2,1316.9],"Last year plus growth":[1459.8,1600.3,1187.1,1296.3,1696.7,1560.3,1558.1,1362.9,1482.6,1560.2,1351.0,1369.4],"Holt-Winters":[1257.6,1415.3,1034.8,1131.9,1366.9,1261.6,1392.9,1361.9,1388.5,1453.6,1320.1,1314.6],"Chronos-2":[1326.3,1542.8,1141.0,1281.9,1551.8,1436.7,1519.3,1433.0,1416.0,1480.8,1343.4,1335.0],"Chronos-3 small":[1334.6,1526.6,1157.1,1267.6,1541.1,1419.1,1503.6,1396.1,1403.4,1479.4,1304.1,1315.8],"Timestral 28M":[1352.3,1517.9,1162.4,1286.6,1545.1,1418.0,1519.1,1411.2,1406.9,1489.3,1331.9,1356.9]}},"HOUSTNSA":{"hist":[130.8,124.2,121.0,126.1,142.6,164.3,140.6,144.9,123.7,134.5,127.5,121.6,111.1,94.7,97.7,103.2,114.0,121.7,146.0,132.6,131.4,115.8,117.0,115.1,116.5,108.9,97.9,113.7,109.8,125.7,120.9,123.6,115.3,121.8,116.1,115.1,99.2,108.0,95.0,109.8,112.9,127.6,117.8,129.1,129.4,112.2,114.1,107.5],"actual":[100.9,99.4,97.6,97.7,128.6,128.7,107.8,135.3,125.7,110.4,101.1,109.7],"f":{"Same month last year":[99.2,108.0,95.0,109.8,112.9,127.6,117.8,129.1,129.4,112.2,114.1,107.5],"Last year plus growth":[97.6,106.2,93.4,108.0,111.0,125.5,115.9,127.0,127.3,110.4,112.2,105.7],"Holt-Winters":[105.6,101.9,96.0,102.9,108.8,119.1,117.8,122.4,119.4,114.1,113.9,112.3],"Chronos-2":[102.9,96.2,93.9,98.2,107.6,116.1,117.7,118.6,117.3,112.7,111.5,109.3],"Chronos-3 small":[102.9,96.8,94.9,98.5,109.3,117.2,119.3,120.9,119.1,115.1,113.0,111.6],"Timestral 28M":[104.2,97.0,96.9,99.3,111.5,119.0,121.0,121.0,118.3,114.7,113.0,111.2]}}}};
+const { $, canvas, chart, slide, pick, clamp, fmt, esc } = Demo, KEYS = Object.keys(R.names), M = Object.keys(R.err), AI = new Set(Object.keys(R.cov));
+const UNIT = { TOTALNSA: "Thousands of vehicles per month", HOUSTNSA: "Thousands of homes per month" };
+const mape = (f, y) => f.reduce((s, v, i) => s + Math.abs(v - y[i]) / y[i], 0) / y.length;
+// Recomputes the last-year errors from the series on this page and compares them with the Python run.
+function selfTest() { return M.map(m => [m, +(KEYS.reduce((s, k) => s + mape(R.game[k].f[m], R.game[k].actual), 0) / KEYS.length - R.last[m]).toFixed(5)]); }
+let key = KEYS[0], you = [], base = [], open = false, touched = false, score = {};
+const nudge = slide("nudge", v => (v > 0 ? "+" : "") + v + "%", v => { if (open) return; touched = true; you = base.map(b => b * (1 + v / 100)); pad.draw(); });
+const bestOf = k => M.filter(m => AI.has(m)).reduce((a, b) => mape(R.game[k].f[b], R.game[k].actual) < mape(R.game[k].f[a], R.game[k].actual) ? b : a);
+const geo = (w, h) => { const g = R.game[key], all = g.hist.concat(g.actual, ...Object.values(g.f)), lo = Math.min(...all), hi = Math.max(...all), p = (hi - lo) * .16; return { x: V.scale(0, 59, 48, w - 10), y: V.scale(Math.max(0, lo - p), hi + p, h - 26, 10) }; };
+const pad = canvas("pad", w => w < 480 ? 260 : 320, (g, w, h) => {
+  const d = R.game[key], { x, y } = geo(w, h); g.clearRect(0, 0, w, h); g.font = "11px ui-monospace, Consolas, monospace";
+  const t = V.ticks(y.inv(h - 26), y.inv(10), 4), big = t[t.length - 1] >= 10000; g.lineWidth = 1;
+  t.forEach(v => { g.strokeStyle = "#262c31"; g.beginPath(); g.moveTo(48, y(v)); g.lineTo(w - 10, y(v)); g.stroke(); g.fillStyle = "#7f888f"; g.textAlign = "right"; g.fillText(big ? fmt(v / 1000) + "B" : fmt(v), 42, y(v) + 4); });
+  g.fillStyle = "rgba(142,199,193,.06)"; g.fillRect(x(47.5), 10, w - 10 - x(47.5), h - 36);
+  g.textAlign = "center"; g.fillStyle = "#7f888f"; [2, 14, 26, 38, 50].forEach((i, k) => g.fillText(w < 480 ? 2022 + k : "Jan " + (2022 + k), x(i), h - 8));
+  const line = (v, o, c, lw, dash) => { g.strokeStyle = c; g.lineWidth = lw; g.setLineDash(dash || []); g.lineJoin = "round"; g.beginPath(); v.forEach((q, i) => i ? g.lineTo(x(i + o), y(q)) : g.moveTo(x(i + o), y(q))); g.stroke(); g.setLineDash([]); };
+  const tail = d.hist[47]; line(d.hist, 0, "#7f888f", 1.6);
+  if (open) { line([tail, ...d.f[bestOf(key)]], 47, "#3987e5", 2); line([tail, ...d.actual], 47, "#e9ecef", 2.4); }
+  line([tail, ...you], 47, "#c98500", 2.2, touched ? null : [5, 4]); you.forEach((v, i) => { g.fillStyle = "#c98500"; g.beginPath(); g.arc(x(48 + i), y(v), 3.2, 0, 7); g.fill(); });
+  if (!touched && !open) { g.fillStyle = "#e9ecef"; g.textAlign = "right"; g.fillText("drag the dots →", x(47) - 4, 22); }
+});
+function setup(k) {
+  key = k; open = false; touched = false; $("pick").value = k; base = R.game[k].hist.slice(36); you = base.slice(); nudge.el.value = 0; $("nudge-v").textContent = "0%"; $("check").disabled = false; nudge.el.disabled = false;
+  $("unit").textContent = (UNIT[k] || "Sales in billions or millions of dollars per month").replace("billions or millions", Math.max(...R.game[k].hist) >= 10000 ? "billions" : "millions") + ".  The dots start at last year's values.  Drag them, then check.".replace("'", "’");
+  $("rank").innerHTML = ""; $("say").textContent = "The answer and the other forecasts stay hidden until you check."; pad.draw();
+}
+$("pick").innerHTML = KEYS.map(k => `<option value="${k}">${esc(R.names[k])}</option>`).join(""); $("pick").onchange = e => setup(e.target.value);
+let held = false, prev = null;
+const move = e => { const [px, py] = pad.at(e), { x, y } = geo(pad.W, pad.H), i = Math.round(x.inv(px)) - 48; if (i < -1) return; const j = clamp(i, 0, 11), v = Math.max(0, y.inv(clamp(py, 6, pad.H - 26)));
+  if (prev && prev[0] !== j) { const [a, av] = prev, n = Math.abs(j - a); for (let q = 1; q <= n; q++) you[a + Math.sign(j - a) * q] = av + (v - av) * q / n; } you[j] = v; prev = [j, v]; touched = true; pad.draw(); };
+$("pad").addEventListener("pointerdown", e => { if (open) return; held = true; prev = null; $("pad").setPointerCapture(e.pointerId); move(e); });
+$("pad").addEventListener("pointermove", e => { if (held) move(e); });
+["pointerup", "pointercancel"].forEach(k => $("pad").addEventListener(k, () => held = false));
+$("copy").onclick = () => setup(key); $("next").onclick = () => setup(KEYS[(KEYS.indexOf(key) + 1) % KEYS.length]);
+$("check").onclick = () => {
+  open = true; $("check").disabled = true; nudge.el.disabled = true; pad.draw(); const d = R.game[key], rows = M.map(m => [m, mape(d.f[m], d.actual), AI.has(m) ? "pretrained model" : "simple rule"]).concat([["You", mape(you, d.actual), "you"]]).sort((a, b) => a[1] - b[1]), at = rows.findIndex(r => r[0] === "You") + 1;
+  if (touched) score[key] = [rows.find(r => r[0] === "You")[1], mape(d.f["Chronos-2"], d.actual)];
+  $("rank").innerHTML = "<tr><th>Place</th><th>Forecast</th><th>Kind</th><th>Average error</th></tr>" + rows.map((r, i) => `<tr${r[0] === "You" ? ' style="color:#e0a83a"' : ""}><td>${i + 1}</td><td>${r[0]}</td><td>${r[2]}</td><td class="num">${V.pct(r[1], 1)}</td></tr>`).join("");
+  const s = Object.values(score), avg = i => s.reduce((a, b) => a + b[i], 0) / s.length;
+  $("say").innerHTML = touched ? `You came in <strong>${V.ord(at)} of ${rows.length}</strong>.` + (s.length > 1 ? `  Over ${s.length} series, your average error is <strong>${V.pct(avg(0), 1)}</strong> and Chronos-2 has ${V.pct(avg(1), 1)}.` : "  Try a few more, since one series is mostly luck.") : "You left last year’s values in place, which makes you the same as the first simple rule.  Try drawing your own.";
+};
+let which = "all";
+const err = chart("err", M.length * 34 + 4, (svg, w) => {
+  svg.textContent = ""; const d = which === "all" ? R.err : R.last, L = 148, x = V.scale(0, .075, L, w - 46);
+  M.slice().sort((a, b) => d[a] - d[b]).forEach((m, i) => { const y = 2 + i * 34; svg.appendChild(V.el("text", { class: "axis-text", x: L - 9, y: y + 16, "text-anchor": "end" }, m)); svg.appendChild(V.el("rect", { x: L, y, width: x(d[m]) - L, height: 23, rx: 3, fill: AI.has(m) ? "#3987e5" : "#7f888f" })); svg.appendChild(V.el("text", { class: "mark-label", x: x(d[m]) + 7, y: y + 16, fill: "#e9ecef" }, V.pct(d[m], 1))); });
+});
+pick("which", v => { which = v; err(); });
+V.table($("err-t"), ["Series", ...M], KEYS.map(k => [esc(R.names[k]), ...M.map(m => V.pct(R.by[m][k], 1))]).concat([["All", ...M.map(m => V.pct(R.err[m], 1))]]));
+chart("cov", 3 * 36 + 20, (svg, w) => {
+  svg.textContent = ""; const L = 148, x = V.scale(0, 1, L, w - 46);
+  Object.entries(R.cov).forEach(([m, v], i) => { const y = 2 + i * 36; svg.appendChild(V.el("text", { class: "axis-text", x: L - 9, y: y + 16, "text-anchor": "end" }, m)); svg.appendChild(V.el("rect", { x: L, y, width: x(v) - L, height: 23, rx: 3, fill: "#3987e5" })); svg.appendChild(V.el("text", { class: "mark-label", x: x(Math.max(v, v < .8 ? .8 : 0)) + 7, y: y + 16, fill: "#e9ecef" }, V.pct(v))); });
+  svg.appendChild(V.el("line", { x1: x(.8), x2: x(.8), y1: 0, y2: 110, stroke: "#e9ecef", "stroke-dasharray": "4 4" })); svg.appendChild(V.el("text", { class: "axis-text", x: x(.8), y: 124, "text-anchor": "middle" }, "80% promised"));
+});
+setup(KEYS[0]);
+</script>
+
+</body>
+</html>

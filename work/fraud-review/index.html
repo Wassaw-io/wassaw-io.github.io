@@ -113,6 +113,18 @@
     <p><strong>Expected loss.</strong>  For a transaction with fraud probability <i>p</i> and amount <i>a</i>, the expected saving from reviewing it is <i>p</i>(<i>a</i> + <i>f</i>) for chargeback fee <i>f</i>.  Net value of a queue is the fraud dollars and fees it catches minus the number of reviews times the cost of a review.  The page sorts the 6,000 or so transactions that could enter a queue of 1,000 at any fee from $0 to $100, which is every transaction that matters for the sliders.</p>
   </details>
 
+  <!-- lessons:start -->
+  <h2>Lessons that explain the ideas here</h2>
+  <p>Each one starts with something to try, and is written at high school, undergraduate and graduate level.</p>
+  <ul class="plain">
+    <li><a href="/tutoring/judging-a-model/ranking-score/">How good is a ranking?  Pick two people and guess</a><br>What an AUC of 0.60 means, by drawing pairs of customers until the number settles.</li>
+    <li><a href="/tutoring/judging-a-model/rare-events/">99.86% accurate, and it catches nothing</a><br>Why accuracy is the wrong score for fraud, faults and other rare things, shown on a thousand dots.</li>
+    <li><a href="/tutoring/judging-a-model/calibration/">When 70% should mean 70%</a><br>Turn one dial until a network’s stated confidence matches how often it is right.</li>
+    <li><a href="/tutoring/judging-a-model/overfitting/">The student who memorized the practice exam</a><br>Bend a curve through every point, then see how it does on points it has not met.</li>
+    <li><a href="/tutoring/customers-and-money/review-queue/">Five reviews, sixteen alarms</a><br>Choose which suspicious payments to check, and see why the surest ones are not the best use of your time.</li>
+  </ul>
+  <!-- lessons:end -->
+
   <div class="cta">
     <p>Have a review queue, an alert list, or a fraud model that flags the wrong things?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of the problem and, if you can, a sample of the data.  I will tell you whether it is a few hours of work or a few weeks.</p>
   </div>

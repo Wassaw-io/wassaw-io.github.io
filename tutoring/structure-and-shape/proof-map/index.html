@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A proof is a map, and a computer can walk it · Tutoring · Joseph Park</title>
+<meta name="description" content="Formal proofs, dependency graphs and round-trip checks explained with the proof that there are infinitely many primes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A proof is a map, and a computer can walk it">
+<meta property="og:description" content="Formal proofs, dependency graphs and round-trip checks explained with the proof that there are infinitely many primes.">
+<meta property="og:image" content="https://wassaw.io/tutoring/structure-and-shape/proof-map/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/structure-and-shape/proof-map/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/structure-and-shape/">Structure and shape</a></p>
+  <h1>A proof is a map, and a computer can walk it</h1>
+  <p class="lede">A proof is a list of steps in which each one rests on earlier ones.  Written as a map, it can be checked by a program that does not need to understand any of it.</p>
+  <p class="seen">Used on this site in <a href="/research/applied-category-theory/proof-operad/">Compressing Lean 4 proofs</a>, <a href="/research/applied-category-theory/">Applied category theory</a>.</p>
+
+<div class="viz">
+  <h3>There is always a bigger prime</h3>
+  <p class="sub">Arrows go from a step to whatever uses it.  Click a step to doubt it.  Then try merging steps to get a shorter map.</p>
+  <div class="controls" id="a-b"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The argument, in seven boxes</h3>
+<p>Somebody claims that the biggest prime is 7.  Multiply everything up to 7 together: \(1\times2\times3\times4\times5\times6\times7 = 5040\).  Add one to get 5041.  Divide 5041 by 2, 3, 4, 5, 6 or 7, and there is a remainder of 1 every time.  So the smallest number (above 1) that divides it is bigger than 7, and that smallest divisor has to be prime.  Here it is 71, since \(5041 = 71\times71\).</p>
+<p>Nothing in this depended on 7.  Whatever number somebody picks, the same steps give a bigger prime.</p>
+<p>Click the boxes.  If the step “a remainder of 1” were wrong, the conclusion would go with it.  The step that builds the number would still stand.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>What the checker checks</h3>
+<p>Given \(n\), let \(N = n!+1\) and let \(p\) be the smallest factor of \(N\) larger than 1.  If \(p\le n\), then \(p\mid n!\), and since \(p\mid n!+1\) it divides the difference, 1, which is a contradiction.  So \(p>n\).  And \(p\) is prime, since a smaller factor of \(p\) would be a smaller factor of \(N\).</p>
+<p>In Lean, each lemma is a term and its statement is a type.  Checking a proof means checking that the term has that type, which is a mechanical procedure.  The checker knows nothing about primes, and it can still reject a missing hypothesis.</p>
+<p>The project on this site starts from the checked proof and goes the other way.  It groups steps into boxes, has a language model describe each box in ordinary mathematics, then has the description translated back to Lean <em>without showing the original</em>, and compares the two.  Three of the four boxes passed.  The fourth failed on the notation for a factorial, and the check reported it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Contraction and causality</h3>
+<p>Let \(G\) be the dependency DAG and \(\pi\) a partition of its nodes.  The quotient \(G/\pi\) is acyclic exactly when its strongly connected components are single blocks.  It is not enough that each block is connected.  If \(u\to w\to v\) and a block contains \(u\) and \(v\) but not \(w\), the quotient has a 2-cycle between the block and \(w\).  The figure’s “merge badly” button does this.</p>
+<p>Ordinary community detection optimizes modularity and does not know about order, so it produces such blocks.  The repair is to compute the components of \(G/\pi\) with Tarjan’s algorithm and split the offending blocks along a topological order of \(G\).  Splitting a block into singletons always works, so the procedure ends.</p>
+<p>Acyclic quotients are what make the macro diagram a composite in the same monoidal category as the original.  Each block becomes a box whose inputs and outputs are the wires crossing its boundary, and substituting the blocks back in is composition in the operad of wiring diagrams.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">An AI writes a plain-English summary of a legal clause.  Which check is closest to the blind round trip?</p>
+    <button type="button" data-say="It has seen both and tends to approve of its own work.">Ask the same AI whether the summary is accurate</button>
+    <button type="button" data-ok data-say="Anything the summary dropped will be missing from the rewritten clause.">Give only the summary to someone else, have them write the clause it implies, and compare that with the original</button>
+    <button type="button" data-say="A summary can be well written and leave out the exception that matters.">Check the summary for spelling mistakes</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Reading a proof as a graph shows how often a hypothesis is used, which a linear text hides.  A hypothesis with no arrow out of it is one the theorem does not need, and noticing one is a common way to find a stronger theorem.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a build graph.  Grouping files into packages is fine until package A needs something in B that needs something in A, and then neither can be built first.  The blind round trip is a property test: <code>parse(print(x)) == x</code>, where the printer is a language model.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What does this conclusion rest on, and which of those pieces has been checked?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/structure-and-shape/around-the-loop/">Every pair agrees, and the whole does not</a></span><span><a href="/tutoring/structure-and-shape/">All of Structure and shape</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 340, h: 440 }), N = [["n", "pick any n", 0, 1], ["f", "N = n! + 1", 1, 1], ["s", "p = smallest factor of N", 2, 0], ["r", "2…n leave remainder 1", 2, 2], ["q", "p is prime", 3, 0], ["b", "p is bigger than n", 3, 2], ["z", "a prime above n", 4, 1]], E = [["n", "f"], ["f", "s"], ["f", "r"], ["s", "q"], ["s", "b"], ["r", "b"], ["q", "z"], ["b", "z"]], G = { all: null, good: { n: 0, f: 0, r: 0, s: 1, q: 1, b: 2, z: 2 }, bad: { n: 0, f: 1, b: 1, s: 2, r: 3, q: 4, z: 5 } }; let pick = null, mode = "all";
+const kids = k => E.filter(e => e[0] === k).map(e => e[1]), down = k => { const s = new Set([k]), q = [k]; while (q.length) kids(q.pop()).forEach(c => { if (!s.has(c)) { s.add(c); q.push(c); } }); return s; };
+const pos = n => p.small ? [80 + n[3] * 130, 40 + n[2] * 88] : [66 + n[2] * 147, 60 + n[3] * 105], name = k => N.find(n => n[0] === k)[1];
+function draw() {
+  p.clear(); const D = pick ? down(pick) : new Set(), W = p.small ? 124 : 108, at = Object.fromEntries(N.map(n => [n[0], pos(n)])), grp = G[mode], pal = [C.blue, C.gold, C.green, C.muted, C.muted, C.muted];
+  E.forEach(([a, b]) => { const [x1, y1] = at[a], [x2, y2] = at[b], hot = D.has(a) && D.has(b), within = grp && grp[a] === grp[b], cyc = mode === "bad" && (a === "f" || b === "b") && !within && (a === "f" || a === "s" || a === "r"); const c = hot || cyc ? C.orange : within ? pal[grp[a]] : C.line; p.small ? p.arrow(x1, y1 + 21, x2, y2 - 22, c, 2) : p.arrow(x1 + W / 2, y1, x2 - W / 2 - 2, y2, c, 2); });
+  N.forEach(n => { const [x, y] = at[n[0]], on = D.has(n[0]), c = on ? C.orange : grp ? pal[grp[n[0]]] : C.line, g = p.group({ style: "cursor:pointer", tabindex: 0, role: "button", "aria-label": "Doubt the step: " + n[1] }); p.into(g, () => { p.rect(x - W / 2, y - 21, W, 42, on ? "#2b1d16" : "#1b2126", { stroke: c, "stroke-width": n[0] === pick ? 3 : 1.6, rx: 4 }); const w = n[1].split(" "), h = n[1].length > 13 ? Math.ceil(w.length / 2) : w.length; p.text(x, y + (h < w.length ? -2 : 5), w.slice(0, h).join(" "), { at: "middle", c: C.text, size: 12 }); if (h < w.length) p.text(x, y + 13, w.slice(h).join(" "), { at: "middle", c: C.text, size: 12 }); }); const go = () => { pick = pick === n[0] ? null : n[0]; mo.set(0, 1); mode = "all"; draw(); }; g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  T.say("a-s", mode === "good" ? "Three boxes: build the number, find the prime factor, compare.  Arrows between boxes only go forward, so the short map can still be read in order." : mode === "bad" ? "One box holds the second step and the sixth, and the steps between them are left outside.  The orange arrows leave that box and come back to it, so neither can be read first." : pick ? (D.size > 1 ? `If "${name(pick)}" is wrong, ${D.size - 1} later step${D.size > 2 ? "s lose their" : " loses its"} support, in orange.  The rest still stand${D.size === 7 ? "s" : ""}.`.replace("The rest still stands.", "Nothing is left standing.") : "Nothing uses this step, since it is the conclusion.") : "Seven steps and eight arrows.  Click any step.");
+}
+const mo = T.choose("a-b", [{ label: "every step", value: "all" }, { label: "merge into three boxes", value: "good" }, { label: "merge badly", value: "bad" }], v => { mode = v; pick = null; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

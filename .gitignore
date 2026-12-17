@@ -1,0 +1,29 @@
+# other projects, never part of the site
+allostery-tda/
+allostery-tda*
+
+# private notes and working files
+private/
+_private/
+notes/
+*.private.*
+*-private.md
+*_private.md
+NOTES*.md
+notes*.md
+*.notes.md
+_pending-review-*/
+*.patch
+
+# keys and local settings
+.env
+.env.*
+*.key
+*.pem
+
+# generated
+__pycache__/
+*.pyc
+*.npy
+.DS_Store
+Thumbs.db

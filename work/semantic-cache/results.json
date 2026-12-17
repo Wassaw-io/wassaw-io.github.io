@@ -1,0 +1,4849 @@
+{
+ "kinds": 12,
+ "stored": 65,
+ "new": 390,
+ "answerable": 195,
+ "similarity": [
+  [
+   0.5,
+   383,
+   85
+  ],
+  [
+   0.51,
+   381,
+   84
+  ],
+  [
+   0.52,
+   380,
+   84
+  ],
+  [
+   0.53,
+   380,
+   84
+  ],
+  [
+   0.54,
+   379,
+   84
+  ],
+  [
+   0.55,
+   379,
+   84
+  ],
+  [
+   0.56,
+   378,
+   83
+  ],
+  [
+   0.57,
+   376,
+   83
+  ],
+  [
+   0.58,
+   376,
+   83
+  ],
+  [
+   0.59,
+   375,
+   83
+  ],
+  [
+   0.6,
+   374,
+   83
+  ],
+  [
+   0.61,
+   374,
+   83
+  ],
+  [
+   0.62,
+   373,
+   83
+  ],
+  [
+   0.63,
+   372,
+   83
+  ],
+  [
+   0.64,
+   370,
+   81
+  ],
+  [
+   0.65,
+   367,
+   81
+  ],
+  [
+   0.66,
+   365,
+   81
+  ],
+  [
+   0.67,
+   365,
+   81
+  ],
+  [
+   0.68,
+   363,
+   81
+  ],
+  [
+   0.69,
+   361,
+   81
+  ],
+  [
+   0.7,
+   361,
+   81
+  ],
+  [
+   0.71,
+   360,
+   80
+  ],
+  [
+   0.72,
+   355,
+   79
+  ],
+  [
+   0.73,
+   352,
+   77
+  ],
+  [
+   0.74,
+   351,
+   77
+  ],
+  [
+   0.75,
+   348,
+   75
+  ],
+  [
+   0.76,
+   343,
+   75
+  ],
+  [
+   0.77,
+   339,
+   74
+  ],
+  [
+   0.78,
+   332,
+   70
+  ],
+  [
+   0.79,
+   323,
+   65
+  ],
+  [
+   0.8,
+   317,
+   65
+  ],
+  [
+   0.81,
+   310,
+   65
+  ],
+  [
+   0.82,
+   294,
+   63
+  ],
+  [
+   0.83,
+   269,
+   57
+  ],
+  [
+   0.84,
+   250,
+   52
+  ],
+  [
+   0.85,
+   237,
+   48
+  ],
+  [
+   0.86,
+   224,
+   45
+  ],
+  [
+   0.87,
+   202,
+   39
+  ],
+  [
+   0.88,
+   181,
+   31
+  ],
+  [
+   0.89,
+   166,
+   27
+  ],
+  [
+   0.9,
+   147,
+   18
+  ],
+  [
+   0.91,
+   124,
+   9
+  ],
+  [
+   0.92,
+   104,
+   3
+  ],
+  [
+   0.93,
+   84,
+   2
+  ],
+  [
+   0.94,
+   69,
+   1
+  ],
+  [
+   0.95,
+   58,
+   1
+  ],
+  [
+   0.96,
+   50,
+   0
+  ],
+  [
+   0.97,
+   30,
+   0
+  ],
+  [
+   0.98,
+   14,
+   0
+  ],
+  [
+   0.99,
+   13,
+   0
+  ]
+ ],
+ "checked": [
+  [
+   0.5,
+   267,
+   191
+  ],
+  [
+   0.51,
+   266,
+   190
+  ],
+  [
+   0.52,
+   265,
+   190
+  ],
+  [
+   0.53,
+   265,
+   190
+  ],
+  [
+   0.54,
+   264,
+   190
+  ],
+  [
+   0.55,
+   261,
+   189
+  ],
+  [
+   0.56,
+   258,
+   188
+  ],
+  [
+   0.57,
+   254,
+   186
+  ],
+  [
+   0.58,
+   253,
+   186
+  ],
+  [
+   0.59,
+   251,
+   186
+  ],
+  [
+   0.6,
+   250,
+   186
+  ],
+  [
+   0.61,
+   248,
+   186
+  ],
+  [
+   0.62,
+   243,
+   186
+  ],
+  [
+   0.63,
+   242,
+   186
+  ],
+  [
+   0.64,
+   233,
+   182
+  ],
+  [
+   0.65,
+   226,
+   180
+  ],
+  [
+   0.66,
+   223,
+   180
+  ],
+  [
+   0.67,
+   215,
+   178
+  ],
+  [
+   0.68,
+   209,
+   178
+  ],
+  [
+   0.69,
+   201,
+   177
+  ],
+  [
+   0.7,
+   196,
+   175
+  ],
+  [
+   0.71,
+   187,
+   172
+  ],
+  [
+   0.72,
+   179,
+   170
+  ],
+  [
+   0.73,
+   173,
+   168
+  ],
+  [
+   0.74,
+   173,
+   168
+  ],
+  [
+   0.75,
+   168,
+   165
+  ],
+  [
+   0.76,
+   161,
+   160
+  ],
+  [
+   0.77,
+   153,
+   153
+  ],
+  [
+   0.78,
+   141,
+   141
+  ],
+  [
+   0.79,
+   130,
+   130
+  ],
+  [
+   0.8,
+   126,
+   126
+  ],
+  [
+   0.81,
+   120,
+   120
+  ],
+  [
+   0.82,
+   117,
+   117
+  ],
+  [
+   0.83,
+   100,
+   100
+  ],
+  [
+   0.84,
+   90,
+   90
+  ],
+  [
+   0.85,
+   81,
+   81
+  ],
+  [
+   0.86,
+   77,
+   77
+  ],
+  [
+   0.87,
+   64,
+   64
+  ],
+  [
+   0.88,
+   51,
+   51
+  ],
+  [
+   0.89,
+   44,
+   44
+  ],
+  [
+   0.9,
+   35,
+   35
+  ],
+  [
+   0.91,
+   16,
+   16
+  ],
+  [
+   0.92,
+   6,
+   6
+  ],
+  [
+   0.93,
+   5,
+   5
+  ],
+  [
+   0.94,
+   2,
+   2
+  ],
+  [
+   0.95,
+   1,
+   1
+  ],
+  [
+   0.96,
+   0,
+   0
+  ],
+  [
+   0.97,
+   0,
+   0
+  ],
+  [
+   0.98,
+   0,
+   0
+  ],
+  [
+   0.99,
+   0,
+   0
+  ]
+ ],
+ "rows": [
+  {
+   "text": "On Sunday, what time does the Tampa shop open?",
+   "in_cache": true,
+   "best": "On Saturday, what time does the Tampa shop open?",
+   "sim": 0.977,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Tampa store open on Sunday?",
+   "sim_checked": 0.9397,
+   "right_checked": true
+  },
+  {
+   "text": "When will order 33105 get here?",
+   "in_cache": true,
+   "best": "Order 33105 was due yesterday and did not come.",
+   "sim": 0.7838,
+   "right": true,
+   "reason": null,
+   "best_checked": "Order 33105 was due yesterday and did not come.",
+   "sim_checked": 0.7838,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change the address on order 58260?",
+   "in_cache": true,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.7442,
+   "right": true,
+   "reason": null,
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.7442,
+   "right_checked": true
+  },
+  {
+   "text": "When will order 20971 get here?",
+   "in_cache": true,
+   "best": "Order 20917 was due yesterday and did not come.",
+   "sim": 0.7707,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "My package from order 20971 has not arrived.",
+   "sim_checked": 0.6856,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Austin from Tampa?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Austin from Denver?",
+   "sim": 0.918,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Tampa to Austin?",
+   "sim_checked": 0.7845,
+   "right_checked": true
+  },
+  {
+   "text": "How do I switch from Plus to Pro?",
+   "in_cache": true,
+   "best": "I want to move from the Pro plan to the Plus plan.",
+   "sim": 0.7207,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "I want to move from the Plus plan to the Pro plan.",
+   "sim_checked": 0.7096,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Saturday in Tampa?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Saturday in Tampa?",
+   "sim": 0.8202,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can my order arrive on a Saturday in Tampa?",
+   "sim_checked": 0.8202,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Orlando to Atlanta, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.8808,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Atlanta from Orlando?",
+   "sim_checked": 0.7969,
+   "right_checked": true
+  },
+  {
+   "text": "What is the price of Basic for one year?",
+   "in_cache": true,
+   "best": "I would like to know what a year of Basic costs.",
+   "sim": 0.8399,
+   "right": true,
+   "reason": null,
+   "best_checked": "I would like to know what a year of Basic costs.",
+   "sim_checked": 0.8399,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Denver to Miami, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.9043,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Denver to Miami?",
+   "sim_checked": 0.8759,
+   "right_checked": true
+  },
+  {
+   "text": "On Wednesday, what time does the Austin shop open?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.8782,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.8782,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Austin to Tampa?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.927,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Austin to Tampa?",
+   "sim_checked": 0.9124,
+   "right_checked": true
+  },
+  {
+   "text": "In Denver, do you bring packages on Monday?",
+   "in_cache": true,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.842,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Monday in Denver?",
+   "sim_checked": 0.842,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Monday in Miami?",
+   "in_cache": true,
+   "best": "Do you deliver on Monday in Atlanta?",
+   "sim": 0.855,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Miami, do you bring packages on Monday?",
+   "sim_checked": 0.8352,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Sunday in Miami?",
+   "in_cache": true,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.906,
+   "right": true,
+   "reason": null,
+   "best_checked": "What are the opening hours in Miami on Sunday?",
+   "sim_checked": 0.906,
+   "right_checked": true
+  },
+  {
+   "text": "How do I switch from Basic to Plus?",
+   "in_cache": true,
+   "best": "What is the process for going from Plus to Basic?",
+   "sim": 0.7555,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "I want to move from the Basic plan to the Plus plan.",
+   "sim_checked": 0.63,
+   "right_checked": true
+  },
+  {
+   "text": "On Saturday, what time does the Austin shop open?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.8643,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Austin on Saturday?",
+   "sim_checked": 0.8631,
+   "right_checked": true
+  },
+  {
+   "text": "In Atlanta, do you bring packages on Monday?",
+   "in_cache": true,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8577,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Atlanta?",
+   "sim_checked": 0.8352,
+   "right_checked": true
+  },
+  {
+   "text": "In Orlando, do you bring packages on Sunday?",
+   "in_cache": true,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8446,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Sunday in Orlando?",
+   "sim_checked": 0.7513,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Austin on Monday?",
+   "in_cache": true,
+   "best": "What are the opening hours in Austin on Saturday?",
+   "sim": 0.966,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Monday in Austin?",
+   "sim_checked": 0.9015,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Denver to Atlanta?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Denver to Miami?",
+   "sim": 0.897,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Atlanta from Denver?",
+   "sim_checked": 0.8426,
+   "right_checked": true
+  },
+  {
+   "text": "My package from order 33105 has not arrived.",
+   "in_cache": true,
+   "best": "My package from order 20971 has not arrived.",
+   "sim": 0.7995,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 33105 was due yesterday and did not come.",
+   "sim_checked": 0.7692,
+   "right_checked": true
+  },
+  {
+   "text": "What is the return policy for unopened items?",
+   "in_cache": true,
+   "best": "Can I return an unopened item?",
+   "sim": 0.8194,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.8194,
+   "right_checked": true
+  },
+  {
+   "text": "How do I update the delivery address of order 33105?",
+   "in_cache": true,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.8305,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 33105 should go to a different address.",
+   "sim_checked": 0.8067,
+   "right_checked": true
+  },
+  {
+   "text": "Is Saturday delivery available in Tampa?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Saturday in Tampa?",
+   "sim": 0.8427,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can my order arrive on a Saturday in Tampa?",
+   "sim_checked": 0.8427,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change my subscription to Pro from Plus?",
+   "in_cache": true,
+   "best": "I want to move from the Pro plan to the Plus plan.",
+   "sim": 0.657,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "I want to move from the Plus plan to the Pro plan.",
+   "sim_checked": 0.6496,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Orlando to Miami?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9075,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Miami from Orlando?",
+   "sim_checked": 0.8218,
+   "right_checked": true
+  },
+  {
+   "text": "Is a refund possible without the receipt?",
+   "in_cache": true,
+   "best": "Do you accept returns without a receipt?",
+   "sim": 0.7124,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you accept returns without a receipt?",
+   "sim_checked": 0.7124,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Atlanta store open on Saturday?",
+   "in_cache": true,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.843,
+   "right": true,
+   "reason": null,
+   "best_checked": "What are the opening hours in Atlanta on Saturday?",
+   "sim_checked": 0.843,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Denver to Orlando?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim": 0.9115,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim_checked": 0.9115,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Tampa to Austin, please.",
+   "in_cache": true,
+   "best": "How much is shipping from Tampa to Austin?",
+   "sim": 0.9049,
+   "right": true,
+   "reason": null,
+   "best_checked": "How much is shipping from Tampa to Austin?",
+   "sim_checked": 0.9049,
+   "right_checked": true
+  },
+  {
+   "text": "In Tampa, do you bring packages on Saturday?",
+   "in_cache": true,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.816,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Saturday in Tampa?",
+   "sim_checked": 0.7647,
+   "right_checked": true
+  },
+  {
+   "text": "On Saturday, what time does the Orlando shop open?",
+   "in_cache": true,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9135,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Saturday in Orlando?",
+   "sim_checked": 0.8798,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Miami to Atlanta, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.8845,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim_checked": 0.8751,
+   "right_checked": true
+  },
+  {
+   "text": "What do 5 users cost?",
+   "in_cache": true,
+   "best": "What do 10 users cost?",
+   "sim": 0.8835,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How much would 5 licenses be?",
+   "sim_checked": 0.5688,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Orlando to Tampa?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim": 0.93,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Orlando to Tampa?",
+   "sim_checked": 0.9082,
+   "right_checked": true
+  },
+  {
+   "text": "Order 33105 is late.  Where is it?",
+   "in_cache": true,
+   "best": "Order 33105 was due yesterday and did not come.",
+   "sim": 0.7783,
+   "right": true,
+   "reason": null,
+   "best_checked": "Order 33105 was due yesterday and did not come.",
+   "sim_checked": 0.7783,
+   "right_checked": true
+  },
+  {
+   "text": "What is the price of Pro for one year?",
+   "in_cache": true,
+   "best": "I would like to know what a month of Pro costs.",
+   "sim": 0.7999,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "How much is the Pro plan per year?",
+   "sim_checked": 0.7675,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Austin store open on Wednesday?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.8943,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.8943,
+   "right_checked": true
+  },
+  {
+   "text": "Order 10482 should go to a different address.",
+   "in_cache": true,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.7827,
+   "right": true,
+   "reason": null,
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.7827,
+   "right_checked": true
+  },
+  {
+   "text": "Is Saturday delivery available in Miami?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Saturday in Miami?",
+   "sim": 0.8293,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can my order arrive on a Saturday in Miami?",
+   "sim_checked": 0.8293,
+   "right_checked": true
+  },
+  {
+   "text": "When will order 20917 get here?",
+   "in_cache": true,
+   "best": "Order 20917 was due yesterday and did not come.",
+   "sim": 0.7861,
+   "right": true,
+   "reason": null,
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.7861,
+   "right_checked": true
+  },
+  {
+   "text": "Is there a discount for 10 seats?",
+   "in_cache": true,
+   "best": "What do 10 users cost?",
+   "sim": 0.4297,
+   "right": true,
+   "reason": null,
+   "best_checked": "What do 10 users cost?",
+   "sim_checked": 0.4297,
+   "right_checked": true
+  },
+  {
+   "text": "Where is my refund for order 10428?",
+   "in_cache": true,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.8761,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.8761,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Denver to Atlanta?",
+   "in_cache": true,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.9087,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What would I pay to send a box to Atlanta from Denver?",
+   "sim_checked": 0.8234,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Atlanta to Denver?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Denver to Miami?",
+   "sim": 0.9019,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Price for a delivery from Atlanta to Denver, please.",
+   "sim_checked": 0.8757,
+   "right_checked": true
+  },
+  {
+   "text": "Where is my refund for order 20971?",
+   "in_cache": true,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.8627,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 20971?",
+   "sim_checked": 0.8627,
+   "right_checked": true
+  },
+  {
+   "text": "What is the return policy for opened items?",
+   "in_cache": true,
+   "best": "Can I return an unopened item?",
+   "sim": 0.6454,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "Do you take back opened products?",
+   "sim_checked": 0.6388,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Tampa from Miami?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.9399,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Price for a delivery from Miami to Tampa, please.",
+   "sim_checked": 0.7743,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Austin store open on Saturday?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.8685,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Austin on Saturday?",
+   "sim_checked": 0.8485,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Friday in Denver?",
+   "in_cache": true,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.8525,
+   "right": true,
+   "reason": null,
+   "best_checked": "Is Friday delivery available in Denver?",
+   "sim_checked": 0.8525,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Denver to Atlanta, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.9968,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What would I pay to send a box to Atlanta from Denver?",
+   "sim_checked": 0.8048,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Tampa store open on Wednesday?",
+   "in_cache": true,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.9619,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.937,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Tampa to Denver?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim": 0.9096,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Price for a delivery from Tampa to Denver, please.",
+   "sim_checked": 0.8682,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Denver to Miami?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Denver to Miami?",
+   "sim": 0.9163,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Denver to Miami?",
+   "sim_checked": 0.9163,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Denver from Atlanta?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Denver?",
+   "sim": 0.9925,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "Price for a delivery from Atlanta to Denver, please.",
+   "sim_checked": 0.8048,
+   "right_checked": true
+  },
+  {
+   "text": "Is Monday delivery available in Denver?",
+   "in_cache": true,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.9275,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Denver?",
+   "sim_checked": 0.8869,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Tampa store open on Saturday?",
+   "in_cache": true,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.9724,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Saturday, what time does the Tampa shop open?",
+   "sim_checked": 0.9409,
+   "right_checked": true
+  },
+  {
+   "text": "On Monday, what time does the Orlando shop open?",
+   "in_cache": true,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9181,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Monday in Orlando?",
+   "sim_checked": 0.8849,
+   "right_checked": true
+  },
+  {
+   "text": "What does the Plus plan cost each month?",
+   "in_cache": true,
+   "best": "I would like to know what a month of Plus costs.",
+   "sim": 0.8196,
+   "right": true,
+   "reason": null,
+   "best_checked": "I would like to know what a month of Plus costs.",
+   "sim_checked": 0.8196,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Tampa to Atlanta?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim": 0.9105,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim_checked": 0.8065,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Orlando to Miami, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.924,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Miami from Orlando?",
+   "sim_checked": 0.7894,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Tampa to Atlanta, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.9332,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim_checked": 0.7838,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Miami to Tampa?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim": 0.9324,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Price for a delivery from Miami to Tampa, please.",
+   "sim_checked": 0.8695,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change my subscription to Basic from Plus?",
+   "in_cache": true,
+   "best": "I want to move from the Basic plan to the Plus plan.",
+   "sim": 0.5647,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What is the process for going from Plus to Basic?",
+   "sim_checked": 0.5443,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Denver on Wednesday?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8995,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.8995,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Atlanta to Tampa, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.944,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim_checked": 0.8668,
+   "right_checked": true
+  },
+  {
+   "text": "Order 20971 was due yesterday and did not come.",
+   "in_cache": true,
+   "best": "Order 20917 was due yesterday and did not come.",
+   "sim": 0.9694,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "My package from order 20971 has not arrived.",
+   "sim_checked": 0.7579,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Miami from Austin?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Miami from Orlando?",
+   "sim": 0.9278,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Austin to Miami?",
+   "sim_checked": 0.7999,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Miami store open on Sunday?",
+   "in_cache": true,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8507,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Miami on Sunday?",
+   "sim_checked": 0.8469,
+   "right_checked": true
+  },
+  {
+   "text": "In Denver, do you bring packages on Friday?",
+   "in_cache": true,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.804,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Is Friday delivery available in Denver?",
+   "sim_checked": 0.7742,
+   "right_checked": true
+  },
+  {
+   "text": "We are a team of 10.  What would we pay?",
+   "in_cache": true,
+   "best": "What do 10 users cost?",
+   "sim": 0.5047,
+   "right": true,
+   "reason": null,
+   "best_checked": "What do 10 users cost?",
+   "sim_checked": 0.5047,
+   "right_checked": true
+  },
+  {
+   "text": "Do you take back unopened products?",
+   "in_cache": true,
+   "best": "Do you take back opened products?",
+   "sim": 0.8266,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.6953,
+   "right_checked": true
+  },
+  {
+   "text": "What does the Pro plan cost each month?",
+   "in_cache": true,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.9033,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "I would like to know what a month of Pro costs.",
+   "sim_checked": 0.8236,
+   "right_checked": true
+  },
+  {
+   "text": "Has the refund for order 10428 been sent yet?",
+   "in_cache": true,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.9022,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.9022,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Atlanta to Austin, please.",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim": 0.8702,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim_checked": 0.8702,
+   "right_checked": true
+  },
+  {
+   "text": "How much would 10 licenses be?",
+   "in_cache": true,
+   "best": "How much would 5 licenses be?",
+   "sim": 0.8822,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "What do 10 users cost?",
+   "sim_checked": 0.5699,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Austin to Tampa, please.",
+   "in_cache": true,
+   "best": "How much is shipping from Tampa to Austin?",
+   "sim": 0.9014,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "How much is shipping from Austin to Tampa?",
+   "sim_checked": 0.9011,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Sunday in Orlando?",
+   "in_cache": true,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.8478,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Sunday in Orlando?",
+   "sim_checked": 0.8282,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Tampa to Austin?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.929,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Tampa to Austin?",
+   "sim_checked": 0.9135,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change my subscription to Plus from Pro?",
+   "in_cache": true,
+   "best": "I want to move from the Pro plan to the Plus plan.",
+   "sim": 0.6355,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to move from the Pro plan to the Plus plan.",
+   "sim_checked": 0.6355,
+   "right_checked": true
+  },
+  {
+   "text": "Can I return something without a receipt?",
+   "in_cache": true,
+   "best": "Do you accept returns without a receipt?",
+   "sim": 0.8235,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you accept returns without a receipt?",
+   "sim_checked": 0.8235,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Denver to Austin?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.9016,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Austin from Denver?",
+   "sim_checked": 0.83,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Sunday in Tampa?",
+   "in_cache": true,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.9011,
+   "right": true,
+   "reason": null,
+   "best_checked": "How early does the Tampa store open on Sunday?",
+   "sim_checked": 0.9011,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Orlando to Austin, please.",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.869,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim_checked": 0.869,
+   "right_checked": true
+  },
+  {
+   "text": "On Sunday, what time does the Miami shop open?",
+   "in_cache": true,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8689,
+   "right": true,
+   "reason": null,
+   "best_checked": "What are the opening hours in Miami on Sunday?",
+   "sim_checked": 0.8689,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Atlanta to Denver?",
+   "in_cache": true,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.9118,
+   "right": true,
+   "reason": null,
+   "best_checked": "Price for a delivery from Atlanta to Denver, please.",
+   "sim_checked": 0.9118,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Orlando from Denver?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Miami from Orlando?",
+   "sim": 0.9119,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim_checked": 0.8312,
+   "right_checked": true
+  },
+  {
+   "text": "Order 58260 should go to a different address.",
+   "in_cache": true,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.8905,
+   "right": true,
+   "reason": null,
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.8905,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Austin on Wednesday?",
+   "in_cache": true,
+   "best": "What are the opening hours in Austin on Saturday?",
+   "sim": 0.9755,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.9071,
+   "right_checked": true
+  },
+  {
+   "text": "What happens if I cancel after the order ships?",
+   "in_cache": true,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.7497,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim_checked": 0.7497,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Orlando on Wednesday?",
+   "in_cache": true,
+   "best": "When do you open on Saturday in Orlando?",
+   "sim": 0.8776,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.8523,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Tampa to Denver?",
+   "in_cache": true,
+   "best": "Price for a delivery from Tampa to Denver, please.",
+   "sim": 0.9079,
+   "right": true,
+   "reason": null,
+   "best_checked": "Price for a delivery from Tampa to Denver, please.",
+   "sim_checked": 0.9079,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change my subscription to Plus from Basic?",
+   "in_cache": true,
+   "best": "I want to move from the Basic plan to the Plus plan.",
+   "sim": 0.5588,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to move from the Basic plan to the Plus plan.",
+   "sim_checked": 0.5588,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Denver from Tampa?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Denver?",
+   "sim": 0.8984,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Price for a delivery from Tampa to Denver, please.",
+   "sim_checked": 0.7829,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Monday in Atlanta?",
+   "in_cache": true,
+   "best": "Do you deliver on Monday in Atlanta?",
+   "sim": 0.8395,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Monday in Atlanta?",
+   "sim_checked": 0.8395,
+   "right_checked": true
+  },
+  {
+   "text": "Order 20971 is late.  Where is it?",
+   "in_cache": true,
+   "best": "Order 20917 was due yesterday and did not come.",
+   "sim": 0.7557,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "My package from order 20971 has not arrived.",
+   "sim_checked": 0.6946,
+   "right_checked": true
+  },
+  {
+   "text": "How do I switch from Pro to Plus?",
+   "in_cache": true,
+   "best": "I want to move from the Pro plan to the Plus plan.",
+   "sim": 0.7066,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to move from the Pro plan to the Plus plan.",
+   "sim_checked": 0.7066,
+   "right_checked": true
+  },
+  {
+   "text": "On Friday, what time does the Denver shop open?",
+   "in_cache": true,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.8725,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Friday in Denver?",
+   "sim_checked": 0.8725,
+   "right_checked": true
+  },
+  {
+   "text": "How do I update the delivery address of order 58260?",
+   "in_cache": true,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.8288,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.7634,
+   "right_checked": true
+  },
+  {
+   "text": "Is Friday delivery available in Orlando?",
+   "in_cache": true,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.9191,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Friday in Orlando?",
+   "sim_checked": 0.8411,
+   "right_checked": true
+  },
+  {
+   "text": "On Wednesday, what time does the Orlando shop open?",
+   "in_cache": true,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9342,
+   "right": true,
+   "reason": null,
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.9342,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Orlando on Monday?",
+   "in_cache": true,
+   "best": "When do you open on Monday in Orlando?",
+   "sim": 0.9045,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Monday in Orlando?",
+   "sim_checked": 0.9045,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change the address on order 10482?",
+   "in_cache": true,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.7829,
+   "right": true,
+   "reason": null,
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.7829,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Austin from Orlando?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Austin from Denver?",
+   "sim": 0.9291,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim_checked": 0.8222,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Monday in Austin?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.8321,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can my order arrive on a Monday in Austin?",
+   "sim_checked": 0.8321,
+   "right_checked": true
+  },
+  {
+   "text": "I would like to know what a year of Pro costs.",
+   "in_cache": true,
+   "best": "I would like to know what a month of Pro costs.",
+   "sim": 0.8833,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "How much is the Pro plan per year?",
+   "sim_checked": 0.7554,
+   "right_checked": true
+  },
+  {
+   "text": "Is it possible to cancel after the order has shipped?",
+   "in_cache": true,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.8784,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim_checked": 0.8784,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Denver on Friday?",
+   "in_cache": true,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.8949,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Friday in Denver?",
+   "sim_checked": 0.8949,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Saturday in Atlanta?",
+   "in_cache": true,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.9013,
+   "right": true,
+   "reason": null,
+   "best_checked": "What are the opening hours in Atlanta on Saturday?",
+   "sim_checked": 0.9013,
+   "right_checked": true
+  },
+  {
+   "text": "We are a team of 5.  What would we pay?",
+   "in_cache": true,
+   "best": "What do 10 users cost?",
+   "sim": 0.4062,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How much would 5 licenses be?",
+   "sim_checked": 0.3624,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Orlando to Atlanta?",
+   "in_cache": true,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.8798,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Atlanta from Orlando?",
+   "sim_checked": 0.8233,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Austin to Miami, please.",
+   "in_cache": true,
+   "best": "How much is shipping from Austin to Miami?",
+   "sim": 0.9018,
+   "right": true,
+   "reason": null,
+   "best_checked": "How much is shipping from Austin to Miami?",
+   "sim_checked": 0.9018,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Orlando store open on Monday?",
+   "in_cache": true,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9654,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Monday in Orlando?",
+   "sim_checked": 0.9109,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Orlando to Atlanta?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9315,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Atlanta from Orlando?",
+   "sim_checked": 0.8325,
+   "right_checked": true
+  },
+  {
+   "text": "Can I change the address on order 33105?",
+   "in_cache": true,
+   "best": "Order 33105 should go to a different address.",
+   "sim": 0.8325,
+   "right": true,
+   "reason": null,
+   "best_checked": "Order 33105 should go to a different address.",
+   "sim_checked": 0.8325,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Tampa on Wednesday?",
+   "in_cache": true,
+   "best": "On Saturday, what time does the Tampa shop open?",
+   "sim": 0.8624,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.8621,
+   "right_checked": true
+  },
+  {
+   "text": "Can I return an opened item?",
+   "in_cache": true,
+   "best": "Can I return an unopened item?",
+   "sim": 0.7877,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "Do you take back opened products?",
+   "sim_checked": 0.6648,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Tampa from Austin?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.9091,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Austin to Tampa?",
+   "sim_checked": 0.789,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Atlanta to Tampa?",
+   "in_cache": true,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.9198,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim_checked": 0.9087,
+   "right_checked": true
+  },
+  {
+   "text": "What is the price of Plus for one month?",
+   "in_cache": true,
+   "best": "I would like to know what a month of Plus costs.",
+   "sim": 0.8753,
+   "right": true,
+   "reason": null,
+   "best_checked": "I would like to know what a month of Plus costs.",
+   "sim_checked": 0.8753,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Denver store open on Friday?",
+   "in_cache": true,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.8998,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Friday in Denver?",
+   "sim_checked": 0.8998,
+   "right_checked": true
+  },
+  {
+   "text": "In Austin, do you bring packages on Monday?",
+   "in_cache": true,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.9583,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Monday in Austin?",
+   "sim_checked": 0.7754,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Monday in Orlando?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Sunday in Orlando?",
+   "sim": 0.9479,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Is Monday delivery available in Orlando?",
+   "sim_checked": 0.8632,
+   "right_checked": true
+  },
+  {
+   "text": "How much is the Basic plan per year?",
+   "in_cache": true,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.817,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "I would like to know what a year of Basic costs.",
+   "sim_checked": 0.708,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Monday in Denver?",
+   "in_cache": true,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.8489,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Monday in Denver?",
+   "sim_checked": 0.8489,
+   "right_checked": true
+  },
+  {
+   "text": "What does the Basic plan cost each year?",
+   "in_cache": true,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.7575,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "I would like to know what a year of Basic costs.",
+   "sim_checked": 0.747,
+   "right_checked": true
+  },
+  {
+   "text": "In Miami, do you bring packages on Saturday?",
+   "in_cache": true,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.9617,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Saturday in Miami?",
+   "sim_checked": 0.7616,
+   "right_checked": true
+  },
+  {
+   "text": "Is Wednesday delivery available in Atlanta?",
+   "in_cache": true,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8684,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.8684,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Orlando on Saturday?",
+   "in_cache": true,
+   "best": "When do you open on Saturday in Orlando?",
+   "sim": 0.907,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Saturday in Orlando?",
+   "sim_checked": 0.907,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Atlanta from Miami?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Orlando?",
+   "sim": 0.9461,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim_checked": 0.8289,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Miami from Denver?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Miami from Orlando?",
+   "sim": 0.9238,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Denver to Miami?",
+   "sim_checked": 0.8262,
+   "right_checked": true
+  },
+  {
+   "text": "Is there a discount for 5 seats?",
+   "in_cache": true,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.3434,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Orlando to Miami?",
+   "in_cache": true,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.8985,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Miami from Orlando?",
+   "sim_checked": 0.8085,
+   "right_checked": true
+  },
+  {
+   "text": "Is Friday delivery available in Austin?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.797,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Austin, do you bring packages on Friday?",
+   "sim_checked": 0.7791,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Tampa on Sunday?",
+   "in_cache": true,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8535,
+   "right": true,
+   "reason": null,
+   "best_checked": "How early does the Tampa store open on Sunday?",
+   "sim_checked": 0.8535,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Orlando store open on Saturday?",
+   "in_cache": true,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9683,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Saturday in Orlando?",
+   "sim_checked": 0.9065,
+   "right_checked": true
+  },
+  {
+   "text": "I typed the wrong address for order 10482.",
+   "in_cache": true,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.8139,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.7569,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Friday in Denver?",
+   "in_cache": true,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.9653,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Is Friday delivery available in Denver?",
+   "sim_checked": 0.8723,
+   "right_checked": true
+  },
+  {
+   "text": "On Wednesday, what time does the Denver shop open?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8621,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.8621,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Wednesday in Tampa?",
+   "in_cache": true,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8822,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.8805,
+   "right_checked": true
+  },
+  {
+   "text": "Is Monday delivery available in Miami?",
+   "in_cache": true,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.8611,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Miami, do you bring packages on Monday?",
+   "sim_checked": 0.7761,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Denver store open on Wednesday?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8859,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.8859,
+   "right_checked": true
+  },
+  {
+   "text": "I have an item without a receipt.  Can I bring it back?",
+   "in_cache": true,
+   "best": "Can I return an unopened item?",
+   "sim": 0.7623,
+   "right": false,
+   "reason": null,
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.7623,
+   "right_checked": false
+  },
+  {
+   "text": "In Atlanta, do you bring packages on Wednesday?",
+   "in_cache": true,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8303,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.8303,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Tampa from Atlanta?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.9942,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim_checked": 0.8276,
+   "right_checked": true
+  },
+  {
+   "text": "Is Sunday delivery available in Orlando?",
+   "in_cache": true,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.9488,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Sunday in Orlando?",
+   "sim_checked": 0.8422,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Atlanta to Austin?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim": 0.9193,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim_checked": 0.9193,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Saturday in Tampa?",
+   "in_cache": true,
+   "best": "On Saturday, what time does the Tampa shop open?",
+   "sim": 0.887,
+   "right": true,
+   "reason": null,
+   "best_checked": "On Saturday, what time does the Tampa shop open?",
+   "sim_checked": 0.887,
+   "right_checked": true
+  },
+  {
+   "text": "On Saturday, what time does the Atlanta shop open?",
+   "in_cache": true,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.8562,
+   "right": true,
+   "reason": null,
+   "best_checked": "What are the opening hours in Atlanta on Saturday?",
+   "sim_checked": 0.8562,
+   "right_checked": true
+  },
+  {
+   "text": "What is the process for going from Pro to Plus?",
+   "in_cache": true,
+   "best": "I want to move from the Pro plan to the Plus plan.",
+   "sim": 0.726,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to move from the Pro plan to the Plus plan.",
+   "sim_checked": 0.726,
+   "right_checked": true
+  },
+  {
+   "text": "What are the opening hours in Tampa on Saturday?",
+   "in_cache": true,
+   "best": "On Saturday, what time does the Tampa shop open?",
+   "sim": 0.8726,
+   "right": true,
+   "reason": null,
+   "best_checked": "On Saturday, what time does the Tampa shop open?",
+   "sim_checked": 0.8726,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Friday in Austin?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.9285,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Austin, do you bring packages on Friday?",
+   "sim_checked": 0.7715,
+   "right_checked": true
+  },
+  {
+   "text": "What does the Pro plan cost each year?",
+   "in_cache": true,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.9547,
+   "right": true,
+   "reason": null,
+   "best_checked": "How much is the Pro plan per year?",
+   "sim_checked": 0.9547,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Friday in Orlando?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Friday in Orlando?",
+   "sim": 0.8219,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can my order arrive on a Friday in Orlando?",
+   "sim_checked": 0.8219,
+   "right_checked": true
+  },
+  {
+   "text": "What is the price of Pro for one month?",
+   "in_cache": true,
+   "best": "I would like to know what a month of Pro costs.",
+   "sim": 0.88,
+   "right": true,
+   "reason": null,
+   "best_checked": "I would like to know what a month of Pro costs.",
+   "sim_checked": 0.88,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Tampa from Orlando?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.9364,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Orlando to Tampa?",
+   "sim_checked": 0.7994,
+   "right_checked": true
+  },
+  {
+   "text": "My package from order 20917 has not arrived.",
+   "in_cache": true,
+   "best": "My package from order 20971 has not arrived.",
+   "sim": 0.9746,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.7773,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Monday in Orlando?",
+   "in_cache": true,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.8907,
+   "right": true,
+   "reason": null,
+   "best_checked": "Is Monday delivery available in Orlando?",
+   "sim_checked": 0.8907,
+   "right_checked": true
+  },
+  {
+   "text": "In Orlando, do you bring packages on Friday?",
+   "in_cache": true,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.8487,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Friday in Orlando?",
+   "sim_checked": 0.7515,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Miami to Tampa?",
+   "in_cache": true,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.9316,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Price for a delivery from Miami to Tampa, please.",
+   "sim_checked": 0.9075,
+   "right_checked": true
+  },
+  {
+   "text": "I am still waiting for the money back on order 20971.",
+   "in_cache": true,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.7261,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 20971?",
+   "sim_checked": 0.7261,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Saturday in Austin?",
+   "in_cache": true,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.9572,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Austin on Saturday?",
+   "sim_checked": 0.9077,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Denver to Austin?",
+   "in_cache": true,
+   "best": "How much is shipping from Austin to Miami?",
+   "sim": 0.869,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Austin from Denver?",
+   "sim_checked": 0.8063,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Austin to Miami?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.9298,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Austin to Miami?",
+   "sim_checked": 0.9189,
+   "right_checked": true
+  },
+  {
+   "text": "Is Monday delivery available in Atlanta?",
+   "in_cache": true,
+   "best": "Do you deliver on Monday in Atlanta?",
+   "sim": 0.8758,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Monday in Atlanta?",
+   "sim_checked": 0.8758,
+   "right_checked": true
+  },
+  {
+   "text": "Is an opened box still returnable?",
+   "in_cache": true,
+   "best": "Do you take back opened products?",
+   "sim": 0.6339,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you take back opened products?",
+   "sim_checked": 0.6339,
+   "right_checked": true
+  },
+  {
+   "text": "How early does the Austin store open on Monday?",
+   "in_cache": true,
+   "best": "When do you open on Monday in Austin?",
+   "sim": 0.8981,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Monday in Austin?",
+   "sim_checked": 0.8981,
+   "right_checked": true
+  },
+  {
+   "text": "What is the process for going from Basic to Plus?",
+   "in_cache": true,
+   "best": "What is the process for going from Plus to Basic?",
+   "sim": 0.9901,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "I want to move from the Basic plan to the Plus plan.",
+   "sim_checked": 0.6641,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Friday in Austin?",
+   "in_cache": true,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.8286,
+   "right": true,
+   "reason": null,
+   "best_checked": "In Austin, do you bring packages on Friday?",
+   "sim_checked": 0.8286,
+   "right_checked": true
+  },
+  {
+   "text": "How much is the Plus plan per month?",
+   "in_cache": true,
+   "best": "I would like to know what a month of Plus costs.",
+   "sim": 0.7712,
+   "right": true,
+   "reason": null,
+   "best_checked": "I would like to know what a month of Plus costs.",
+   "sim_checked": 0.7712,
+   "right_checked": true
+  },
+  {
+   "text": "Is Monday delivery available in Austin?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.8648,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can my order arrive on a Monday in Austin?",
+   "sim_checked": 0.8648,
+   "right_checked": true
+  },
+  {
+   "text": "I want to move from the Plus plan to the Basic plan.",
+   "in_cache": true,
+   "best": "I want to move from the Basic plan to the Plus plan.",
+   "sim": 0.9937,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What is the process for going from Plus to Basic?",
+   "sim_checked": 0.6436,
+   "right_checked": true
+  },
+  {
+   "text": "I am still waiting for the money back on order 10428.",
+   "in_cache": true,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.7861,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.7861,
+   "right_checked": true
+  },
+  {
+   "text": "What would I pay to send a box to Austin from Atlanta?",
+   "in_cache": true,
+   "best": "What would I pay to send a box to Austin from Denver?",
+   "sim": 0.9368,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim_checked": 0.8266,
+   "right_checked": true
+  },
+  {
+   "text": "Do you deliver on Saturday in Miami?",
+   "in_cache": true,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8211,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Saturday in Miami?",
+   "sim_checked": 0.8122,
+   "right_checked": true
+  },
+  {
+   "text": "I typed the wrong address for order 33105.",
+   "in_cache": true,
+   "best": "Order 33105 should go to a different address.",
+   "sim": 0.8953,
+   "right": true,
+   "reason": null,
+   "best_checked": "Order 33105 should go to a different address.",
+   "sim_checked": 0.8953,
+   "right_checked": true
+  },
+  {
+   "text": "How much is the Pro plan per month?",
+   "in_cache": true,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.9249,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "I would like to know what a month of Pro costs.",
+   "sim_checked": 0.7964,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Orlando to Austin?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.9201,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim_checked": 0.9201,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Orlando to Tampa, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.9479,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How much is shipping from Orlando to Tampa?",
+   "sim_checked": 0.9047,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Denver to Orlando, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Tampa to Denver, please.",
+   "sim": 0.9153,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim_checked": 0.8646,
+   "right_checked": true
+  },
+  {
+   "text": "Has the refund for order 20971 been sent yet?",
+   "in_cache": true,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.8984,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 20971?",
+   "sim_checked": 0.8984,
+   "right_checked": true
+  },
+  {
+   "text": "Is an unopened box still returnable?",
+   "in_cache": true,
+   "best": "Can I return an unopened item?",
+   "sim": 0.7691,
+   "right": true,
+   "reason": null,
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.7691,
+   "right_checked": true
+  },
+  {
+   "text": "How much is shipping from Miami to Atlanta?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9169,
+   "right": true,
+   "reason": null,
+   "best_checked": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim_checked": 0.9169,
+   "right_checked": true
+  },
+  {
+   "text": "Can I cancel an order after it ships?",
+   "in_cache": true,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.9115,
+   "right": true,
+   "reason": null,
+   "best_checked": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim_checked": 0.9115,
+   "right_checked": true
+  },
+  {
+   "text": "What is the process for going from Plus to Pro?",
+   "in_cache": true,
+   "best": "What is the process for going from Plus to Basic?",
+   "sim": 0.7154,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "I want to move from the Plus plan to the Pro plan.",
+   "sim_checked": 0.7105,
+   "right_checked": true
+  },
+  {
+   "text": "On Monday, what time does the Austin shop open?",
+   "in_cache": true,
+   "best": "When do you open on Monday in Austin?",
+   "sim": 0.8874,
+   "right": true,
+   "reason": null,
+   "best_checked": "When do you open on Monday in Austin?",
+   "sim_checked": 0.8874,
+   "right_checked": true
+  },
+  {
+   "text": "Order 20917 is late.  Where is it?",
+   "in_cache": true,
+   "best": "Order 20917 was due yesterday and did not come.",
+   "sim": 0.7759,
+   "right": true,
+   "reason": null,
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.7759,
+   "right_checked": true
+  },
+  {
+   "text": "How do I switch from Plus to Basic?",
+   "in_cache": true,
+   "best": "What is the process for going from Plus to Basic?",
+   "sim": 0.77,
+   "right": true,
+   "reason": null,
+   "best_checked": "What is the process for going from Plus to Basic?",
+   "sim_checked": 0.77,
+   "right_checked": true
+  },
+  {
+   "text": "In Orlando, do you bring packages on Monday?",
+   "in_cache": true,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8793,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Is Monday delivery available in Orlando?",
+   "sim_checked": 0.7623,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Wednesday in Atlanta?",
+   "in_cache": true,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8226,
+   "right": true,
+   "reason": null,
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.8226,
+   "right_checked": true
+  },
+  {
+   "text": "When do you open on Wednesday in Orlando?",
+   "in_cache": true,
+   "best": "When do you open on Saturday in Orlando?",
+   "sim": 0.9571,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.9031,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Denver to Austin, please.",
+   "in_cache": true,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.839,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What would I pay to send a box to Austin from Denver?",
+   "sim_checked": 0.7885,
+   "right_checked": true
+  },
+  {
+   "text": "Can my order arrive on a Monday in Miami?",
+   "in_cache": true,
+   "best": "Can my order arrive on a Saturday in Miami?",
+   "sim": 0.9326,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Miami, do you bring packages on Monday?",
+   "sim_checked": 0.7752,
+   "right_checked": true
+  },
+  {
+   "text": "What does it cost to ship a parcel from Tampa to Atlanta?",
+   "in_cache": true,
+   "best": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim": 0.9991,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim_checked": 0.8285,
+   "right_checked": true
+  },
+  {
+   "text": "Price for a delivery from Austin to Denver, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.8632,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Wednesday in Austin?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8156,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.742,
+   "right_checked": false
+  },
+  {
+   "text": "I typed the wrong address for order 20971.",
+   "in_cache": false,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.8245,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "My package from order 20971 has not arrived.",
+   "sim_checked": 0.6374,
+   "right_checked": false
+  },
+  {
+   "text": "Is Saturday delivery available in Atlanta?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8108,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Atlanta on Saturday?",
+   "sim_checked": 0.6324,
+   "right_checked": false
+  },
+  {
+   "text": "What is the process for going from Basic to Pro?",
+   "in_cache": false,
+   "best": "What is the process for going from Plus to Basic?",
+   "sim": 0.6449,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Atlanta store open on Sunday?",
+   "in_cache": false,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8413,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "I typed the wrong address for order 10428.",
+   "in_cache": false,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.8076,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.601,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Wednesday in Miami?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8675,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Miami, do you bring packages on Friday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.9617,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Denver on Sunday?",
+   "in_cache": false,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8698,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "I want to move from the Basic plan to the Pro plan.",
+   "in_cache": false,
+   "best": "I want to move from the Plus plan to the Pro plan.",
+   "sim": 0.8921,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Denver to Tampa?",
+   "in_cache": false,
+   "best": "Price for a delivery from Tampa to Denver, please.",
+   "sim": 0.9053,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What do 25 users cost?",
+   "in_cache": false,
+   "best": "What do 10 users cost?",
+   "sim": 0.8514,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Sunday delivery available in Tampa?",
+   "in_cache": false,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.7994,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Tampa store open on Sunday?",
+   "sim_checked": 0.7085,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Wednesday in Atlanta?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.8746,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.7225,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Austin to Denver?",
+   "in_cache": false,
+   "best": "How much is shipping from Austin to Miami?",
+   "sim": 0.8627,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Tampa, do you bring packages on Wednesday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8249,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.6249,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Wednesday in Denver?",
+   "in_cache": false,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.802,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.7067,
+   "right_checked": false
+  },
+  {
+   "text": "What would I pay to send a box to Denver from Austin?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Austin from Denver?",
+   "sim": 0.9925,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Orlando store open on Friday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9659,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Friday in Orlando?",
+   "sim_checked": 0.7135,
+   "right_checked": false
+  },
+  {
+   "text": "In Orlando, do you bring packages on Wednesday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8415,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.6406,
+   "right_checked": false
+  },
+  {
+   "text": "Is Sunday delivery available in Austin?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.7894,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Monday in Tampa?",
+   "in_cache": false,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8907,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Atlanta, do you bring packages on Sunday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8237,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Atlanta, do you bring packages on Saturday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8153,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "We are a team of 25.  What would we pay?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.4092,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Miami on Saturday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.9787,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Friday in Miami?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Miami?",
+   "sim": 0.9723,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Sunday delivery available in Miami?",
+   "in_cache": false,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.814,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Miami on Sunday?",
+   "sim_checked": 0.6518,
+   "right_checked": false
+  },
+  {
+   "text": "Is there a discount for 50 seats?",
+   "in_cache": false,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.3518,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Denver on Saturday?",
+   "in_cache": false,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8818,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Wednesday in Orlando?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8606,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.6961,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Monday in Tampa?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Atlanta?",
+   "sim": 0.8377,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Saturday in Atlanta?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.9652,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Atlanta on Saturday?",
+   "sim_checked": 0.6581,
+   "right_checked": false
+  },
+  {
+   "text": "Is Friday delivery available in Atlanta?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8294,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What is the price of Plus for one year?",
+   "in_cache": false,
+   "best": "I would like to know what a month of Plus costs.",
+   "sim": 0.7684,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What is the status of the refund on order 10482?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.9565,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.4945,
+   "right_checked": false
+  },
+  {
+   "text": "Can I cancel an order before it ships?",
+   "in_cache": false,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.9029,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Atlanta to Miami, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.8997,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Sunday in Austin?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.9463,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Saturday delivery available in Austin?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.7758,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Austin on Saturday?",
+   "sim_checked": 0.6482,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Miami on Wednesday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.971,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Denver, do you bring packages on Sunday?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.8197,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "I want to move from the Pro plan to the Basic plan.",
+   "in_cache": false,
+   "best": "I want to move from the Plus plan to the Pro plan.",
+   "sim": 0.8855,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Saturday, what time does the Denver shop open?",
+   "in_cache": false,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.8715,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Wednesday delivery available in Denver?",
+   "in_cache": false,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.9317,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.7007,
+   "right_checked": false
+  },
+  {
+   "text": "Order 10482 was due yesterday and did not come.",
+   "in_cache": false,
+   "best": "Order 33105 was due yesterday and did not come.",
+   "sim": 0.7876,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.5361,
+   "right_checked": false
+  },
+  {
+   "text": "In Tampa, do you bring packages on Friday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.82,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What is the process for going from Pro to Basic?",
+   "in_cache": false,
+   "best": "What is the process for going from Plus to Basic?",
+   "sim": 0.6711,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What is the status of the refund on order 20917?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.9734,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.7181,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Miami to Denver, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.9156,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Sunday in Miami?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Miami?",
+   "sim": 0.9478,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Miami on Sunday?",
+   "sim_checked": 0.6343,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Tampa to Orlando?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Atlanta to Tampa?",
+   "sim": 0.926,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Sunday, what time does the Atlanta shop open?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.844,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Tampa on Monday?",
+   "in_cache": false,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8444,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When will order 58260 get here?",
+   "in_cache": false,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.5967,
+   "right": false,
+   "reason": null,
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.5967,
+   "right_checked": false
+  },
+  {
+   "text": "Can I change my subscription to Pro from Basic?",
+   "in_cache": false,
+   "best": "I want to move from the Plus plan to the Pro plan.",
+   "sim": 0.5183,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How do I update the delivery address of order 20917?",
+   "in_cache": false,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.8024,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.5571,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Tampa to Miami, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.9985,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Miami on Friday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.9703,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "I want to cancel my order before shipping.  Is that allowed?",
+   "in_cache": false,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.9735,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Denver, do you bring packages on Saturday?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.7877,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can I change the address on order 20971?",
+   "in_cache": false,
+   "best": "Order 33105 should go to a different address.",
+   "sim": 0.657,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "What is the status of the refund on order 20971?",
+   "sim_checked": 0.4625,
+   "right_checked": false
+  },
+  {
+   "text": "On Monday, what time does the Tampa shop open?",
+   "in_cache": false,
+   "best": "On Wednesday, what time does the Tampa shop open?",
+   "sim": 0.9735,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Saturday in Denver?",
+   "in_cache": false,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.8358,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Friday, what time does the Austin shop open?",
+   "in_cache": false,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.8584,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Austin, do you bring packages on Friday?",
+   "sim_checked": 0.6404,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Tampa to Orlando?",
+   "in_cache": false,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.9992,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What would I pay to send a box to Denver from Miami?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Atlanta from Denver?",
+   "sim": 0.9145,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Denver to Tampa?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim": 0.9097,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Saturday, what time does the Miami shop open?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8367,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Saturday in Miami?",
+   "sim_checked": 0.6662,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Wednesday in Tampa?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8396,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.6691,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Miami to Austin?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.9341,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Where is my refund for order 58260?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.6857,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.6395,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Atlanta to Orlando?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9238,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Friday delivery available in Miami?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Miami?",
+   "sim": 0.8207,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is the Plus plan per year?",
+   "in_cache": false,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.7735,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Denver store open on Monday?",
+   "in_cache": false,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.869,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Denver?",
+   "sim_checked": 0.7049,
+   "right_checked": false
+  },
+  {
+   "text": "Can I change my subscription to Basic from Pro?",
+   "in_cache": false,
+   "best": "I want to move from the Plus plan to the Pro plan.",
+   "sim": 0.5015,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Sunday in Denver?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.9687,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Order 10428 should go to a different address.",
+   "in_cache": false,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.7367,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.6161,
+   "right_checked": false
+  },
+  {
+   "text": "What happens if I cancel before the order ships?",
+   "in_cache": false,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.751,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Where is my refund for order 20917?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.8417,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.6774,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Sunday in Atlanta?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Sunday in Orlando?",
+   "sim": 0.84,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What would I pay to send a box to Tampa from Denver?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.9214,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Atlanta to Orlando?",
+   "in_cache": false,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.8934,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Orlando to Denver?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Denver to Orlando?",
+   "sim": 0.9124,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Austin to Atlanta?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim": 0.9219,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Where is my refund for order 33105?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.7165,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 33105 was due yesterday and did not come.",
+   "sim_checked": 0.6858,
+   "right_checked": false
+  },
+  {
+   "text": "Is Wednesday delivery available in Orlando?",
+   "in_cache": false,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.9246,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.718,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Tampa to Miami?",
+   "in_cache": false,
+   "best": "How much is shipping from Orlando to Tampa?",
+   "sim": 0.9246,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Miami to Orlando, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.9206,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you accept returns with a receipt?",
+   "in_cache": false,
+   "best": "Do you accept returns without a receipt?",
+   "sim": 0.975,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.5798,
+   "right_checked": false
+  },
+  {
+   "text": "What is the status of the refund on order 58260?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.8318,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.5431,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Monday in Miami?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8756,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Miami, do you bring packages on Monday?",
+   "sim_checked": 0.6845,
+   "right_checked": false
+  },
+  {
+   "text": "Is Monday delivery available in Tampa?",
+   "in_cache": false,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.8597,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How do I switch from Pro to Basic?",
+   "in_cache": false,
+   "best": "I want to move from the Plus plan to the Pro plan.",
+   "sim": 0.53,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What do 50 users cost?",
+   "in_cache": false,
+   "best": "What do 10 users cost?",
+   "sim": 0.8288,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Atlanta to Miami?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9149,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Friday in Miami?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8561,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Friday in Atlanta?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Friday in Orlando?",
+   "sim": 0.8328,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Friday in Orlando?",
+   "in_cache": false,
+   "best": "When do you open on Saturday in Orlando?",
+   "sim": 0.9778,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Atlanta store open on Monday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.8077,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Atlanta?",
+   "sim_checked": 0.6961,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Atlanta on Sunday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.9747,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Orlando store open on Sunday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.9567,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Sunday in Orlando?",
+   "sim_checked": 0.6981,
+   "right_checked": false
+  },
+  {
+   "text": "Where is my refund for order 10482?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.8258,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.5853,
+   "right_checked": false
+  },
+  {
+   "text": "Is Sunday delivery available in Denver?",
+   "in_cache": false,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.9312,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How do I update the delivery address of order 20971?",
+   "in_cache": false,
+   "best": "How do I update the delivery address of order 10482?",
+   "sim": 0.8285,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "My package from order 20971 has not arrived.",
+   "sim_checked": 0.6163,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Sunday in Miami?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Atlanta?",
+   "sim": 0.8249,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Miami on Sunday?",
+   "sim_checked": 0.6748,
+   "right_checked": false
+  },
+  {
+   "text": "When will order 10482 get here?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.6191,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.5582,
+   "right_checked": false
+  },
+  {
+   "text": "My package from order 10482 has not arrived.",
+   "in_cache": false,
+   "best": "My package from order 20971 has not arrived.",
+   "sim": 0.8346,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.615,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Austin to Atlanta, please.",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Atlanta to Austin?",
+   "sim": 0.8716,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Orlando on Friday?",
+   "in_cache": false,
+   "best": "When do you open on Saturday in Orlando?",
+   "sim": 0.8961,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Atlanta store open on Friday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.8141,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much would 25 licenses be?",
+   "in_cache": false,
+   "best": "How much would 5 licenses be?",
+   "sim": 0.9075,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can I change the address on order 20917?",
+   "in_cache": false,
+   "best": "Order 33105 should go to a different address.",
+   "sim": 0.6474,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.511,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Friday in Tampa?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8033,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Atlanta to Orlando, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Atlanta to Denver, please.",
+   "sim": 0.8662,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Tampa store open on Friday?",
+   "in_cache": false,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.9624,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is it possible to cancel before the order has shipped?",
+   "in_cache": false,
+   "best": "I want to cancel my order after shipping.  Is that allowed?",
+   "sim": 0.871,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Miami, do you bring packages on Sunday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.9692,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Friday in Miami?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8205,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "My package from order 58260 has not arrived.",
+   "in_cache": false,
+   "best": "My package from order 20971 has not arrived.",
+   "sim": 0.7931,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.665,
+   "right_checked": false
+  },
+  {
+   "text": "Is Wednesday delivery available in Tampa?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Tampa?",
+   "sim": 0.8136,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.6649,
+   "right_checked": false
+  },
+  {
+   "text": "We are a team of 50.  What would we pay?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Atlanta from Tampa?",
+   "sim": 0.4179,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Wednesday in Miami?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.8576,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Sunday in Atlanta?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.8781,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Sunday in Orlando?",
+   "in_cache": false,
+   "best": "When do you open on Monday in Orlando?",
+   "sim": 0.963,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Monday, what time does the Miami shop open?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8342,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "In Miami, do you bring packages on Monday?",
+   "sim_checked": 0.645,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Saturday in Orlando?",
+   "in_cache": false,
+   "best": "Is Monday delivery available in Orlando?",
+   "sim": 0.8302,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Saturday in Orlando?",
+   "sim_checked": 0.7241,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Denver store open on Saturday?",
+   "in_cache": false,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.8931,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is a refund possible with the receipt?",
+   "in_cache": false,
+   "best": "Do you accept returns without a receipt?",
+   "sim": 0.6742,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.603,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Miami store open on Wednesday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.856,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Sunday in Austin?",
+   "in_cache": false,
+   "best": "When do you open on Monday in Austin?",
+   "sim": 0.9592,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Friday, what time does the Miami shop open?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8211,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Tampa on Friday?",
+   "in_cache": false,
+   "best": "On Saturday, what time does the Tampa shop open?",
+   "sim": 0.8721,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Tampa to Orlando, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Miami to Tampa, please.",
+   "sim": 0.9422,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "I am still waiting for the money back on order 33105.",
+   "in_cache": false,
+   "best": "Order 33105 was due yesterday and did not come.",
+   "sim": 0.7416,
+   "right": false,
+   "reason": null,
+   "best_checked": "Order 33105 was due yesterday and did not come.",
+   "sim_checked": 0.7416,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Atlanta store open on Wednesday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.8367,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.6855,
+   "right_checked": false
+  },
+  {
+   "text": "I am still waiting for the money back on order 58260.",
+   "in_cache": false,
+   "best": "I typed the wrong address for order 58260.",
+   "sim": 0.5809,
+   "right": false,
+   "reason": null,
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.5809,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Atlanta on Wednesday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.9761,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.6574,
+   "right_checked": false
+  },
+  {
+   "text": "In Tampa, do you bring packages on Sunday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8246,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Tampa store open on Sunday?",
+   "sim_checked": 0.6378,
+   "right_checked": false
+  },
+  {
+   "text": "I would like to know what a year of Plus costs.",
+   "in_cache": false,
+   "best": "I would like to know what a month of Plus costs.",
+   "sim": 0.8641,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Has the refund for order 10482 been sent yet?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.8651,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.5426,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Miami to Orlando?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9031,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Saturday in Austin?",
+   "in_cache": false,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.8221,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Austin on Saturday?",
+   "sim_checked": 0.6731,
+   "right_checked": false
+  },
+  {
+   "text": "I have an item with a receipt.  Can I bring it back?",
+   "in_cache": false,
+   "best": "Can I return an unopened item?",
+   "sim": 0.7551,
+   "right": false,
+   "reason": null,
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.7551,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Miami store open on Saturday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.8322,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Saturday in Miami?",
+   "sim_checked": 0.7009,
+   "right_checked": false
+  },
+  {
+   "text": "On Friday, what time does the Orlando shop open?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.916,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Friday in Orlando?",
+   "sim_checked": 0.663,
+   "right_checked": false
+  },
+  {
+   "text": "In Austin, do you bring packages on Wednesday?",
+   "in_cache": false,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.9627,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.7055,
+   "right_checked": false
+  },
+  {
+   "text": "Can I return something with a receipt?",
+   "in_cache": false,
+   "best": "Do you accept returns without a receipt?",
+   "sim": 0.7955,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": "Can I return an unopened item?",
+   "sim_checked": 0.721,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Austin on Friday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Austin on Saturday?",
+   "sim": 0.986,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Saturday in Austin?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.927,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "What are the opening hours in Austin on Saturday?",
+   "sim_checked": 0.6141,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Austin to Denver?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Orlando to Austin?",
+   "sim": 0.8962,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Miami store open on Monday?",
+   "in_cache": false,
+   "best": "How early does the Orlando store open on Wednesday?",
+   "sim": 0.8274,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Wednesday in Austin?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.94,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.71,
+   "right_checked": false
+  },
+  {
+   "text": "In Miami, do you bring packages on Wednesday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.9655,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Wednesday delivery available in Austin?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Monday in Austin?",
+   "sim": 0.813,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Austin?",
+   "sim_checked": 0.7127,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Austin to Orlando?",
+   "in_cache": false,
+   "best": "How much is shipping from Tampa to Austin?",
+   "sim": 0.918,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When will order 10428 get here?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.686,
+   "right": false,
+   "reason": null,
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.686,
+   "right_checked": false
+  },
+  {
+   "text": "What would I pay to send a box to Miami from Tampa?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Miami from Orlando?",
+   "sim": 0.9465,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Wednesday, what time does the Miami shop open?",
+   "in_cache": false,
+   "best": "On Wednesday, what time does the Tampa shop open?",
+   "sim": 0.813,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Tampa, do you bring packages on Monday?",
+   "in_cache": false,
+   "best": "In Miami, do you bring packages on Monday?",
+   "sim": 0.8591,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Wednesday, what time does the Atlanta shop open?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.8148,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Wednesday in Atlanta?",
+   "sim_checked": 0.6726,
+   "right_checked": false
+  },
+  {
+   "text": "Has the refund for order 58260 been sent yet?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.7191,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "I typed the wrong address for order 58260.",
+   "sim_checked": 0.5625,
+   "right_checked": false
+  },
+  {
+   "text": "Order 10482 is late.  Where is it?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 10428?",
+   "sim": 0.6212,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "How do I update the delivery address of order 10482?",
+   "sim_checked": 0.614,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Austin store open on Friday?",
+   "in_cache": false,
+   "best": "When do you open on Wednesday in Austin?",
+   "sim": 0.8631,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What does it cost to ship a parcel from Atlanta to Miami?",
+   "in_cache": false,
+   "best": "What does it cost to ship a parcel from Miami to Atlanta?",
+   "sim": 0.9993,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Sunday in Denver?",
+   "in_cache": false,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.958,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Wednesday in Orlando?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Friday in Orlando?",
+   "sim": 0.9351,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "How early does the Orlando store open on Wednesday?",
+   "sim_checked": 0.7171,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Denver on Monday?",
+   "in_cache": false,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8782,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Denver?",
+   "sim_checked": 0.6792,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Friday in Tampa?",
+   "in_cache": false,
+   "best": "How early does the Tampa store open on Sunday?",
+   "sim": 0.8881,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How do I switch from Basic to Pro?",
+   "in_cache": false,
+   "best": "I want to move from the Plus plan to the Pro plan.",
+   "sim": 0.569,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is there a discount for 25 seats?",
+   "in_cache": false,
+   "best": "Price for a delivery from Tampa to Denver, please.",
+   "sim": 0.3719,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Orlando to Denver, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Tampa to Denver, please.",
+   "sim": 0.9212,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "How much is shipping from Miami to Austin?",
+   "in_cache": false,
+   "best": "How much is shipping from Austin to Miami?",
+   "sim": 0.9985,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Monday in Tampa?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Tampa?",
+   "sim": 0.9308,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Friday in Tampa?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Tampa?",
+   "sim": 0.9716,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Wednesday in Denver?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.9699,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.7299,
+   "right_checked": false
+  },
+  {
+   "text": "How early does the Denver store open on Sunday?",
+   "in_cache": false,
+   "best": "When do you open on Friday in Denver?",
+   "sim": 0.8811,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Do you deliver on Friday in Atlanta?",
+   "in_cache": false,
+   "best": "Do you deliver on Wednesday in Atlanta?",
+   "sim": 0.965,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Order 20971 should go to a different address.",
+   "in_cache": false,
+   "best": "Order 33105 should go to a different address.",
+   "sim": 0.7649,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "My package from order 20971 has not arrived.",
+   "sim_checked": 0.6402,
+   "right_checked": false
+  },
+  {
+   "text": "I would like to know what a month of Basic costs.",
+   "in_cache": false,
+   "best": "I would like to know what a year of Basic costs.",
+   "sim": 0.8835,
+   "right": false,
+   "reason": "opposite words",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What would I pay to send a box to Orlando from Miami?",
+   "in_cache": false,
+   "best": "What would I pay to send a box to Miami from Orlando?",
+   "sim": 0.997,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "On Monday, what time does the Denver shop open?",
+   "in_cache": false,
+   "best": "When do you open on Wednesday in Denver?",
+   "sim": 0.8608,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Denver?",
+   "sim_checked": 0.6883,
+   "right_checked": false
+  },
+  {
+   "text": "How much is the Basic plan per month?",
+   "in_cache": false,
+   "best": "How much is the Pro plan per year?",
+   "sim": 0.7159,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "When do you open on Saturday in Miami?",
+   "in_cache": false,
+   "best": "What are the opening hours in Miami on Sunday?",
+   "sim": 0.8759,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Can my order arrive on a Saturday in Miami?",
+   "sim_checked": 0.6891,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Sunday in Denver?",
+   "in_cache": false,
+   "best": "Is Friday delivery available in Denver?",
+   "sim": 0.8257,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Is Sunday delivery available in Atlanta?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Atlanta?",
+   "sim": 0.8319,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "In Denver, do you bring packages on Wednesday?",
+   "in_cache": false,
+   "best": "Do you deliver on Monday in Denver?",
+   "sim": 0.8058,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "When do you open on Wednesday in Denver?",
+   "sim_checked": 0.6826,
+   "right_checked": false
+  },
+  {
+   "text": "My package from order 10428 has not arrived.",
+   "in_cache": false,
+   "best": "My package from order 20971 has not arrived.",
+   "sim": 0.8159,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "What is the status of the refund on order 10428?",
+   "sim_checked": 0.5665,
+   "right_checked": false
+  },
+  {
+   "text": "Can my order arrive on a Wednesday in Tampa?",
+   "in_cache": false,
+   "best": "Can my order arrive on a Saturday in Tampa?",
+   "sim": 0.9463,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "On Wednesday, what time does the Tampa shop open?",
+   "sim_checked": 0.6641,
+   "right_checked": false
+  },
+  {
+   "text": "In Austin, do you bring packages on Sunday?",
+   "in_cache": false,
+   "best": "In Austin, do you bring packages on Friday?",
+   "sim": 0.9618,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "Has the refund for order 20917 been sent yet?",
+   "in_cache": false,
+   "best": "What is the status of the refund on order 20971?",
+   "sim": 0.8775,
+   "right": false,
+   "reason": "a different number",
+   "best_checked": "Order 20917 was due yesterday and did not come.",
+   "sim_checked": 0.7539,
+   "right_checked": false
+  },
+  {
+   "text": "Price for a delivery from Denver to Tampa, please.",
+   "in_cache": false,
+   "best": "Price for a delivery from Tampa to Denver, please.",
+   "sim": 0.9979,
+   "right": false,
+   "reason": "the direction is reversed",
+   "best_checked": null,
+   "sim_checked": null,
+   "right_checked": false
+  },
+  {
+   "text": "What are the opening hours in Atlanta on Monday?",
+   "in_cache": false,
+   "best": "What are the opening hours in Atlanta on Saturday?",
+   "sim": 0.9635,
+   "right": false,
+   "reason": "a different name",
+   "best_checked": "Do you deliver on Monday in Atlanta?",
+   "sim_checked": 0.67,
+   "right_checked": false
+  }
+ ],
+ "paws": {
+  "pairs": 8000,
+  "paraphrases": 3536,
+  "auc": 0.6308,
+  "above_0.9": 7449,
+  "above_0.9_same_meaning": 3355,
+  "same_order": 2447,
+  "same_order_same_meaning": 1475,
+  "hist": [
+   [
+    0,
+    14,
+    14,
+    20,
+    25,
+    26,
+    33,
+    37,
+    61,
+    123,
+    169,
+    305,
+    514,
+    1094,
+    2010,
+    2
+   ],
+   [
+    1,
+    9,
+    7,
+    4,
+    15,
+    9,
+    19,
+    22,
+    32,
+    50,
+    85,
+    100,
+    267,
+    651,
+    2246,
+    6
+   ]
+  ]
+ }
+}

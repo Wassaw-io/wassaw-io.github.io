@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a summary is safe to act on · Applied category theory · Joseph Park</title>
+<meta name="description" content="An agent that works from a summary of its history can act correctly today and wrongly next week.  A test that finds the two records a summary cannot tell apart.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>When a summary is safe to act on</h1>
+
+  <p class="lede">An agent cannot keep its whole history in view, so it works from a summary.  A summary is safe when two histories that share a summary always call for the same action.  The tool below finds the pair of histories that breaks that rule, if there is one.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which details can an agent forget without changing what it does?</span></p>
+    <p><span class="k">Method</span><span class="v">Treat the summary as a map between two systems, and check that “summarize, then act” agrees with “act, then summarize”</span></p>
+    <p><span class="k">Result</span><span class="v">Keeping “within 30 days” gives the right action today and the wrong one later.  Keeping the day itself gives both</span></p>
+    <p><span class="k">Use in AI</span><span class="v">A regression test for agent memory and conversation compaction</span></p>
+  </div>
+  <ul class="skills"><li>quotient systems</li><li>agent memory</li><li>test design</li><li>JavaScript</li></ul>
+
+  <p class="source">Starts from sections 1, 2, 21 and 23 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where the laws a limited observer sees are whatever is left after the fine detail has been blurred together.</p>
+
+<h2>Try it on a refund agent</h2>
+
+  <p>The full record of a case has five parts: the day since purchase, the amount, whether the item was opened, whether a refund was already issued, and whether the customer asked for a person.  The agent follows five rules, in this order.</p>
+
+  <ol class="plain">
+    <li>If the customer asked for a person, hand the case over.</li>
+    <li>If a refund was already issued, say so.</li>
+    <li>If more than 30 days have passed, decline.</li>
+    <li>If the amount is over $100, ask for approval.</li>
+    <li>Otherwise, refund.</li>
+  </ol>
+
+  <div class="viz">
+    <h3>Choose what the summary keeps</h3>
+    <p class="sub">1,952 possible cases.  The tool compares every pair of cases that end up with the same summary.</p>
+    <div id="fields"></div>
+    <svg id="sq" viewBox="0 0 720 210" role="img" aria-label="Square with the full record on top and the summary below, and one step to the right"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="why"></p>
+  </div>
+
+  <p>Set the day to “within 30 days” and everything else to “kept”.  Today’s check passes, since the rule only asks whether 30 days have passed.  The later check fails, since a case on day 10 and a case on day 30 have the same summary now and need different answers tomorrow.  In other words, the agent should store the deadline and not whether the deadline has passed.</p>
+
+  <h2>The category theory</h2>
+
+  <p>A summary is a map from detailed states to coarse ones.  It respects the process when the square above commutes, which is to say that taking a step and then summarizing gives the same thing as summarizing and then taking a step.  When that is true the coarse system has rules of its own, and nobody who lives in it needs the detail.  When it is false, no set of rules for the coarse system can be right, however clever the agent reading it is.</p>
+
+  <p>This is the same test I use on analogies between physical systems: a map is only accepted when it carries the structure along.  Wolfram’s version is about observers.  A limited observer of a very detailed process will see simple laws only where the blurring is consistent with the process, and his article calls the failure of this being shredded.</p>
+
+  <p>There is also a smallest safe summary.  Start by grouping cases that need the same action today, then keep splitting any group whose members drift apart later, and stop when nothing splits.  For this agent the 1,952 cases end up in <strong id="nmin">65</strong> groups, and the opened field is in none of them.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Testing conversation compaction</h3><p>Long agent runs get compacted into a summary written by a model.  Take saved runs, pick the next action once from the full history and once from the summary, and count how often the two agree.  Then replay both for several more steps, since the failures in the toy only appear later.</p></div>
+    <div><h3>Choosing what goes into long-term memory</h3><p>For each field, find two cases that differ only in that field and need different actions.  A field with no such pair can be dropped.  A field with one belongs in the memory schema, with the pair kept as its test.</p></div>
+    <div><h3>Handing a case to a person</h3><p>The hand-off note is also a summary.  If two cases with the same note need different decisions, then the note is missing a line, and the pair says which one.</p></div>
+  </div>
+
+<pre class="cmd"><span class="c"># the square, as a regression test for a memory system</span>
+for case in saved_runs:
+    full, short = case.history, summarize(case.history)
+    today = next_action(full) == next_action(short)
+    later = all(next_action(full + ev) == next_action(update(short, ev))
+                for ev in case.later_events)
+    report(case.id, today, later)</pre>
+
+  <h2>Limits</h2>
+
+  <p>The toy has exact rules, so every pair can be checked.  A real agent has a model in the middle and far too many histories to enumerate, so the test becomes a sample, and a pass means that no bad pair was found in the sample.  Two model calls can also disagree on the same input, so the disagreement rate of the full history against itself is needed as a baseline.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>States are tuples in a set <i>S</i> with a step map <i>t</i>: <i>S</i> → <i>S</i> and an action map <i>a</i>: <i>S</i> → <i>A</i>.  A summary <i>q</i>: <i>S</i> → <i>Q</i> is safe when <i>a</i> factors through <i>q</i> and when there is a map <i>u</i>: <i>Q</i> → <i>Q</i> with <i>q</i> ∘ <i>t</i> = <i>u</i> ∘ <i>q</i>.  The smallest safe summary is the coarsest partition with both properties, computed here by partition refinement.  For Markov chains the same condition is called lumpability, and for transition systems the same-future relation is called bisimulation.</p>
+    <p>In the toy, a step is one day passing, days run from 0 to 60, and there are four amounts ($20, $80, $100, $250).  Everything is computed in this page.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick } = L, el = V.el, yn = v => v ? "yes" : "no";
+  const F = [["Day", ["exact day", "within 30 days?", "dropped"], [r => r.d, r => r.d <= 30, () => 0]], ["Amount", ["exact", "over $100?", "dropped"], [r => r.a, r => r.a > 100, () => 0]],
+    ["Opened", ["kept", "dropped"], [r => r.o, () => 0]], ["Refund issued", ["kept", "dropped"], [r => r.r, () => 0]], ["Asked for a person", ["kept", "dropped"], [r => r.h, () => 0]]];
+  const act = r => r.h ? "hand over" : r.r ? "say already refunded" : r.d > 30 ? "decline" : r.a > 100 ? "ask for approval" : "refund";
+  const S = []; for (let d = 0; d <= 60; d++) for (const a of [20, 80, 100, 250]) for (const o of [0, 1]) for (const r of [0, 1]) for (const h of [0, 1]) S.push({ d, a, o, r, h });
+  const id = (d, a, o, r, h) => d * 32 + [20, 80, 100, 250].indexOf(a) * 8 + o * 4 + r * 2 + h, nx = S.map(r => id(Math.min(60, r.d + 1), r.a, r.o, r.r, r.h));
+  // smallest safe summary: split groups until nothing changes
+  let part = S.map(act), n = 0; for (;;) { const k = new Map(), p = S.map((_, i) => { const s = part[i] + "|" + part[nx[i]]; if (!k.has(s)) k.set(s, k.size); return k.get(s); }); part = p; if (k.size === n) break; n = k.size; } $("nmin").textContent = n;
+  const ch = [1, 1, 1, 0, 0], say = r => `day ${r.d}, $${r.a}, ${r.o ? "opened" : "unopened"}${r.r ? ", refund issued" : ""}${r.h ? ", asked for a person" : ""}`;
+  function square(today, later) {
+    const g = $("sq"); g.textContent = ""; const ref = L.arrows(g), box = (x, y, t, s) => { g.appendChild(el("rect", { x: x - 92, y: y - 25, width: 184, height: 50, rx: 4, fill: C.bg, stroke: C.line })); g.appendChild(el("text", { class: "nlabel", x, y: y - 3, "text-anchor": "middle" }, t)); g.appendChild(el("text", { class: "elabel", x, y: y + 13, "text-anchor": "middle" }, s)); };
+    const ok = today && later, ln = (x1, y1, x2, y2, t, tx, ty, good, an) => { g.appendChild(el("line", { x1, y1, x2, y2, stroke: good ? C.s3 : C.s2, "stroke-width": 2, "marker-end": ref(good ? "g" : "b") })); g.appendChild(el("text", { class: "elabel", x: tx, y: ty, "text-anchor": an || "middle" }, t)); };
+    box(150, 40, "full record", "everything"); box(570, 40, "full record", "one day later"); box(150, 170, "summary", "what is kept"); box(570, 170, "summary", "one day later");
+    ln(246, 40, 472, 40, "a day passes", 360, 30, true); ln(150, 68, 150, 139, "summarize", 162, 108, today, "start"); ln(570, 68, 570, 139, "summarize", 582, 108, later, "start"); ln(246, 170, 472, 170, later ? "a rule on summaries exists" : "no rule can work here", 360, 160, later);
+    g.appendChild(el("text", { x: 360, y: 110, class: "nlabel", "text-anchor": "middle" }, ok ? "the square commutes" : !today ? "the action already differs" : "the square does not commute"));
+  }
+  function go() {
+    const key = S.map(r => F.map((f, i) => f[2][ch[i]](r)).join("|")), first = new Map(); let t = null, l = null, bad = 0; const groups = new Map();
+    key.forEach((k, i) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+    for (const [, g] of groups) { const acts = new Set(g.map(i => act(S[i]))); if (acts.size > 1) { bad += g.length; if (!t) { const j = g.find(i => act(S[i]) !== act(S[g[0]])); t = [g[0], j]; } } }
+    // later: follow both members of every pair of groups for 60 days
+    if (!t) { let cur = S.map((_, i) => i); outer: for (let day = 1; day <= 60; day++) { cur = cur.map(i => nx[i]); for (const [, g] of groups) { const j = g.find(i => act(S[cur[i]]) !== act(S[cur[g[0]]])); if (j != null) { l = [g[0], j, day, cur[g[0]], cur[j]]; break outer; } } } }
+    square(!t, !t && !l);
+    V.readout($("out"), [["Different summaries", groups.size.toLocaleString()], ["Right action today", t ? '<span class="fail">not always</span>' : '<span class="pass">yes</span>'], ["Right action later", t || l ? '<span class="fail">not always</span>' : '<span class="pass">yes</span>'], ["Cases left ambiguous today", bad.toLocaleString() + " <small>of 1,952</small>"]]);
+    $("why").innerHTML = t ? `These two cases have the same summary.  <strong>${say(S[t[0]])}</strong> needs "${act(S[t[0]])}", and <strong>${say(S[t[1]])}</strong> needs "${act(S[t[1]])}".` : l ? `These two cases have the same summary and the same action today.  <strong>${say(S[l[0]])}</strong> and <strong>${say(S[l[1]])}</strong>.  After ${l[2]} day${l[2] > 1 ? "s" : ""} the first needs "${act(S[l[3]])}" and the second needs "${act(S[l[4]])}".` : `No two cases with the same summary ever need different actions, so an agent that reads only the summary loses nothing.  The smallest summary with this property has ${n} values.`;
+  }
+  let ready = false; F.forEach((f, i) => { const d = document.createElement("div"); d.className = "controls"; d.style.marginBottom = "8px"; const s = document.createElement("span"); s.className = "slabel field"; s.style.margin = "0"; s.textContent = f[0]; d.appendChild(s); $("fields").appendChild(d); pick(d, f[1], (v, k) => { ch[i] = k; ready && go(); }, ch[i]); }); ready = true; go();
+})();
+</script>
+
+</body>
+</html>

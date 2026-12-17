@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many should you make, when too many and too few cost different amounts? · Tutoring · Joseph Park</title>
+<meta name="description" content="The newsvendor rule explained by printing programs for a school play: the best number depends on two costs, not on the average.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How many should you make, when too many and too few cost different amounts?">
+<meta property="og:description" content="The newsvendor rule explained by printing programs for a school play: the best number depends on two costs, not on the average.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/how-many-to-stock/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/how-many-to-stock/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>How many should you make, when too many and too few cost different amounts?</h1>
+  <p class="lede">The natural answer is the average.  It is right only when a leftover and a shortage cost the same, and they rarely do.</p>
+  <p class="seen">Used on this site in <a href="/work/staffing-forecast/">Staff to the top of the forecast</a>.</p>
+
+<div class="viz">
+  <h3>Print programs for the school play</h3>
+  <p class="sub">About 100 people buy a program each night, give or take 20.  Choose how many to print, then run thirty nights.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Should I print one more?</h3>
+<p>A program costs $2 to print and sells for $10.  An unsold one goes in the recycling, so you lose $2.  If you run out, you lose the $8 you would have made.</p>
+<p>Now forget the total and ask about <strong>one more program</strong>.  If it sells you gain $8, and if it does not you lose $2.  So it is worth printing as long as the chance of selling it is better than 2 in 10.  Keep adding programs until that chance drops to 20%.  At that point, 80% of nights would have been covered without it.</p>
+<p>So the right number is the one that is enough on 80 nights out of 100.  It is above the average, because running out hurts four times as much as throwing one away.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Set the derivative to zero</h3>
+<p>Let demand \(D\) have distribution function \(F\).  Printing \(s\) costs, on average,</p>
+<p>\[ C(s) = c_o\,\mathbb E\big[(s-D)^+\big] + c_u\,\mathbb E\big[(D-s)^+\big], \]</p>
+<p>with \(c_o\) the cost of one too many and \(c_u\) the cost of one too few.  Raising \(s\) slightly costs \(c_o\) when demand is below \(s\) and saves \(c_u\) when it is above, so \(C'(s) = c_o F(s) - c_u(1-F(s))\).  Setting it to zero,</p>
+<p>\[ F(s^*) = \frac{c_u}{c_u + c_o} . \]</p>
+<div class="viz">
+  <h3>The balance point moves with the two costs</h3>
+  <p class="sub">Expected cost per night for each number printed.  The marker is the lowest point, and the number beside it is its percentile.</p>
+  <div id="b-c"></div>
+  <svg id="b"></svg>
+</div>
+<p>For the staffing study, an idle hour cost $24 and a short hour about $82, so the schedule went to the \(82/106 = 77\)th percentile of the forecast.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>The same thing as quantile regression</h3>
+<p>Up to scale, the cost is the pinball loss \(\rho_\tau(u) = u\,(\tau - \mathbf 1[u<0])\) with \(\tau = c_u/(c_u+c_o)\) and \(u = D - s\).  It is convex with a kink, and zero lies in its expected subgradient exactly at a \(\tau\)-quantile.  So a forecaster trained with pinball loss at that \(\tau\) is trained on the business’s own cost, and the usual two steps (forecast a mean and a spread, then take a quantile) can be replaced by one.</p>
+<p>The two-step route leans on the assumed shape in the tail.  Widening an interval until it covers 80% on a backtest, as the case study does, repairs the spread and leaves the shape alone.  With enough history, empirical or conformal quantiles avoid that assumption.  With little history, the parametric tail is the lesser risk.</p>
+<p>Two things the one-period model leaves out: unsold stock may carry over, which leads to base-stock policies with the same critical ratio, and a shortage may lose the customer for good, which belongs inside \(c_u\) and makes it larger.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A leftover unit costs $5 and a missing unit costs $15.  How much should you prepare?</p>
+    <button type="button" data-say="That would be right if the two mistakes cost the same (and demand were symmetric).">The average demand</button>
+    <button type="button" data-ok data-say="15 divided by 15 + 5 is 0.75.">Enough to cover demand about 75% of the time</button>
+    <button type="button" data-say="The last few units would almost always go unsold, and each one costs $5.">Enough to cover demand every time</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The median minimizes expected absolute error.  Tilt the absolute value, with one slope on the left and another on the right, and the minimizer slides from the median to another quantile.  Every quantile is the solution of some tilted problem, and the ratio of the slopes tells you which one.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is a lever in balance.  On one side sits the cost of a leftover times the chance of one, and on the other the cost of a shortage times the chance of one.  Moving \(s\) shifts probability from one arm to the other, and the best \(s\) is where the two torques cancel.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Autoscaling has the same shape.  An idle server costs its hourly rate and a missing one costs dropped requests.  Provisioning to the mean load is right only if those are equal, so capacity targets are stated as a percentile of load, whether or not anyone writes the ratio down.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What does one unit too many cost us, and what does one unit too few cost us?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/customers-and-money/who-to-call/">Pick six customers to call</a></span><span><a href="/tutoring/customers-and-money/backtest/">Testing a forecast on a past it was not allowed to see</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, N = V.N, mu = 100, sd = 20, r = T.rng(9), p = T.pen("a", { H: 280 }); let s = 100, co = 2, cu = 8, nights = [], run;
+const cost = (x, co, cu) => { const z = (x - mu) / sd, f = N.pdf(z), F = N.cdf(z); return co * sd * (f + z * F) + cu * sd * (f - z * (1 - F)); };
+function draw() {
+  p.clear(); const A = T.axes(p, { x: [0, 31], y: [0, 170], yt: [0, 50, 100, 150], xt: [1, 10, 20, 30], xl: "night", yl: "programs wanted" }), w = A.X(1) - A.X(0);
+  nights.forEach((d, i) => { const x = A.X(i + 1) - w * .34, a = Math.min(d, s); p.rect(x, A.Y(a), w * .68, A.Y(0) - A.Y(a), C.blue); if (d > s) p.rect(x, A.Y(d), w * .68, A.Y(s) - A.Y(d) - 1, C.orange); else p.rect(x, A.Y(s), w * .68, A.Y(d) - A.Y(s) - 1, "none", { stroke: C.gold, "stroke-width": 1.2 }); });
+  A.h(s, C.text, null, 2); A.label(30.9, s, `printed ${s}`, { at: "end", dy: -7, c: C.text });
+  const over = T.sum(nights.map(d => Math.max(0, s - d))), under = T.sum(nights.map(d => Math.max(0, d - s))); T.read("a-r", [["thrown away", T.num(over)], ["sales missed", T.num(under)], ["lost per night", nights.length ? "$" + ((2 * over + 8 * under) / nights.length).toFixed(0) : "–"], ["long-run loss per night", "$" + cost(s, 2, 8).toFixed(0)]]);
+  T.say("a-s", nights.length < 30 ? "Blue is sold, gold outlines are thrown away, and orange is people you turned away.  A leftover costs $2 and a missed sale costs $8." : Math.abs(s - 117) <= 4 ? "That is close to the best you can do, which is 117 programs, enough for 80% of nights." : s < 117 ? "Try printing more.  Missed sales cost four times as much as leftovers." : "Try printing fewer.  Most nights end with a stack in the recycling.");
+}
+run = T.player("a-b", { label: "Run 30 nights", ms: 60, before: () => { if (nights.length >= 30) nights = []; }, step: () => { nights.push(Math.max(0, Math.round(mu + sd * T.randn(r)))); draw(); return nights.length < 30; } });
+T.slider("a-c", { label: "programs printed", min: 50, max: 160, value: s }, v => { s = v; draw(); }); draw();
+const q = T.pen("b", { H: 260 }); let a = 2, b = 8; function curve() { q.clear(); const st = mu + sd * N.inv(b / (a + b)), top = Math.max(cost(50, a, b), cost(160, a, b)), A = T.axes(q, { x: [50, 160], y: [0, top], yf: v => "$" + v, xl: "programs printed", yl: "expected cost per night" }); A.line(T.range(111, i => [50 + i, cost(50 + i, a, b)]), C.blue, 2.4); A.v(100, C.dim); A.label(100, top, "average", { at: "end", dx: -6, dy: 10 }); A.v(st, C.green); A.dot(st, cost(st, a, b), 6, C.green); A.label(st, top, `${st.toFixed(0)} programs, ${V.ord(Math.round(b / (a + b) * 100))} percentile`, { dx: st > (q.small ? 95 : 118) ? -8 : 8, dy: st > (q.small ? 95 : 118) ? 26 : 10, at: st > (q.small ? 95 : 118) ? "end" : "start", c: "#4fc597" }); }
+T.slider("b-c", { label: "cost of one too many", min: 1, max: 20, value: a, fmt: v => "$" + v }, v => { a = v; curve(); }); T.slider("b-c", { label: "cost of one too few", min: 1, max: 20, value: b, fmt: v => "$" + v }, v => { b = v; curve(); }); curve();
+})();
+</script>
+</body>
+</html>

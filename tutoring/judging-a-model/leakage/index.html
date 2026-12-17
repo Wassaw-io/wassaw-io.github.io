@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The test that was already in the homework · Tutoring · Joseph Park</title>
+<meta name="description" content="Data leakage explained with a live experiment: customer labels are coin flips, yet a careless split makes the model look excellent.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The test that was already in the homework">
+<meta property="og:description" content="Data leakage explained with a live experiment: customer labels are coin flips, yet a careless split makes the model look excellent.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/leakage/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/leakage/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>The test that was already in the homework</h1>
+  <p class="lede">If the same customer appears in both the training rows and the test rows, a model can recognize the customer and learn nothing about customers in general.  The score looks wonderful until the model meets someone new.</p>
+  <p class="seen">Used on this site in <a href="/work/ml-lifecycle/">When to stop tuning</a>, <a href="/work/attack-detection/">Attack detection</a>, <a href="/research/applied-and-computational-mathematics/">Applied and computational mathematics</a>, <a href="/work/feedback-mining/">Finding complaints in reviews</a>, <a href="/work/">Work</a>.</p>
+
+<div class="viz">
+  <h3>The labels here are coin flips, so an honest score is 50%</h3>
+  <p class="sub">Each tight cluster is one customer with several similar rows, and the color is a label decided by a coin.  Filled dots are training rows and rings are test rows.  The model copies the label of the nearest training row, and the line shows which one it copied.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The practice exam with the real questions on it</h3>
+<p>A student takes a practice exam, studies the answers, and then gets a final with the same questions.  The student scores 98%.  Nobody would say that student has learned the subject, because the final did not test anything new.</p>
+<p>Data does this by accident.  A center has 1,400 students and one row for every month each student was enrolled.  Shuffle all the rows and put a quarter of them aside as a test.  Now most students have some months in the homework and other months on the test.  The model can do well by remembering who is who.</p>
+<p>In the figure, each customer’s label was decided by a coin, so there is nothing to learn.  Choose “split by row” and the score is far above 50%.  Choose “split by customer” and it falls to about 50%, which is the truth.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>What the test error is an estimate of</h3>
+<p>A test score is useful because it estimates the error on a <em>new</em> case drawn the same way.  That argument needs the test rows to be independent of the training rows.  Write row \(j\) of customer \(i\) as</p>
+<p>\[ x_{ij} = c_i + \varepsilon_{ij}, \qquad y_{ij} = y_i , \]</p>
+<p>where \(c_i\) is the customer’s own position.  If row \(j\) is in the test set and row \(k\) of the same customer is in training, then \(x_{ij}\) and \(x_{ik}\) are close and \(y_{ij} = y_{ik}\).  A nearest-neighbor rule gets it right without any relationship between \(c\) and \(y\) in general.</p>
+<p>The repair is to make the split match the way the model will be used.</p>
+<ul class="plain">
+  <li>New customers in use: split by customer.</li>
+  <li>New products in use: hold out whole products, as the review study on this site does.</li>
+  <li>Next month in use: train on earlier dates and test on later ones.</li>
+</ul>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Exchangeability at the right level</h3>
+<p>Cross-validation is valid when the folds are exchangeable with the deployment draw.  Rows within a customer are exchangeable with each other and not with rows of other customers, so the customer is the sampling unit and the folds have to respect it.  The same unit has to be used for uncertainty: a bootstrap over rows understates the variance by roughly the design effect \(1 + (m-1)\rho\), with \(m\) rows per customer and intraclass correlation \(\rho\).</p>
+<p>Kaufman et al. (2012) define leakage more broadly, as using information that would not be legitimately available at prediction time.  Three forms come up often, and a grouped split does not catch all of them.</p>
+<ul class="plain">
+  <li>Target leakage, where a feature is recorded after the outcome, such as a cancellation code.</li>
+  <li>Preprocessing leakage, where scaling, imputation or feature selection is fitted before the split.</li>
+  <li>Temporal leakage, where a random split lets the model learn from the future.  The fraud study avoids it by training on day one and testing on day two.</li>
+</ul>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A model predicts which of next month’s card transactions are fraud.  You have twelve months of history.  Which test is closest to how it will be used?</p>
+    <button type="button" data-say="The model would train on transactions that happened after some of the ones it is tested on.">Shuffle all the transactions and hold out 20%</button>
+    <button type="button" data-ok data-say="In use, the model only has the past.  This split gives it the same view.">Train on the first eleven months and test on the twelfth</button>
+    <button type="button" data-say="That changes what the test measures, and the model would still see later data during training.">Test on the months with the most fraud</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The usual guarantee is a statement about independent draws from one distribution, and the split is where the hypothesis gets used.  With clusters, the rows are only conditionally independent given the customer.  Replace “row” with “customer” everywhere in the theorem and it holds again, with the sample size equal to the number of customers.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is like calibrating a scale with a set of weights and then reporting its accuracy on the same weights.  The reading agrees very well and says nothing about a weight you have not tried.  The systematic error is shared between the two measurements, so it cancels out of sight.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a unit test whose expected values were copied from the program’s own output.  The test passes, and it would pass for a wrong program too.  A grouped split plays the part of a test written by somebody who has not seen the code.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Does any customer, product or day appear in both the training data and the test data?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/score-ceiling/">The best score anyone could get</a></span><span><a href="/tutoring/judging-a-model/overfitting/">The student who memorized the practice exam</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 320, h: 340 }); let m = 6, mode = "row", seed = 4;
+function make() {
+  const r = T.rng(seed * 97 + 1), K = 34, pts = []; for (let i = 0; i < K; i++) { const cx = .05 + .9 * r(), cy = .07 + .86 * r(), y = r() < .5 ? 1 : 0, test = r() < .3; for (let j = 0; j < m; j++) pts.push({ i, x: cx + .014 * T.randn(r), y0: cy + .02 * T.randn(r), y, g: test, w: r() < .3 }); } return pts;
+}
+// The split scores are averaged over many fresh data sets, so one lucky draw does not decide them.
+function score(mode, m) { let ok = 0, n = 0; const r = T.rng(99); for (let s = 0; s < 160; s++) { const q = []; for (let i = 0; i < 34; i++) { const cx = r(), cy = r(), y = r() < .5, g = r() < .3; for (let j = 0; j < m; j++) q.push([cx + .014 * T.randn(r), cy + .02 * T.randn(r), y, mode === "row" ? r() < .3 : g]); } const tr = q.filter(v => !v[3]); q.filter(v => v[3]).forEach(v => { let b = 9, l = null; tr.forEach(t => { const d = (t[0] - v[0]) ** 2 + (t[1] - v[1]) ** 2; if (d < b) { b = d; l = t[2]; } }); ok += l === v[2]; n++; }); } return ok / n; }
+const memo = {}, S = (a, b) => memo[a + b] ??= score(a, b);
+function draw() {
+  p.clear(); const pts = make(), X = v => 12 + v * (p.W - 24), Y = v => 8 + v * (p.H - 16), test = q => mode === "row" ? q.w : q.g, tr = pts.filter(q => !test(q)); let ok = 0, n = 0;
+  pts.filter(test).forEach(q => { let b = 9, t = null; tr.forEach(v => { const d = (v.x - q.x) ** 2 + (v.y0 - q.y0) ** 2; if (d < b) { b = d; t = v; } }); const good = t.y === q.y; ok += good; n++; p.line(X(q.x), Y(q.y0), X(t.x), Y(t.y0), good ? "#4fc597" : "#ee8a61", 1.2, { opacity: .75 }); });
+  pts.forEach(q => { const c = q.y ? C.orange : C.blue; test(q) ? p.ring(X(q.x), Y(q.y0), 4.6, c, 2, { fill: C.surface }) : p.dot(X(q.x), Y(q.y0), 4, c); });
+  T.read("a-r", [["this picture", `${ok} of ${n} right`], ["average, split by row", (S("row", m) * 100).toFixed(0) + "%"], ["average, split by customer", (S("cust", m) * 100).toFixed(0) + "%"], ["what can be learned", "nothing"]]);
+  T.say("a-s", mode === "row" ? (m === 1 ? "With one row per customer there is nothing to recognize, and the two splits agree." : "Most test rows have a training row from the <strong>same customer</strong> right beside them, so copying works.") : "Each test customer is new.  The nearest training row belongs to somebody else, and copying it is a guess.");
+}
+T.choose("a-b", [{ label: "split by row", value: "row" }, { label: "split by customer", value: "cust" }], v => { mode = v; draw(); }); T.button("a-b", "New customers", () => { seed++; draw(); }, { cls: "go" });
+T.slider("a-c", { label: "rows per customer", min: 1, max: 10, value: m }, v => { m = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

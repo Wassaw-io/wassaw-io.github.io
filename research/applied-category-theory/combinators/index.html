@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A whole workflow built from two parts · Applied category theory · Joseph Park</title>
+<meta name="description" content="The combinators S and K can express any computation.  An interactive reducer, a compiler from small functions, and what a tiny trusted core means for AI-generated automation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>A whole workflow built from two parts</h1>
+
+  <p class="lede">Two symbols and two rules are enough to write any program.  Nobody would want to read the result, and that is the useful lesson.  A checker can be very small if it only has to understand two parts, while people and models work in a richer language on top.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How small can the trusted part of a system be?</span></p>
+    <p><span class="k">Method</span><span class="v">Compile small functions into the two combinators S and K, and run them one step at a time</span></p>
+    <p><span class="k">Result</span><span class="v">Swapping two inputs takes five parts with S and K.  With four parts (compose, swap, drop, copy) it takes two, and the parts that are missing say what a program cannot do</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Generated automations expressed in a few checked building blocks, with a small runner that can be audited</span></p>
+  </div>
+  <ul class="skills"><li>combinators</li><li>compilers</li><li>small kernels</li><li>workflow safety</li></ul>
+
+  <p class="source">Starts from section 22 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which goes below axioms to combinators and other systems with no mathematical objects in them at all.</p>
+
+<h2>Two rules</h2>
+
+  <p class="math">K x y → x &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; S x y z → x z (y z)</p>
+
+  <p>K throws its second input away.  S hands its third input to both of the others.  Everything else is parentheses.  Type an expression, or pick one, and step through it.</p>
+
+  <div class="viz">
+    <h3>Run an expression</h3>
+    <p class="sub">The part that is rewritten next is highlighted.  Small letters are plain inputs.</p>
+    <div class="field"><input type="text" id="e" value="S(K(SI))K a b" aria-label="combinator expression"></div>
+    <div class="controls" id="ex"></div>
+    <div class="controls" id="play"></div>
+    <svg id="t" viewBox="0 0 720 280" role="img" aria-label="The expression as a tree"></svg>
+    <div class="log" id="log" style="max-height:230px;overflow-y:auto"></div>
+    <p class="say short" id="say"></p>
+  </div>
+
+  <h2>Compile a function</h2>
+
+  <div class="viz">
+    <h3>From names to no names</h3>
+    <p class="sub">Write a function as inputs, a colon and a body, such as <code>x y: y x</code>.  The compiler removes the names one at a time.</p>
+    <div class="controls" id="basis"></div>
+    <div class="field"><input type="text" id="f" value="x y: y x" aria-label="function"></div>
+    <div class="controls" id="fx"></div>
+    <div class="log" id="flog"></div>
+    <div class="readout" id="fout"></div>
+    <p class="say" id="fsay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>The compiler turns a description with named inputs into one that only composes fixed parts.  In a category with products and function types this is the ordinary passage between an expression with variables and an arrow.  It keeps the meaning, and the page tests that by running the compiled program and the function on fresh inputs and comparing.</p>
+
+  <p>The second set of parts is the more useful one for design.  B composes, C swaps, K drops, and W copies.  With these four, K appears only when an input is dropped and W appears only when an input is used twice.  (S and K hide this, since S makes a copy and K then throws it away.)</p>
+
+  <p>That last point is a design tool.  A language without K cannot lose an input, and a language without W cannot copy one.  For a payment that must be made exactly once, or an approval that must not be reused, leaving out those two parts gives the guarantee before any test is run.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>A short list of building blocks</h3><p>Let the model write automations in a small language: fetch, filter, map, join, ask a person, send.  Each block is tested once and carefully.  The runner is short enough to read in an afternoon, and the model cannot call anything outside the list.</p></div>
+    <div><h3>Keep the kernel apart from the author</h3><p>Proof assistants work this way.  A large and clever program looks for the proof, and a small one checks it.  The <a href="/research/applied-category-theory/proof-operad/">proof operad</a> tool relies on the same split when it sends statements back to Lean.</p></div>
+    <div><h3>Use-once permissions</h3><p>Treat an approval as an input that can be used once.  The runner consumes it when the payment goes out, so a retry needs a new one.  Duplicate payments are then ruled out by the form of the workflow.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Two parts are enough in principle, and the compiled programs grow quickly, so nobody should build with them directly.  Some expressions never finish, and no general test can say which (the reducer here stops after 200 steps).  The practical lesson is about where to draw the line between the small checked part and everything above it.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The other rules are B x y z → x (y z), C x y z → x z y, W x y → x y y and I x → x.  Reduction is leftmost-outermost, which finds a normal form whenever there is one.  The compiler for S and K is bracket abstraction: [x]x = SKK (shown as I), [x]E = K E when x is not in E, [x](E x) = E when x is not in E, and otherwise [x](E F) = S([x]E)([x]F).  For the four parts the last rule splits into B E ([x]F), C ([x]E) F, and W(C(B B([x]E))([x]F)), depending on where x occurs.  Leaving out copying and dropping is the idea behind linear logic.  Combinator counts treat I as one part, and the count after expanding I into SKK is shown as well.  Equality is tested by applying both sides to fresh letters and comparing normal forms.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, player } = L, el = V.el, esc = L.esc, isS = t => typeof t === "string";
+  function parse(s) { let i = 0; s = s.replace(/\s+/g, ""); const seq = () => { let t = null; while (i < s.length && s[i] !== ")") { let a; if (s[i] === "(") { i++; a = seq(); if (s[i] !== ")") throw Error("missing )"); i++; } else if (/[A-Za-z]/.test(s[i])) a = s[i++]; else throw Error("unexpected " + s[i]); if (a == null) throw Error("empty parentheses"); t = t == null ? a : [t, a]; } return t; }; const t = seq(); if (i < s.length) throw Error("extra )"); if (t == null) throw Error("type something"); return t; }
+  const show = (t, hi, wrap = false) => { const w = isS(t) ? t : show(t[0], hi) + show(t[1], hi, !isS(t[1])); const o = wrap ? "(" + w + ")" : w; return hi === t ? `<span class="y">${o}</span>` : o; }, size = t => isS(t) ? 1 : size(t[0]) + size(t[1]);
+  const spine = t => { const a = []; let h = t; while (!isS(h)) { a.unshift(h[1]); h = h[0]; } return [h, a]; }, app = (h, a) => a.reduce((f, x) => [f, x], h);
+  function redex(t) { // leftmost-outermost: returns [node, replacement]
+    if (isS(t)) return null; const [h, a] = spine(t), need = { K: 2, S: 3, I: 1, B: 3, C: 3, W: 2 }[h]; if (need && a.length >= need) { let n = t; for (let i = a.length; i > need; i--) n = n[0]; const [p, q, z] = a, r = { K: () => p, I: () => p, S: () => [[p, z], [q, z]], B: () => [p, [q, z]], C: () => [[p, z], q], W: () => [[p, q], q] }[h](); return [n, r]; }
+    return redex(t[0]) || redex(t[1]); }
+  const put = (t, n, r) => t === n ? r : isS(t) ? t : [put(t[0], n, r), put(t[1], n, r)], step = t => { const x = redex(t); return x ? put(t, x[0], x[1]) : null; };
+  function run(t, cap = 200) { const out = [t]; while (out.length <= cap) { const n = step(out[out.length - 1]); if (!n || size(n) > 400) { if (n) out.big = true; break; } out.push(n); } return out; }
+  let seq = [], pl = null;
+  function draw(k) { const t = seq[k], x = redex(t), g = $("t"); g.textContent = ""; const n = size(t); if (n <= 40) { const pos = [], dx = Math.min(44, 660 / n); let c = 0; const pl = (u, d) => { const q = { u, d }; if (isS(u)) q.x = 360 - dx * (n - 1) / 2 + dx * c++; else { const a = pl(u[0], d + 1), b = pl(u[1], d + 1); q.x = (a.x + b.x) / 2; q.k = [a, b]; } pos.push(q); return q; }; pl(t, 0); const D = Math.max(...pos.map(p => p.d)), dy = Math.min(40, 240 / Math.max(1, D)), inR = new Set(); if (x) (function go(u) { inR.add(u); if (!isS(u)) u.forEach(go); })(x[0]); const hot = q => x && !isS(q.u) && inR.has(q.u);
+      pos.forEach(p => (p.k || []).forEach(q => g.appendChild(el("line", { x1: p.x, y1: 22 + p.d * dy, x2: q.x, y2: 22 + q.d * dy, stroke: hot(p) ? C.s4 : C.line, "stroke-width": hot(p) ? 2.2 : 1.3 })))); pos.forEach(p => { if (p.k) g.appendChild(el("circle", { cx: p.x, cy: 22 + p.d * dy, r: 3, fill: hot(p) ? C.s4 : C.dim })); else { const c = { S: C.s1, K: C.s2, I: C.s3, B: C.s1, C: C.s1, W: C.s4 }[p.u] || "#31383e"; g.appendChild(el("circle", { cx: p.x, cy: 22 + p.d * dy, r: Math.min(12, dx / 2 - 1), fill: c })); g.appendChild(el("text", { class: "nlabel", x: p.x, y: 26 + p.d * dy, "text-anchor": "middle" }, p.u)); } }); } else g.appendChild(el("text", { class: "blabel", x: 360, y: 130, "text-anchor": "middle" }, `${n} symbols, too many to draw`));
+    $("log").innerHTML = seq.slice(0, k + 1).map((u, i) => `<span class="d">${String(i).padStart(3)}</span>  ${i === k ? show(u, (redex(u) || [])[0]) : `<span class="d">${show(u)}</span>`}`).slice(-9).join("\n"); $("say").innerHTML = k === seq.length - 1 ? (redex(t) ? `<strong>Stopped after ${k} steps.</strong>  This expression may never finish.` : `<strong>Finished after ${k} step${k === 1 ? "" : "s"}.</strong>  No rule applies any more.`) : `Step ${k + 1} will use ${{ K: "K, which drops an input", S: "S, which copies an input", I: "I, which returns its input", B: "B, which composes", C: "C, which swaps", W: "W, which copies an input" }[spine(x[0])[0]]}.`; }
+  function load(s) { try { seq = run(parse(s)); } catch (e) { $("say").textContent = "Cannot read that: " + e.message + "."; return; } pl ? pl.reset(seq.length - 1) : pl = player($("play"), { n: seq.length - 1, ms: 750, draw }); }
+  [["Swap two inputs", "S(K(SI))K a b"], ["Use an input twice", "SII a"], ["Compose f and g", "S(KS)K f g x"], ["Three, applied", "S(S(KS)K)(S(S(KS)K)I) f x"], ["Never finishes", "SII(SII)"]].forEach(([t, v]) => $("ex").appendChild(L.btn(t, () => { $("e").value = v; load(v); }))); $("e").addEventListener("input", () => load($("e").value)); load($("e").value);
+  const has = (t, v) => isS(t) ? t === v : has(t[0], v) || has(t[1], v), abs = (v, t) => t === v ? "I" : !has(t, v) ? ["K", t] : !isS(t) && t[1] === v && !has(t[0], v) ? t[0] : !four ? [["S", abs(v, t[0])], abs(v, t[1])] : !has(t[0], v) ? [["B", t[0]], abs(v, t[1])] : !has(t[1], v) ? [["C", abs(v, t[0])], t[1]] : ["W", [["C", [["B", "B"], abs(v, t[0])]], abs(v, t[1])]], cnt = (t, k) => isS(t) ? +(t === k) : cnt(t[0], k) + cnt(t[1], k);
+  let four = false;
+  function compile() { try { const [h, b] = $("f").value.split(":"); if (!b) throw Error("put a colon after the inputs"); const vs = h.replace(/[^a-z]/g, "").split(""); if (!vs.length) throw Error("name at least one input"); let t = parse(b); const lines = [`<span class="d">${vs.join(" ")}:</span> ${show(t)}`]; vs.slice().reverse().forEach((v, i) => { t = abs(v, t); lines.push(`<span class="d">${vs.slice(0, vs.length - 1 - i).join(" ")}${vs.length - 1 - i ? ": " : "remove " + v + "  "}</span>${show(t)}`); });
+      const fresh = vs.map((_, i) => "pqrstuvwz"[i]), sub = (t, m) => isS(t) ? m[t] ?? t : [sub(t[0], m), sub(t[1], m)], A = run(app(t, fresh), 400), want = run(sub(parse(b), Object.fromEntries(vs.map((v, i) => [v, fresh[i]]))), 400), a = show(A[A.length - 1]), w = show(want[want.length - 1]); $("flog").innerHTML = lines.join("\n"); V.readout($("fout"), [["Parts", size(t)], ["Steps to run", A.length - 1], ["Same as the function", a === w ? '<span class="pass">yes</span>' : '<span class="fail">no</span>']]); const k = cnt(t, "K"), s = cnt(t, "W"); $("fsay").innerHTML = `Applied to ${fresh.join(", ")}, the compiled program returns <span class="word">${esc(a)}</span> and the function gives <span class="word">${esc(w)}</span>.  ` + (!four ? "" : (k ? "K appears, so an input is dropped.  " : "There is no K, so no input is ever dropped.  ") + (s ? "W appears, so an input is copied." : "There is no W, so no input is ever copied.")); } catch (e) { $("fsay").textContent = "Cannot compile: " + e.message + "."; } }
+  [["Swap", "x y: y x"], ["Drop the second", "x y: x"], ["Use twice", "x: x x"], ["Compose", "f g x: f(g x)"], ["Send, then log", "s l m: l(s m)m"]].forEach(([t, v]) => $("fx").appendChild(L.btn(t, () => { $("f").value = v; compile(); }))); $("f").addEventListener("input", compile); L.pick($("basis"), ["S and K", "B, C, K and W"], (v, i) => { four = i === 1; compile(); });
+})();
+</script>
+
+</body>
+</html>

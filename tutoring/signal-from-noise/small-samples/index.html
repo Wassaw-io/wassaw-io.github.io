@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The worst branch is usually a small one · Tutoring · Joseph Park</title>
+<meta name="description" content="Small-sample noise, funnel plots and shrinkage explained with fourteen simulated branches that share one true rate.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The worst branch is usually a small one">
+<meta property="og:description" content="Small-sample noise, funnel plots and shrinkage explained with fourteen simulated branches that share one true rate.">
+<meta property="og:image" content="https://wassaw.io/tutoring/signal-from-noise/small-samples/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/signal-from-noise/small-samples/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/signal-from-noise/">Signal from noise</a></p>
+  <h1>The worst branch is usually a small one</h1>
+  <p class="lede">Rank branches, sales reps or schools by a rate, and the smallest ones tend to fill both ends of the list.  That happens even when every one of them is equally good.</p>
+  <p class="seen">Used on this site in <a href="/work/ranking-locations/">Ranking locations ranks the noise</a>, <a href="/work/local-models/">Small locations can borrow from big ones</a>.</p>
+
+<div class="viz">
+  <h3>Fourteen equal branches</h3>
+  <p class="sub">Every branch truly loses 10% of its customers a quarter.  Draw new quarters and watch which one looks worst.  The curved lines mark the range that chance covers about 95% of the time.</p>
+  <div class="controls" id="a-b"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Ten coin flips and a thousand</h3>
+<p>Flip a coin ten times and seven heads is nothing special.  Flip it a thousand times and seven hundred heads means something is wrong with the coin.  The share of heads is the same in both cases, 70%.  What changed is how easily luck could have produced it.</p>
+<p>A small branch is the ten-flip coin.  If it has 45 customers, three extra people leaving moves its rate by almost seven points.  The same three people at a branch of 222 move it by a little over one point.</p>
+<p>So a ranking by rate puts small branches at the bottom, and at the top as well.  Before visiting the worst branch, ask how many customers it has, and look at the quarter before.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Standard error, and a compromise</h3>
+<p>With \(n\) customers and a true rate \(p\), the observed rate has standard deviation \(\sqrt{p(1-p)/n}\).  At \(p = 0.10\) that is 4.5 points for 45 customers and 2.0 points for 222.</p>
+<p>A better estimate for each branch is a weighted average of its own rate and the group’s rate:</p>
+<p>\[ \hat p_j = \frac{n_j}{n_j+\kappa}\,\frac{y_j}{n_j} + \frac{\kappa}{n_j+\kappa}\,\bar p . \]</p>
+<p>The number \(\kappa\) acts like a count of imaginary average customers added to each branch.  In the case study on this site it was fitted at 262, so a branch of 45 is pulled \(262/307 = 85\%\) of the way to the average and a branch of 222 is pulled \(262/484 = 54\%\).  Press “pooled” in the figure to see it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Beta-Binomial, and the weakness of plugging in</h3>
+<p>Let \(y_j\sim\mathrm{Bin}(n_j,p_j)\) with \(p_j\sim\mathrm{Beta}(a,b)\).  Then \(p_j\mid y_j\sim\mathrm{Beta}(a+y_j,\,b+n_j-y_j)\), and the posterior mean is the formula above with \(\kappa=a+b\).  Empirical Bayes picks \((a,b)\) by maximizing the marginal likelihood.</p>
+<p>The gain is the James-Stein effect: for total squared error over several groups, shrinking beats estimating each group alone <em>on average over samples</em>.  It can lose on one sample, which is what happened in the case study.  With fourteen groups the likelihood for \(\kappa\) is nearly flat toward infinity, so the fitted value (262) overshot the true one (50).  Putting a prior on \((a,b)\) and integrating carries that uncertainty into the intervals.</p>
+<p>Ranks are harder than rates.  The rank of the posterior means is not the posterior mean of the rank, so if a decision depends on being last, report \(\Pr(\text{branch } j \text{ is worst}\mid y)\) directly.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A report lists 200 stores by theft rate.  The ten worst and the ten best are all small stores.  What is the best first reading?</p>
+    <button type="button" data-say="Then the best ten would not be small stores as well.">Small stores are badly run</button>
+    <button type="button" data-ok data-say="Being at both ends is the sign of a wide spread rather than of a bad average.">Small stores have noisier rates, so they fill both ends by chance</button>
+    <button type="button" data-say="The extra digits would describe the same luck more precisely.">The list needs more decimal places</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>For three or more independent normal means, the vector of raw averages is inadmissible under total squared error (Stein, 1956).  Some other rule has smaller risk at every value of the truth.  The surprise goes away with a picture: in high dimension a noisy observation is longer than the point it came from, so moving it back toward any fixed center helps.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is the weighted average of two measurements.  One is the branch’s own rate, with variance \(p(1-p)/n\).  The other is “a typical branch”, with variance equal to the real spread between branches.  Combine them by inverse variance, as with any two readings of one quantity, and the shrinkage formula comes out.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Sorting products by average star rating puts items with one five-star review on top.  The usual fix is to add a few pretend average reviews to every item before dividing.  That constant is \(\kappa\), and it can be estimated from the data.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>How many customers are behind the branch at the bottom of this list, and was it at the bottom last quarter?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/signal-from-noise/">All of Signal from noise</a></span><span><a href="/tutoring/signal-from-noise/across-and-within/">Better reviews, higher sales, and no forecast</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(5), N = [45, 52, 60, 70, 78, 88, 97, 110, 121, 135, 150, 171, 196, 222], p = T.pen("a", { H: 320, h: 340 }), P0 = .1, K = 262; let y = [], pooled = false, runs = 0, small = 0, same = 0, last = -1;
+const quarter = () => { y = N.map(n => T.sum(T.range(n, () => +(r() < P0)))); const w = worst(); runs++; if (w < 5) small++; if (w === last) same++; last = w; };
+const worst = () => { let b = 0; N.forEach((n, i) => { if (y[i] / n > y[b] / N[b]) b = i; }); return b; };
+function draw() {
+  p.clear(); const A = T.axes(p, { x: [30, 240], y: [0, .26], xt: [50, 100, 150, 200], yf: v => Math.round(v * 100) + "%", xl: "customers at the branch", yl: "share who left this quarter" }), se = n => Math.sqrt(P0 * (1 - P0) / n), g = T.range(70, i => 34 + i * 3);
+  A.line(g.map(n => [n, P0 + 1.96 * se(n)]), C.dim, 1.3, { "stroke-dasharray": "4 4" }); A.line(g.map(n => [n, Math.max(0, P0 - 1.96 * se(n))]), C.dim, 1.3, { "stroke-dasharray": "4 4" }); A.h(P0, C.muted, null, 1);
+  const tot = T.sum(y) / T.sum(N), w = worst(); N.forEach((n, i) => { const raw = y[i] / n, v = pooled ? (y[i] + K * tot) / (n + K) : raw; if (pooled) p.line(A.X(n), A.Y(Math.min(.255, raw)), A.X(n), A.Y(v), C.dim, 1); A.dot(n, Math.min(.255, v), i === w ? 7.5 : 5.5, i === w ? C.orange : C.blue); });
+  const v = pooled ? (y[w] + K * tot) / (N[w] + K) : y[w] / N[w]; p.text(A.X(N[w]) + (w > 9 ? -12 : 12), A.Y(Math.min(.255, v)) + 4, "worst raw rate", { c: "#ee8a61", at: w > 9 ? "end" : "start" });
+  T.read("a-r", [["quarters drawn", runs], ["worst was one of the 5 smallest", `${small} of ${runs}`], ["same branch worst twice running", `${same} times`]]);
+  T.say("a-s", `This quarter the branch with ${N[w]} customers looks worst, at ${(y[w] / N[w] * 100).toFixed(1)}%.  ` + (pooled ? `After pooling it is at ${(v * 100).toFixed(1)}%, close to everyone else, which is the truth here.` : "Nothing is wrong with it.  All fourteen have the same true rate."));
+}
+T.button("a-b", "Next quarter", () => { quarter(); draw(); }, { cls: "go" }); T.button("a-b", "Draw 50 quarters", () => { for (let i = 0; i < 50; i++) quarter(); draw(); }); T.choose("a-b", [{ label: "raw rates", value: 0 }, { label: "pooled", value: 1 }], v => { pooled = !!v; draw(); }); quarter(); draw();
+})();
+</script>
+</body>
+</html>

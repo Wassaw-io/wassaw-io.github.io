@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the rewrite change the policy? · Applied category theory · Joseph Park</title>
+<meta name="description" content="Two versions of a policy can read alike and decide cases differently.  An exact diff over all 64 cases finds every one, and also finds lines that do nothing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Did the rewrite change the policy?</h1>
+
+  <p class="lede">Someone asks a model to make a policy shorter, and the new version reads well.  Reading both versions side by side is a poor way to find out whether they still decide every case the same way.  Enumerating the cases is a good one, and the page below does it as you type.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Do two sets of rules mean the same thing?</span></p>
+    <p><span class="k">Method</span><span class="v">Run both on every possible case, show each case where they differ, and test whether any line can be removed</span></p>
+    <p><span class="k">Result</span><span class="v">A five-line policy and its polished three-line rewrite differ on 7 of 64 cases, and the first version has one line that never decides anything</span></p>
+    <p><span class="k">Use in AI</span><span class="v">An exact diff for rewritten prompts, policies and guardrails</span></p>
+  </div>
+  <ul class="skills"><li>policy testing</li><li>prompt regression</li><li>model enumeration</li><li>JavaScript</li></ul>
+
+  <p class="source">Starts from section 15 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where the same theory can be given by very different lists of axioms.</p>
+
+<h2>Two versions of a returns policy</h2>
+
+  <p>Each line is <code>yes if …</code> or <code>no if …</code>, joined with <code>and</code>, with <code>not</code> in front of a word to negate it.  The first line that applies decides, and a case that no line covers gets “no”.  Edit either side.</p>
+
+  <div class="viz">
+    <h3>Write two rulebooks and compare them</h3>
+    <p class="sub">Words you can use: damaged, opened, early (within 30 days), receipt, sale, member</p>
+    <div class="two">
+      <div><div class="field"><span>Version A</span><textarea id="a" spellcheck="false" aria-label="version A">yes if damaged
+no if sale
+yes if early and receipt and not opened
+no if opened and sale
+yes if member and early</textarea></div></div>
+      <div><div class="field"><span>Version B</span><textarea id="b" spellcheck="false" aria-label="version B">yes if damaged
+yes if early and receipt
+yes if early and member</textarea></div></div>
+    </div>
+    <div class="controls" id="ex"></div>
+    <svg id="g" viewBox="0 0 720 300" role="img" aria-label="Grid of all 64 cases, colored by whether the two versions agree"></svg>
+    <div id="leg"></div>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>A list of rules is a presentation, and the decisions it makes are the theory it presents.  Two presentations are equivalent when they give the same theory, even if they share no line.  Wolfram’s article shows this for logic, where a familiar list of axioms and a single strange axiom have the same theorems.  Comparing the lines says nothing reliable about whether the theories agree.</p>
+
+  <p>The two directions of the comparison are worth keeping apart.  Cases that only A accepts and cases that only B accepts are different kinds of change, since one costs money and the other costs customers.  A line that can be removed without changing any decision is a dependent axiom.  It is not harmless, because somebody will edit it later and expect something to happen.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Rewritten system prompts</h3><p>Long prompts get shortened, often by a model.  List the decisions that the prompt controls, write the conditions as a small table of cases, and run the old and the new prompt on all of them.  Report the cases that changed, with the direction, before the new prompt goes live.</p></div>
+    <div><h3>Policies turned into code</h3><p>Let a model translate the written policy into rules, and have a person review the <i>cases</i> that differ from today’s system and not the code.  A reviewer can answer “should a member with an opened sale item get a refund?” in seconds.</p></div>
+    <div><h3>Guardrails that overlap</h3><p>Filters added one at a time start to shadow one another.  The same test finds the filters that never decide anything.</p></div>
+  </div>
+
+<pre class="cmd">from itertools import product
+cases = [dict(zip(FACTS, v)) for v in product([True, False], repeat=len(FACTS))]
+changed = [(c, old(c), new(c)) for c in cases if old(c) != new(c)]
+idle    = [i for i in range(len(RULES)) if all(old(c) == without(i)(c) for c in cases)]</pre>
+
+  <h2>Limits</h2>
+
+  <p>Six yes-or-no facts give 64 cases, and 20 give about a million, which is still quick for code and far too many for model calls.  With amounts and dates the cases cannot be listed, and a solver such as Z3 does the same comparison symbolically.  For a prompt, the model in the middle adds noise, so each case needs a few runs and a baseline of the old prompt against itself.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Each version is a decision list, evaluated on all 2<sup>6</sup> assignments.  Two lists are equivalent when they define the same Boolean function.  A line is redundant when deleting it leaves the function unchanged, which is tested one line at a time, so two lines that duplicate each other are both reported although only one of them can go.  The example shown first is the case with the fewest true facts among those that differ.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C } = L, el = V.el, F = ["damaged", "opened", "early", "receipt", "sale", "member"], CASES = [...Array(64).keys()].map(i => Object.fromEntries(F.map((f, k) => [f, !!(i >> (5 - k) & 1)])));
+  function read(t) { return t.split("\n").map(x => x.trim().toLowerCase()).filter(Boolean).map(l => { const m = /^(yes|no)\s+if\s+(.+)$/.exec(l); if (!m) throw Error(`"${l}" should start with "yes if" or "no if"`); const c = m[2].split(/\s+and\s+/).map(w => { const n = /^not\s+/.test(w); w = w.replace(/^not\s+/, "").trim(); if (!F.includes(w)) throw Error(`"${w}" is not one of the six words`); return [w, !n]; }); return { v: m[1] === "yes", c, l }; }); }
+  const decide = (R, x) => { for (const r of R) if (r.c.every(([w, v]) => x[w] === v)) return r.v; return false; }, words = x => F.filter(f => x[f]).map(f => ({ early: "returned within 30 days", receipt: "with a receipt", sale: "bought on sale", member: "by a member" })[f] || f).join(", ") || "none of the six facts is true";
+  const EX = [["The polished rewrite", "yes if damaged\nyes if early and receipt\nyes if early and member"], ["A correct short version", "yes if damaged\nno if sale\nyes if early and member\nyes if early and receipt and not opened"], ["One line moved", "yes if damaged\nyes if early and receipt and not opened\nno if sale\nyes if member and early"]];
+  function go() { let A, B; try { A = read($("a").value); B = read($("b").value); } catch (e) { $("say").textContent = e.message + "."; return; }
+    const g = $("g"); g.textContent = ""; let onlyA = [], onlyB = [], both = 0; const X0 = 168, Y0 = 46, w = 68, h = 28;
+    for (let c = 0; c < 8; c++) { const w3 = ["receipt", "sale", "member"].filter((_, i) => c >> (2 - i) & 1); (w3.length ? w3 : ["none"]).forEach((t, i, q) => g.appendChild(el("text", { class: "elabel", x: X0 + c * w + w / 2, y: Y0 - 8 - 12 * (q.length - 1 - i), "text-anchor": "middle" }, t))); }
+    for (let r = 0; r < 8; r++) g.appendChild(el("text", { class: "elabel", x: X0 - 10, y: Y0 + r * (h + 2) + 18, "text-anchor": "end" }, ["damaged", "opened", "early"].filter((_, i) => r >> (2 - i) & 1).join(", ") || "none"));
+    CASES.forEach((x, i) => { const a = decide(A, x), b = decide(B, x), r = i >> 3, c = i & 7, col = a === b ? (a ? "#1d5b46" : "#262c31") : a ? C.s1 : C.s2; if (a && !b) onlyA.push(x); if (b && !a) onlyB.push(x); if (a === b) both++; const q = el("rect", { x: X0 + c * w + 1, y: Y0 + r * (h + 2), width: w - 2, height: h, rx: 2, fill: col }); g.appendChild(q); if (a !== b) g.appendChild(el("text", { class: "nlabel", x: X0 + c * w + w / 2, y: Y0 + r * (h + 2) + 18, "text-anchor": "middle" }, a ? "A only" : "B only")); L.hint(g, q, [words(x).slice(0, 62), `A: ${a ? "yes" : "no"}   B: ${b ? "yes" : "no"}`], 720, [X0 + c * w + w / 2, Y0 + r * (h + 2) + (r < 6 ? 52 : -20)]); });
+    const idle = (R) => R.filter((_, i) => { const S = R.filter((_, j) => j !== i); return CASES.every(x => decide(R, x) === decide(S, x)); }).map(r => r.l), ia = idle(A), ib = idle(B), few = [...onlyA.map(x => [x, "A"]), ...onlyB.map(x => [x, "B"])].sort((p, q) => F.filter(f => p[0][f]).length - F.filter(f => q[0][f]).length)[0];
+    V.readout($("out"), [["Cases that differ", onlyA.length + onlyB.length ? `<span class="fail">${onlyA.length + onlyB.length}</span> <small>of 64</small>` : '<span class="pass">0</span> <small>of 64</small>'], ["Only A says yes", onlyA.length], ["Only B says yes", onlyB.length], ["Idle lines", `A ${ia.length}, B ${ib.length}`]]);
+    $("say").innerHTML = (few ? `Simplest difference: an item that is <strong>${words(few[0])}</strong>.  Version ${few[1]} says yes and the other says no.` : "<strong>The two versions decide every case the same way.</strong>") + (ia.length ? `  In A, "${ia[0]}" never decides anything.` : "") + (ib.length ? `  In B, "${ib[0]}" never decides anything.` : ""); }
+  ["a", "b"].forEach(i => $(i).addEventListener("input", go)); EX.forEach(([t, v]) => $("ex").appendChild(L.btn("B: " + t, () => { $("b").value = v; go(); }))); L.legend($("leg"), [["#1d5b46", "both say yes"], ["#262c31", "both say no"], [C.s1, "only A says yes"], [C.s2, "only B says yes"]]); go();
+})();
+</script>
+
+</body>
+</html>

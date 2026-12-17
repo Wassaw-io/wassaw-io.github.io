@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The best score anyone could get · Tutoring · Joseph Park</title>
+<meta name="description" content="Irreducible error explained with a simulation where part of what decides the outcome is recorded and part is not.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The best score anyone could get">
+<meta property="og:description" content="Irreducible error explained with a simulation where part of what decides the outcome is recorded and part is not.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/score-ceiling/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/score-ceiling/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>The best score anyone could get</h1>
+  <p class="lede">Some of what decides an outcome never makes it into the data.  No amount of tuning can recover it, and it is often possible to work out roughly how much is missing before spending another month.</p>
+  <p class="seen">Used on this site in <a href="/work/ml-lifecycle/">When to stop tuning</a>.</p>
+
+<div class="viz">
+  <h3>Tune the model, then change what gets recorded</h3>
+  <p class="sub">In this simulation, 4,000 customers stay or leave for two reasons.  One reason is in the data and the other is not.  The first slider is effort spent on the model.  The second is how much of the reason gets written down.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Guessing a quiz grade</h3>
+<p>You want to guess a classmate’s quiz grade, and you only know how many hours they studied.  You will do better than chance.  You will also be wrong often, since the grade depends on whether the bus was late and whether the quiz happened to cover the one chapter they skipped.  Nobody told you those things.</p>
+<p>You could build a cleverer formula out of “hours studied.”  At some point it stops helping, and you have hit a <strong>ceiling</strong>.  The way past it is to ask a new question, such as which chapters they read.</p>
+<p>In the case study on this site, the churn model scored 0.598, and a model that knew everything about each student would have scored 0.721.  More than half of the gap between guessing and knowing came from things the center did not write down.  So the advice was to start recording attendance over time, and to leave the model alone.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Split the variance into two parts</h3>
+<p>Let \(Y\) be the outcome and \(X\) everything you recorded.  The law of total variance says</p>
+<p>\[ \operatorname{Var}(Y) = \underbrace{\operatorname{Var}\big(\mathbb E[Y\mid X]\big)}_{\text{what } X \text{ can explain}} + \underbrace{\mathbb E\big[\operatorname{Var}(Y\mid X)\big]}_{\text{what is left over}} . \]</p>
+<p>The best possible prediction under squared error is \(\mathbb E[Y\mid X]\), and the second term is the error it still makes.  Every model built on \(X\) makes at least that much.</p>
+<p>The same holds for rankings.  If \(p(x) = \Pr(Y=1\mid X=x)\), ranking by \(p(x)\) gives the highest AUC that any function of \(x\) can reach.  With artificial data you know \(p\), so you can compute the ceiling.  In the case study the arithmetic was</p>
+<p>\[ \frac{0.721 - 0.598}{0.721 - 0.5} = 0.56, \]</p>
+<p>which is the share of the signal above chance that nobody had recorded.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Data processing, and what to do without an oracle</h3>
+<p>For any model output \(\hat Y = g(X)\), possibly randomized, \(I(Y;\hat Y) \le I(Y;X)\).  Feature engineering, depth and ensembling are all functions of \(X\), so none of them can raise the right-hand side.  Only a new measurement can.  Blackwell’s theorem sharpens this: one set of measurements is at least as good as another for <em>every</em> decision problem exactly when the second is a garbled version of the first.</p>
+<p>On real data the ceiling is unknown, and a few checks give evidence about it.</p>
+<ul class="plain">
+  <li>Very different model families agree on their held-out score and on their errors.</li>
+  <li>The learning curve is flat, so more rows of the same kind do not help.</li>
+  <li>Repeated measurements of the same unit disagree by about as much as the model’s residuals.</li>
+  <li>Cases with nearly identical \(x\) have different outcomes at a rate that matches the leftover error.</li>
+</ul>
+<p>None of these is a proof.  A model class can be missing something all of its relatives are missing too.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Four very different models all score about 0.60 on held-out customers, and doubling the number of customers did not change that.  What is the most sensible next step?</p>
+    <button type="button" data-say="If four unrelated methods agree, the limit is probably in the data.  A fifth method sees the same columns.">Try a fifth, larger model</button>
+    <button type="button" data-ok data-say="Agreement across methods and a flat learning curve both point at missing information.">Find out what the data does not record, and start recording it</button>
+    <button type="button" data-say="That trades false alarms for catches.  The ranking, and its ceiling, stay where they are.">Lower the cutoff so that more customers are flagged</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The square-integrable functions of \(X\) form a closed subspace of \(L^2\), and \(\mathbb E[Y\mid X]\) is the projection of \(Y\) onto it.  The leftover is orthogonal to the whole subspace.  Tuning moves you around inside the subspace.  Recording a new variable enlarges the subspace, and that is the only move that shortens the perpendicular.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>An instrument has a noise floor, and careful fitting of its output cannot get below it.  You would lower the floor by cooling the detector or by measuring a second channel.  The hidden variable here plays the role of noise that happens to be different for each customer and constant for that customer.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It resembles a lower bound on an algorithm.  Sorting by comparisons needs about \(n\log_2 n\) of them, and no cleverer program avoids it, since the limit is on the information each comparison returns.  Here the limit is on the information the columns carry.  Adding a column is like being allowed a different kind of query.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What would someone who knows our customers well look at that is not in our data?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/calibration/">When 70% should mean 70%</a></span><span><a href="/tutoring/judging-a-model/leakage/">The test that was already in the homework</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(21), n = 4000, a = T.range(n, () => T.randn(r)), h = T.range(n, () => T.randn(r)), u = T.range(n, () => r()), e = T.range(n, () => T.randn(r));
+const aucOf = (s, y) => { const o = T.range(n).sort((i, j) => s[i] - s[j]); let R = 0, n1 = 0; o.forEach((i, k) => { if (y[i]) { R += k + 1; n1++; } }); return (R - n1 * (n1 + 1) / 2) / (n1 * (n - n1)); };
+const p = T.pen("a", { H: 250, h: 260 }); let eff = 20, rec = .35;
+function draw() {
+  const ra = Math.sqrt(rec), rh = Math.sqrt(1 - rec), z = a.map((v, i) => ra * v + rh * h[i]), y = z.map((v, i) => u[i] < 1 / (1 + Math.exp(-(v * 1.15 - .4))) ? 1 : 0);
+  const k = 1.6 * Math.exp(-eff / 22), full = aucOf(z, y), best = rec < .001 ? .5 : aucOf(a, y), mine = rec < .001 ? .5 : Math.min(best, aucOf(a.map((v, i) => v + k * e[i]), y));
+  p.clear(); const l = p.small ? 14 : 248, X = V.scale(.5, .8, l, p.W - 60), rows = [["your model, after tuning", mine, C.blue], ["best possible with this data", best, C.green], ["best possible if all were recorded", full, C.gold]];
+  rows.forEach(([t, v, c], i) => { const yy = 34 + i * (p.small ? 66 : 58); p.text(p.small ? l : l - 12, p.small ? yy - 8 : yy + 17, t, { at: p.small ? "start" : "end", c: C.text, size: 12 }); p.rect(l, yy, X(Math.max(.5, v)) - l, 24, c, { rx: 3 }); p.text(X(Math.max(.5, v)) + 8, yy + 17, v.toFixed(3), { c: C.text }); });
+  p.line(X(best), 24, X(best), p.H - 34, C.green, 1.5, { "stroke-dasharray": "4 4" }); p.text(l, p.H - 12, "0.5, a coin flip"); p.text(p.W - 60, p.H - 12, "0.8", { at: "end" });
+  const miss = T.clamp((full - best) / (full - .5), 0, 1);
+  T.say("a-s", `${best - mine < .006 ? "Tuning has nothing left to give.  " : "Tuning still helps a little.  "}About <strong>${(miss * 100).toFixed(0)}%</strong> of the signal above chance was never recorded, and the only slider that reaches it is the second one.`);
+}
+T.slider("a-c", { label: "effort spent tuning", min: 0, max: 100, value: eff, fmt: v => v + " days" }, v => { eff = v; draw(); }); T.slider("a-c", { label: "share of the reason recorded", min: 0, max: 1, step: .05, value: rec, fmt: v => Math.round(v * 100) + "%" }, v => { rec = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

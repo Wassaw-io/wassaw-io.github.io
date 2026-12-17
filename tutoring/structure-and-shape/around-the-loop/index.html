@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every pair agrees, and the whole does not · Tutoring · Joseph Park</title>
+<meta name="description" content="Sheaves, gluing and cohomology explained with four exchange desks and a disagreement that will not go away.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Every pair agrees, and the whole does not">
+<meta property="og:description" content="Sheaves, gluing and cohomology explained with four exchange desks and a disagreement that will not go away.">
+<meta property="og:image" content="https://wassaw.io/tutoring/structure-and-shape/around-the-loop/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/structure-and-shape/around-the-loop/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/structure-and-shape/">Structure and shape</a></p>
+  <h1>Every pair agrees, and the whole does not</h1>
+  <p class="lede">Four offices can each agree with the office next door and still be impossible to combine into one set of books.  The trouble is in the loop, and no single pair of offices can see it.</p>
+  <p class="seen">Used on this site in <a href="/work/local-models/">Small locations can borrow from big ones</a>, <a href="/Blog/traitors/2026-11-16-quiet-vs-loud-survival-evaluation/">Do quiet players survive The Traitors? (blog)</a>.</p>
+
+<div class="viz">
+  <h3>Four desks in a ring</h3>
+  <p class="sub">Each arrow converts one desk’s money into the next desk’s.  Set the last rate, then let the page search for one price for each currency that satisfies all four desks.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The staircase that always goes up</h3>
+<p>There is a famous drawing of a square staircase on a roof.  Each flight goes up to the next, all the way around, and you end where you started.  Look at any one corner, and it is fine.  Only the trip around the whole square is impossible.</p>
+<p>You can make one with paper.  Take a strip, give it a half twist, and tape the ends.  Every short piece has a top and a bottom.  Try to color the top red all the way around, and you come back on the other side.</p>
+<p>Records can do this too.  Store A agrees with B, B with C, C with D, and D with A, except that one of them writes refunds as negative sales.  Nobody finds it by looking at one pair and fitting harder.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>A number for the disagreement</h3>
+<p>Take logarithms, so rates add.  Give desk \(i\) an unknown price \(x_i\), and let \(r_{ij}\) be the log rate on each arrow.  The disagreement is \(\sum (x_j - x_i - r_{ij})^2\).</p>
+<p>Add the differences around the loop, and the \(x\) terms cancel: \((x_2-x_1)+(x_3-x_2)+(x_4-x_3)+(x_1-x_4)=0\).  So if the rates add up to \(h\ne0\), the four leftovers must add to \(-h\).  The smallest sum of squares with a fixed total spreads it evenly:</p>
+<p>\[ \min_x \text{disagreement} = \frac{h^2}{4}. \]</p>
+<p>That is the floor in the figure.  In the study on this site, fitting a data set with a hidden sign flip left a disagreement 503 times larger than the run that knew about it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Cellular sheaves and the Hodge decomposition</h3>
+<p>Let \(\mathcal F\) be a cellular sheaf on a graph, with stalks on vertices and edges and coboundary \((\delta x)_e = \mathcal F_{v\to e}x_v - \mathcal F_{u\to e}x_u\).  Then \(H^0=\ker\delta\) is the space of global sections, and \(H^1=\operatorname{coker}\delta\) measures edge data that no vertex assignment explains.  The sheaf Laplacian \(L=\delta^\top\delta\) gives the penalty \(x^\top L x\), zero exactly on sections.</p>
+<p>For edge data \(r\), the least squares residual is the projection of \(r\) onto \(\ker\delta^\top\cong H^1\).  For the constant sheaf on a cycle, \(H^1\) has dimension one and the projection is the mean of \(r\).  For a sign-twisted sheaf on the same cycle, \(\delta\) is invertible, so \(H^0=H^1=0\).  Fit the twisted data as if the sheaf were constant, and sections that should carry \(+1\) around to \(-1\) are asked to equal their own negatives.</p>
+<p>In practice the diagnosis is a curve: the penalty as a function of iterations, next to a certificate for the optimizer.  If the optimizer is provably near the optimum and the penalty is still large, then the remaining disagreement belongs to the data and the assumed sheaf.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A combined model for six regions stops improving with a large disagreement left over.  What is the sensible next step?</p>
+    <button type="button" data-say="If the optimizer is already near its best, more time will not change the leftover.">Train it for longer</button>
+    <button type="button" data-ok data-say="The disagreement is a sum over overlaps, so it can be broken down to show where to look.">Look at which overlaps hold the disagreement, and check those records</button>
+    <button type="button" data-say="That gives a number and hides the conflict in it.">Average the regions and move on</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>On a punctured plane the form \(d\theta\) is closed and not exact.  Near any point it is the derivative of an angle, and around the hole those angles fail to match by \(2\pi\).  The money version has the same shape with a ring of four in place of the hole.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is Kirchhoff’s voltage rule.  The voltage changes around a closed loop sum to zero when a potential exists.  If they do not, something such as a changing magnetic field is driving a current around, and no choice of voltages at the corners will describe it.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Each service’s clock is synchronized with its neighbor’s, within tolerance, and the first and last are out by a second.  Pairwise checks pass.  A check around the cycle fails, so test the composite when the dependency graph has loops.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Is the model still improving, or is this leftover disagreement in the records themselves?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/structure-and-shape/same-machine/">When is one thing really like another?</a></span><span><a href="/tutoring/structure-and-shape/proof-map/">A proof is a map, and a computer can walk it</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 300, h: 480 }), R = [2, .5, 4]; let last = .25, x = [0, 0, 0, 0], it = 0, H = [], timer;
+const lr = () => [...R, last].map(Math.log), res = () => lr().map((r, i) => x[(i + 1) % 4] - x[i] - r), E = () => T.sum(res().map(v => v * v)), loop = () => 100 * R.reduce((a, b) => a * b, 1) * last, reset = () => { x = [0, 0, 0, 0]; it = 0; H = [E()]; };
+function step() { const e = res(); x = x.map((v, i) => v - .2 * (e[(i + 3) % 4] - e[i])); it++; H.push(E()); }
+function draw() {
+  p.clear(); const cx = p.small ? 210 : 165, cy = 150, r = 92, P = T.range(4, i => [cx + r * Math.cos(-Math.PI / 2 + i * Math.PI / 2), cy + r * Math.sin(-Math.PI / 2 + i * Math.PI / 2)]), e = res(), lab = [...R, last];
+  P.forEach((a, i) => { const b = P[(i + 1) % 4], d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], w = Math.min(1, Math.abs(e[i]) * 1.6); p.arrow(a[0] + u[0] * 24, a[1] + u[1] * 24, b[0] - u[0] * 24, b[1] - u[1] * 24, T.css(T.mix(C.green, C.orange, w)), 2.5); const mx = (a[0] + b[0]) / 2 - cx, my = (a[1] + b[1]) / 2 - cy; p.text(cx + mx * 1.5, cy + my * 1.5 + 4, "× " + (+lab[i].toFixed(3)), { at: "middle", c: i === 3 ? C.text : C.muted }); });
+  P.forEach((a, i) => { p.dot(a[0], a[1], 19, "#222a30", { stroke: C.line }); p.text(a[0], a[1] + 5, "ABCD"[i], { at: "middle", c: C.text, size: 15 }); }); const A = T.axes(p, { x: [0, 30], y: [0, Math.max(.5, H[0] * 1.05)], yt: [], xl: "steps of fitting", yl: "disagreement left", m: p.small ? { l: 24, r: 16, t: 316, b: 44 } : { l: 360, r: 16, t: 34, b: 44 } }), h = T.sum(lr()); A.line(H.slice(0, 31).map((v, i) => [i, v]), C.blue, 2.4); A.dot(Math.min(30, it), H[Math.min(30, it)], 5, C.blue); if (Math.abs(h) > .01) { A.h(h * h / 4, C.orange); A.label(30, h * h / 4, "floor", { at: "end", dy: -7, c: "#ee8a61" }); }
+  T.read("a-r", [["100 of A, once around", "becomes " + loop().toFixed(0)], ["disagreement left", E().toFixed(3)], ["lowest possible", (h * h / 4).toFixed(3)]]);
+  T.say("a-s", Math.abs(h) < .01 ? (it > 20 ? "The loop multiplies to one, so a single price list satisfies all four desks and the disagreement goes to zero." : "The loop multiplies to one.  Press fit and the disagreement will go to zero.") : it > 20 ? "Fitting has stopped helping.  What is left comes from the rates themselves, and it has been spread evenly over the four arrows." : "The trip around the loop changes the amount, so no price list satisfies every desk.  Press fit and see where it stops.");
+}
+T.player("a-b", { label: "Fit the prices", ms: 110, before: reset, step: () => { step(); draw(); return it < 30; } }); const s = T.slider("a-c", { label: "rate from D back to A", min: .05, max: 1, step: .01, value: last, fmt: v => v.toFixed(2) }, v => { last = v; reset(); draw(); }); T.button("a-b", "make the loop agree", () => s.set(.25)); T.button("a-b", "break it", () => s.set(.8)); last = .5; s.set(.5);
+})();
+</script>
+</body>
+</html>

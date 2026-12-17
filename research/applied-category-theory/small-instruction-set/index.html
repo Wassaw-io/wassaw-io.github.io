@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many tools does an agent need? · Applied category theory · Joseph Park</title>
+<meta name="description" content="Tools are arrows from one kind of data to another.  Remove every tool that the others can imitate, and the agent can still do every job with fewer tools, longer plans and a different bill.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>How many tools does an agent need?</h1>
+
+  <p class="lede">Give an agent 18 tools and it has to read 18 descriptions at every step.  Some of them do what two others do in a row.  Taking those out leaves every job possible and makes some plans longer, so there is a best number in between, and it can be computed.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which of an agent’s tools can be removed without losing any job?</span></p>
+    <p><span class="k">Method</span><span class="v">Treat each tool as a typed arrow, and remove it if the remaining arrows still connect the same two types</span></p>
+    <p><span class="k">Result</span><span class="v"><span id="sr">18 tools shrink to a smaller set that can do the same jobs</span></span></p>
+    <p><span class="k">Use in AI</span><span class="v">Choosing the tool list for an agent, with the cost of both choices on one page</span></p>
+  </div>
+  <ul class="skills"><li>typed tools</li><li>reachability</li><li>agent design</li><li>token cost</li></ul>
+
+  <p class="source">Starts from section 31 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which discusses how to choose the roughly 7,000 built-in functions of a computational language so that they are both precise and convenient for people.</p>
+
+<h2>Eighteen tools and what they connect</h2>
+
+  <p>Each circle is a kind of data and each arrow is a tool that turns one kind into another.  A job is “I have this, I want that”.  Click an arrow to remove a tool or to put it back.</p>
+
+  <div class="viz">
+    <h3>The tool map</h3>
+    <p class="sub">Solid arrows are in use.  Dashed ones are removed.  Click two circles to see the shortest plan between them.</p>
+    <div class="controls" id="bt"></div>
+    <svg id="g" viewBox="0 0 720 400" role="img" aria-label="Kinds of data connected by tools"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>Short plans or a short menu</h2>
+
+  <p>Every step of a plan sends the tool descriptions to the model again.  Fewer tools make each step cheaper, and they also make plans longer.  The curve starts with all the tools and removes the least useful one at a time, for as long as every job stays possible.</p>
+
+  <div class="viz">
+    <h3>Tokens per job</h3>
+    <p class="sub">Average over all possible jobs, each equally likely</p>
+    <div id="c1"></div><div id="c2"></div>
+    <svg id="cost" viewBox="0 0 720 280" role="img" aria-label="Tokens per job against number of tools"></svg>
+    <p class="say" id="csay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>The kinds of data are objects, the tools are generating arrows, and the plans are all the paths they generate (this is the free category on the graph).  A tool is redundant when some path of other tools has the same start and the same end.  If two routes should also give the same <i>result</i>, then that is an equation, and it has to be tested.  Exporting a table to PDF directly and exporting it through a spreadsheet connect the same types and do not always give the same file.</p>
+
+  <p>So the types settle which jobs are possible, and the equations settle whether a shortcut is faithful.  The map above only shows the first.  In the <a href="/research/applied-category-theory/">Catena</a> work the arrows also carry what they preserve, and then a route that loses the formatting is not accepted as a replacement for one that keeps it.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Prune the menu</h3><p>Write down the input and output type of every tool (most frameworks already have this as a schema).  List the tools whose removal changes nothing in the reachable jobs, and then decide about each by its use in the logs.</p></div>
+    <div><h3>Find what is missing</h3><p>The same table shows the jobs that no plan can do.  If users ask for “email to calendar” and there is no path, then the agent will either fail or pretend, and the fix is one tool and not a better prompt.</p></div>
+    <div><h3>Keep shortcuts that are used a lot</h3><p>A redundant tool is still worth its tokens when many jobs go through it.  Multiply the steps it saves by how often the job occurs, and compare this with the tokens its description costs at every step.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The cost here counts only tokens.  A longer menu can also make the model choose the wrong tool more often, and a longer plan has more places to fail, and both have to be measured on real tasks.  The 18 tools and their types are made up, though they are typical for office work.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Reachability is the transitive closure of the directed graph.  An arrow <i>a</i> → <i>b</i> is redundant if <i>b</i> can still be reached from <i>a</i> after removing it.  The greedy removal takes away, at each step, the redundant arrow whose removal increases the average plan length the least.  In a graph without cycles the smallest set is unique.  With cycles it can depend on the order, so the result is a small set and not proven to be the smallest.</p>
+    <p>Tokens per job = average steps × (tokens for the conversation + tokens per description × number of tools).</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider } = L, el = V.el; const N = [["email", 90, 80], ["PDF", 90, 210], ["photo", 90, 330], ["text", 270, 140], ["fields", 270, 290], ["table", 430, 215], ["summary", 450, 60], ["chart", 590, 130], ["report", 640, 260], ["message", 620, 350]], id = Object.fromEntries(N.map((n, i) => [n[0], i]));
+  const E = [["read_email", "email", "text"], ["read_pdf", "PDF", "text"], ["read_photo", "photo", "text"], ["extract_fields", "text", "fields"], ["build_table", "fields", "table"], ["pdf_to_table", "PDF", "table"], ["email_to_fields", "email", "fields"], ["photo_to_fields", "photo", "fields"], ["summarize", "text", "summary"], ["describe_table", "table", "summary"], ["plot", "table", "chart"], ["write_report", "chart", "report"], ["table_to_report", "table", "report"], ["summary_to_report", "summary", "report"], ["send", "report", "message"], ["send_summary", "summary", "message"], ["email_to_summary", "email", "summary"], ["pdf_to_summary", "PDF", "summary"]].map(([n, a, b]) => ({ n, a: id[a], b: id[b], on: true }));
+  const dist = es => N.map((_, s) => { const d = Array(N.length).fill(Infinity), from = Array(N.length).fill(null); d[s] = 0; const q = [s]; for (let h = 0; h < q.length; h++) es.forEach(e => { if (e.a === q[h] && d[e.b] === Infinity) { d[e.b] = d[q[h]] + 1; from[e.b] = e; q.push(e.b); } }); return { d, from }; });
+  const stats = es => { const D = dist(es); let n = 0, t = 0; D.forEach((r, s) => r.d.forEach((v, k) => { if (k !== s && v < Infinity) { n++; t += v; } })); return { n, avg: t / n, D }; }; const full = stats(E);
+  const seq = [E.slice()]; for (; ;) { const cur = seq[seq.length - 1]; let best = null; cur.forEach(e => { const r = cur.filter(x => x !== e), s = stats(r); if (s.n === full.n && (!best || s.avg < best.avg - 1e-12)) best = { r, avg: s.avg }; }); if (!best) break; seq.push(best.r); } const min = seq[seq.length - 1];
+  $("sr").parentNode.innerHTML = `${E.length} tools shrink to ${min.length} with all ${full.n} jobs still possible.  The average plan grows from ${full.avg.toFixed(2)} steps to ${stats(min).avg.toFixed(2)}.<span id="sr2"></span>`;
+  const g = $("g"); g.appendChild((() => { const d = el("defs"); [["a1", C.s1], ["a2", C.dim], ["a3", C.s4]].forEach(([i, c]) => { const m = el("marker", { id: "ti" + i, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: "auto-start-reverse" }); m.appendChild(el("path", { d: "M0,0 L10,5 L0,10 z", fill: c })); d.appendChild(m); }); return d; })());
+  const pt = (e) => { const [, x1, y1] = N[e.a], [, x2, y2] = N[e.b], dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy), b = e.n === "pdf_to_table" ? .04 : e.n === "email_to_summary" ? -.1 : e.n === "pdf_to_summary" ? .02 : .06, mx = (x1 + x2) / 2 - dy * b, my = (y1 + y2) / 2 + dx * b, u = Math.hypot(mx - x1, my - y1), v = Math.hypot(x2 - mx, y2 - my); return [`M${x1 + (mx - x1) / u * 33},${y1 + (my - y1) / u * 22} Q${mx},${my} ${x2 - (x2 - mx) / v * 38},${y2 - (y2 - my) / v * 24}`, (x1 + 2 * mx + x2) / 4, (y1 + 2 * my + y2) / 4]; };
+  E.forEach(e => { const [d, x, y] = pt(e); e.p = el("path", { d, fill: "none", "stroke-width": 2 }); e.h = el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 16, style: "cursor:pointer" }); g.append(e.p, e.h); e.h.addEventListener("click", () => { e.on = !e.on; draw(); }); L.hint(g, e.h, () => [e.n, `${N[e.a][0]} → ${N[e.b][0]}`, e.on ? (red(e) ? "others can replace it" : "nothing else does this") : "removed"], 720, [x, y]); });
+  let pick = [0, 9], nxt = 0; const nodes = N.map(([t, x, y], i) => { const r = el("rect", { x: x - 36, y: y - 17, width: 72, height: 34, rx: 17, fill: C.surface, "stroke-width": 2, style: "cursor:pointer" }), q = el("text", { class: "nlabel", x, y: y + 4, "text-anchor": "middle", "pointer-events": "none" }, t); g.append(r, q); r.addEventListener("click", () => { if (nxt === 0) { pick = [i, null]; nxt = 1; } else { pick[1] = i; nxt = 0; } draw(); }); return r; });
+  const red = e => { const r = E.filter(x => x.on && x !== e); return dist(r)[e.a].d[e.b] < Infinity; };
+  function draw() { const on = E.filter(e => e.on), s = stats(on), plan = []; if (pick[1] !== null && pick[0] !== pick[1]) { let v = pick[1]; const D = s.D[pick[0]]; while (D.from[v]) { plan.unshift(D.from[v]); v = D.from[v].a; } } const P = new Set(plan); E.forEach(e => { const c = P.has(e) ? C.s4 : e.on ? C.s1 : C.dim; e.p.setAttribute("stroke", c); e.p.setAttribute("opacity", e.on ? (P.has(e) ? 1 : .75) : .45); e.p.setAttribute("stroke-dasharray", e.on ? "" : "3 6"); e.p.setAttribute("stroke-width", P.has(e) ? 3.4 : 1.8); e.p.setAttribute("marker-end", `url(#ti${P.has(e) ? "a3" : e.on ? "a1" : "a2"})`); }); nodes.forEach((r, i) => r.setAttribute("stroke", pick.includes(i) ? C.s4 : C.muted)); const rd = on.filter(red).length; V.readout($("out"), [["Tools", on.length], ["Jobs possible", `${s.n} <small>of ${full.n}</small>`], ["Steps per job", s.avg.toFixed(2)], ["Replaceable right now", rd]]); const [a, b] = pick; $("say").innerHTML = (b === null ? `From <strong>${N[a][0]}</strong> to where?  Click a second circle.` : a === b ? "" : plan.length ? `To get from ${N[a][0]} to ${N[b][0]}: <strong>${plan.map(e => e.n).join(", then ")}</strong>.` : `<strong>There is no way</strong> from ${N[a][0]} to ${N[b][0]} with these tools.`) + (s.n < full.n ? `  ${full.n - s.n} job${full.n - s.n > 1 ? "s are" : " is"} no longer possible.` : ""); }
+  [["All tools", () => E], ["Smallest set", () => min], ["Cheapest set", () => seq[bestI]]].forEach(([t, f]) => $("bt").appendChild(L.btn(t, () => { const k = new Set(f()); E.forEach(e => e.on = k.has(e)); draw(); })));
+  let base = 1500, per = 300, bestI = 0, rdy = false; const cost = at => { const s = $("cost"), W = 720, H = 280, m = { l: 64, r: 24, t: 26, b: 44 }, Y = seq.map(r => stats(r).avg * (base + per * r.length)), x = V.scale(min.length - .5, E.length + .5, m.l, W - m.r), top = Math.max(...Y) * 1.15, y = V.scale(0, top, H - m.b, m.t); bestI = Y.indexOf(Math.min(...Y)); V.frame(s, { W, H, m, x, y, yt: V.ticks(0, top, 5), yfmt: v => v.toLocaleString(), xt: seq.map(r => ({ v: r.length, label: r.length })), xlab: "number of tools", ylab: "tokens" }); s.appendChild(el("path", { class: "series", stroke: C.s1, d: V.line(seq.map((r, i) => [r.length, Y[i]]), x, y) })); seq.forEach((r, i) => { const c = el("circle", { cx: x(r.length), cy: y(Y[i]), r: i === bestI ? 7 : 4.5, fill: i === bestI ? C.s4 : C.s1, stroke: C.surface, "stroke-width": 2 }); s.appendChild(c); L.hint(s, c, [`${r.length} tools`, `${stats(r).avg.toFixed(2)} steps per job`, `${Math.round(Y[i]).toLocaleString()} tokens per job`], W, [x(r.length), y(Y[i])]); }); $("csay").innerHTML = `The cheapest list has <strong>${seq[bestI].length} tools</strong> and costs ${Math.round(Y[bestI]).toLocaleString()} tokens per job.  All ${E.length} tools cost ${Math.round(Y[0]).toLocaleString()}, and the smallest set of ${min.length} costs ${Math.round(Y[Y.length - 1]).toLocaleString()}.`; };
+  slider($("c1"), { label: "Tokens of conversation", min: 0, max: 6000, step: 250, value: 1500, fmt: v => v.toLocaleString() }, v => { base = v; rdy && cost(); }); slider($("c2"), { label: "Tokens per description", min: 20, max: 600, step: 20, value: 300 }, v => { per = v; rdy && cost(); }); rdy = true; cost(); draw(); $("sr2").textContent = `  With the costs below, the cheapest list keeps ${seq[bestI].length} of the ${E.length}`;
+})();
+</script>
+
+</body>
+</html>

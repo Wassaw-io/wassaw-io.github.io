@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who checks the argument? · Applied category theory · Joseph Park</title>
+<meta name="description" content="An interactive timeline from Euclid to proof checkers and language models, read as one story about which part of an argument a machine can check, and a matching ladder of checks for AI output.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Who checks the argument?</h1>
+
+  <p class="lede">For about two thousand years, a proof was checked by a person who read it.  Over the last century the checking has moved to machines, one part at a time.  The output of an AI system is now at the beginning of the same road, and for many tasks the next step is already available.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which parts of an argument can be checked without trusting whoever wrote it?</span></p>
+    <p><span class="k">Method</span><span class="v">A timeline of 22 steps in the history of proof, each marked by who does the checking</span></p>
+    <p><span class="k">Result</span><span class="v">Writing and checking separated, and checking turned out to be the part that a small program can do</span></p>
+    <p><span class="k">Use in AI</span><span class="v">A ladder of checks for AI output, with the highest rung available for seven common tasks</span></p>
+  </div>
+  <ul class="skills"><li>verification</li><li>history of logic</li><li>AI quality control</li><li>proof assistants</li></ul>
+
+  <p class="source">Starts from section 30 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), “Some Historical (and Philosophical) Background”, with the later steps added here.</p>
+
+<h2>From a reader to a program</h2>
+
+  <div class="viz">
+    <h3>Twenty-two steps</h3>
+    <p class="sub">Click a point, or play them in order.  The color shows who does the checking.</p>
+    <div class="controls" id="pl"></div>
+    <svg id="tl" viewBox="0 0 720 250" role="img" aria-label="Timeline from 350 BC to 2024"></svg>
+    <div class="legend" id="leg"></div>
+    <div class="panel" id="card" style="min-height:150px"></div>
+  </div>
+
+  <p>The pattern is that each step makes one more thing explicit.  Euclid wrote down the assumptions, Frege the language, and Hilbert the rules of inference.  Once all of this is on paper, checking no longer needs insight, and de Bruijn’s group gave it to a computer in 1967.  Finding the proof stayed difficult.  This gap between finding and checking is the reason why an unreliable author can still be useful.</p>
+
+  <h2>The same ladder for AI output</h2>
+
+  <p>Some output can only be judged by reading it.  Other output can be run, added up, or compared with a source.  Choose a task to see which checks exist for it.</p>
+
+  <div class="viz">
+    <h3>How high can this task climb?</h3>
+    <p class="sub">Each rung needs less trust in the author than the one below it</p>
+    <div class="controls" id="task"></div>
+    <svg id="lad" viewBox="0 0 720 330" role="img" aria-label="Ladder of checks for the chosen task"></svg>
+    <p class="say" id="lsay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Category theory enters this history in 1945, when Eilenberg and Mac Lane wanted to say exactly what it means for a construction to be “natural”.  In 1963 Lawvere described a theory itself as a category, and its models as functors out of it.  A check is then a question about a map: does it send the rules of the theory to things that hold in the model?  That can be answered without knowing how the map was found.</p>
+
+  <p>This is the reason for the division of work that runs through these pages.  The approximate method proposes a map, and the check only has to confirm that it preserves what it should.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Ask for checkable output</h3><p>A summary is hard to check, and a summary with a quoted line for each claim is easy.  A number is hard to check, and a number with the query that produced it can be run again.  Changing what the model returns often helps more than changing the model.</p></div>
+    <div><h3>Use the strongest check that is cheap</h3><p>Running a query on a small database takes milliseconds, and asking a second model takes seconds and gives an opinion.  The <a href="/work/sql-checker/">SQL checker</a> and the <a href="/work/invoice-extraction/">invoice reader</a> on this site both use checks of the first kind.</p></div>
+    <div><h3>Keep people for the bottom rung</h3><p>Where no check exists (tone, judgment, taste), a person has to read.  Moving everything else up the ladder leaves them the time for it.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>A check confirms that the rules were followed, and not that the question was the right one.  A formal proof can prove a badly stated theorem, and an invoice can add up while belonging to another customer.  The timeline is a selection, and many people and several traditions are missing from it.</p>
+
+  <details class="tech"><summary>Sources and dates</summary>
+    <p>Dates up to homotopy type theory follow the article and standard histories.  The later ones are the first public announcement or release: Gonthier’s four color proof (2005), the Flyspeck proof of the Kepler conjecture (completed 2014), the Liquid Tensor Experiment (completed July 2022), and AlphaProof’s result on the 2024 International Mathematical Olympiad problems (July 2024).  Early dates are approximate.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, player } = L, el = V.el, COL = { r: C.s2, n: C.s4, m: C.s1 }, WHO = { r: "a person reads it", n: "a person follows written rules", m: "a program checks it" };
+  const E = [[-350, "r", "Aristotle's syllogisms", "A list of argument patterns that are valid whatever the words mean.  It is the first separation of form from content."], [-300, "r", "Euclid's Elements", "Ten axioms and 465 theorems.  The assumptions are written down, and the reader judges the steps."], [1687, "r", "Newton's Principia", "Mechanics in the style of Euclid, with laws in place of axioms."], [1847, "n", "Boole's algebra of logic", "Reasoning becomes calculation with symbols, so a mistake can be found the way an error in a sum is found."], [1879, "n", "Frege's Begriffsschrift", "A formal language with variables and quantifiers, precise enough to write a whole proof in."], [1899, "n", "Hilbert's Foundations of Geometry", "Axioms about points and lines that would hold as well for any other things in the same relations."], [1910, "n", "Principia Mathematica", "Whitehead and Russell derive mathematics from logic in three volumes.  It is fully written out and very hard to read."], [1931, "n", "Gödel's incompleteness theorem", "Any consistent formal system that contains arithmetic leaves some statements undecided, so not every truth can be reached by checking proofs from fixed axioms."], [1936, "n", "Church and Turing", "A definition of computation, and a proof that no program can decide every mathematical question."], [1945, "n", "Categories", "Eilenberg and Mac Lane define categories, functors and natural transformations, and structure itself becomes something to compute with."], [1963, "n", "Lawvere's functorial semantics", "A theory is a category and a model is a functor, so checking a model means checking that a map preserves structure."], [1967, "m", "Automath", "De Bruijn's project in Eindhoven writes mathematics so that a computer checks every step."], [1973, "m", "Mizar", "A library of mathematics in a language close to ordinary proofs, checked by machine."], [1976, "m", "Four color theorem", "Appel and Haken reduce the problem to many cases and let a computer go through them.  Readers could not check it by hand, and this was debated for years."], [1989, "m", "Coq (now Rocq)", "A proof assistant with a small trusted core.  Everything else may contain errors, because the core checks the result."], [1993, "m", "Metamath", "One substitution rule and a database of proofs.  Independent checkers exist in many languages, some of them only a few hundred lines long."], [2005, "m", "Four color theorem, checked", "Gonthier completes a proof in Coq, including the programs that go through the cases."], [2013, "m", "Lean and homotopy type theory", "The first release of Lean, and a book that treats equivalent structures as equal."], [2014, "m", "Kepler conjecture, checked", "Hales and his team finish a formal proof, after the referees of the original one had reported being 99% certain."], [2022, "m", "Liquid Tensor Experiment", "A theorem of Clausen and Scholze is verified in Lean by a group of volunteers, after Scholze had asked for a check."], [2022, "r", "Language models", "Fluent text on any subject, with no guarantee.  For most uses, checking is back with the reader."], [2024, "m", "AlphaProof", "A system that learns by trying proofs in Lean solves olympiad problems.  The author is a program that can be wrong, and Lean checks its work."]];
+  const g = $("tl"), X = i => 30 + i * 660 / (E.length - 1); g.appendChild(el("line", { x1: 30, x2: 690, y1: 150, y2: 150, stroke: C.line, "stroke-width": 2 })); const LV = { r: 190, n: 130, m: 60 }; ["r", "n", "m"].forEach(k => g.appendChild(el("line", { x1: 30, x2: 690, y1: LV[k], y2: LV[k], stroke: C.line, "stroke-dasharray": "2 6" }))); g.firstChild.remove(); g.appendChild(el("path", { d: E.map((e, i) => (i ? "L" : "M") + X(i) + "," + LV[e[1]]).join(" "), fill: "none", stroke: C.dim, "stroke-width": 1.5 }));
+  const halo = el("circle", { r: 14, fill: "none", stroke: "#fff", "stroke-width": 2 }); g.appendChild(halo); let pl; const yr = y => y < 0 ? `${-y} BC` : `${y}`; E.forEach((e, i) => { const c = el("circle", { cx: X(i), cy: LV[e[1]], r: 8, fill: COL[e[1]], stroke: C.surface, "stroke-width": 2, style: "cursor:pointer" }), h = el("rect", { x: X(i) - 15, y: 30, width: 30, height: 180, fill: "transparent", style: "cursor:pointer" }); g.append(c, h); h.addEventListener("click", () => { pl.stop(); pl.go(i); }); if (![1, 3, 5, 7, 9, 13, 16, 18, 20].includes(i)) g.appendChild(el("text", { class: "axis-text", x: X(i), y: 226, "text-anchor": "middle" }, yr(e[0]))); });
+  const show = i => { const e = E[i]; halo.setAttribute("cx", X(i)); halo.setAttribute("cy", LV[e[1]]); $("card").innerHTML = `<p class="say" style="margin:0"><strong>${yr(e[0])}.  ${e[2]}</strong></p><p>${e[3]}</p><p class="say short" style="margin:0">Who checks: ${WHO[e[1]]}.</p>`; };
+  pl = player($("pl"), { n: E.length - 1, draw: show, ms: 2600, start: 1 }); L.legend($("leg"), [[COL.r, WHO.r], [COL.n, WHO.n], [COL.m, WHO.m]]);
+  const RUNG = ["A person reads it", "A second model gives an opinion", "Each claim points to a source line", "Independent routes agree", "The numbers add up, the code runs", "Tested on cases built to break it", "Proved for every input"];
+  const T = [["Write SQL", [1, 1, 0, 1, 1, 1, .5], "Run the query on many tiny databases and compare it with a reference or with a second query.  For simple queries, equality can even be proved.", "/work/sql-checker/"], ["Read invoices", [1, 1, 1, 1, 1, 0, 0], "Lines times prices must give the subtotal, and the subtotal plus tax must give the total.  Every field can point to its place on the page.", "/work/invoice-extraction/"], ["Summarize a meeting", [1, 1, 1, .5, 0, 0, 0], "Ask for the transcript line behind every decision.  Code confirms that the quote exists, and a person judges if it supports the claim."], ["Match two catalogs", [1, 1, 1, 1, 1, .5, 0], "Going A to B to C must agree with going A to C, and units have to fit together.  Wrong matches tend to break one of the two.", "/work/match-checker/"], ["Answer from documents", [1, 1, 1, .5, 0, 0, 0], "Every sentence needs a passage, and the passage must contain the numbers and names that the sentence uses."], ["Write an email", [1, 1, .5, 0, .5, 0, 0], "The names, dates and amounts can be compared with the record.  The tone cannot, so a person reads it before it is sent."], ["Book a trip", [1, 1, 1, 0, 1, .5, 0], "Dates in order, budget kept, names as on the passport: all of these are rules that code can check before paying."]];
+  const s = $("lad"); pick($("task"), T.map(t => t[0]), (v, i) => { const t = T[i]; s.textContent = ""; s.append(el("line", { x1: 40, x2: 40, y1: 8, y2: 322, stroke: C.line, "stroke-width": 5 }), el("line", { x1: 560, x2: 560, y1: 8, y2: 322, stroke: C.line, "stroke-width": 5 })); RUNG.forEach((r, k) => { const y = 300 - k * 46, a = t[1][k], col = a === 1 ? C.s3 : a ? C.s4 : C.dim; s.append(el("line", { x1: 40, x2: 560, y1: y, y2: y, stroke: col, "stroke-width": a ? 5 : 2, "stroke-dasharray": a ? "" : "4 8", opacity: a ? 1 : .6 }), el("text", { class: a ? "nlabel" : "elabel", x: 60, y: y - 10 }, r), el("text", { class: "elabel", x: 580, y: y + 4 }, a === 1 ? "available" : a ? "in part" : "not available")); }); $("lsay").innerHTML = t[2] + (t[3] ? `  <a href="${t[3]}">See it worked out</a>.` : ""); }, 0);
+})();
+</script>
+
+</body>
+</html>

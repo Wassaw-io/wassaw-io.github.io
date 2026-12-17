@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking an A/B test every day finds winners that are not there · Joseph Park</title>
+<meta name="description" content="Two identical pages, compared once a day for six weeks, produced a false winner in 30% of 40,000 simulated tests.  The usual 5% only applies to a single look.  Run tests in the page, and see a rule that allows daily checking.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Checking an A/B test every day finds winners that are not there">
+<meta property="og:description" content="Two identical pages, compared once a day for six weeks, produced a false winner in 30% of 40,000 simulated tests.  The usual 5% only applies to a single look.  Run tests in the page, and see a rule that allows daily checking.">
+<meta property="og:image" content="https://wassaw.io/work/stop-peeking/og.png">
+<meta property="og:url" content="https://wassaw.io/work/stop-peeking/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Interactive case study · Data science</p>
+  <h1>Checking an A/B test every day finds winners that are not there</h1>
+
+  <p class="lede">A team tests a new page against the old one, looks at the dashboard each morning, and stops when it says “significant”.  Below, both pages are the same.  Run some tests and count how often one of them wins anyway.</p>
+
+  <div class="viz" id="sim">
+    <h3>Six weeks, 400 visitors a day on each page</h3>
+    <p class="sub">Each line is one test.  It shows how far apart the two pages look, in standard errors.  The dashed lines are the usual limit for a single look, and the solid curves are a limit made for looking every day.</p>
+    <div class="btns"><button class="btn go" id="one">Run one test</button><button class="btn" id="many">Run 200</button><button class="btn" id="reset">Reset</button></div>
+    <div class="slider"><label for="lift">real improvement</label><input type="range" id="lift" min="0" max="40" step="5" value="0"><span class="val" id="lift-v"></span></div>
+    <svg id="walk" role="img" aria-label="Difference between two pages by day, with two kinds of limits" style="margin-top:10px"></svg>
+    <div class="legend"><span><i class="line" style="background:#d95926"></i>crossed the dashed limit at some point</span><span><i class="line" style="background:#7f888f"></i>did not</span></div>
+    <table class="data" id="tally"></table>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">The 5% error rate of an A/B test is for one look at the end.  Dashboards are looked at every day, and tests are stopped on a good day.</span></p>
+    <p><span class="k">Method</span><span class="v">Simulate 40,000 tests of two identical pages, then 20,000 more at each of six real improvements, and apply three stopping rules to the same data.</span></p>
+    <p><span class="k">Result</span><span class="v">Daily checking declared a false winner in 30.2% of the tests, against 4.9% for a single look and 1.7% for the limit made for daily looks.</span></p>
+    <p><span class="k">Decision</span><span class="v">If the date can be fixed, look once.  If people will look anyway, use a limit that allows it, and accept that small improvements take longer to show.</span></p>
+  </div>
+  <ul class="skills"><li>A/B testing</li><li>Sequential analysis</li><li>Confidence sequences</li><li>Simulation</li><li>NumPy</li><li>Experiment design</li></ul>
+
+  <p class="notice">This is a demonstration, not a client project, and the visitors are simulated.  The numbers in the text come from <a href="experiment.py">experiment.py</a> and its output, <a href="results.json">results.json</a>.  The tests you run above are new ones, computed in your browser, so their counts will differ a little.</p>
+
+  <h2>Why looking changes the answer</h2>
+
+  <p>With no difference between the pages, the line wanders around zero.  On any single day it is outside the dashed limits about 5% of the time.  But, stopping on the first day it is outside gives it 42 chances, and it only needs one.  The chances are related (tomorrow’s total contains today’s), so the error grows more slowly than 42 times 5%, and it still reaches 30%.</p>
+
+  <div class="viz">
+    <h3>False winners, by how often the team looks</h3>
+    <p class="sub">Same six weeks and same data.  Only the number of looks changes.</p>
+    <svg id="looks" role="img" aria-label="False winner rate by number of looks"></svg>
+  </div>
+
+  <p>Even one look a week gives 15%, about three times what the team believes it has.  A longer test makes it worse.  If tests are left running for a year with a look each day, 47% of them find a winner between two identical pages, whereas the other limit stays at 2.9%.</p>
+
+  <div class="viz">
+    <h3>False winners, by how long the test runs</h3>
+    <p class="sub">Looking once a day until the day shown.</p>
+    <svg id="horizon" role="img" aria-label="False winner rate by length of the test for two limits"></svg>
+    <div class="legend"><span><i class="line" style="background:#d95926"></i>usual limit, looked at daily</span><span><i class="line" style="background:#199e70"></i>limit made for daily looks</span></div>
+  </div>
+
+  <h2>What the safer limit costs</h2>
+
+  <p>The safer limit is about 3.0 standard errors instead of 1.96, so it needs stronger evidence.  The figure shows how often each rule finds an improvement that is there.  Daily checking with the usual limit is left out, since a rule that finds winners in identical pages gets no credit for finding them elsewhere.</p>
+
+  <div class="viz">
+    <h3>Real improvements found within six weeks</h3>
+    <p class="sub">On a page where 5% of visitors buy.  A 20% improvement means 6% buy.</p>
+    <svg id="power" role="img" aria-label="Share of real improvements found by two rules"></svg>
+    <div class="legend"><span><i class="line" style="background:#3987e5"></i>one look at the end</span><span><i class="line" style="background:#199e70"></i>limit made for daily looks</span></div>
+    <details class="tablefall"><summary>Table view</summary><table class="data" id="power-t"></table></details>
+  </div>
+
+  <p>With a 10% improvement, the single look found 53% and the safer limit 25%.  With a 30% improvement both found nearly all of them, and the safer limit was done after 12 days on average instead of 42.  Thus the choice depends on what is being tested.  Large changes can be stopped early at little cost, and small ones need the full time and a single look.</p>
+
+  <h2>What to change in practice</h2>
+
+  <ul class="plain">
+    <li>Write down the end date and the smallest improvement worth having before the test starts.</li>
+    <li>If the dashboard is open to everyone, change the limit it shows.  Asking people not to look is harder.</li>
+    <li>Run a few tests of the page against itself.  They show the real error rate of the whole setup, including bugs in the tracking.</li>
+    <li>Treat past winners that were stopped early as candidates to test again.</li>
+  </ul>
+
+  <h2>Limits</h2>
+
+  <p>Simulated visitors arrive at a steady rate and behave the same on each day.  Real ones differ by weekday, so even a clear result should run for whole weeks.  How many real improvements are found also depends on the traffic and the purchase rate used here, whereas the false winners depend mostly on the number of looks.</p>
+
+  <p class="source">The safer limit comes from research on tests that stay valid at every look, which is available as open code in <a href="https://github.com/gostevehoward/confseq">gostevehoward/confseq</a>.  This page writes one such limit from its formula and does not use the library.</p>
+
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Statistic.</strong>  Difference in conversion over its unpooled standard error, recomputed each day from all visitors so far.  All limits are two-sided at 5%.</p>
+    <p><strong>Limit for daily looks.</strong>  The normal-mixture boundary (Robbins 1970, Howard et al. 2021), |z| &lt; √((1 + 1/(nρ²)) · (log(nρ² + 1) − 2 log α)), with ρ chosen to make it tightest near the middle of the test.  It holds at all sample sizes at once, up to the normal approximation, which is why its measured error over six weeks is below 5%.</p>
+    <p><strong>Shorter horizons.</strong>  If the end date is fixed and only the number of looks is open, a group-sequential design (O’Brien and Fleming, or Pocock) usually finds more real improvements than this limit does.</p>
+    <p><strong>By length.</strong>  The figure up to one year uses 20,000 random walks with normal steps in place of visitors.  At six weeks it gives 31% against 30% for the visitors.</p>
+  </details>
+
+  <div class="cta">
+    <p>Not sure whether last quarter’s winners were real?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with how your tests are stopped.  I can estimate how many of them were luck, and set up a rule your team can look at every day.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/demo.js"></script>
+<script>
+const R = {"b":[4.7973,3.9021,3.5641,3.389,3.284,3.2156,3.1684,3.1346,3.1098,3.0911,3.077,3.0661,3.0578,3.0513,3.0464,3.0427,3.0399,3.0379,3.0365,3.0356,3.0352,3.0351,3.0354,3.0358,3.0365,3.0374,3.0384,3.0395,3.0407,3.0421,3.0435,3.0449,3.0465,3.048,3.0496,3.0513,3.0529,3.0546,3.0563,3.058,3.0598,3.0615],"looks":{"1":0.049325,"2":0.081475,"3":0.105775,"6":0.1526,"14":0.21535,"21":0.24645,"42":0.301875},"hz":{"7":{"daily":0.17015,"anytime":0.0032},"14":{"daily":0.2233,"anytime":0.00745},"42":{"daily":0.3113,"anytime":0.01575},"90":{"daily":0.367,"anytime":0.02115},"180":{"daily":0.4185,"anytime":0.02515},"365":{"daily":0.46845,"anytime":0.0289}},"lifts":{"0.05":{"daily":{"declared":0.44155,"declared_b":0.38045,"mean_days":29.5917},"anytime":{"declared":0.06045,"declared_b":0.0593,"mean_days":40.86945},"fixed":{"declared":0.1782,"declared_b":0.1771,"mean_days":42.0}},"0.1":{"daily":{"declared":0.7301,"declared_b":0.70215,"mean_days":22.3998},"anytime":{"declared":0.25115,"declared_b":0.251,"mean_days":37.65815},"fixed":{"declared":0.5339,"declared_b":0.53385,"mean_days":42.0}},"0.15":{"daily":{"declared":0.93215,"declared_b":0.91825,"mean_days":14.9453},"anytime":{"declared":0.60375,"declared_b":0.60365,"mean_days":30.90515},"fixed":{"declared":0.86005,"declared_b":0.86005,"mean_days":42.0}},"0.2":{"daily":{"declared":0.99245,"declared_b":0.9847,"mean_days":9.96705},"anytime":{"declared":0.8794,"declared_b":0.8794,"mean_days":22.9602},"fixed":{"declared":0.98085,"declared_b":0.98085,"mean_days":42.0}},"0.3":{"daily":{"declared":1.0,"declared_b":0.99735,"mean_days":5.3722},"anytime":{"declared":0.99855,"declared_b":0.99855,"mean_days":12.32355},"fixed":{"declared":0.99995,"declared_b":0.99995,"mean_days":42.0}},"0.4":{"daily":{"declared":1.0,"declared_b":0.99935,"mean_days":3.56435},"anytime":{"declared":1.0,"declared_b":1.0,"mean_days":7.96835},"fixed":{"declared":1.0,"declared_b":1.0,"mean_days":42.0}}},"D":42,"n":400,"p":0.05};
+const { $, chart, slide, clamp, fmt } = Demo, D = R.D;
+let rand = Demo.rng(11), runs = [], tot = { n: 0, daily: 0, fixed: 0, any: 0 }, at = D, timer = 0;
+const lift = slide("lift", v => v ? "+" + v + "%" : "none", () => { clear(); add(200); });
+// One test: 400 visitors a day on each page, each of whom buys or does not.
+function test(l) {
+  const pb = R.p * (1 + l), z = []; let a = 0, b = 0;
+  for (let d = 1; d <= D; d++) { for (let i = 0; i < R.n; i++) { if (rand() < R.p) a++; if (rand() < pb) b++; } const n = d * R.n, A = a / n, B = b / n, v = (A * (1 - A) + B * (1 - B)) / n; z.push(v > 0 ? (B - A) / Math.sqrt(v) : 0); }
+  const first = f => { const i = z.findIndex(f); return i < 0 ? 0 : i + 1; };
+  return { z, daily: first(v => Math.abs(v) > 1.96), any: first((v, i) => Math.abs(v) > R.b[i]), fixed: Math.abs(z[D - 1]) > 1.96 };
+}
+function count(t) { tot.n++; tot.daily += t.daily > 0; tot.any += t.any > 0; tot.fixed += t.fixed; }
+const walk = chart("walk", w => w < 480 ? 270 : 320, (svg, w, h) => {
+  const m = { l: 34, r: 12, t: 24, b: 38 }, x = V.scale(1, D, m.l, w - m.r), y = V.scale(-5, 5, h - m.b, m.t), cl = v => clamp(v, -5, 5);
+  V.frame(svg, { W: w, H: h, m, x, y, yt: [-4, -2, 0, 2, 4], yfmt: v => v > 0 ? "+" + v : v, xt: [1, 7, 14, 21, 28, 35, 42].map(v => ({ v, label: v })), xlab: "day", ylab: "new page ahead, in standard errors" });
+  const last = runs.length - 1, op = runs.length > 60 ? .28 : .5;
+  runs.forEach((t, i) => { const k = i === last ? at : D, hit = t.daily && t.daily <= k; svg.appendChild(V.el("path", { class: "series", d: V.line(t.z.slice(0, k).map((v, j) => [j + 1, cl(v)]), x, y), stroke: hit ? "#d95926" : "#7f888f", style: `stroke-width:${i === last ? 2.4 : 1};opacity:${i === last ? 1 : op}` })); });
+  [1, -1].forEach(s => { svg.appendChild(V.el("line", { x1: m.l, x2: w - m.r, y1: y(1.96 * s), y2: y(1.96 * s), stroke: "#e9ecef", "stroke-dasharray": "5 4", "stroke-width": 1.5 })); svg.appendChild(V.el("path", { class: "series", d: V.line(R.b.map((v, i) => [i + 1, s * v]), x, y), stroke: "#199e70" })); });
+  const t = runs[last]; if (t && t.daily && t.daily <= at) svg.appendChild(V.el("circle", { cx: x(t.daily), cy: y(cl(t.z[t.daily - 1])), r: 5, fill: "#d95926", stroke: "#14171a", "stroke-width": 2 }));
+});
+function report() {
+  const real = lift.v > 0, pc = k => tot.n ? V.pct(tot[k] / tot.n, tot.n < 100 ? 0 : 1) : "–";
+  V.table($("tally"), ["Rule", real ? "Found it" : "False winners", "of " + fmt(tot.n)], [["Stop on the first “significant” day", fmt(tot.daily), pc("daily")], ["One look, on day " + D, fmt(tot.fixed), pc("fixed")], ["Limit made for daily looks", fmt(tot.any), pc("any")]]);
+}
+function tell(t) {
+  const s = t.daily ? `The dashboard said “significant” on <strong>day ${t.daily}</strong>.` : "This test never crossed the usual limit.", e = t.fixed ? "On the last day it was outside the limit" : "On the last day it was inside the limit";
+  $("say").innerHTML = lift.v ? `${s}  ${e}, and the new page is better by ${lift.v}%.` : `${s}  ${e}, and the two pages are the same.`;
+}
+function add(k) { clearTimeout(timer); at = D; for (let i = 0; i < k; i++) { const t = test(lift.v / 100); count(t); runs.push(t); } runs = runs.slice(-200); walk(); report(); $("say").innerHTML = lift.v ? "The pages now differ.  A rule is better if it finds this, as long as it does not also find winners when there is no difference." : `The two pages are the same, so each winner in the table is false.  After ${fmt(tot.n)} tests, checking every day has found <strong>${fmt(tot.daily)}</strong>.`; }
+function clear() { clearTimeout(timer); runs = []; tot = { n: 0, daily: 0, fixed: 0, any: 0 }; at = D; }
+$("one").onclick = () => {
+  clearTimeout(timer); const t = test(lift.v / 100); runs.push(t); runs = runs.slice(-200); count(t); if (Demo.calm) { at = D; walk(); report(); tell(t); return; }
+  at = 1; $("say").textContent = "Running…"; const step = () => { walk(); if (at < D) { at++; timer = setTimeout(step, t.daily === at - 1 ? 700 : 45); } else { report(); tell(t); } }; step();
+};
+$("many").onclick = () => add(200); $("reset").onclick = () => { clear(); walk(); report(); $("say").textContent = "Run a test to begin."; };
+const LK = Object.entries(R.looks).map(([k, v]) => [+k, v]).sort((a, b) => a[0] - b[0]), LN = { 1: "once, at the end", 2: "every 3 weeks", 3: "every 2 weeks", 6: "every week", 14: "every 3 days", 21: "every 2 days", 42: "every day" };
+chart("looks", LK.length * 32 + 16, (svg, w) => {
+  svg.textContent = ""; const L = 124, x = V.scale(0, .32, L, w - 48), b = LK.length * 32;
+  LK.forEach(([k, v], i) => { const y = 4 + i * 32; svg.appendChild(V.el("text", { class: "axis-text", x: L - 10, y: y + 16, "text-anchor": "end" }, LN[k])); svg.appendChild(V.el("rect", { x: L, y, width: x(v) - L, height: 22, rx: 3, fill: k === 1 ? "#7f888f" : "#d95926" })); svg.appendChild(V.el("text", { class: "mark-label", x: x(v) + 7, y: y + 16, fill: "#e9ecef" }, V.pct(v))); });
+  svg.appendChild(V.el("line", { x1: x(.05), x2: x(.05), y1: 0, y2: b, stroke: "#e9ecef", "stroke-dasharray": "4 4" })); svg.appendChild(V.el("text", { class: "axis-text", x: x(.05) + 4, y: b + 13 }, "5%, what the team expects"));
+});
+function two(id, data, ymax, xt, xlab, ylab, cols, names, xf) {
+  chart(id, w => w < 480 ? 240 : 270, (svg, w, h) => {
+    const m = { l: 44, r: 16, t: 24, b: 40 }, x = V.scale(xt[0].v, xt[xt.length - 1].v, m.l + 8, w - m.r), y = V.scale(0, ymax, h - m.b, m.t);
+    V.frame(svg, { W: w, H: h, m, x, y, yt: V.ticks(0, ymax, 5), yfmt: v => V.pct(v), xt, xlab, ylab });
+    cols.forEach((c, i) => { svg.appendChild(V.el("path", { class: "series", d: V.line(data.map(d => [d[0], d[i + 1]]), x, y), stroke: c })); data.forEach(d => svg.appendChild(V.el("circle", { cx: x(d[0]), cy: y(d[i + 1]), r: 4, fill: c, stroke: "#14171a", "stroke-width": 2 }))); });
+    const lay = V.el("g"); svg.appendChild(lay);
+    svg.onmousemove = e => { const r = svg.getBoundingClientRect(), p = (e.clientX - r.left) / r.width * w, d = data.reduce((a, b) => Math.abs(x(b[0]) - p) < Math.abs(x(a[0]) - p) ? b : a); lay.textContent = ""; V.tip(lay, x(d[0]), h * .45, [xf(d[0]), ...names.map((n, i) => n + " " + V.pct(d[i + 1], 1))], w); };
+    svg.onmouseleave = () => lay.textContent = "";
+  });
+}
+two("horizon", Object.entries(R.hz).map(([k, v]) => [Math.log(+k), v.daily, v.anytime]).sort((a, b) => a[0] - b[0]), .5, [7, 14, 42, 90, 180, 365].map(d => ({ v: Math.log(d), label: d })), "days (log scale)", "false winners", ["#d95926", "#199e70"], ["usual limit", "daily limit"], v => Math.round(Math.exp(v)) + " days");
+const P = Object.entries(R.lifts).map(([k, v]) => [+k, v.fixed.declared_b, v.anytime.declared_b, v.anytime.mean_days]).sort((a, b) => a[0] - b[0]);
+two("power", P, 1, P.map(d => ({ v: d[0], label: "+" + Math.round(d[0] * 100) + "%" })), "real improvement", "found", ["#3987e5", "#199e70"], ["one look", "daily limit"], v => "+" + Math.round(v * 100) + "%");
+V.table($("power-t"), ["Improvement", "One look", "Daily limit", "Mean days, daily limit"], P.map(d => ["+" + Math.round(d[0] * 100) + "%", V.pct(d[1], 1), V.pct(d[2], 1), fmt(d[3], 1)]));
+add(200);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five reviews, sixteen alarms · Tutoring · Joseph Park</title>
+<meta name="description" content="Expected loss explained as a game: choose five of sixteen suspicious payments to review and compare with ranking by chance, by amount and by expected loss.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Five reviews, sixteen alarms">
+<meta property="og:description" content="Expected loss explained as a game: choose five of sixteen suspicious payments to review and compare with ranking by chance, by amount and by expected loss.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/review-queue/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/review-queue/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>Five reviews, sixteen alarms</h1>
+  <p class="lede">A team can check five payments today and sixteen look suspicious.  Checking the most likely frauds feels right, and it can leave most of the money on the table.</p>
+  <p class="seen">Used on this site in <a href="/work/fraud-review/">Fraud review queue</a>.</p>
+
+<div class="viz">
+  <h3>Pick five payments to review</h3>
+  <p class="sub">Each card shows a model’s chance of fraud and the amount.  A review stops the payment if it is fraud.</p>
+  <div class="deck" id="a-d"></div>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s">Pick five cards.</p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Multiply before you sort</h3>
+<p>You find two lost tickets.  One is almost certainly a winner, worth $12.  The other has an 8% chance of being a winner, worth $900.  You only have time to check one before the office closes.</p>
+<p>The first is worth about \(0.90 \times 12\), or $10.80.  The second is worth about \(0.08 \times 900\), or $72.  The long shot is the better use of your time, and by a lot.  The number you get by multiplying a chance by an amount is called an <strong>expected value</strong>.</p>
+<p>In the fraud study on this site, the model was fine.  The team used it to sort by chance, so the queue filled with small, obvious frauds.  Sorting by chance times amount caught $15,695 in a day, where the old order caught $7,962, with the same hundred reviews.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Why greedy is right here</h3>
+<p>Reviewing payment \(i\) saves \(v_i = p_i(a_i + f)\) on average, with \(p_i\) the chance of fraud, \(a_i\) the amount and \(f\) the fee for a chargeback.  Expectation is linear, so the value of a set of reviews is the sum of its \(v_i\), whether or not the frauds are related.</p>
+<p>With room for \(k\) reviews, take the \(k\) largest \(v_i\).  The proof is an exchange.  If a chosen set leaves out a larger \(v_j\) and keeps a smaller \(v_i\), swap them, and the total goes up by \(v_j - v_i\).  Only the top \(k\) survives every swap.</p>
+<p>Move the fee slider to see where the old order is fine.  When \(f\) is much larger than the amounts, \(v_i \approx p_i f\), and sorting by chance is the same as sorting by expected loss.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Capacity has a price</h3>
+<p>If reviews take different times \(t_i\) and the day has \(B\) hours, the problem is a knapsack.  Its linear relaxation is solved by sorting on \(v_i/t_i\), and with many small items the gap between the greedy and the exact answer is at most one item’s value.</p>
+<p>The multiplier on the time constraint is the value density of the last item that fits.  That number is the price of an hour, so it answers the staffing question too.  Add reviewers while the price exceeds their cost, and stop the queue where one more review saves less than it costs, even if people are free.</p>
+<p>All of this takes \(p_i\) at face value.  A model can rank well and be miscalibrated, and then \(p_i a_i\) is biased exactly where amounts are large and small probabilities matter.  Calibrate on a later day than the training data, and check calibration in the low range in particular, since that is where the long shots live.  If the fraudsters respond to the rule, the problem becomes a game, and a deterministic cutoff on amount is easy to learn and avoid.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Payment A is $40 with a 70% chance of fraud.  Payment B is $600 with a 10% chance.  There is no extra fee.  Which should be reviewed first?</p>
+    <button type="button" data-say="A risks 0.70 × $40, which is $28.">A, since it is seven times as likely to be fraud</button>
+    <button type="button" data-ok data-say="B risks 0.10 × $600, which is $60, about twice as much as A.">B, since more money is at stake on average</button>
+    <button type="button" data-say="The expected losses are $28 and $60.">They are equal</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Maximizing a linear function over subsets of size \(k\) is an optimization over a matroid, and greedy is exact on matroids.  Give items different sizes and the matroid structure is gone, along with the guarantee.  That is the precise sense in which the first problem is easy and the knapsack is not.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Filling \(k\) review slots from the top is like filling energy levels with a fixed number of particles, one to a level, with value in place of energy and the order reversed.  The boundary between filled and empty levels plays the part of the Fermi level.  It is the value of one more slot, and it moves as you add capacity.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Keep a heap keyed on expected loss and pop it.  The interesting part is the key.  Systems often ship with the model’s score as the key because it is the field that is there, and a one-line change to <code>score * (amount + fee)</code> changed the result of the fraud study by a factor of two.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Is our queue sorted by how likely a problem is, or by how much it would cost us?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/customers-and-money/backtest/">Testing a forecast on a past it was not allowed to see</a></span><span><a href="/tutoring/customers-and-money/">All of Customers, time, and money</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, D = [[.96, 14], [.93, 9], [.91, 22], [.88, 6], [.84, 31], [.79, 12], [.71, 48], [.52, 160], [.38, 240], [.3, 95], [.22, 610], [.14, 880], [.09, 1450], [.06, 320], [.03, 2100], [.01, 2600]], all = T.shuffle(D.map(([p, a]) => ({ p, a })), T.rng(6)), K = 5, box = T.$("a-d"), p = T.pen("a", { H: 170, h: 250 }), sel = new Set(); let fee = 15, done = false;
+const v = c => c.p * (c.a + fee), tot = a => T.sum(a.map(v)), top = f => all.slice().sort((x, y) => f(y) - f(x)).slice(0, K), usd = V.usd;
+const html = (c, r) => `${Math.round(c.p * 100)}%<small>${usd(c.a)}</small>` + (r ? `<small>at stake ${usd(v(c))}</small>` : "");
+const btn = all.map((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.innerHTML = html(c); b.onclick = () => { if (sel.has(i)) sel.delete(i); else if (sel.size < K) sel.add(i); b.setAttribute("aria-pressed", sel.has(i)); if (sel.size < K) done = false; show(); }; box.appendChild(b); return b; });
+function show() {
+  all.forEach((c, i) => btn[i].innerHTML = html(c, done)); p.clear(); const s = p.small, l = s ? 8 : 200, rows = [["your five", done ? tot([...sel].map(i => all[i])) : 0, C.blue], ["five likeliest", done ? tot(top(c => c.p)) : 0, C.orange], ["five largest", done ? tot(top(c => c.a)) : 0, C.gold], ["five largest expected losses", done ? tot(top(v)) : 0, C.green]], mx = tot(top(v)), hh = s ? 60 : 40;
+  rows.forEach(([t, x, c], i) => { const y = 8 + i * hh + (s ? 16 : 0), w = Math.max(2, x / mx * (p.W - l - 80)); p.text(s ? l : l - 10, s ? y - 5 : y + 17, t, { at: s ? "start" : "end", c: C.text, size: 12 }); p.rect(l, y, w, 24, c, { rx: 3 }); p.text(l + w + 8, y + 17, done ? usd(x) : "", { c: C.text }); });
+  T.say("a-s", !done ? (sel.size === K ? "Five chosen.  Press the button to compare." : `${sel.size} of ${K} chosen.`) : `The bars are the fraud losses each set of five can be expected to stop.  ` + (tot(top(c => c.p)) > .93 * mx ? "With a fee this large, the amount hardly matters, and sorting by chance is fine." : "The five likeliest are mostly small, so they stop little.  Cards now show chance times amount plus fee."));
+}
+T.button("a-b", "Compare", () => { if (sel.size === K) { done = true; show(); } else T.say("a-s", `Pick ${K - sel.size} more first.`); }, { cls: "go" }); T.button("a-b", "Clear", () => { sel.clear(); done = false; btn.forEach(b => b.setAttribute("aria-pressed", "false")); show(); });
+T.slider("a-c", { label: "fee for each missed fraud", min: 0, max: 3000, step: 15, value: fee, fmt: usd }, v => { fee = v; show(); }); show();
+})();
+</script>
+</body>
+</html>

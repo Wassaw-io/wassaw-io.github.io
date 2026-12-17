@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every hand-off slows the clock · Applied category theory · Joseph Park</title>
+<meta name="description" content="Splitting work between AI agents costs translation at every hand-off.  A calculator for the number of agents where the total time is lowest, and for how many facts survive the trip.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Every hand-off slows the clock</h1>
+
+  <p class="lede">Ten agents do not finish ten times faster.  Each hand-off has to be written by one agent and read by the next, and a little is lost each time.  For any job there is a number of agents beyond which adding one more makes it slower, and it is usually small.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How many agents should share a job?</span></p>
+    <p><span class="k">Method</span><span class="v">A fixed effort budget split between doing the work and explaining it to the next agent</span></p>
+    <p><span class="k">Result</span><span class="v">With 10% of the job that cannot be split and 3% spent per hand-off, the best number is 5 agents, and they are 2.5 times faster than one</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Deciding when a multi-agent design pays, and what each hand-off note has to contain</span></p>
+  </div>
+  <ul class="skills"><li>multi-agent systems</li><li>cost modelling</li><li>information loss</li><li>orchestration</li></ul>
+
+  <p class="source">Starts from section 25 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which compares the effort of translating between fields of mathematics to time dilation: effort spent on moving is not spent on proving.</p>
+
+<h2>One budget, two uses</h2>
+
+  <p>An agent has a fixed amount of effort per minute.  Whatever goes into reading the last agent’s notes and writing new ones is not available for the job.  The clocks below all run on the same budget.  Set how much each agent spends on translation and watch how far the work gets.</p>
+
+  <div class="viz">
+    <h3>Four agents with the same budget</h3>
+    <p class="sub">The hand moves at the speed of useful work</p>
+    <div id="dl"></div>
+    <svg id="clk" viewBox="0 0 720 210" role="img" aria-label="Four clocks that run at different speeds"></svg>
+    <p class="say short" id="csay"></p>
+  </div>
+
+  <h2>How many agents?</h2>
+
+  <div class="viz">
+    <h3>Time to finish, by number of agents</h3>
+    <p class="sub">One agent alone takes 1.  Lower is better.</p>
+    <div id="p1"></div><div id="p2"></div>
+    <svg id="opt" viewBox="0 0 720 290" role="img" aria-label="Total time against number of agents"></svg>
+    <div class="readout" id="oout"></div>
+    <p class="say" id="osay"></p>
+  </div>
+
+  <p>The left side of the curve is the gain from sharing.  The right side is hand-offs.  Halving the cost of a hand-off moves the best number up by a factor of about 1.4, so better notes are worth more than more agents once the curve has turned.</p>
+
+  <h2>What arrives at the end</h2>
+
+  <div class="viz">
+    <h3>Forty facts passed down a chain</h3>
+    <p class="sub">Simulated.  Every hand-off drops each fact with the chance set below.  Yellow facts are on a checklist that is compared after every hand-off and sent again if missing.</p>
+    <div id="q1"></div><div id="q2"></div>
+    <div class="controls" id="qb"></div>
+    <svg id="chain" viewBox="0 0 720 250" role="img" aria-label="Facts remaining after each hand-off"></svg>
+    <div class="readout" id="qout"></div>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Each hand-off is a map from what one agent knows to what the next one knows.  Composing the maps gives what arrives at the end, and a fact lost in any of them is lost in the composite.  The losses multiply, so ten hand-offs that each keep 95% keep 60% in total.  A guarantee can only be made about things that every map in the chain preserves.  This is why the checklist works: it names the things that have to be preserved, and it tests for them at each step and not only at the end.</p>
+
+  <p>The article compares the cost of translation to time dilation.  In relativity, moving through space uses up part of a fixed budget, and less of it is left for time.  The budget for agents is linear, where the physical one is quadratic, so the comparison is about the idea and not the formula.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Measure the hand-off before adding agents</h3><p>Log the tokens an agent spends on reading and writing notes, and divide by the total.  That is the slider above.  If it is near 10%, two or three agents are the useful limit for most jobs.</p></div>
+    <div><h3>Hand over data and not prose</h3><p>Pass a typed record (the open question, the decisions so far, the identifiers, the constraints) and a link to the full log.  It is cheaper to write, cheaper to read, and it can be checked by code.</p></div>
+    <div><h3>Pin the facts that matter</h3><p>Choose the five or ten facts that would change the result, such as the amount, the deadline, the recipient and what must not be done.  Compare them after every hand-off.  The rest can be summarized freely.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The time model assumes that the shared part divides evenly and that hand-offs happen one after another.  Agents that work on separate files and never talk do much better than this, and agents that all talk to each other do worse, since the number of conversations grows with the square of the number of agents.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Time for <i>n</i> agents: <i>T</i>(<i>n</i>) = <i>s</i> + (1 − <i>s</i>)/<i>n</i> + <i>c</i>(<i>n</i> − 1), where <i>s</i> is the share that cannot be split and <i>c</i> the cost of a hand-off, both as a fraction of the whole job.  The minimum is at <i>n</i> = √((1 − <i>s</i>)/<i>c</i>), rounded to the better neighbor.  Setting <i>c</i> = 0 gives Amdahl’s law.  Expected facts after <i>k</i> hand-offs: 40(1 − <i>p</i>)<sup><i>k</i></sup>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider, loop, rng } = L, el = V.el; let base = .12;
+  const g = $("clk"), K = [0, 1, 2, 4].map((m, i) => { const x = 100 + i * 174, o = { m, x, a: 0, c: [C.s1, C.s3, C.s4, C.s2][i] }; g.append(el("circle", { cx: x, cy: 86, r: 58, fill: C.bg, stroke: C.line, "stroke-width": 2 })); for (let t = 0; t < 12; t++) { const q = t * Math.PI / 6; g.append(el("line", { x1: x + 50 * Math.sin(q), y1: 86 - 50 * Math.cos(q), x2: x + 55 * Math.sin(q), y2: 86 - 55 * Math.cos(q), stroke: C.dim })); } o.sw = el("path", { fill: o.c, opacity: .22 }); o.h = el("line", { x1: x, y1: 86, stroke: o.c, "stroke-width": 3.5, "stroke-linecap": "round" }); g.append(o.sw, o.h, el("circle", { cx: x, cy: 86, r: 4, fill: o.c })); o.t = el("text", { class: "nlabel", x, y: 172, "text-anchor": "middle" }); o.u = el("text", { class: "elabel", x, y: 190, "text-anchor": "middle" }); g.append(o.t, o.u); return o; });
+  const rate = o => Math.max(0, 1 - base * o.m); loop(g, (t, dt) => K.forEach(o => { o.a += rate(o) * dt * 1.1; const q = o.a % (2 * Math.PI), X = o.x + 44 * Math.sin(q), Y = 86 - 44 * Math.cos(q); o.h.setAttribute("x2", X); o.h.setAttribute("y2", Y); o.sw.setAttribute("d", `M${o.x},86 L${o.x},42 A44,44 0 ${q > Math.PI ? 1 : 0} 1 ${X.toFixed(1)},${Y.toFixed(1)} Z`); }));
+  slider($("dl"), { label: "Cost of one hand-off", min: 0, max: 24, step: 1, value: 12, fmt: v => v + "%" }, v => { base = v / 100; K.forEach(o => { o.t.textContent = o.m ? `${o.m} hand-off${o.m > 1 ? "s" : ""}` : "works alone"; o.u.textContent = V.pct(rate(o)) + " useful"; }); $("csay").innerHTML = `An agent that handles four hand-offs has <strong>${V.pct(rate(K[3]))}</strong> of its effort left for the job.`; });
+  let s = .1, c = .03; const N = 16, T = n => s + (1 - s) / n + c * (n - 1), W = 720, H = 290, m = { l: 52, r: 20, t: 26, b: 44 }, o = $("opt"), x = V.scale(.4, N + .6, m.l, W - m.r);
+  function opt() { const V0 = [...Array(N)].map((_, i) => T(i + 1)), top = Math.max(1.05, ...V0) * 1.04, y = V.scale(0, top, H - m.b, m.t), b = V0.indexOf(Math.min(...V0)); V.frame(o, { W, H, m, x, y, yt: V.ticks(0, top, 5), xt: V0.map((_, i) => ({ v: i + 1, label: i + 1 })), xlab: "number of agents" }); const parts = n => [[s, C.dim, "cannot be split"], [(1 - s) / n, C.s1, "shared work"], [c * (n - 1), C.s2, "hand-offs"]];
+    V0.forEach((v, i) => { let a = 0; parts(i + 1).forEach(([h, col]) => { if (h <= 0) return; const p = Math.max(0, y(a) - y(a + h) - 1.5), r = el("rect", { x: x(i + 1) - 14, y: y(a + h), width: 28, height: p, rx: 2, fill: col, opacity: i === b ? 1 : .62 }); o.appendChild(r); L.hint(o, r, [`${i + 1} agent${i ? "s" : ""}: ${v.toFixed(2)}`, ...parts(i + 1).map(q => `${q[2]} ${q[0].toFixed(2)}`)], W, [x(i + 1), y(v) + 40]); a += h; }); if (i === b) o.appendChild(el("text", { class: "bval", x: x(i + 1), y: y(v) - 7, "text-anchor": "middle" }, "best")); });
+    V.readout($("oout"), [["Best number of agents", b + 1], ["Speed against one agent", (1 / V0[b]).toFixed(2) + "×"], ["Speed with 16 agents", (1 / V0[15]).toFixed(2) + "×"]]); $("osay").innerHTML = b === 0 ? "One agent is fastest here.  Hand-offs cost more than sharing saves." : `The best number is <strong>${b + 1}</strong>.  ${V0[15] > 1 ? "Sixteen agents would be slower than one." : `Sixteen agents would take ${(V0[15] / V0[b]).toFixed(1)} times as long as ${b + 1}.`}`; }
+  let rdy = false; slider($("p1"), { label: "Cannot be split", min: 0, max: 60, step: 5, value: 10, fmt: v => v + "%" }, v => { s = v / 100; rdy && opt(); }); slider($("p2"), { label: "Cost of one hand-off", min: 0, max: 20, step: 1, value: 3, fmt: v => v + "%" }, v => { c = v / 100; rdy && opt(); }); rdy = true; opt(); $("opt").after(Object.assign(document.createElement("div"), { id: "oleg" })); L.legend($("oleg"), [[C.dim, "cannot be split"], [C.s1, "shared work"], [C.s2, "hand-offs"]]);
+  let p = .08, k = 6, seed = 2; const ch = $("chain"), PIN = 8; function chain() { const r = rng(seed * 97 + k), al = Array(40).fill(true), rows = [al.slice()]; for (let i = 0; i < 10; i++) { const u = [...Array(40)].map(() => r()); for (let f = 0; f < 40; f++) if (u[f] < p && f >= PIN) al[f] = false; rows.push(al.slice()); } ch.textContent = ""; const dx = 640 / 10; rows.slice(0, k + 1).forEach((a, i) => { const X = 44 + i * dx; a.forEach((v, f) => { const cx = X - 14 + (f % 4) * 10, cy = 34 + Math.floor(f / 4) * 18; ch.appendChild(el("circle", { cx, cy, r: 4, fill: f < PIN ? C.s4 : v ? C.s1 : "none", stroke: f < PIN || v ? "none" : C.line })); }); ch.appendChild(el("text", { class: "axis-text", x: X, y: 14, "text-anchor": "middle" }, i ? i : "start")); ch.appendChild(el("text", { class: "bval", x: X, y: 232, "text-anchor": "middle" }, a.filter(Boolean).length)); }); const left = rows[k].filter(Boolean).length; V.readout($("qout"), [["Facts that arrive", left + " <small>of 40</small>"], ["Expected without a checklist", (40 * (1 - p) ** k).toFixed(1)], ["Checklist facts that arrive", `${PIN} <small>of ${PIN}</small>`]]); }
+  rdy = false; slider($("q1"), { label: "Lost per hand-off", min: 0, max: 30, step: 1, value: 8, fmt: v => v + "%" }, v => { p = v / 100; rdy && chain(); }); slider($("q2"), { label: "Number of hand-offs", min: 1, max: 10, step: 1, value: 6 }, v => { k = v; rdy && chain(); }); rdy = true; $("qb").appendChild(L.btn("Run it again", () => { seed++; chain(); })); chain();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will the solution survive the move? · Applied category theory · Joseph Park</title>
+<meta name="description" content="A spring and a circuit share every answer.  A spring and a planet do not.  One number, the scaling degree, tells them apart, and the same test says which business rules can be moved to a bigger client.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Will the solution survive the move?</h1>
+
+  <p class="lede">People reuse solutions by analogy all the time, and language models do it even more.  Some moves keep the answer intact and some break it without any warning.  One number, which says how the system responds when everything is made twice as large, separates the two cases below.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">When can a solution found in one place be carried to another?</span></p>
+    <p><span class="k">Method</span><span class="v">Compare how the two systems scale before comparing anything else</span></p>
+    <p><span class="k">Result</span><span class="v">Spring and circuit have degree 1, and their period does not depend on size.  Gravity has degree −2, so doubling the orbit makes the period 2.83 times longer</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Testing a reused prompt, threshold or rule before it runs on another client’s data</span></p>
+  </div>
+  <ul class="skills"><li>scaling laws</li><li>transfer</li><li>simulation</li><li>drift</li></ul>
+
+  <p class="source">Starts from section 24 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which asks whether a piece of mathematics can be moved to another field and arrive whole.</p>
+
+<h2>Two bodies, one started twice as far out</h2>
+
+  <p>Two masses circle the same center.  The outer one is twice as far away.  The pull follows a power of the distance, and the slider sets the power.  Watch whether they stay side by side.</p>
+
+  <div class="viz">
+    <h3>Do they keep in step?</h3>
+    <p class="sub">Pull proportional to distance<sup>d</sup>.  A spring has d = 1 and gravity has d = −2.</p>
+    <div class="controls" id="pre"></div>
+    <div id="sl"></div>
+    <svg id="orb" viewBox="0 0 720 330" role="img" aria-label="Two masses circling a center at different distances"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <p>At d = 1 the two stay side by side forever.  This is the property that makes a pendulum clock possible (for small swings), and it is why a radio circuit and a weight on a spring can be described by the same formula.  At any other power the answer to “how long does one turn take?” changes with size, so a solution measured at one size is wrong at another.</p>
+
+  <h2>A spring and a circuit, side by side</h2>
+
+  <div class="viz">
+    <h3>The same motion in two languages</h3>
+    <p class="sub">Position becomes charge, speed becomes current, mass becomes inductance, stiffness becomes 1/capacitance</p>
+    <div id="sl2"></div>
+    <svg id="duo" viewBox="0 0 720 250" role="img" aria-label="A weight on a spring beside a circuit with a coil and a capacitor"></svg>
+    <p class="say short" id="dsay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>An analogy between two systems is a map that sends the parts of one to the parts of the other and keeps the relations.  Ordinary functoriality is not enough here.  It accepts a weight on a spring and a planet in orbit, because both are “a mass pulled toward a point”, and the analogy is wrong.  Grading every generator by how it scales fixes this.  The spring’s pull has degree +1 and gravity’s has degree −2, and a map that has to preserve the grade cannot send one to the other.</p>
+
+  <p>This is a small addition to the standard setup, and it comes from the <a href="/research/applied-category-theory/">Catena</a> work.  In Wolfram’s picture, a theorem moves through the space of mathematics and keeps its shape only when that space is uniform along the way.  The scaling degree is a concrete and cheap test of one kind of uniformity.</p>
+
+  <h2>The same test on business rules</h2>
+
+  <p>Three rules for flagging invoices were tuned on a small client so that each flags about 1% of them.  Now the rules are reused for a client whose invoices are larger.  Move the slider.</p>
+
+  <div class="viz">
+    <h3>What each rule flags at the new client</h3>
+    <p class="sub">Simulated, 20,000 invoices with a typical spread of amounts</p>
+    <div id="sl3"></div>
+    <svg id="rules" viewBox="0 0 720 120" role="img" aria-label="Share of invoices flagged by each rule"></svg>
+    <p class="say" id="rsay"></p>
+  </div>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Double the input</h3><p>For any rule, prompt or function that is about to be reused, multiply the quantities by two and write down what should happen: the same, twice as much, or something else.  If the output disagrees, then something inside is tied to the old size.  This needs no labelled data.</p></div>
+    <div><h3>Analogies suggested by a model</h3><p>A model will readily say that customer churn is like radioactive decay.  Ask it for the scaling of both sides as well (does the rate depend on how many are left, or on how long they have stayed?) and compare the answers before using any formula from one for the other.</p></div>
+    <div><h3>Few-shot examples from another client</h3><p>Examples in a prompt carry their units and sizes with them.  An extraction prompt with examples in the hundreds can misread amounts in the millions, so test it at the size where it will be used.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Scaling is one test out of many.  Two systems can have the same degree and differ in some other way, so passing it means “not ruled out yet”.  The pendulum is an example: it agrees with the spring for small swings, and the agreement fades as the swings get larger, so a careful map would also carry the range in which it is valid.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>For circular motion under a pull <i>c·r<sup>d</sup></i>, the angular speed is proportional to <i>r</i><sup>(<i>d</i>−1)/2</sup>, so the period scales as <i>r</i><sup>(1−<i>d</i>)/2</sup>.  With <i>d</i> = 1 the exponent is zero, and with <i>d</i> = −2 it is 3/2, which is Kepler’s third law, and 2<sup>3/2</sup> ≈ 2.83.  Formally, the presentation of each system is graded by the integers and functors are required to preserve the grade.</p>
+    <p>Invoice amounts are drawn from a log-normal distribution (σ = 1) and multiplied by the slider value.  The rules are: amount over a fixed limit, amount over a multiple of the client’s own median, and the top 1% of amounts.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider, loop, rng } = L, el = V.el; let d = -2, tr = [0, 0];
+  const g = $("orb"), cx = 210, cy = 165, R = [66, 132]; R.forEach(r => g.appendChild(el("circle", { cx, cy, r, fill: "none", stroke: C.line, "stroke-dasharray": "2 5" }))); g.appendChild(el("circle", { cx, cy, r: 6, fill: C.muted })); const ray = [0, 1].map(i => { const l = el("line", { x1: cx, y1: cy, stroke: [C.s1, C.s2][i], "stroke-width": 1.5, opacity: .7 }); g.appendChild(l); return l; }), m = R.map((r, i) => { const c = el("circle", { r: 10, fill: [C.s1, C.s2][i], stroke: C.surface, "stroke-width": 2 }); g.appendChild(c); return c; });
+  const X0 = 400, HW = 290, plot = [0, 1].map(i => { const p = el("path", { class: "series", stroke: [C.s1, C.s2][i] }); g.appendChild(p); return p; }), lab = ["inner", "outer"].map((t, i) => { const q = el("text", { class: "elabel", x: X0, y: i ? 196 : 36 }, t + " mass, height over time"); g.appendChild(q); return q; }); [100, 260].forEach(y => g.appendChild(el("line", { class: "gridline", x1: X0, x2: X0 + HW, y1: y, y2: y })));
+  const w = i => 1.5 * (i ? 2 ** ((d - 1) / 2) : 1), hist = [[], []]; let T = 0; const reset = () => { tr = [0, 0]; hist[0].length = hist[1].length = 0; T = 0; };
+  const paint = () => { m.forEach((c, i) => { const x = cx + R[i] * Math.cos(tr[i]), y = cy - R[i] * Math.sin(tr[i]); c.setAttribute("cx", x); c.setAttribute("cy", y); ray[i].setAttribute("x2", x); ray[i].setAttribute("y2", y); }); plot.forEach((p, i) => { const h = hist[i], t1 = T, span = 12; p.setAttribute("d", h.filter(q => q[0] >= t1 - span).map((q, k) => (k ? "L" : "M") + (X0 + (q[0] - Math.max(0, t1 - span)) / span * HW).toFixed(1) + "," + ((i ? 260 : 100) - q[1] * 40).toFixed(1)).join(" ")); }); };
+  if (L.still) { for (let t = 0; t < 12; t += .05) { T = t; [0, 1].forEach(i => hist[i].push([t, Math.sin(w(i) * t)])); } tr = [w(0), w(1)]; } loop(g, (t, dt) => { if (!dt) { paint(); return; } T += dt; [0, 1].forEach(i => { tr[i] += w(i) * dt; hist[i].push([T, Math.sin(tr[i])]); if (hist[i].length > 1500) hist[i].shift(); }); paint(); });
+  const s1 = slider($("sl"), { label: "Power d", min: -3, max: 3, step: .5, value: -2, fmt: v => (v < 0 ? "−" : "") + Math.abs(v) }, v => { d = v; reset(); const r = 2 ** ((1 - d) / 2); V.readout($("out"), [["Scaling degree", (d < 0 ? "−" : "+") + Math.abs(d)], ["Period at twice the size", r.toFixed(2) + "×"], ["Solution survives a change of size", d === 1 ? '<span class="pass">yes</span>' : '<span class="fail">no</span>']]); $("say").innerHTML = d === 1 ? "<strong>They stay side by side.</strong>  The time for one turn does not depend on the size, so one measured period is good for every size." : d < 1 ? `The outer mass falls behind.  One of its turns takes ${r.toFixed(2)} times as long${d === -2 ? ", which is the law for planets" : ""}.` : `The outer mass runs ahead.  One of its turns takes ${r.toFixed(2)} times as long as an inner one.`; });
+  [["Spring, d = 1", 1], ["Gravity, d = −2", -2], ["Constant pull, d = 0", 0]].forEach(([t, v]) => $("pre").appendChild(L.btn(t, () => s1.set(v))));
+  // spring and circuit
+  const q = $("duo"); let k = 4, A = 1; const coil = (x0, x1, y, n, a) => { let p = `M${x0},${y}`; for (let i = 0; i <= n * 8; i++) { const u = i / (n * 8); p += ` L${(x0 + (x1 - x0) * u).toFixed(1)},${(y - a * Math.sin(u * n * 2 * Math.PI)).toFixed(1)}`; } return p; };
+  q.append(el("line", { x1: 20, y1: 60, x2: 20, y2: 140, stroke: C.muted, "stroke-width": 3 }), el("line", { x1: 20, y1: 140, x2: 330, y2: 140, stroke: C.line })); const sp = el("path", { fill: "none", stroke: C.s1, "stroke-width": 2 }), bx = el("rect", { y: 88, width: 52, height: 52, rx: 4, fill: C.s1 }), bt = el("text", { class: "nlabel", y: 118, "text-anchor": "middle" }, "m"); q.append(sp, bx, bt);
+  q.append(el("path", { d: "M420,60 H640 M420,140 H505 M535,140 H640 M640,60 V140 M420,60 V72 M420,128 V140", fill: "none", stroke: C.muted, "stroke-width": 1.8 })); const ind = el("path", { d: "M420,72 c18,0 18,14 0,14 c18,0 18,14 0,14 c18,0 18,14 0,14 c18,0 18,14 0,14", fill: "none", stroke: C.s3, "stroke-width": 2.2 }); q.append(ind, el("text", { class: "nlabel", x: 400, y: 104, "text-anchor": "end" }, "L")); const p1 = el("rect", { x: 501, y: 118, width: 5, height: 44, fill: C.s3 }), p2 = el("rect", { x: 534, y: 118, width: 5, height: 44, fill: C.s3 }), pl = el("text", { class: "nlabel", x: 488, y: 170, "text-anchor": "middle" }), pr = el("text", { class: "nlabel", x: 553, y: 170, "text-anchor": "middle" }), dots = [...Array(10)].map(() => { const c = el("circle", { r: 3, fill: C.s4 }); q.append(c); return c; }); q.append(p1, p2, pl, pr, el("text", { class: "nlabel", x: 520, y: 112, "text-anchor": "middle" }, "C"));
+  const t1 = el("text", { class: "blabel", x: 170, y: 190, "text-anchor": "middle" }), t2 = el("text", { class: "blabel", x: 530, y: 200, "text-anchor": "middle" }), e1 = el("text", { class: "blabel", x: 170, y: 226, "text-anchor": "middle" }, "m·x″ = −k·x"), e2 = el("text", { class: "blabel", x: 530, y: 226, "text-anchor": "middle" }, "L·q″ = −q/C"); q.append(t1, t2, e1, e2, el("text", { class: "blabel", x: 170, y: 36, "text-anchor": "middle" }, "weight on a spring"), el("text", { class: "blabel", x: 530, y: 36, "text-anchor": "middle" }, "coil and capacitor")); let ph = 0, run = 0;
+  const along = u => { u = ((u % 1) + 1) % 1 * 600; return u < 220 ? [420 + u, 60] : u < 300 ? [640, 60 + u - 220] : u < 520 ? [640 - (u - 300), 140] : [420, 140 - (u - 520)]; };
+  loop(q, (t, dt) => { ph += Math.sqrt(k) * dt; const x = A * Math.cos(ph), i = -A * Math.sin(ph), X = 176 + 78 * x; run += i * dt * .18; sp.setAttribute("d", coil(20, X, 114, 9, 11)); bx.setAttribute("x", X); bt.setAttribute("x", X + 26); p1.setAttribute("opacity", .35 + .65 * Math.abs(x)); p2.setAttribute("opacity", .35 + .65 * Math.abs(x)); pl.textContent = x > .12 ? "+" : x < -.12 ? "−" : "0"; pr.textContent = x > .12 ? "−" : x < -.12 ? "+" : "0"; dots.forEach((c, j) => { const [a, b] = along(run + j / 10), hide = a > 498 && a < 542 && b > 130; c.setAttribute("cx", a); c.setAttribute("cy", b); c.setAttribute("opacity", hide ? 0 : .35 + .65 * Math.abs(i)); }); t1.textContent = `position ${x.toFixed(2)}, speed ${(i * Math.sqrt(k)).toFixed(2)}`; t2.textContent = `charge ${x.toFixed(2)}, current ${(i * Math.sqrt(k)).toFixed(2)}`; });
+  slider($("sl2"), { label: "k and 1/C", min: 1, max: 16, step: 1, value: 4 }, v => { k = v; $("dsay").innerHTML = `One change on each side keeps them matched.  Both take <strong>${(2 * Math.PI / Math.sqrt(k)).toFixed(2)}</strong> seconds for one cycle, whatever the starting position.`; });
+  // rules
+  const r = rng(3), nrm = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()), X = [...Array(20000)].map(() => 400 * Math.exp(nrm())).sort((a, b) => a - b), lim = X[Math.floor(.99 * X.length)], med = X[X.length / 2];
+  slider($("sl3"), { label: "New client's size", min: 0, max: 20, step: 1, value: 10, fmt: v => (10 ** (v / 10)).toFixed(1) + "×" }, v => { const f = 10 ** (v / 10), a = X.filter(x => x * f > lim).length / X.length, b = X.filter(x => x * f > lim / med * med * f).length / X.length; L.bars($("rules"), [[`over $${Math.round(lim).toLocaleString()}`, a, C.s2], [`over ${(lim / med).toFixed(1)} times the median`, b, C.s1], ["largest 1% of invoices", .01, C.s3]], { l: 230, max: 1, h: 36, fmt: v => V.pct(v, v < .1 ? 1 : 0) }); $("rsay").innerHTML = `At ${f.toFixed(1)} times the size, the fixed limit flags <strong>${V.pct(a, a < .1 ? 1 : 0)}</strong> of invoices.  The other two have scaling degree zero (they do not change when every amount is multiplied by the same number), so they still flag about 1%.`; });
+})();
+</script>
+
+</body>
+</html>

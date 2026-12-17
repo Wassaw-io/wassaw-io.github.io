@@ -115,6 +115,16 @@
     <p><strong>Labelled examples.</strong>  For each attack type with at least 600 flows, 100 randomly chosen flows are added to the training set and the rest are the test set.  SQL injection had only 21 flows, too few to test this way.</p>
   </details>
 
+  <!-- lessons:start -->
+  <h2>Lessons that explain the ideas here</h2>
+  <p>Each one starts with something to try, and is written at high school, undergraduate and graduate level.</p>
+  <ul class="plain">
+    <li><a href="/tutoring/judging-a-model/rare-events/">99.86% accurate, and it catches nothing</a><br>Why accuracy is the wrong score for fraud, faults and other rare things, shown on a thousand dots.</li>
+    <li><a href="/tutoring/judging-a-model/leakage/">The test that was already in the homework</a><br>Split the same data two ways, and watch a model with nothing to learn look excellent on one of them.</li>
+    <li><a href="/tutoring/judging-a-model/new-kinds/">A detector only knows what it has been shown</a><br>Drag a new kind of attack around the map and find the places where each detector is blind.</li>
+  </ul>
+  <!-- lessons:end -->
+
   <div class="cta">
     <p>Have a detector, filter, or alert system that tests well and still misses things?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of the problem and, if you can, a sample of the data.  I will tell you whether it is a few hours of work or a few weeks.</p>
   </div>

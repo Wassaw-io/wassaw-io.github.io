@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party A is not Party A · Applied category theory · Joseph Park</title>
+<meta name="description" content="Language models invent names when they extract facts from documents.  Merging two extractions by name joins strangers, and the fix is the one logic uses for fresh variables.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Party A is not Party A</h1>
+
+  <p class="lede">Ask a model to pull the parties out of two contracts and it will return “Party A” twice.  Those are placeholders the model made up, and merging them by name joins two companies that have nothing to do with each other.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">When two extractions use the same label, do they mean the same thing?</span></p>
+    <p><span class="k">Method</span><span class="v">Treat a generated label as a blank that is local to its document, and join two blanks only when something real forces it</span></p>
+    <p><span class="k">Result</span><span class="v">In the toy, merging by name makes 42 of 60 statements false.  Scoping the names and joining on registration numbers gives 28 statements and none of them are false</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Knowledge graphs built from many documents, and agents that pass notes to each other</span></p>
+  </div>
+  <ul class="skills"><li>information extraction</li><li>knowledge graphs</li><li>labelled nulls</li><li>pushouts</li></ul>
+
+  <p class="source">Starts from section 6 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which asks what happens to the new variables that rules keep creating, and why their names should not matter.</p>
+
+<h2>Three contracts, one company in common</h2>
+
+  <p>Each contract below was turned into facts.  A yellow box is a name the extractor invented, and a gray box is a value that appears in the document.  Real overlap between the contracts is carried only by registration numbers.</p>
+
+  <div class="viz">
+    <h3>Three ways to merge the same extractions</h3>
+    <p class="sub">Drag a box to move it.  Orange marks a company that ended up with facts from two different companies.</p>
+    <div class="controls" id="mode"></div>
+    <svg id="g" viewBox="0 0 720 420" role="img" aria-label="Graph of facts extracted from three contracts and merged"></svg>
+    <div class="readout" id="out"></div>
+    <div class="log" id="facts"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Every document gives a small database in the same schema, and some of its entries are blanks.  Merging databases is a pushout: take the two of them side by side, then glue along the part they share.  Merging by name glues along labels that were never shared, since each label only had meaning inside its own document.</p>
+
+  <p>The right overlap here is the set of registration numbers.  If a registration number determines a company, then two blanks with the same number have to be the same company, and the rule merges them.  Database theory calls the blanks labelled nulls and the merging step the chase.  It is also the place where an inconsistency shows up: if the rule ever forces two different registered names to be equal, then the sources disagree and no merged database exists.</p>
+
+  <p>Wolfram’s article reaches the same place from the other side.  His rules generate fresh variables at every step, and two expressions that differ only in those names are the same expression.  So the names have to be forgotten in a consistent way before anything is compared.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Extraction across many documents</h3><p>Prefix every generated identifier with the document it came from as soon as it is produced, so that <code>Party A</code> becomes <code>contract-2/Party A</code>.  Then state which fields identify a company, a person or an invoice, and let only those fields join records.</p></div>
+    <div><h3>Agents that share notes</h3><p>“The customer”, “file 1” and “the second option” are local names too.  When one agent’s notes are pasted into another agent’s context, these words silently point at something else.  Scoped identifiers in the hand-off format prevent that.</p></div>
+    <div><h3>An honest “unknown”</h3><p>A blank that was never joined to anything stays a blank.  It should be returned as “a tenant whose name is not given in this document”, and not filled in from the nearest similar file.</p></div>
+  </div>
+
+<pre class="cmd"><span class="c"># instructions that keep invented names apart from real ones</span>
+Return JSON.  For every party give:
+  id       "{doc_id}/p1", "{doc_id}/p2", ...   (made up, local to this document)
+  name     exactly as written, or null
+  reg_no   exactly as written, or null
+Never reuse an id from another document.
+
+<span class="c"># the join rule, outside the model</span>
+same(a, b) if a.reg_no and a.reg_no == b.reg_no
+conflict   if same(a, b) and a.name and b.name and not same_name(a.name, b.name)</pre>
+
+  <h2>Limits</h2>
+
+  <p>The toy has clean registration numbers.  When the identifying field is missing or misread, two records of one company stay separate, and that is the safer error.  How names are compared also matters: “Harbor Supply” and “Harbor Supply Co” should not count as a conflict, so that comparison needs its own rule and its own tests.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>An extraction is a functor from a schema to sets in which some values are labelled nulls.  Merging two of them along an overlap <i>O</i> is the pushout of <i>X</i> ← <i>O</i> → <i>Y</i>.  The rule “registration number determines company” is an equality-generating dependency, and applying it until nothing changes is the chase.  It either ends in a universal merged instance or fails on two distinct constants.  A statement in the readout is a pair of values attached to one merged company, as in “the company with number 4471 is a tenant”.  It is false when no real company has both.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick } = L;
+  // doc, local name, real company, values
+  const X = [["1", "Party A", "Harbor", ["reg 4471", "Harbor Supply", "Tampa", "supplier"]], ["1", "Party B", "Delta", ["reg 8120", "Delta Tile", "buyer"]],
+    ["2", "Party A", "Pine", ["reg 3056", "Pine Street Books", "tenant"]], ["2", "Party B", "Harbor", ["reg 4471", "landlord", "owes $900"]],
+    ["3", "Party A", "Delta", ["reg 8120", "Miami", "guarantor"]]];
+  const M = [["Merge by name", x => x[1]], ["Keep documents apart", x => x[0] + "/" + x[1]], ["Join on registration number", x => x[3][0]]];
+  function go(v, i) {
+    const key = M[i][1], G = new Map(); X.forEach(x => { const k = key(x); if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
+    const nodes = [], edges = [], val = new Map(); let facts = 0, wrong = 0, lost = 0; const lines = [];
+    [...G].forEach(([k, xs], gi) => { const real = new Set(xs.map(x => x[2])), id = "c" + k, vals = [...new Set(xs.flatMap(x => x[3]))]; const nm = i === 2 ? (vals.find(q => /Supply|Tile|Books/.test(q)) || k) : k; nodes.push({ id, label: i === 2 ? "company " + (gi + 1) : nm, box: true, color: real.size > 1 ? C.s2 : C.s4, x: 360 + 210 * Math.cos(gi / G.size * 6.283 + .5), y: 210 + 110 * Math.sin(gi / G.size * 6.283 + .5), hint: [xs.map(x => `contract ${x[0]}, ${x[1]}`).join(" + ")] });
+      vals.forEach(q => { const ok = real.size === 1; if (!val.has(q)) { val.set(q, 1); nodes.push({ id: "v" + q, label: q, box: true, color: C.line }); } edges.push({ a: id, b: "v" + q, color: ok ? C.s3 : C.s2, w: 1.8 }); });
+      for (let a = 0; a < vals.length; a++) for (let b = a + 1; b < vals.length; b++) { facts++; if (!['Harbor', 'Delta', 'Pine'].some(r => { const s = X.filter(x => x[2] === r).flatMap(x => x[3]); return s.includes(vals[a]) && s.includes(vals[b]); })) wrong++; }
+      lines.push(`<span class="${real.size > 1 ? "b" : "g"}">${k}</span> = { ${vals.join(", ")} }` + (real.size > 1 ? `  <span class="b">mixes ${real.size} companies</span>` : "")); });
+    const seen = new Set(), split = [...new Set(X.map(x => x[2]))].filter(r => { const s = new Set(X.filter(x => x[2] === r).map(key)); return s.size > 1; }).length;
+    L.graph($("g"), { W: 720, H: 420, nodes, edges, box: true, len: 118, charge: 13000, iter: 500, padx: 72, pull: .006 }); $("facts").innerHTML = lines.join("\n");
+    V.readout($("out"), [["Companies in result", G.size + " <small>of 3 real</small>"], ["Statements", facts], ["False statements", wrong ? `<span class="fail">${wrong}</span>` : '<span class="pass">0</span>'], ["Companies left split", split]]);
+    $("say").innerHTML = [`"Party A" is a different company in every contract, so one merged record now says that a company is a supplier, a tenant and a guarantor with three registration numbers.`, `Nothing is false, and nothing is learned either.  Harbor Supply and Delta Tile each appear as two separate companies.`, `The shared numbers join contract 1 to contracts 2 and 3.  The result says something no single contract says: <strong>the supplier in contract 1 is the landlord in contract 2</strong>, and it owes $900.`][i];
+  }
+  pick($("mode"), M.map(m => m[0]), go);
+})();
+</script>
+
+</body>
+</html>

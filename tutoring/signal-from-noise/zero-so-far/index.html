@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero mistakes in 275 words · Tutoring · Joseph Park</title>
+<meta name="description" content="Rates from rare counts, the rule of three and Gamma-Poisson estimates, as used in the hearing score cards.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zero mistakes in 275 words">
+<meta property="og:description" content="Rates from rare counts, the rule of three and Gamma-Poisson estimates, as used in the hearing score cards.">
+<meta property="og:image" content="https://wassaw.io/tutoring/signal-from-noise/zero-so-far/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/signal-from-noise/zero-so-far/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/signal-from-noise/">Signal from noise</a></p>
+  <h1>Zero mistakes in 275 words</h1>
+  <p class="lede">Someone who speaks for two minutes and makes no errors has a perfect record and very little evidence behind it.  How long you watched belongs next to the count.</p>
+  <p class="seen">Used on this site in <a href="/Blog/public-speaking/2026-12-07-senate-nvidia-export-controls-scorecard/">NVIDIA hearing score card (blog)</a>, <a href="/Blog/public-speaking/2026-11-30-senate-ai-race-hearing-scorecard/">Senate AI hearing score card (blog)</a>.</p>
+
+<div class="viz">
+  <h3>How bad could it still be?</h3>
+  <p class="sub">The curve shows which true rates are believable after watching this many words and counting this many errors.  The shaded part holds 95% of it.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The new driver and the old driver</h3>
+<p>One driver has had no accidents in a week.  Another has had one accident in thirty years.  Whose car do you get into?  The first one has the better record, zero per year, and you know almost nothing about them.</p>
+<p>There is a quick rule.  If something has not happened in \(n\) tries, the true rate could easily be as high as \(3/n\).  After 30 parachute jumps with no trouble, the chance of trouble could still be one in ten.  After 3,000, it is probably under one in a thousand.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Count plus exposure</h3>
+<p>If errors arrive at rate \(\lambda\) per thousand words, the count in \(K\) thousand words is Poisson with mean \(\lambda K\), so the chance of seeing none is \(e^{-\lambda K}\).  Setting that to 5% gives \(\lambda = \ln 20 / K \approx 3/K\), which is the rule of three.</p>
+<p>The score cards on this site use a starting belief of half an error in a thousand words.  After \(c\) errors the estimate is</p>
+<p>\[ \hat\lambda = \frac{c + 0.5}{K + 1}. \]</p>
+<p>For zero errors in 275 words this is \(0.5/1.275 = 0.39\) per thousand words.  Someone with 2 errors in 9,380 words comes out at \(2.5/10.38 = 0.24\), which is lower, because there is far more evidence behind it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Where the half comes from</h3>
+<p>With prior \(\lambda\sim\mathrm{Gamma}(\alpha,\beta)\) and \(c\mid\lambda\sim\mathrm{Poisson}(\lambda K)\), the posterior is \(\mathrm{Gamma}(\alpha+c,\,\beta+K)\).  Jeffreys’ prior for a Poisson rate is proportional to \(\lambda^{-1/2}\), the improper case \(\alpha=\tfrac12,\beta=0\).  Taking \(\beta=1\) keeps the half and adds one unit of exposure, which makes the prior proper.</p>
+<p>For small counts the posterior is strongly skewed, so an upper limit of the form mean plus 1.645 standard deviations is only approximate.  At \(c=0\), \(K=0.275\) it gives 1.30, and the exact 95% point of \(\mathrm{Gamma}(0.5,1.275)\) is about 1.51.  Quoting the Gamma quantile costs one line of code.</p>
+<p>The Poisson assumption deserves checking too.  If errors come in bursts, the count is overdispersed and the interval is too narrow.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Vendor A: no outages in 1 month.  Vendor B: 2 outages in 5 years.  What can you say?</p>
+    <button type="button" data-say="A’s record is also what you would usually see from a vendor with one outage every few months.">A is more reliable</button>
+    <button type="button" data-ok data-say="B is known to be at roughly one outage every two or three years.  A could be better or much worse.">B has the better supported record, and A needs more time</button>
+    <button type="button" data-say="They can, as rates with ranges.  A’s range is just very wide.">They cannot be compared</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Gamma and Poisson are conjugate because the likelihood \(\lambda^c e^{-K\lambda}\) is closed under multiplication: exponents add.  The update is a homomorphism from pooled data (counts and exposures under addition) to posteriors.  Order does not matter, and neither does batching.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Searches for proton decay work this way.  Nobody has seen one, and the result is reported as a lower limit on the lifetime, set by how many protons were watched and for how long.  A bigger tank improves the limit while the count stays at zero.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>No incidents in how many hours, trips or transactions?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/signal-from-noise/leftovers/">The broken sensor hiding in the leftovers</a></span><span><a href="/tutoring/signal-from-noise/">All of Signal from noise</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 300, h: 320 }); let W = 275, c = 0;
+function draw() {
+  const a = c + .5, b = W / 1000 + 1, top = Math.max(3, Math.min(12, (a + 4 * Math.sqrt(a)) / b)), M = 2400, hi = 4 * top, U = T.range(M, i => Math.sqrt(hi) * (i + .5) / M), w = U.map(u => Math.exp((2 * a - 1) * Math.log(u) - b * u * u)), S = T.sum(w); let s = 0, q = hi; for (let i = 0; i < M; i++) { s += w[i]; if (s >= .95 * S) { q = U[i] ** 2; break; } }
+  const g = T.range(160, i => .02 + (top - .02) * i / 159), L = x => (a - 1) * Math.log(x) - b * x, f = g.map(x => Math.exp(L(x))), pk = c ? Math.max(...f) : f[4]; p.clear();
+  const A = T.axes(p, { x: [0, top], y: [0, 1.08], yt: [], xl: "true errors per thousand words", yl: "how believable", m: { l: 20, r: 16 } }), P = g.map((x, i) => [x, Math.min(1.05, f[i] / pk)]), inn = P.filter(z => z[0] <= q); if (inn.length > 1) A.area(inn, C.blue, .28); A.line(P, C.blue, 2.3); if (q < top) { A.v(q, C.orange); const e = q > top * .6; p.text(A.X(q) + (e ? -8 : 8), A.y1 + 14, `95% sure it is below ${q.toFixed(2)}`, { c: "#ee8a61", at: e ? "end" : "start" }); }
+  T.read("a-r", [["raw rate per 1,000 words", (c / W * 1000).toFixed(2)], ["estimate with the prior", (a / b).toFixed(2)], ["could be as high as", q.toFixed(2)]]);
+  T.say("a-s", c === 0 ? (W < 1500 ? "No errors, and not much watching.  A speaker who averages an error every thousand words would often look like this." : "Still no errors, and by now that says something.") : `${c} error${c > 1 ? "s" : ""} in ${T.num(W)} words.  Watch longer at the same rate and the curve gets narrower.`);
+}
+T.slider("a-c", { label: "words heard", min: 100, max: 12000, step: 25, value: W, fmt: T.num }, v => { W = v; draw(); }); T.slider("a-c", { label: "errors counted", min: 0, max: 8, value: 0 }, v => { c = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

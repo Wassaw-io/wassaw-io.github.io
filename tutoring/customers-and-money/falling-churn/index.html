@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The churn rate falls, and nobody changed · Tutoring · Joseph Park</title>
+<meta name="description" content="Why churn falls over time even when no customer changes, shown with a crowd of two fixed types leaving month by month.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The churn rate falls, and nobody changed">
+<meta property="og:description" content="Why churn falls over time even when no customer changes, shown with a crowd of two fixed types leaving month by month.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/falling-churn/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/falling-churn/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>The churn rate falls, and nobody changed</h1>
+  <p class="lede">A falling churn rate is usually read as customers settling in.  It also happens when every customer keeps exactly the same habits, and the two explanations call for different spending.</p>
+  <p class="seen">Used on this site in <a href="/work/tutoring-retention/">The churn rate is the wrong number</a>.</p>
+
+<div class="viz">
+  <h3>Press play and watch the crowd thin out</h3>
+  <p class="sub">Orange customers are restless and blue ones are settled.  Each color has its own monthly chance of leaving, and that chance stays the same.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>A box of light bulbs</h3>
+<p>You buy 400 bulbs.  Half are cheap ones and half are good ones, and nobody told you which is which.  In the first month a lot of them burn out.  In the twelfth month very few do.  Did the bulbs get better with practice?</p>
+<p>No bulb improved.  The cheap ones burned out early, so by month twelve the box holds mostly good ones.  The <em>box</em> got better because of who was left in it.</p>
+<p>Customers do the same thing.  If a shop’s churn rate falls from 10% to 4% over a year, there are two stories.  Maybe customers grow attached over time, and then a better welcome would help.  Or maybe the ones who were going to leave have left, and then it would help more to attract different customers in the first place.  The falling line by itself fits both stories.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>The average hazard is a moving weighted average</h3>
+<p>Suppose type \(i\) starts with share \(p_i\) and has a constant hazard \(\lambda_i\).  After time \(t\), the share of type \(i\) among those still here is proportional to \(p_i e^{-\lambda_i t}\), so the crowd’s hazard is</p>
+<p>\[ h(t) = \frac{\sum_i p_i\,\lambda_i\,e^{-\lambda_i t}}{\sum_i p_i\,e^{-\lambda_i t}} . \]</p>
+<p>The weights shift toward the small \(\lambda_i\) as time passes.  With a continuous spread of types, described by a Gamma distribution with mean \(\lambda\) and relative variance \(\theta\), the sum can be done exactly:</p>
+<p>\[ h(t) = \frac{\lambda}{1+\theta\lambda t} . \]</p>
+<div class="viz">
+  <h3>Who is left after a while</h3>
+  <p class="sub">The spread of personal monthly rates among customers still here.  Move time forward and the high-rate side disappears first.</p>
+  <div id="b-c"></div>
+  <svg id="b"></svg>
+</div>
+<p>At \(\theta = 0\) everyone is alike and the line is flat.  The case study fitted \(\theta = 0.48\).</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>A Laplace transform, and a limit on what data can tell you</h3>
+<p>With a multiplier \(Z\) on a common cumulative hazard \(\Lambda\), the population survival is \(S(t) = \mathbb E[e^{-Z\Lambda(t)}] = \mathcal L_Z(\Lambda(t))\).  For \(Z\sim\Gamma\) with mean 1 and variance \(\theta\) that is \((1+\theta\Lambda)^{-1/\theta}\).</p>
+<p>Because the shape of \(\Lambda\) and the law of \(Z\) enter only through this composition, single-spell data without covariates cannot separate them.  Any decreasing hazard that comes from a mixture could also come from identical customers who settle in.  Covariates with proportional effects restore identification under a finite-mean condition (Elbers and Ridder, 1982), and repeated spells do it more robustly.  A randomized change in the welcome program tests the settling-in story directly.</p>
+<p>Two consequences matter in practice.  Testing \(\theta = 0\) puts the null on the boundary of the parameter space, so the likelihood ratio statistic is asymptotically an equal mixture of a point mass at zero and \(\chi^2_1\), and the usual p-value should be halved.  Also, ignoring \(Z\) pulls Cox coefficients toward zero, so measured effects are understated.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Monthly churn falls from 12% in the first month to 4% in the twelfth.  Which conclusion is safe?</p>
+    <button type="button" data-say="That is one explanation.  The same curve appears when no customer changes.">Customers become more loyal the longer they stay</button>
+    <button type="button" data-say="Nothing here compares customers who had the program with customers who did not.">The welcome program is working</button>
+    <button type="button" data-ok data-say="This is what the numbers say directly.  The reason behind it needs an experiment.">A customer who has lasted twelve months is less likely to leave next month than a new one is</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Differentiate the mixture formula and a one-line result appears: \(h'(t) = -\operatorname{Var}(\lambda \mid \text{still here at } t)\).  A mixture of constant hazards therefore has a decreasing hazard, and it is flat only when everybody left is alike.  By Bernstein’s theorem, the survival functions you can build this way are the completely monotone ones.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is a sample with two isotopes.  Each nucleus has a fixed decay rate.  Plot the logarithm of the activity and it bends, steep at first while the short-lived isotope dominates and shallow later.  Nobody concludes that the nuclei are maturing.  The bend is how you learn that there were two isotopes.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Operating systems meet this with running jobs.  A process that has already run for an hour is likely to run for another, and it did not become slower.  Short jobs finished and left the long ones behind.  Schedulers that favor the job with the least time served so far are built on that observation.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Is churn falling because customers change, or because the ones likely to leave have already left?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/customers-and-money/still-here/">How long do people stay, when some have not left yet?</a></span><span><a href="/tutoring/customers-and-money/customer-value/">What is a customer worth?</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(5), p = T.pen("a", { H: 330, h: 520 }), N = 360; let share = .5, hi = .18, lo = .02, m = 0, alive, hist;
+const mk = () => { m = 0; alive = T.range(N, i => ({ hot: i < Math.round(N * share), u: r(), gone: 0 })); alive = T.shuffle(alive, r); hist = []; };
+const step = () => { let a = 0, g = 0; alive.forEach(c => { if (c.gone) { c.gone++; return; } a++; if (r() < (c.hot ? hi : lo)) { c.gone = 1; g++; } }); m++; hist.push([m, a ? g / a : 0]); return m < 24; };
+const theory = t => { const a = share * (1 - hi) ** t, b = (1 - share) * (1 - lo) ** t; return (a * hi + b * lo) / (a + b); };
+function draw() {
+  p.clear(); const s = p.small, cols = s ? 24 : 18, w = s ? (p.W - 8) / cols : 16;
+  alive.forEach((c, i) => { const x = 10 + w * (i % cols + .4), y = 24 + w * .94 * Math.floor(i / cols); if (!c.gone) p.dot(x, y, 5, c.hot ? C.orange : C.blue); else if (c.gone === 1) p.ring(x, y, 5, c.hot ? C.orange : C.blue, 1.5, { opacity: .7 }); else p.dot(x, y, 1.6, "#3d464d"); });
+  const A = T.axes(p, { x: [0, 24], y: [0, .25], yt: [0, .1, .2], yf: v => Math.round(v * 100) + "%", xl: "month", yl: "leaving this month", m: s ? { l: 48, r: 14, t: 282, b: 42 } : { l: 372, r: 14, t: 34, b: 42 } });
+  A.h(hi, C.orange, "3 5"); A.h(lo, C.blue, "3 5"); A.line(T.range(24, i => [i + 1, theory(i)]), C.accent, 2, { opacity: .75 }); hist.forEach(([x, y]) => A.dot(x, Math.min(.25, y), 3.4, C.text)); A.label(24, hi, "each restless customer", { at: "end", dy: -6, size: 11.5, c: "#ee8a61" }); A.label(24, lo, "each settled customer", { at: "end", dy: -6, size: 11.5, c: "#7fb0ee" });
+  const L = alive.filter(c => !c.gone), hot = L.filter(c => c.hot).length;
+  T.say("a-s", m === 0 ? `${N} customers, ${Math.round(share * 100)}% of them restless.  Nobody has left yet.` : `Month ${m}: ${L.length} are still here and ${L.length ? Math.round(hot / L.length * 100) : 0}% of them are restless.  The white dots are the crowd's rate, and they fall while the two dashed lines stay put.`);
+}
+mk(); const pl = T.player("a-b", { ms: 420, before: () => { if (m >= 24) mk(); }, step: () => { const go = step(); draw(); return go; } }); T.button("a-b", "One month", () => { if (m >= 24) mk(); step(); draw(); }); const again = () => { pl.stop(); mk(); draw(); }; T.button("a-b", "Start over", again);
+T.slider("a-c", { label: "restless at the start", min: 0, max: 1, step: .05, value: share, fmt: v => Math.round(v * 100) + "%" }, v => { share = v; again(); }); draw();
+const q = T.pen("b", { H: 240 }), th = .48, lam = .09; let t = 0; const lg = x => { const g = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, .001208650973866179, -5.395239384953e-6]; let y = x, s = 1.000000000190015; for (const c of g) s += c / ++y; return -(x + 5.5) + (x + .5) * Math.log(x + 5.5) + Math.log(2.5066282746310005 * s / x); };
+function dens() { q.clear(); const a = 1 / th, b0 = a / lam, b = b0 + t, f = (x, b) => Math.exp(a * Math.log(b) - lg(a) + (a - 1) * Math.log(x) - b * x), A = T.axes(q, { x: [0, .3], y: [0, 32], yt: [], xf: v => Math.round(v * 100) + "%", xl: "a customer’s own monthly chance of leaving", m: { l: 14, r: 14, t: 20 } }), pts = b => T.range(150, i => [.002 + i * .002, Math.min(32, f(.002 + i * .002, b))]); A.line(pts(b0), C.dim, 1.5, { "stroke-dasharray": "4 4" }); A.area(pts(b), C.blue, .22); A.line(pts(b), C.blue); A.v(a / b, C.text); A.label(a / b, 30, `average ${(a / b * 100).toFixed(1)}%`, { dx: 8, c: C.text }); if (t > 2) A.label(.16, 4.4, "dashed: at the start", { size: 12 }); }
+T.slider("b-c", { label: "months since joining", min: 0, max: 48, value: 0 }, v => { t = v; dens(); }); dens();
+})();
+</script>
+</body>
+</html>

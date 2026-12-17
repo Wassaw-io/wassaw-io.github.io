@@ -109,7 +109,7 @@ h2 {
 
 p { margin: 0 0 20px; }
 
-a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: break-word; }
 a:hover { text-decoration-color: var(--text); }
 
 strong { font-weight: 600; }

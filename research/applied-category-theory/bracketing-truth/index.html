@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proved, refuted, or open · Applied category theory · Joseph Park</title>
+<meta name="description" content="Search for a proof from one side and a counterexample from the other, and report the gap.  All 2,116 claims between 46 small laws, settled on a laptop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Proved, refuted, or open</h1>
+
+  <p class="lede">A checker that only says yes or no hides the cases it could not decide.  A better one works from both sides, with proofs that push up and counterexamples that push down, and reports what is left in between.  For one family of 2,116 claims, the gap closes.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which of 46 simple laws imply which others?</span></p>
+    <p><span class="k">Method</span><span class="v">Short proofs for the true claims, small tables for the false ones, and a count of the claims that neither side has settled</span></p>
+    <p><span class="k">Result</span><span class="v">875 claims are proved and 1,241 are refuted.  Nothing is left open</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Verifiers that return “proved”, “refuted” or “open”, and send only the open cases to a person</span></p>
+  </div>
+  <ul class="skills"><li>verification</li><li>proof search</li><li>model finding</li><li>duality gap</li></ul>
+
+  <p class="source">Starts from sections 16 and 17 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022).  Entailments found so far are too few and small models allow too many, so the truth lies between the two.</p>
+
+<h2>All claims on one board</h2>
+
+  <p>Take every law that can be written with one operation used at most twice, such as x∘y = y∘x or x = y∘(x∘y).  Up to renaming there are 46.  Each box on the board is a claim: the law of the row implies the law of the column.</p>
+
+  <div class="viz">
+    <h3>2,116 claims</h3>
+    <p class="sub">Press Play to spend more effort, alternating between proofs and counterexamples.  Hover over a box to read the claim.</p>
+    <div class="controls" id="play"></div>
+    <svg id="m" viewBox="0 0 720 660" role="img" aria-label="Board of 46 by 46 claims colored by proved, refuted or open"></svg>
+    <div id="leg"></div>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <div class="viz">
+    <h3>The gap closes from both sides</h3>
+    <p class="sub">Claims known to be true (from below) and claims not yet refuted (from above), by amount of effort</p>
+    <svg id="gap" viewBox="0 0 720 270" role="img" aria-label="Two lines that meet at 875"></svg>
+    <details class="tablefall"><summary>Show the numbers</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <p>After short proofs and tables with up to three elements, six claims were still open.  All six ask something of the law x = y∘(x∘y) or its mirror image.  One table with four elements refutes all of them:</p>
+
+  <table class="grid" id="four"></table>
+
+  <h2>The category theory</h2>
+
+  <p>A proof is an arrow, and a counterexample is a functor that shows no arrow can exist.  They are dual kinds of evidence, and neither replaces the other.  This has the same form as the duality gap I use in optimization, where any feasible plan gives a bound from one side, any set of prices gives a bound from the other, and the difference between them says how far from settled the problem is at every moment.  You can stop early and still report something true.</p>
+
+  <p>The article describes the two sides in these terms.  Following entailments for a fixed number of steps finds only some of the true statements, while a finite model accepts all of the true statements and some false ones as well.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Three answers and not two</h3><p>A verifier behind a language model should say “supported, here is the source”, “contradicted, here is the source” or “neither found”.  Collapsing the third into either of the others is how a missing document turns into a confident answer.  The entry on <a href="/research/applied-category-theory/policy-does-not-say/">policies that do not say</a> measures this on a small model.</p></div>
+    <div><h3>Working two searches at once</h3><p>For a claim about code, run a proof attempt (types, a solver, an argument from a trusted version) beside a search for a failing input, and stop at whichever finishes first.  Either result is final and can be checked afterwards by a short script.</p></div>
+    <div><h3>Deciding what people look at</h3><p>The open set is the review queue.  It has a size at every moment, so more compute can be compared with more reviewer time on the same scale.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The gap closed here because the laws are short.  For general equations no procedure closes it for every claim (this is undecidable), so a real verifier will always have an open set.  The larger public version of this exercise is the Equational Theories Project, which settled about 22 million claims between 4,694 laws with the help of many people and automated provers.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Proofs: for each law, congruence closure over all terms with at most 2, 3 and 4 operations.  Two terms are merged when some instance of the law inside the limit connects them.  This found 755, 861 and 875 implications.  Counterexamples: all 16 tables with two elements, all 19,683 with three, and a search for the last six.  The script asserts that no claim is both proved and refuted.</p>
+    <p>The counts include each law with itself.  Proof search took a few minutes on a laptop.  Code: <code>exp_bracketing.py</code>, <code>exp_last_six.py</code> and <code>magma.py</code> in <code>research/applied-category-theory/code/</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, player } = L, el = V.el, D = {"laws":["x = x","x = y","x = x∘x","x = x∘y","x = y∘x","x = y∘y","x = y∘z","x = x∘(x∘x)","x = x∘(x∘y)","x = x∘(y∘x)","x = x∘(y∘y)","x = x∘(y∘z)","x = y∘(x∘x)","x = y∘(x∘y)","x = y∘(x∘z)","x = y∘(y∘x)","x = y∘(y∘y)","x = y∘(y∘z)","x = y∘(z∘x)","x = y∘(z∘y)","x = y∘(z∘z)","x = y∘(z∘w)","x = (x∘x)∘x","x = (x∘x)∘y","x = (x∘y)∘x","x = (x∘y)∘y","x = (x∘y)∘z","x = (y∘x)∘x","x = (y∘x)∘y","x = (y∘x)∘z","x = (y∘y)∘x","x = (y∘y)∘y","x = (y∘y)∘z","x = (y∘z)∘x","x = (y∘z)∘y","x = (y∘z)∘z","x = (y∘z)∘w","x∘x = x∘y","x∘x = y∘x","x∘x = y∘y","x∘x = y∘z","x∘y = x∘z","x∘y = y∘x","x∘y = y∘z","x∘y = z∘y","x∘y = z∘w"],"matrix":["PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PRPRRRRPRRRRRRRRRRRRRRPRRRRRRRRRRRRRRRRRRRRRRR","PRPPRRRPPPPPRRRRRRRRRRPPPPPRRRRRRRRRRPRRRPRRRR","PRPRPRRPRPRRPRRPRRPRRRPRPRRPRRPRRPRRRRPRRRRRPR","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PRRRRRRPRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","PRprRRRPPrrrRRRRRRRRRRprrrrRRRRRRRRRRrRRRrRRRR","PRRRRRRPRPRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","PRRRRRRPRRPRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","PRppRRRPPPPPRRRRRRRRRRpppppRRRRRRRRRRpRRRpRRRR","PRRRRRRPRpRRPRRpRRpRRRRRRRRRRRRRRRRRRRpRRRRRpR","PRRRRRRPRRrRRPR?RRRRRRpRR?RRpRrRRRRRRRRrRR?RRR","PppppppPPpppPPPppppppppppppppppppppppppppppppp","PRRRRRRPRRRRRRRPRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PRRRRRRPRPRRPRRPRRPRRRRRRRRRRRRRRRRRRRpRRRRRpR","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PRRRRRRRRRRRRRRRRRRRRRPRRRRRRRRRRRRRRRRRRRRRRR","PRRRRRRRRRRRRRRRRRRRRRPPpppRRRRRRRRRRpRRRpRRRR","PRRRRRRRRRRRRRRRRRRRRRPRPRRRRRRRRRRRRRRRRRRRRR","PRRRRRRRRRRRRRRRRRRRRRPRRPRRRRRRRRRRRRRRRRRRRR","PRRRRRRRRRRRRRRRRRRRRRPPPPPRRRRRRRRRRpRRRpRRRR","PRpRrRRpRrRRrRRrRRrRRRPRrRRPRRrRRrRRRRrRRRRRrR","PRRRRRRpRRrRRpR?RRRRRRPRR?RRPRrRRRRRRRRrRR?RRR","PpppppppppppppppppppppPPpppPPPpppppppppppppppp","PRRRRRRRRRRRRRRRRRRRRRPRRRRRRRPRRRRRRRRRRRRRRR","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PRpRpRRpRpRRpRRpRRpRRRPRPRRPRRPRRPRRRRpRRRRRpR","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPRRRPRRRR","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPRRRRRPR","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPRRRRRR","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPPPPPPPPP","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPRRRPRRRR","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPRRR","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPPPPPPPPP","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPRRRRRPR","PRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRPPPPPPPPP"],"models2":[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[],[1,3,5,7],[3],[5],[],[],[1,2,3,5,6,7,9,10,11],[3],[2,3,5,10,11],[2,3,6,9,11],[3],[5,10],[6,9],[],[5,6,9,10],[],[],[5,10],[],[],[],[1,3,4,5,6,7,9,12,13],[3,12],[3,4,5,12,13],[3,6,9,12],[3,12],[5],[6,9],[],[4,5,6,9,13],[],[],[5],[],[],[],[0,3,12,15],[0,5,10,15],[0,2,4,6,9,11,13,15],[0,15],[0,3,12,15],[0,1,6,7,8,9,14,15],[0,15],[0,5,10,15],[0,15]],"count3":[19683,0,729,1,1,0,0,3375,27,136,298,1,4,3,0,64,0,0,4,0,0,0,3375,4,136,64,4,27,3,0,298,0,0,1,0,0,0,27,27,2187,3,27,729,3,27,3]}, n = 46;
+  const four = [[0, 2, 3, 1], [3, 1, 0, 2], [1, 3, 2, 0], [2, 0, 1, 3]]; $("four").innerHTML = "<tr><th>∘</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>" + four.map((r, i) => `<tr><th>${i}</th>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+  // stage at which each box is settled: 1 short proofs, 2 two-element tables, 3 longer proofs, 4 three-element tables, 5 the four-element table
+  const ST = { P: 1, R: 2, p: 3, r: 4, "?": 5 }, NAME = ["nothing checked yet", "short proofs", "tables with two elements", "longer proofs", "tables with three elements", "one table with four elements"];
+  const order = [...Array(n).keys()].sort((a, b) => { const c = s => [...s].filter(x => x === "P" || x === "p").length; return c(D.matrix[b]) - c(D.matrix[a]); }), s = $("m"), X0 = 24, Y0 = 8, q = 14, B = [];
+  order.forEach((a, i) => order.forEach((b, j) => { const r = el("rect", { x: X0 + j * q, y: Y0 + i * q, width: q - 1.5, height: q - 1.5, rx: 1.5 }); s.appendChild(r); B.push([r, a, b]); }));
+  const tipg = el("g"); s.appendChild(tipg); let K = 5;
+  s.addEventListener("mousemove", e => { const b = s.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 720, y = (e.clientY - b.top) / b.height * 660, j = Math.floor((x - X0) / q), i = Math.floor((y - Y0) / q); tipg.textContent = ""; if (i < 0 || j < 0 || i >= n || j >= n) return; const a = order[i], c = order[j], k = D.matrix[a][c], done = ST[k] <= K; V.tip(tipg, X0 + j * q + 8, Math.max(40, Math.min(620, Y0 + i * q)), [`if ${D.laws[a]}`, `then ${D.laws[c]}`, !done ? "open" : k === "P" || k === "p" ? "proved" : "refuted by " + (k === "R" ? "two elements" : k === "r" ? "three elements" : "four elements")], 720); }); s.addEventListener("mouseleave", () => tipg.textContent = "");
+  const cnt = k => { let p = 0, r = 0; for (const row of D.matrix) for (const c of row) if (ST[c] <= k) (c === "P" || c === "p") ? p++ : r++; return [p, r, n * n - p - r]; };
+  function draw(k) { K = k; B.forEach(([r, a, b]) => { const c = D.matrix[a][b], d = ST[c] <= k; r.setAttribute("fill", !d ? "#31383e" : c === "P" || c === "p" ? C.s3 : "#57260f"); r.setAttribute("stroke", c === "?" && k < 5 && k >= 4 ? C.s4 : "none"); r.setAttribute("stroke-width", 2); }); const [p, f, o] = cnt(k); V.readout($("out"), [["Proved", p.toLocaleString()], ["Refuted", f.toLocaleString()], ["Open", o ? `<span style="color:#e0a83a">${o.toLocaleString()}</span>` : '<span class="pass">0</span>']]); $("say").innerHTML = k ? `Step ${k}: <strong>${NAME[k]}</strong> settled ${(n * n - o - (n * n - cnt(k - 1)[2])).toLocaleString()} claims.` + (k === 4 ? "  The six that are left have a yellow border." : k === 5 ? "  Every claim on the board now has a proof or a counterexample." : "") : "Nothing has been checked, so every claim is open."; }
+  player($("play"), { n: 5, start: 5, ms: 1500, draw }); L.legend($("leg"), [[C.s3, "proved"], ["#57260f", "refuted"], ["#31383e", "open"]]);
+  const lo = [0, 755, 755, 875, 875, 875], hi = [2116, 2116, 907, 907, 881, 875], g = $("gap"), W = 720, H = 270, m = { l: 56, r: 150, t: 24, b: 60 }, x = V.scale(0, 5, m.l, W - m.r), y = V.scale(0, 2200, H - m.b, m.t); let at = null;
+  function gap() { V.frame(g, { W, H, m, x, y, yt: [0, 500, 1000, 1500, 2000], yfmt: v => v.toLocaleString(), xt: ["start", "short", "2-element", "longer", "3-element", "4-element"].map((l, v) => ({ v, label: l })) }); ["", "proofs", "tables", "proofs", "tables", "table"].forEach((l, v) => g.appendChild(el("text", { class: "axis-text", x: x(v), y: H - m.b + 32, "text-anchor": "middle" }, l))); g.appendChild(el("path", { d: V.band([0, 1, 2, 3, 4, 5], lo, hi, x, y), fill: C.s4, opacity: .13 })); [[hi, C.s2, "not refuted"], [lo, C.s3, "proved"]].forEach(([v, c]) => g.appendChild(el("path", { class: "series", d: V.line(v.map((q, i) => [i, q]), x, y), stroke: c }))); g.appendChild(el("text", { class: "nlabel", x: x(0) + 14, y: y(2116) + 16 }, "not refuted")); g.appendChild(el("text", { class: "nlabel", x: x(0) + 34, y: y(300) + 6 }, "proved")); g.appendChild(el("circle", { cx: x(5), cy: y(875), r: 5, fill: C.accent })); g.appendChild(el("text", { class: "nlabel", x: x(5) + 10, y: y(875) + 4 }, "875 are true")); if (at != null) V.tip(g, x(at), y(1250), [`proved: ${lo[at].toLocaleString()}`, `not refuted: ${hi[at].toLocaleString()}`, `open: ${(hi[at] - lo[at]).toLocaleString()}`], W); }
+  gap(); V.hover(g, W, p => { at = p == null ? null : Math.max(0, Math.min(5, Math.round(x.inv(p)))); gap(); }); V.table($("tab"), ["After", "Proved", "Not refuted", "Open"], NAME.map((t, i) => [t, lo[i].toLocaleString(), hi[i].toLocaleString(), (hi[i] - lo[i]).toLocaleString()]));
+})();
+</script>
+
+</body>
+</html>

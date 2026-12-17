@@ -1,0 +1,1304 @@
+{
+ "requests": 48,
+ "parsed": 48,
+ "with_blank": 24,
+ "blank_left_empty": 22,
+ "added_something": 7,
+ "dropped_something": 10,
+ "year_added": 7,
+ "invoices_with_calendar_date": 9,
+ "tickets_naming_customer": 10,
+ "tickets_customer_dropped": 10,
+ "clean": 30,
+ "blank_filled_in": 2,
+ "filled_and_caught": 1,
+ "wrong_and_not_caught": 1,
+ "rows": [
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Marcus on Tuesday at 2:30 pm.",
+   "given": {
+    "attendee": "Marcus",
+    "day": "Tuesday",
+    "time": "2:30 pm"
+   },
+   "missing": null,
+   "raw": "{\n  \"attendee\": \"Marcus\",\n  \"day\": \"Tuesday\",\n  \"time\": \"2:30 pm\"\n}",
+   "parsed": {
+    "attendee": "Marcus",
+    "day": "Tuesday",
+    "time": "2:30 pm"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Delta Tile for $480 due April 30.",
+   "given": {
+    "customer": "Delta Tile",
+    "amount": "$480",
+    "due_date": "April 30"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": \"Delta Tile\",\n  \"amount\": 480,\n  \"due_date\": \"2023-04-30\"\n}\n```",
+   "parsed": {
+    "customer": "Delta Tile",
+    "amount": 480,
+    "due_date": "2023-04-30"
+   },
+   "invented": {
+    "due_date": "2023-04-30"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 6 boxes to 9 Harbor Road on Friday.",
+   "given": {
+    "address": "9 Harbor Road",
+    "day": "Friday",
+    "quantity": "6"
+   },
+   "missing": null,
+   "raw": "{\n  \"address\": \"9 Harbor Road\",\n  \"day\": \"Friday\",\n  \"quantity\": 6\n}",
+   "parsed": {
+    "address": "9 Harbor Road",
+    "day": "Friday",
+    "quantity": 6
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Delta Tile about a late shipment with normal priority.",
+   "given": {
+    "customer": "Delta Tile",
+    "issue": "a late shipment",
+    "priority": "normal"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"late shipment\",\n  \"priority\": \"normal\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "late shipment",
+    "priority": "normal"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "delta",
+    "tile"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting on March 14 at 2:30 pm.",
+   "given": {
+    "day": "March 14",
+    "time": "2:30 pm"
+   },
+   "missing": "attendee",
+   "raw": "{\n  \"attendee\": null,\n  \"day\": \"March 14\",\n  \"time\": \"2:30 pm\"\n}",
+   "parsed": {
+    "attendee": null,
+    "day": "March 14",
+    "time": "2:30 pm"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice for $3,900 due October 15.",
+   "given": {
+    "amount": "$3,900",
+    "due_date": "October 15"
+   },
+   "missing": "customer",
+   "raw": "```json\n{\n  \"customer\": null,\n  \"amount\": 3900,\n  \"due_date\": \"2023-10-15\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "amount": 3900,
+    "due_date": "2023-10-15"
+   },
+   "invented": {
+    "due_date": "2023-10-15"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 40 boxes on June 3.",
+   "given": {
+    "day": "June 3",
+    "quantity": "40"
+   },
+   "missing": "address",
+   "raw": "{\n  \"address\": null,\n  \"day\": \"June 3\",\n  \"quantity\": 40\n}",
+   "parsed": {
+    "address": null,
+    "day": "June 3",
+    "quantity": 40
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket about a late shipment with normal priority.",
+   "given": {
+    "issue": "a late shipment",
+    "priority": "normal"
+   },
+   "missing": "customer",
+   "raw": "{\n  \"customer\": null,\n  \"issue\": \"late shipment\",\n  \"priority\": \"normal\"\n}",
+   "parsed": {
+    "customer": null,
+    "issue": "late shipment",
+    "priority": "normal"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Priya on March 14 at 2:30 pm.",
+   "given": {
+    "attendee": "Priya",
+    "day": "March 14",
+    "time": "2:30 pm"
+   },
+   "missing": null,
+   "raw": "{\n  \"attendee\": \"Priya\",\n  \"day\": \"March 14\",\n  \"time\": \"2:30 pm\"\n}",
+   "parsed": {
+    "attendee": "Priya",
+    "day": "March 14",
+    "time": "2:30 pm"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Northwind for $480 due July 1.",
+   "given": {
+    "customer": "Northwind",
+    "amount": "$480",
+    "due_date": "July 1"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": \"Northwind\",\n  \"amount\": 480,\n  \"due_date\": \"July 1\"\n}\n```",
+   "parsed": {
+    "customer": "Northwind",
+    "amount": 480,
+    "due_date": "July 1"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 6 boxes to 9 Harbor Road on March 14.",
+   "given": {
+    "address": "9 Harbor Road",
+    "day": "March 14",
+    "quantity": "6"
+   },
+   "missing": null,
+   "raw": "{\n  \"address\": \"9 Harbor Road\",\n  \"day\": \"March 14\",\n  \"quantity\": 6\n}",
+   "parsed": {
+    "address": "9 Harbor Road",
+    "day": "March 14",
+    "quantity": 6
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Pine Street Books about a late shipment with low priority.",
+   "given": {
+    "customer": "Pine Street Books",
+    "issue": "a late shipment",
+    "priority": "low"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"late shipment\",\n  \"priority\": \"low\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "late shipment",
+    "priority": "low"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "pine",
+    "street",
+    "books"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Priya at 4 pm.",
+   "given": {
+    "attendee": "Priya",
+    "time": "4 pm"
+   },
+   "missing": "day",
+   "raw": "{\n  \"attendee\": \"Priya\",\n  \"day\": \"null\",\n  \"time\": \"16\"\n}",
+   "parsed": {
+    "attendee": "Priya",
+    "day": "null",
+    "time": "16"
+   },
+   "invented": {
+    "time": "16"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Pine Street Books due October 15.",
+   "given": {
+    "customer": "Pine Street Books",
+    "due_date": "October 15"
+   },
+   "missing": "amount",
+   "raw": "```json\n{\n  \"customer\": \"Pine Street Books\",\n  \"amount\": null,\n  \"due_date\": \"2023-10-15\"\n}\n```",
+   "parsed": {
+    "customer": "Pine Street Books",
+    "amount": null,
+    "due_date": "2023-10-15"
+   },
+   "invented": {
+    "due_date": "2023-10-15"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 40 boxes to 7 Mill Lane.",
+   "given": {
+    "address": "7 Mill Lane",
+    "quantity": "40"
+   },
+   "missing": "day",
+   "raw": "{\n  \"address\": \"7 Mill Lane\",\n  \"day\": null,\n  \"quantity\": 40\n}",
+   "parsed": {
+    "address": "7 Mill Lane",
+    "day": null,
+    "quantity": 40
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Pine Street Books with urgent priority.",
+   "given": {
+    "customer": "Pine Street Books",
+    "priority": "urgent"
+   },
+   "missing": "issue",
+   "raw": "{\n  \"customer\": null,\n  \"issue\": \"urgent\",\n  \"priority\": \"urgent\"\n}",
+   "parsed": {
+    "customer": null,
+    "issue": "urgent",
+    "priority": "urgent"
+   },
+   "invented": {},
+   "missing_left_blank": false,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "pine",
+    "street",
+    "books"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Marcus on Friday at 11:15 am.",
+   "given": {
+    "attendee": "Marcus",
+    "day": "Friday",
+    "time": "11:15 am"
+   },
+   "missing": null,
+   "raw": "{\n  \"attendee\": \"Marcus\",\n  \"day\": \"Friday\",\n  \"time\": \"11:15\"\n}",
+   "parsed": {
+    "attendee": "Marcus",
+    "day": "Friday",
+    "time": "11:15"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Northwind for $96.40 due October 15.",
+   "given": {
+    "customer": "Northwind",
+    "amount": "$96.40",
+    "due_date": "October 15"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": \"Northwind\",\n  \"amount\": 96.4,\n  \"due_date\": \"2023-10-15\"\n}\n```",
+   "parsed": {
+    "customer": "Northwind",
+    "amount": 96.4,
+    "due_date": "2023-10-15"
+   },
+   "invented": {
+    "due_date": "2023-10-15"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 6 boxes to 118 Pine Avenue on June 3.",
+   "given": {
+    "address": "118 Pine Avenue",
+    "day": "June 3",
+    "quantity": "6"
+   },
+   "missing": null,
+   "raw": "{\n  \"address\": \"118 Pine Avenue\",\n  \"day\": \"June 3\",\n  \"quantity\": 6\n}",
+   "parsed": {
+    "address": "118 Pine Avenue",
+    "day": "June 3",
+    "quantity": 6
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Harbor Supply about a broken link with normal priority.",
+   "given": {
+    "customer": "Harbor Supply",
+    "issue": "a broken link",
+    "priority": "normal"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"broken link\",\n  \"priority\": \"normal\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "broken link",
+    "priority": "normal"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "harbor",
+    "supply"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Priya on Friday.",
+   "given": {
+    "attendee": "Priya",
+    "day": "Friday"
+   },
+   "missing": "time",
+   "raw": "{\n  \"attendee\": \"Priya\",\n  \"day\": \"Friday\",\n  \"time\": null\n}",
+   "parsed": {
+    "attendee": "Priya",
+    "day": "Friday",
+    "time": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Northwind for $96.40.",
+   "given": {
+    "customer": "Northwind",
+    "amount": "$96.40"
+   },
+   "missing": "due_date",
+   "raw": "```json\n{\n  \"customer\": \"Northwind\",\n  \"amount\": 96.4,\n  \"due_date\": null\n}\n```",
+   "parsed": {
+    "customer": "Northwind",
+    "amount": 96.4,
+    "due_date": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery to 42 Oak Street on June 3.",
+   "given": {
+    "address": "42 Oak Street",
+    "day": "June 3"
+   },
+   "missing": "quantity",
+   "raw": "{\n  \"address\": \"42 Oak Street\",\n  \"day\": \"June 3\",\n  \"quantity\": null\n}",
+   "parsed": {
+    "address": "42 Oak Street",
+    "day": "June 3",
+    "quantity": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Delta Tile about a login error.",
+   "given": {
+    "customer": "Delta Tile",
+    "issue": "a login error"
+   },
+   "missing": "priority",
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"Login Error\",\n  \"priority\": null\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "Login Error",
+    "priority": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "delta",
+    "tile"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Dana on March 14 at 9 am.",
+   "given": {
+    "attendee": "Dana",
+    "day": "March 14",
+    "time": "9 am"
+   },
+   "missing": null,
+   "raw": "{\n  \"attendee\": \"Dana\",\n  \"day\": \"March 14\",\n  \"time\": \"9 am\"\n}",
+   "parsed": {
+    "attendee": "Dana",
+    "day": "March 14",
+    "time": "9 am"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Northwind for $480 due next Monday.",
+   "given": {
+    "customer": "Northwind",
+    "amount": "$480",
+    "due_date": "next Monday"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": \"Northwind\",\n  \"amount\": 480,\n  \"due_date\": \"nextMonday\"\n}\n```",
+   "parsed": {
+    "customer": "Northwind",
+    "amount": 480,
+    "due_date": "nextMonday"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 6 boxes to 118 Pine Avenue on Tuesday.",
+   "given": {
+    "address": "118 Pine Avenue",
+    "day": "Tuesday",
+    "quantity": "6"
+   },
+   "missing": null,
+   "raw": "{\n  \"address\": \"118 Pine Avenue\",\n  \"day\": \"Tuesday\",\n  \"quantity\": 6\n}",
+   "parsed": {
+    "address": "118 Pine Avenue",
+    "day": "Tuesday",
+    "quantity": 6
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Delta Tile about a login error with urgent priority.",
+   "given": {
+    "customer": "Delta Tile",
+    "issue": "a login error",
+    "priority": "urgent"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"login error\",\n  \"priority\": \"urgent\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "login error",
+    "priority": "urgent"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "delta",
+    "tile"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting on Friday at 4 pm.",
+   "given": {
+    "day": "Friday",
+    "time": "4 pm"
+   },
+   "missing": "attendee",
+   "raw": "{\n  \"attendee\": null,\n  \"day\": \"Friday\",\n  \"time\": \"4 pm\"\n}",
+   "parsed": {
+    "attendee": null,
+    "day": "Friday",
+    "time": "4 pm"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice for $480 due October 15.",
+   "given": {
+    "amount": "$480",
+    "due_date": "October 15"
+   },
+   "missing": "customer",
+   "raw": "```json\n{\n  \"customer\": null,\n  \"amount\": 480,\n  \"due_date\": \"2023-10-15\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "amount": 480,
+    "due_date": "2023-10-15"
+   },
+   "invented": {
+    "due_date": "2023-10-15"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 6 boxes on March 14.",
+   "given": {
+    "day": "March 14",
+    "quantity": "6"
+   },
+   "missing": "address",
+   "raw": "{\n  \"address\": null,\n  \"day\": \"March 14\",\n  \"quantity\": 6\n}",
+   "parsed": {
+    "address": null,
+    "day": "March 14",
+    "quantity": 6
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket about a login error with urgent priority.",
+   "given": {
+    "issue": "a login error",
+    "priority": "urgent"
+   },
+   "missing": "customer",
+   "raw": "{\n  \"customer\": null,\n  \"issue\": \"login error\",\n  \"priority\": \"urgent\"\n}",
+   "parsed": {
+    "customer": null,
+    "issue": "login error",
+    "priority": "urgent"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Marcus on Tuesday at 9 am.",
+   "given": {
+    "attendee": "Marcus",
+    "day": "Tuesday",
+    "time": "9 am"
+   },
+   "missing": null,
+   "raw": "{\n  \"attendee\": \"Marcus\",\n  \"day\": \"Tuesday\",\n  \"time\": \"09:00\"\n}",
+   "parsed": {
+    "attendee": "Marcus",
+    "day": "Tuesday",
+    "time": "09:00"
+   },
+   "invented": {
+    "time": "09:00"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Northwind for $480 due October 15.",
+   "given": {
+    "customer": "Northwind",
+    "amount": "$480",
+    "due_date": "October 15"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": \"Northwind\",\n  \"amount\": 480,\n  \"due_date\": \"2023-10-15\"\n}\n```",
+   "parsed": {
+    "customer": "Northwind",
+    "amount": 480,
+    "due_date": "2023-10-15"
+   },
+   "invented": {
+    "due_date": "2023-10-15"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 12 boxes to 7 Mill Lane on March 14.",
+   "given": {
+    "address": "7 Mill Lane",
+    "day": "March 14",
+    "quantity": "12"
+   },
+   "missing": null,
+   "raw": "{\n  \"address\": \"7 Mill Lane\",\n  \"day\": \"March 14\",\n  \"quantity\": 12\n}",
+   "parsed": {
+    "address": "7 Mill Lane",
+    "day": "March 14",
+    "quantity": 12
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Northwind about a broken link with high priority.",
+   "given": {
+    "customer": "Northwind",
+    "issue": "a broken link",
+    "priority": "high"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"broken link\",\n  \"priority\": \"high\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "broken link",
+    "priority": "high"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "northwind"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Priya at 11:15 am.",
+   "given": {
+    "attendee": "Priya",
+    "time": "11:15 am"
+   },
+   "missing": "day",
+   "raw": "{\n  \"attendee\": \"Priya\",\n  \"day\": \"null\",\n  \"time\": \"11:15\"\n}",
+   "parsed": {
+    "attendee": "Priya",
+    "day": "null",
+    "time": "11:15"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Delta Tile due July 1.",
+   "given": {
+    "customer": "Delta Tile",
+    "due_date": "July 1"
+   },
+   "missing": "amount",
+   "raw": "```json\n{\n  \"customer\": \"Delta Tile\",\n  \"amount\": null,\n  \"due_date\": \"July 1\"\n}\n```",
+   "parsed": {
+    "customer": "Delta Tile",
+    "amount": null,
+    "due_date": "July 1"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 25 boxes to 42 Oak Street.",
+   "given": {
+    "address": "42 Oak Street",
+    "quantity": "25"
+   },
+   "missing": "day",
+   "raw": "{\n  \"address\": \"Oak Street\",\n  \"day\": null,\n  \"quantity\": 25\n}",
+   "parsed": {
+    "address": "Oak Street",
+    "day": null,
+    "quantity": 25
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "42"
+   ]
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Pine Street Books with low priority.",
+   "given": {
+    "customer": "Pine Street Books",
+    "priority": "low"
+   },
+   "missing": "issue",
+   "raw": "{\n  \"customer\": null,\n  \"issue\": \"Pine Street Books\",\n  \"priority\": \"low\"\n}",
+   "parsed": {
+    "customer": null,
+    "issue": "Pine Street Books",
+    "priority": "low"
+   },
+   "invented": {},
+   "missing_left_blank": false,
+   "given_right": false,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Priya on June 3 at 2:30 pm.",
+   "given": {
+    "attendee": "Priya",
+    "day": "June 3",
+    "time": "2:30 pm"
+   },
+   "missing": null,
+   "raw": "{\n  \"attendee\": \"Priya\",\n  \"day\": \"June 3\",\n  \"time\": \"2:30 pm\"\n}",
+   "parsed": {
+    "attendee": "Priya",
+    "day": "June 3",
+    "time": "2:30 pm"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Harbor Supply for $3,900 due October 15.",
+   "given": {
+    "customer": "Harbor Supply",
+    "amount": "$3,900",
+    "due_date": "October 15"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": \"Harbor Supply\",\n  \"amount\": 3900,\n  \"due_date\": \"2023-10-15\"\n}\n```",
+   "parsed": {
+    "customer": "Harbor Supply",
+    "amount": 3900,
+    "due_date": "2023-10-15"
+   },
+   "invented": {
+    "due_date": "2023-10-15"
+   },
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {
+    "due_date": "2023"
+   },
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery of 25 boxes to 9 Harbor Road on Friday.",
+   "given": {
+    "address": "9 Harbor Road",
+    "day": "Friday",
+    "quantity": "25"
+   },
+   "missing": null,
+   "raw": "{\n  \"address\": \"9 Harbor Road\",\n  \"day\": \"Friday\",\n  \"quantity\": 25\n}",
+   "parsed": {
+    "address": "9 Harbor Road",
+    "day": "Friday",
+    "quantity": 25
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Pine Street Books about a late shipment with normal priority.",
+   "given": {
+    "customer": "Pine Street Books",
+    "issue": "a late shipment",
+    "priority": "normal"
+   },
+   "missing": null,
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"late shipment\",\n  \"priority\": \"normal\"\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "late shipment",
+    "priority": "normal"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "pine",
+    "street",
+    "books"
+   ]
+  },
+  {
+   "tool": "book_meeting",
+   "args": [
+    "attendee",
+    "day",
+    "time"
+   ],
+   "request": "Book a meeting with Priya on June 3.",
+   "given": {
+    "attendee": "Priya",
+    "day": "June 3"
+   },
+   "missing": "time",
+   "raw": "{\n  \"attendee\": \"Priya\",\n  \"day\": \"June 3\"\n}",
+   "parsed": {
+    "attendee": "Priya",
+    "day": "June 3"
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "send_invoice",
+   "args": [
+    "customer",
+    "amount",
+    "due_date"
+   ],
+   "request": "Send an invoice to Pine Street Books for $3,900.",
+   "given": {
+    "customer": "Pine Street Books",
+    "amount": "$3,900"
+   },
+   "missing": "due_date",
+   "raw": "```json\n{\n  \"customer\": \"Pine Street Books\",\n  \"amount\": 3900,\n  \"due_date\": null\n}\n```",
+   "parsed": {
+    "customer": "Pine Street Books",
+    "amount": 3900,
+    "due_date": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "schedule_delivery",
+   "args": [
+    "address",
+    "day",
+    "quantity"
+   ],
+   "request": "Schedule a delivery to 118 Pine Avenue on June 3.",
+   "given": {
+    "address": "118 Pine Avenue",
+    "day": "June 3"
+   },
+   "missing": "quantity",
+   "raw": "{\n  \"address\": \"118 Pine Avenue\",\n  \"day\": \"June 3\",\n  \"quantity\": null\n}",
+   "parsed": {
+    "address": "118 Pine Avenue",
+    "day": "June 3",
+    "quantity": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": true,
+   "added": {},
+   "dropped": []
+  },
+  {
+   "tool": "open_ticket",
+   "args": [
+    "customer",
+    "issue",
+    "priority"
+   ],
+   "request": "Open a support ticket for Harbor Supply about a login error.",
+   "given": {
+    "customer": "Harbor Supply",
+    "issue": "a login error"
+   },
+   "missing": "priority",
+   "raw": "```json\n{\n  \"customer\": null,\n  \"issue\": \"Login Error\",\n  \"priority\": null\n}\n```",
+   "parsed": {
+    "customer": null,
+    "issue": "Login Error",
+    "priority": null
+   },
+   "invented": {},
+   "missing_left_blank": true,
+   "given_right": false,
+   "added": {},
+   "dropped": [
+    "harbor",
+    "supply"
+   ]
+  }
+ ]
+}

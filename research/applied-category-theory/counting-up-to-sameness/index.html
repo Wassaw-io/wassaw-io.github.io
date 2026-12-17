@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many different tests are there really? · Applied category theory · Joseph Park</title>
+<meta name="description" content="64 bracelets are 13 once you may turn them and flip them.  1,296 booking tests are 666 once the two travelers are interchangeable.  Counting up to sameness, and what it does to the error bar of an evaluation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>How many different tests are there really?</h1>
+
+  <p class="lede">A test set with 200 questions sounds better than one with 40.  If the 200 are five rewordings each of the same 40, the difference is small.  Before counting anything, one has to say which things count as the same, and then the count and its error bar both change.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How many different things are in a collection, once we decide what counts as the same?</span></p>
+    <p><span class="k">Method</span><span class="v">Count the groups of equivalent items directly, and again with Burnside’s formula, which only looks at the symmetries</span></p>
+    <p><span class="k">Result</span><span class="v">64 bracelets of six beads are 13 different ones.  200 test questions from 40 templates can be worth as few as 40</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Smaller test sets that cover the same ground, and honest error bars for evaluations built from templates</span></p>
+  </div>
+  <ul class="skills"><li>Burnside counting</li><li>test design</li><li>effective sample size</li><li>evaluation statistics</li></ul>
+
+  <p class="source">Starts from section 29 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which tries to count the smallest units (“emes”) under mathematics and under physics, and how many of them stand for the same thing to an observer.</p>
+
+<h2>Beads on a ring</h2>
+
+  <p>Every bead has one of the colors.  Choose which changes should not matter, and the rings sort themselves into groups.</p>
+
+  <div class="viz">
+    <h3>All the rings, grouped by what counts as the same</h3>
+    <p class="sub">One ring is shown for each group.  The small number says how many rings are in it.</p>
+    <div id="b1"></div><div id="b2"></div>
+    <div class="controls" id="sym"></div>
+    <svg id="ring" viewBox="0 0 720 300" role="img" aria-label="One ring for each group"></svg>
+    <div class="readout" id="rout"></div>
+    <p class="say" id="rsay"></p>
+  </div>
+
+  <p>Burnside’s formula gets the number of groups without sorting anything.  For each symmetry, count the rings that it leaves alone, and take the average of these counts.  The page computes it both ways, and the two numbers have agreed for every setting of the controls.</p>
+
+  <h2>Test cases for a booking agent</h2>
+
+  <p>An agent books a trip for two people.  Each traveler has a fare type, a seat wish and a bag rule, and it should not matter who is listed first.  Then many tests are repeats.</p>
+
+  <div class="viz">
+    <h3>Tests to write</h3>
+    <p class="sub">Change the number of options, and say what the agent should treat as equal</p>
+    <div id="k1"></div><div id="k2"></div><div id="k3"></div>
+    <div class="controls" id="ks"></div>
+    <svg id="cnt" viewBox="0 0 720 120" role="img" aria-label="Raw and distinct number of tests"></svg>
+    <p class="say" id="ksay"></p>
+  </div>
+
+  <p>The repeats are not useless.  They are the right questions for a different test: does the agent give the same answer when the travelers are swapped?  So one test per group checks the answers, and a few pairs inside a group check that the symmetry holds.</p>
+
+  <h2>What repeats do to an error bar</h2>
+
+  <div class="viz">
+    <h3>200 questions, or 40?</h3>
+    <p class="sub">A model scored 80% on a test set built from templates.  The bars show the 95% interval around that score.</p>
+    <div id="e1"></div><div id="e2"></div><div id="e3"></div>
+    <svg id="err" viewBox="0 0 720 170" role="img" aria-label="Two intervals for the same score"></svg>
+    <div class="readout" id="eout"></div>
+    <p class="say" id="esay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>The things, together with the changes that do not matter, form a groupoid: a category in which every arrow can be undone.  There are two honest ways to count it.  The first counts the groups.  The second gives each group the weight 1 divided by the number of symmetries of one of its members, and the total is then exactly the number of things divided by the number of changes.  For six beads and two colors with turns and flips, that is 64/12 = 5⅓, while the number of groups is 13.  The gap comes from rings that look the same from several sides.</p>
+
+  <p>The second way is the one to use for averages.  If only one test per group is run, each result has to be weighted by the size of its group, or else the score will not match the score on the full set.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Write fewer tests</h3><p>Before generating a test set, list the changes that must not matter: renaming a customer, swapping two items of an order, changing the currency label.  Keep one test per group and spend the saved budget on new kinds of cases.</p></div>
+    <div><h3>Error bars by template</h3><p>When questions come from templates, resample whole templates and not single questions.  With a strong effect of the template, 200 questions can carry the information of about 40, and a difference of 3 points between two prompts then means very little.</p></div>
+    <div><h3>Deduplicate by canonical form</h3><p>To find repeats in a large set, rewrite each item into a standard form (sort the parts whose order does not matter, replace names with placeholders) and compare the forms.  This costs one pass and no model.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>What counts as the same is a decision, and a wrong one hides real failures.  If an agent does worse for the second traveler, a test set with one case per group may miss it, so the pairs inside a group are worth keeping.  The article’s own counts of emes are very rough (it says so), and this page takes the question from there and not the numbers.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Number of groups = (1/|<i>G</i>|) Σ<sub><i>g</i></sub> |Fix(<i>g</i>)|.  For rings, a turn by <i>r</i> places of <i>n</i> beads fixes <i>k</i><sup>gcd(<i>r</i>, <i>n</i>)</sup> colorings.  For two interchangeable travelers with <i>m</i> profiles each there are <i>m</i>(<i>m</i> + 1)/2 unordered pairs.</p>
+    <p>With <i>q</i> questions per template and a correlation ρ between questions from the same template, the effective sample size is <i>N</i>/(1 + (<i>q</i> − 1)ρ) (Kish’s design effect).  The intervals use the normal approximation.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider, toggles, bars } = L, el = V.el; let n = 6, k = 2, S = [true, true, false]; const PAL = [C.s1, C.s4, C.s3, C.s2];
+  const acts = () => { const A = [], id = c => c; const rot = S[0] ? [...Array(n).keys()] : [0], fl = S[1] ? [0, 1] : [0], per = S[2] ? perms(k) : [[...Array(k).keys()]]; rot.forEach(r => fl.forEach(f => per.forEach(p => A.push(c => { const o = Array(n); for (let i = 0; i < n; i++) { let j = f ? (n - i) % n : i; j = (j + r) % n; o[i] = p[c[j]]; } return o; })))); return A; };
+  function perms(m) { if (m === 1) return [[0]]; const out = []; perms(m - 1).forEach(p => { for (let i = 0; i <= p.length; i++) out.push([...p.slice(0, i), m - 1, ...p.slice(i)]); }); return out; }
+  function rings() { const N = k ** n, dec = x => { const c = []; for (let i = 0; i < n; i++) { c.push(x % k); x = Math.floor(x / k); } return c; }, enc = c => c.reduceRight((a, b) => a * k + b, 0), A = acts(), seen = new Uint8Array(N), G = []; let fix = 0; for (let x = 0; x < N; x++) { const c = dec(x), im = A.map(a => enc(a(c))); fix += im.filter(y => y === x).length; if (seen[x]) continue; const o = new Set(im); o.forEach(y => seen[y] = 1); G.push([c, o.size]); }
+    const g = $("ring"), P = G.length, cols = P <= 14 ? 7 : P <= 40 ? 10 : 16, shown = Math.min(P, cols === 16 ? 96 : P), cw = 720 / cols, rows = Math.ceil(shown / cols), H = rows * cw * .98 + 10; g.setAttribute("viewBox", `0 0 720 ${Math.max(120, H)}`); g.textContent = ""; G.sort((a, b) => a[0].reduce((x, y) => x + y, 0) - b[0].reduce((x, y) => x + y, 0)).slice(0, shown).forEach(([c, sz], i) => { const cx = (i % cols + .5) * cw, cy = Math.floor(i / cols) * cw * .98 + cw / 2, R = cw * .34; g.appendChild(el("circle", { cx, cy, r: R, fill: "none", stroke: C.line, "stroke-width": 1.5 })); c.forEach((v, j) => { const a = -Math.PI / 2 + j * 2 * Math.PI / n; g.appendChild(el("circle", { cx: cx + R * Math.cos(a), cy: cy + R * Math.sin(a), r: Math.min(8.5, cw * .085), fill: PAL[v], stroke: C.surface, "stroke-width": 1.5 })); }); if (cols < 16) g.appendChild(el("text", { class: "elabel", x: cx, y: cy + 4, "text-anchor": "middle" }, "×" + sz)); });
+    V.readout($("rout"), [["All rings", N.toLocaleString()], ["Different ones", P.toLocaleString()], ["By Burnside's formula", (fix / A.length).toLocaleString()], ["Symmetries", A.length]]); $("rsay").innerHTML = A.length === 1 ? "Nothing is treated as the same, so every ring is its own group." : `${N.toLocaleString()} divided by ${A.length} would be ${(N / A.length).toFixed(1)}.  The true count is <strong>${P.toLocaleString()}</strong>, because some rings look the same after a turn or a flip and their groups are smaller.` + (shown < P ? `  The first ${shown} are drawn.` : ""); }
+  let rdy = false; slider($("b1"), { label: "Beads", min: 3, max: 8, step: 1, value: 6 }, v => { n = v; if (k ** n > 20000) { } rdy && rings(); }); slider($("b2"), { label: "Colors", min: 2, max: 3, step: 1, value: 2 }, v => { k = v; rdy && rings(); }); toggles($("sym"), [{ label: "turning", on: true }, { label: "flipping over", on: true }, { label: "swapping colors", on: false }], v => { S = v.slice(); rdy && rings(); }); rdy = true; rings();
+  let a = 3, b = 4, c = 3, sw = true, seat = false, r2 = false; const cnt = () => { const m = a * b * c, raw = m * m, d = sw ? m * (m + 1) / 2 : raw; bars($("cnt"), [["all combinations", raw, C.s2], ["different tests", d, C.s1]], { l: 170, h: 40, fmt: v => v.toLocaleString() }); $("ksay").innerHTML = sw ? `With ${m} profiles per traveler there are ${raw.toLocaleString()} ordered pairs, and <strong>${d.toLocaleString()}</strong> once the order does not matter.  The ${m} pairs with two equal travelers have no partner, so the count is a little more than half.` : "If the order of the travelers matters, every combination is its own test."; };
+  slider($("k1"), { label: "Fare types", min: 1, max: 6, step: 1, value: 3 }, v => { a = v; r2 && cnt(); }); slider($("k2"), { label: "Seat wishes", min: 1, max: 6, step: 1, value: 4 }, v => { b = v; r2 && cnt(); }); slider($("k3"), { label: "Bag rules", min: 1, max: 6, step: 1, value: 3 }, v => { c = v; r2 && cnt(); }); toggles($("ks"), [{ label: "the two travelers are interchangeable", on: true }], v => { sw = v[0]; r2 && cnt(); }); r2 = true; cnt();
+  let T = 40, q = 5, rho = .8, r3 = false; const err = () => { const N = T * q, eff = N / (1 + (q - 1) * rho), se = m => 1.96 * Math.sqrt(.8 * .2 / m), g = $("err"), x = V.scale(.5, 1, 190, 700); g.textContent = ""; [.5, .6, .7, .8, .9, 1].forEach(v => { g.appendChild(el("line", { class: "gridline", x1: x(v), x2: x(v), y1: 10, y2: 130 })); g.appendChild(el("text", { class: "axis-text", x: x(v), y: 148, "text-anchor": "middle" }, V.pct(v))); }); [["questions as independent", N, C.s2, 44], ["grouped by template", eff, C.s1, 96]].forEach(([t, m, col, y]) => { const h = se(m), lo = Math.max(.5, .8 - h), hi = Math.min(1, .8 + h); g.append(el("text", { class: "blabel", x: 178, y: y + 4, "text-anchor": "end" }, t), el("line", { x1: x(lo), x2: x(hi), y1: y, y2: y, stroke: col, "stroke-width": 7, "stroke-linecap": "round" }), el("circle", { cx: x(.8), cy: y, r: 6, fill: "#fff" }), el("text", { class: "bval", x: x(.8), y: y - 13, "text-anchor": "middle" }, `${V.pct(Math.max(0, .8 - h), 1)} to ${V.pct(Math.min(1, .8 + h), 1)}`)); }); V.readout($("eout"), [["Questions", N], ["Worth this many independent ones", Math.round(eff)], ["Interval wider by", (se(eff) / se(N)).toFixed(2) + "×"]]); $("esay").innerHTML = eff < N - .5 ? `${N} questions carry about as much information as <strong>${Math.round(eff)}</strong> independent ones.  Adding templates helps more than adding rewordings.` : "The questions are independent here, so nothing is lost."; };
+  slider($("e1"), { label: "Templates", min: 5, max: 100, step: 5, value: 40 }, v => { T = v; r3 && err(); }); slider($("e2"), { label: "Questions per template", min: 1, max: 20, step: 1, value: 5 }, v => { q = v; r3 && err(); }); slider($("e3"), { label: "Likeness in a template", min: 0, max: 100, step: 5, value: 80, fmt: v => (v / 100).toFixed(2) }, v => { rho = v / 100; r3 && err(); }); r3 = true; err();
+})();
+</script>
+
+</body>
+</html>

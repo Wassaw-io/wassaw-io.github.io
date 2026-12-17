@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The alarm that goes off when business improves · Tutoring · Joseph Park</title>
+<meta name="description" content="Data drift and concept drift explained with two sliders, a PSI alarm and an accuracy alarm.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The alarm that goes off when business improves">
+<meta property="og:description" content="Data drift and concept drift explained with two sliders, a PSI alarm and an accuracy alarm.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/drift-alarm/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/drift-alarm/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>The alarm that goes off when business improves</h1>
+  <p class="lede">A deployed model can meet new kinds of customers, or the rules that customers follow can change.  The most common drift alarm only notices the first, and the first is often harmless.</p>
+  <p class="seen">Used on this site in <a href="/work/ml-lifecycle/">When to stop tuning</a>.</p>
+
+<div class="viz">
+  <h3>Change the customers, or change the rules</h3>
+  <p class="sub">The model learned that customers from paid ads leave at 12% a month and the rest at 6%.  At training time, 55% came from paid ads.  Move either slider and see which alarm reacts.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Two changes that look alike from far away</h3>
+<p>You learn to play chess against your cousins.  Then one of two things happens.  Either you move to a new school and play different people, or somebody changes how the knight moves.  In both cases “something changed.”  In the first case your skill still works.  In the second, it does not.</p>
+<p>A model has the same two situations.  New kinds of customers are new opponents.  A change in why customers leave is a new rule for the knight.  The usual alarm, called PSI, only counts who is coming through the door.  It cannot see the rules.</p>
+<p>In the case study on this site, the business did better marketing and fewer customers came from paid ads, 18% where it had been 55%.  The alarm went to more than twice its limit, and the model was as accurate as before.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Factor the joint distribution</h3>
+<p>Everything the model deals with is \(p(x, y) = p(y \mid x)\,p(x)\).  A model learns \(p(y\mid x)\).  So there are two separate ways for the world to move.</p>
+<ul class="plain">
+  <li><strong>Covariate shift:</strong> \(p(x)\) changes and \(p(y\mid x)\) does not.</li>
+  <li><strong>Concept drift:</strong> \(p(y\mid x)\) changes.</li>
+</ul>
+<p>PSI compares binned shares \(r_i\) at training time and \(c_i\) now:</p>
+<p>\[ \mathrm{PSI} = \sum_i (c_i - r_i)\,\ln\frac{c_i}{r_i} . \]</p>
+<p>Every term is nonnegative, and the sum only involves \(x\).  Check it by hand for the case study: shares of 0.55 and 0.45 became 0.18 and 0.82, which gives \(0.413 + 0.222 = 0.635\).</p>
+<p>The sensible monitor therefore has a second instrument that uses outcomes, such as calibration or AUC on the newest labelled customers.  On this site the rule asks for two of three signals to agree.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>When does covariate shift hurt?</h3>
+<p>PSI is the symmetrized Kullback-Leibler divergence \(D(c\Vert r) + D(r\Vert c)\), so it measures how distinguishable two input distributions are.  Being distinguishable and being costly are different.  The risk under the new inputs is</p>
+<p>\[ R_{\text{new}}(f) = \mathbb E_{x\sim r}\!\left[\frac{c(x)}{r(x)}\;\mathbb E\big[\ell(f(x),Y)\mid x\big]\right], \]</p>
+<p>so it moves only where the density ratio and the conditional loss are large together.  If \(f\) is close to \(\mathbb E[Y\mid x]\) everywhere, reweighting changes little.  If \(f\) is misspecified, it was a compromise tuned to \(r\), and weighting by \(c/r\) gives a better one (Shimodaira, 2000), at the cost of variance when the ratio is large.</p>
+<p>Two practical notes.  With enough rows any two-sample test rejects, so a threshold on effect size is needed as well.  And labels often arrive late (three months late for a three-month churn model), which is the honest reason input drift is watched at all.  It is early, and it is indirect.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Which situation should worry you most?</p>
+    <button type="button" data-say="That is the case study.  The customers changed and the model kept working.">PSI jumps to 0.60 and calibration stays within 8%</button>
+    <button type="button" data-ok data-say="The same kinds of customers are behaving differently, so the relationship the model learned has changed, and the usual alarm is silent.">PSI stays at 0.02 and the model’s predicted rates are off by 40%</button>
+    <button type="button" data-say="That is worth a look, and on its own it is a small, temporary change in who arrived.">PSI reaches 0.12 in one quarter and returns to 0.03 in the next</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>A joint law factors into a marginal and a kernel.  The model is an estimate of the kernel.  Any statistic computed from \(x\) alone is a function of the marginal, so it is constant along every path that changes only the kernel.  The two sliders in the figure are those two coordinates.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Covariate shift is the same law with new initial conditions.  Concept drift is a change in the law.  A pendulum clock moved to a warmer room has new conditions, and you would check it before rebuilding it.  A pendulum clock taken to the Moon runs slow for a different reason, even if every input you thought to log looks the same.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Input checks and output checks are different monitors.  Validating the request schema tells you the traffic looks different.  Tracking the error rate tells you the service is failing.  Paging someone at 3 a.m. on the first alone trains everyone to ignore the page.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>When the drift alarm fires, do we check whether accuracy moved before we pay for a retrain?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/overfitting/">The student who memorized the practice exam</a></span><span><a href="/tutoring/judging-a-model/new-kinds/">A detector only knows what it has been shown</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 300, h: 520 }); let paid = .55, rate = .12; const R0 = .55, psi = c => (c - R0) * Math.log(c / R0) + (R0 - c) * Math.log((1 - c) / (1 - R0));
+function draw() {
+  p.clear(); const s = p.small, S = psi(paid), pred = paid * .12 + (1 - paid) * .06, act = paid * rate + (1 - paid) * .06, err = Math.abs(act - pred) / act;
+  const bar = (x, t, v) => { p.text(x + 32, 18, t, { at: "middle", c: C.text }); p.rect(x, 28, 64, 170 * v - 1, C.orange, { rx: 2 }); p.rect(x, 28 + 170 * v + 1, 64, 170 * (1 - v) - 1, C.blue, { rx: 2 }); p.text(x + 32, 214, Math.round(v * 100) + "% paid", { at: "middle" }); };
+  bar(14, "training", R0); bar(98, "now", paid); const lx = s ? 200 : 14, ly = s ? 60 : 238; p.rect(lx, ly, 11, 11, C.orange); p.text(lx + 17, ly + 10, "paid ads"); p.rect(lx, ly + 20, 11, 11, C.blue); p.text(lx + 17, ly + 30, "all other channels");
+  const A = T.axes(p, { x: [0, 1], y: [0, .6], xt: [0, .25, .5, .75, 1], yt: [0, .3, .6], yf: v => Math.round(v * 100) + "%", xl: "input drift (PSI)", yl: "error in predicted rate", m: s ? { l: 52, r: 16, t: 270, b: 44 } : { l: 268, r: 18, t: 28, b: 44 } });
+  p.rect(A.X(.25), A.y1, A.x1 - A.X(.25), A.Y(.3) - A.y1, C.orange, { opacity: .1 }); p.rect(A.x0, A.y1, A.X(.25) - A.x0, A.Y(.3) - A.y1, C.orange, { opacity: .22 }); A.v(.25, C.muted); A.h(.3, C.muted);
+  p.text((A.X(.25) + A.x1) / 2, A.y0 - 12, "alarm fires, model is fine", { at: "middle", size: 12 }); p.text((A.X(.25) + A.x1) / 2, A.y1 + 18, "both alarms, retrain", { at: "middle", size: 12 }); p.text(A.x0 + 6, A.y1 + 18, "silent", { size: 12, c: "#ee8a61" }); p.text(A.x0 + 6, A.y1 + 33, "failure", { size: 12, c: "#ee8a61" });
+  A.dot(Math.min(1, S), Math.min(.6, err), 8, C.accent, { stroke: C.surface, "stroke-width": 2 });
+  T.say("a-s", `PSI is <strong>${S.toFixed(2)}</strong> and the predicted monthly rate is off by <strong>${(err * 100).toFixed(0)}%</strong>.  ` + (S >= .25 && err < .3 ? (err < .02 ? "The drift alarm says retrain.  The model is still right about the customers it sees." : "The drift alarm says retrain, and the error is still inside the limit.") : S < .25 && err >= .3 ? "The drift alarm is silent and the predictions are wrong.  This is the case to fear." : S >= .25 ? "Both instruments agree, so retraining is justified." : "Neither limit has been reached."));
+}
+T.slider("a-c", { label: "customers from paid ads", min: .05, max: .95, step: .01, value: paid, fmt: v => Math.round(v * 100) + "%" }, v => { paid = v; draw(); }); T.slider("a-c", { label: "how fast paid customers leave", min: .03, max: .3, step: .01, value: rate, fmt: v => Math.round(v * 100) + "% a month" }, v => { rate = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

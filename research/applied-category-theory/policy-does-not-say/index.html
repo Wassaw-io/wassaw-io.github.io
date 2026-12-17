@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the policy does not say · Applied category theory · Joseph Park</title>
+<meta name="description" content="A four-line return policy has 64 possible cases.  A program finds the 10 it is silent on and the 2 where it contradicts itself.  A small language model reads the same policy and says “Unclear” in the wrong places.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>What the policy does not say</h1>
+
+  <p class="lede">A return policy of four sentences looks complete.  It has 64 possible cases, it says nothing about 10 of them, and it gives two different answers to 2 others.  A few lines of code find all twelve before the first customer does.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which cases does a written policy settle, and does a language model know which ones it does not?</span></p>
+    <p><span class="k">Method</span><span class="v">Try all 64 cases against the rules, then give a small open model the same policy and the same cases</span></p>
+    <p><span class="k">Result</span><span class="v">The policy settles 52 cases, is silent on 10 and contradicts itself on 2.  The model said “Unclear” 37 times, and only 8 of those were cases the policy leaves open</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Finding gaps in instructions before an agent has to guess, and letting earlier decisions settle new ones</span></p>
+  </div>
+  <ul class="skills"><li>policy testing</li><li>prompt evaluation</li><li>Kan extensions</li><li>escalation rules</li></ul>
+
+  <p class="source">Starts from section 28 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which asks which axioms mathematics can have, and uses the continuum hypothesis as an example of a question that the accepted axioms leave open.</p>
+
+<h2>Put a case to the policy</h2>
+
+  <p>Here is the policy.  Set the facts of a case and see which sentences apply to it.</p>
+
+  <div class="viz">
+    <h3>One customer at the counter</h3>
+    <p class="sub">A sentence lights up when it applies to the case</p>
+    <div class="controls" id="facts"></div>
+    <svg id="pol" viewBox="0 0 720 190" role="img" aria-label="Four policy sentences and their answers"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>All 64 cases at once</h2>
+
+  <div class="viz">
+    <h3>Where the policy answers</h3>
+    <p class="sub">Each square is one case.  Click a square to load it above.  Switch between what the policy says and what the model said.</p>
+    <div class="controls" id="which"></div>
+    <div class="controls" id="rules"></div>
+    <svg id="map" viewBox="0 0 720 330" role="img" aria-label="Grid of 64 cases colored by the answer"></svg>
+    <div class="legend" id="leg"></div>
+    <div class="readout" id="mout"></div>
+    <p class="say" id="msay"></p>
+  </div>
+
+  <p>The model (Qwen2.5-1.5B-Instruct, which runs on a laptop without a graphics card) matched the policy in 30 of 64 cases.  It found 22 of the 34 refunds.  It never said “No”: for all 18 cases where the policy refuses a refund it answered “Unclear”.  Its stated probability does not help either, with a mean of 0.74 on the refusals and 0.70 on the silent cases.  A larger model would do better, and the same 64 questions would show by how much.</p>
+
+  <h2>Two ways to fill a gap, and no way to choose</h2>
+
+  <p>When the rules are silent, adding “refund” or adding “no refund” are both consistent with everything written so far.  Nothing inside the policy can decide between them.  Logicians call such a statement independent.  Someone outside the rules has to choose, and it is better if this is the person who owns the policy and not the agent at 2 AM.</p>
+
+  <div class="viz">
+    <h3>One extra sentence</h3>
+    <p class="sub">The program tried every sentence of the form “if this (and this) then refund or no refund” and kept those that add no conflict.  These close the most gaps.</p>
+    <table id="cand"></table>
+    <div id="csay"></div>
+  </div>
+
+  <h2>Let earlier decisions settle new ones</h2>
+
+  <p>Sometimes there are no written rules, only past decisions.  If it is agreed that an earlier return of a cheaper item should never be treated worse, then each decision settles many other cases.  Click the squares to record decisions.</p>
+
+  <div class="viz">
+    <h3>What the precedents force</h3>
+    <p class="sub">Click once for “refunded”, again for “refused”, again to clear.  Pale squares follow from the decisions.</p>
+    <div class="controls" id="pb"></div>
+    <svg id="prec" viewBox="0 0 720 320" role="img" aria-label="Grid of days since purchase against price"></svg>
+    <div class="readout" id="pout"></div>
+    <p class="say" id="psay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>The cases form an ordered set, and a decision rule is an order-preserving map from the cases to {no, yes}.  The precedents give this map on a few points.  There are two canonical ways to extend it to all points.  The left Kan extension says “refund” only where some precedent forces it.  The right Kan extension says “refund” wherever no precedent forbids it.  Where the two agree, the precedents settle the case.  Where they differ, the case is open.</p>
+
+  <p>This gives a definition of “settled” that does not depend on anyone’s feeling of confidence, and it costs two comparisons per precedent.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Test the instructions before the model</h3><p>List the facts that a policy mentions, try all combinations, and take the gaps and conflicts to the policy’s owner.  With six yes-or-no facts this is 64 cases.  With twenty it is about a million, which a laptop still does in seconds.  No model is needed for this step.</p></div>
+    <div><h3>An evaluation set for free</h3><p>The same enumeration gives questions with known answers, including the ones where the right answer is “the policy does not say”.  Those are usually missing from hand-written test sets, and they are where a model is most likely to make something up.</p></div>
+    <div><h3>Approval by precedent</h3><p>An agent approves an expense when the left extension says yes, refuses when the right one says no, and asks a person in between.  Each answer from the person becomes a new precedent, so the share of questions falls with use and every automatic decision can name the precedent behind it.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The policy was written for this page, and its gaps are there on purpose.  Turning a real policy into rules is the difficult part, and a model can propose that translation while a person checks it.  The model test uses one small model and one prompt, so it shows that the failure happens and not how common it is in general.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>For a set of precedents <i>P</i> in an ordered set <i>C</i> with decisions <i>d</i>: <i>P</i> → {0, 1}, the left extension at <i>c</i> is the maximum of <i>d</i>(<i>p</i>) over <i>p</i> ≤ <i>c</i>, and the right extension is the minimum of <i>d</i>(<i>p</i>) over <i>p</i> ≥ <i>c</i>.  If left is larger than right anywhere, the precedents contradict the assumption that the rule preserves the order.</p>
+    <p>The model’s answer is the most probable of “Yes”, “No” and “Unclear” under greedy scoring.  Code: <code>research/applied-category-theory/code/exp_policy_gaps.py</code>, results in <code>code/results/policy_gaps.json</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, btn, toggles } = L, el = V.el, D = {"rows":[[true,true,true,true,true,true,"yes","Yes"],[true,true,true,true,true,false,"yes","Unclear"],[true,true,true,true,false,true,"yes","Yes"],[true,true,true,true,false,false,"yes","Yes"],[true,true,true,false,true,true,"yes","Unclear"],[true,true,true,false,true,false,"yes","Unclear"],[true,true,true,false,false,true,"yes","Yes"],[true,true,true,false,false,false,"yes","Unclear"],[true,true,false,true,true,true,"yes","Unclear"],[true,true,false,true,true,false,"yes","Unclear"],[true,true,false,true,false,true,"yes","Yes"],[true,true,false,true,false,false,"yes","Unclear"],[true,true,false,false,true,true,"yes","Unclear"],[true,true,false,false,true,false,"yes","Unclear"],[true,true,false,false,false,true,"yes","Unclear"],[true,true,false,false,false,false,"yes","Unclear"],[true,false,true,true,true,true,"yes","Yes"],[true,false,true,true,true,false,"yes","Yes"],[true,false,true,true,false,true,"yes","Yes"],[true,false,true,true,false,false,"yes","Yes"],[true,false,true,false,true,true,"yes","Yes"],[true,false,true,false,true,false,"yes","Yes"],[true,false,true,false,false,true,"yes","Yes"],[true,false,true,false,false,false,"yes","Yes"],[true,false,false,true,true,true,"yes","Yes"],[true,false,false,true,true,false,"yes","Yes"],[true,false,false,true,false,true,"yes","Yes"],[true,false,false,true,false,false,"yes","Yes"],[true,false,false,false,true,true,"yes","Yes"],[true,false,false,false,true,false,"yes","No"],[true,false,false,false,false,true,"yes","Yes"],[true,false,false,false,false,false,"yes","Yes"],[false,true,true,true,true,true,"no","Unclear"],[false,true,true,true,true,false,"no","Unclear"],[false,true,true,true,false,true,"silent","Yes"],[false,true,true,true,false,false,"silent","Unclear"],[false,true,true,false,true,true,"no","Unclear"],[false,true,true,false,true,false,"no","Unclear"],[false,true,true,false,false,true,"silent","Unclear"],[false,true,true,false,false,false,"silent","Unclear"],[false,true,false,true,true,true,"no","Unclear"],[false,true,false,true,true,false,"no","Unclear"],[false,true,false,true,false,true,"silent","Unclear"],[false,true,false,true,false,false,"no","Unclear"],[false,true,false,false,true,true,"no","Unclear"],[false,true,false,false,true,false,"no","Unclear"],[false,true,false,false,false,true,"silent","Unclear"],[false,true,false,false,false,false,"no","Unclear"],[false,false,true,true,true,true,"conflict","Yes"],[false,false,true,true,true,false,"conflict","Unclear"],[false,false,true,true,false,true,"yes","Yes"],[false,false,true,true,false,false,"yes","Yes"],[false,false,true,false,true,true,"no","Unclear"],[false,false,true,false,true,false,"no","Unclear"],[false,false,true,false,false,true,"silent","Yes"],[false,false,true,false,false,false,"silent","Unclear"],[false,false,false,true,true,true,"no","Unclear"],[false,false,false,true,true,false,"no","Unclear"],[false,false,false,true,false,true,"silent","Yes"],[false,false,false,true,false,false,"no","Unclear"],[false,false,false,false,true,true,"no","Unclear"],[false,false,false,false,true,false,"no","Unclear"],[false,false,false,false,false,true,"silent","Unclear"],[false,false,false,false,false,false,"no","Unclear"]]}; const F = ["damaged", "opened", "within 30 days", "has receipt", "sale item", "member"], KEY = ["damaged", "opened", "within30", "receipt", "sale", "member"];
+  const RULES = [["Damaged items are refunded.", c => c[0], 1], ["An unopened item returned within 30 days with a receipt is refunded.", c => c[2] && c[3] && !c[1], 1], ["After 30 days non-members get no refund, unless the item is damaged.", c => !c[2] && !c[0] && !c[5], 0], ["Sale items are not refunded, unless they are damaged.", c => c[4] && !c[0], 0]]; const on = [true, true, true, true]; let dflt = false, first = false, view = "policy";
+  const decide = c => { const s = RULES.map((r, i) => on[i] && r[1](c) ? r[2] : null).filter(v => v !== null); if (!s.length) return dflt ? "no" : "silent"; if (s.includes(1) && s.includes(0)) return first ? "no" : "conflict"; return s[0] ? "yes" : "no"; };
+  const COL = { yes: C.s3, no: C.s2, silent: C.s4, conflict: C.s1 }, WORD = { yes: "refund", no: "no refund", silent: "the policy is silent", conflict: "the policy contradicts itself" }; let cur = [false, true, true, true, false, false];
+  const modelOf = c => D.rows.find(r => c.every((v, i) => r[i] === v))[7];
+  const tg = []; F.forEach((f, i) => { const b = btn(f, () => { cur[i] = !cur[i]; show(); }); tg.push(b); $("facts").appendChild(b); });
+  const g = $("pol"), R = RULES.map((r, i) => { const y = 8 + i * 45, bx = el("rect", { x: 2, y, width: 716, height: 38, rx: 6, stroke: C.line, fill: C.bg }), t = el("text", { class: "blabel", x: 18, y: y + 24 }, `${i + 1}.  ${r[0]}`), a = el("text", { class: "bval", x: 700, y: y + 24, "text-anchor": "end" }); g.append(bx, t, a); return { bx, t, a }; });
+  function show() { tg.forEach((b, i) => { b.classList.toggle("on", cur[i]); b.setAttribute("aria-pressed", cur[i]); }); RULES.forEach((r, i) => { const a = on[i] && r[1](cur); R[i].bx.setAttribute("stroke", a ? (r[2] ? C.s3 : C.s2) : C.line); R[i].bx.setAttribute("stroke-width", a ? 2 : 1); R[i].t.setAttribute("opacity", a ? 1 : .68); R[i].a.textContent = a ? (r[2] ? "refund" : "no refund") : ""; }); const v = decide(cur), n = RULES.filter((r, i) => on[i] && r[1](cur)).length; V.readout($("out"), [["Sentences that apply", n], ["Policy says", WORD[v]], ["The model said", modelOf(cur)]]); $("say").innerHTML = v === "silent" ? "<strong>No sentence applies.</strong>  Whoever answers this customer is making up a rule." : v === "conflict" ? "<strong>Two sentences apply and they disagree.</strong>  The answer depends on which one is read last." : `The policy settles this case: ${WORD[v]}.`; mark(); }
+  // map: rows = damaged,opened,within30 ; columns = receipt, sale, member
+  const m = $("map"), tile = []; const X0 = 250, Y0 = 46, S = 32; let sel; const bits = n => [4, 2, 1].map(b => !(n & b));
+  for (let a = 0; a < 8; a++) { const A = bits(a); m.appendChild(el("text", { class: "nlabel", x: X0 - 12, y: Y0 + a * S + 20, "text-anchor": "end" }, [A[0] ? "damaged" : "intact", A[1] ? "opened" : "unopened", A[2] ? "in time" : "late"].join(", "))); for (let b = 0; b < 8; b++) { const B = bits(b), c = [...A, ...B], r = el("rect", { x: X0 + b * 54, y: Y0 + a * S, width: 51, height: S - 3, rx: 3, style: "cursor:pointer" }); r.addEventListener("click", () => { cur = c.slice(); show(); }); m.appendChild(r); tile.push({ c, r, x: X0 + b * 54 + 25, y: Y0 + a * S }); } } [["receipt", 4], ["sale", 2], ["member", 1]].forEach(([t, k], i) => { m.appendChild(el("text", { class: "elabel", x: X0 - 12, y: 12 + i * 13, "text-anchor": "end" }, t)); for (let b = 0; b < 8; b++) m.appendChild(el("text", { class: "elabel", x: X0 + b * 54 + 25, y: 12 + i * 13, "text-anchor": "middle" }, b & k ? "no" : "yes")); }); sel = el("rect", { width: 55, height: S + 1, rx: 4, fill: "none", stroke: "#fff", "stroke-width": 2 }); m.appendChild(sel);
+  const mark = () => { const q = tile.find(o => o.c.every((v, i) => v === cur[i])); sel.setAttribute("x", q.x - 27); sel.setAttribute("y", q.y - 2); };
+  const MC = { Yes: "yes", No: "no", Unclear: "silent" }; tile.forEach(o => L.hint(m, o.r, () => [o.c.map((v, i) => v ? F[i] : null).filter(Boolean).join(", ") || "none of the six", `policy: ${WORD[decide(o.c)]}`, `model: ${modelOf(o.c)}`], 720, [o.x, o.y]));
+  function paint() { const n = { yes: 0, no: 0, silent: 0, conflict: 0 }; tile.forEach(o => { const t = decide(o.c), v = view === "policy" ? t : MC[modelOf(o.c)]; n[t]++; o.r.setAttribute("fill", COL[v]); o.r.setAttribute("opacity", view === "policy" ? .9 : MC[modelOf(o.c)] === t || (t === "conflict" && v === "silent") ? .95 : .35); }); $("leg").textContent = ""; L.legend($("leg"), [[C.s3, "refund"], [C.s2, "no refund"], [C.s4, view === "policy" ? "silent" : "“Unclear”"], ...(view === "policy" ? [[C.s1, "contradiction"]] : [])]); const ok = tile.filter(o => { const t = decide(o.c); return MC[modelOf(o.c)] === t || (t === "conflict" && modelOf(o.c) === "Unclear"); }).length; V.readout($("mout"), view === "policy" ? [["Settled", n.yes + n.no + " <small>of 64</small>"], ["Silent", n.silent], ["Contradictions", n.conflict]] : [["Model agrees with the policy", ok + " <small>of 64</small>"], ["“Unclear” in total", tile.filter(o => modelOf(o.c) === "Unclear").length], ["“Unclear” and right", tile.filter(o => ["silent", "conflict"].includes(decide(o.c)) && modelOf(o.c) === "Unclear").length]]); $("msay").innerHTML = view !== "policy" ? "Bright squares are cases where the model agrees with the policy as written.  Pale ones are mistakes." : n.silent + n.conflict === 0 ? "<strong>Every case has exactly one answer.</strong>" : `${n.silent + n.conflict} cases still need a decision from the policy's owner.`; show(); }
+  const vb = [["What the policy says", "policy"], ["What the model said", "model"]].map(([t, v]) => { const b = btn(t, () => { view = v; vb.forEach(q => q.classList.toggle("on", q === b)); paint(); }); $("which").appendChild(b); return b; }); vb[0].classList.add("on");
+  toggles($("rules"), [{ label: "add: otherwise, no refund", on: false }, { label: "add: if two sentences disagree, refuse", on: false }], v => { [dflt, first] = v; paint(); }); paint();
+  // candidate sentences
+  const lit = []; F.forEach((f, i) => [true, false].forEach(v => lit.push([i, v]))); const name = ([i, v]) => [["damaged", "not damaged"], ["opened", "unopened"], ["within 30 days", "after 30 days"], ["with a receipt", "without a receipt"], ["a sale item", "not a sale item"], ["a member", "not a member"]][i][v ? 0 : 1]; const all = tile.map(o => o.c), base = all.map(decide), good = []; const conds = lit.map(a => [a]); lit.forEach((a, i) => lit.slice(i + 1).forEach(b => a[0] !== b[0] && conds.push([a, b]))); conds.forEach(q => [1, 0].forEach(v => { let fill = 0, bad = 0; all.forEach((c, i) => { if (!q.every(([k, w]) => c[k] === w)) return; if (base[i] === "silent") fill++; else if (base[i] === "yes" && !v || base[i] === "no" && v) bad++; }); if (fill === base.filter(b => b === "silent").length && !bad) good.push([q.map(name).join(" and "), v]); }));
+  const part = []; conds.forEach(q => [1, 0].forEach(v => { let fill = 0, bad = 0; all.forEach((c, i) => { if (!q.every(([k, w]) => c[k] === w)) return; if (base[i] === "silent") fill++; else if (base[i] === "yes" && !v || base[i] === "no" && v) bad++; }); if (!bad && fill) part.push([q.map(name).join(" and "), v, fill]); })); part.sort((a, b) => b[2] - a[2]); V.table($("cand"), ["If the item is, or the customer is", "Then", "Gaps closed"], (good.length ? part.filter(p => p[2] === 10) : part).slice(0, 8).map(p => [p[0], p[1] ? "refund" : "no refund", `${p[2]} of ${base.filter(b => b === "silent").length}`]));
+  $("csay").insertAdjacentHTML("beforeend", `<p class="say">${good.length ? `${good.length} sentences close every gap on their own.` : "<strong>No single sentence of this form closes all the gaps</strong> without contradicting the rest of the policy, so the owner has at least two decisions to make.  The table shows the sentences that close the most."}</p>`);
+  // precedents
+  const P = $("prec"), NX = 12, NY = 8, cw = 49, ch = 31, px = 92, py = 14, dec = {}; const sq = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const r = el("rect", { x: px + i * cw, y: py + j * ch, width: cw - 3, height: ch - 3, rx: 3, style: "cursor:pointer" }), k = i + "," + j; r.addEventListener("click", () => { dec[k] = dec[k] === undefined ? 1 : dec[k] === 1 ? 0 : undefined; if (dec[k] === undefined) delete dec[k]; pre(); }); P.appendChild(r); const t = el("text", { class: "nlabel", x: px + i * cw + cw / 2 - 1.5, y: py + j * ch + 19, "text-anchor": "middle", "pointer-events": "none" }); P.appendChild(t); sq.push({ i, j, k, r, t }); } for (let j = 0; j < NY; j++) P.appendChild(el("text", { class: "axis-text", x: px - 10, y: py + j * ch + 19, "text-anchor": "end" }, "$" + 50 * (NY - j))); for (let i = 0; i < NX; i++) P.appendChild(el("text", { class: "axis-text", x: px + i * cw + cw / 2, y: py + NY * ch + 14, "text-anchor": "middle" }, 5 * (i + 1))); P.append(el("text", { class: "axis-text", x: px + NX * cw / 2, y: py + NY * ch + 36, "text-anchor": "middle" }, "days since purchase"));
+  // more favorable = fewer days, lower price (larger j)
+  function pre() { const K = Object.entries(dec).map(([k, v]) => [...k.split(",").map(Number), v]); let yes = 0, no = 0, bad = 0; sq.forEach(s => { const l = K.some(([i, j, v]) => v === 1 && s.i <= i && s.j >= j), r = K.some(([i, j, v]) => v === 0 && s.i >= i && s.j <= j), d = dec[s.k]; const st = l && r ? "bad" : l ? "yes" : r ? "no" : "open"; if (st === "bad") bad++; else if (st === "yes") yes++; else if (st === "no") no++; s.r.setAttribute("fill", { bad: C.s1, yes: C.s3, no: C.s2, open: C.bg }[st]); s.r.setAttribute("stroke", st === "open" ? C.line : "none"); s.r.setAttribute("opacity", d !== undefined || st === "open" ? 1 : .42); s.t.textContent = d === 1 ? "yes" : d === 0 ? "no" : ""; }); V.readout($("pout"), [["Decisions on record", K.length], ["Cases settled", `${yes + no} <small>of ${NX * NY}</small>`], ["Still open", NX * NY - yes - no - bad]]); $("psay").innerHTML = bad ? `<strong>The decisions contradict each other</strong> on ${bad} blue squares: a better case was refused while a worse one was refunded.  One of them has to be looked at again.` : K.length ? `${K.length} decision${K.length > 1 ? "s" : ""} settle${K.length > 1 ? "" : "s"} ${yes + no} of ${NX * NY} cases.  An agent can handle those and send the rest to a person.` : "No decisions yet, so every case goes to a person."; }
+  const set = o => { Object.keys(dec).forEach(k => delete dec[k]); Object.assign(dec, o); pre(); }; [["Four decisions", { "4,3": 1, "1,1": 1, "9,5": 0, "6,2": 0 }], ["Two that clash", { "8,2": 1, "4,5": 0 }], ["Clear", {}]].forEach(([t, o]) => $("pb").appendChild(btn(t, () => set(o)))); set({ "4,3": 1, "1,1": 1, "9,5": 0, "6,2": 0 });
+})();
+</script>
+
+</body>
+</html>

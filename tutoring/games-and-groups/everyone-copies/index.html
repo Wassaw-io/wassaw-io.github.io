@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty-five people agree, and only two of them thought about it · Tutoring · Joseph Park</title>
+<meta name="description" content="Information cascades and conformity explained with a line of simulated voters.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Twenty-five people agree, and only two of them thought about it">
+<meta property="og:description" content="Information cascades and conformity explained with a line of simulated voters.">
+<meta property="og:image" content="https://wassaw.io/tutoring/games-and-groups/everyone-copies/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/games-and-groups/everyone-copies/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/games-and-groups/">Games and group decisions</a></p>
+  <h1>Twenty-five people agree, and only two of them thought about it</h1>
+  <p class="lede">Agreement is good evidence when people decide separately.  When each person can see the votes before theirs, a long line of agreement may rest on the first two.</p>
+  <p class="seen">Used on this site in <a href="/Blog/traitors/2026-11-16-quiet-vs-loud-survival-evaluation/">Do quiet players survive The Traitors? (blog)</a>.</p>
+
+<div class="viz">
+  <h3>The line of voters</h3>
+  <p class="sub">The right answer is green.  Each person gets a private hint that is usually right, then votes.  The small dot is the hint and the large square is the vote.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Two empty restaurants</h3>
+<p>Two new restaurants open side by side.  The first couple picks the one on the left, for no strong reason.  The second couple sees people inside and goes left too.  By eight o’clock there is a line on the left and nobody on the right.  Everyone in the line took the line as evidence.</p>
+<p>The food might be better on the right.  Plenty of people may have read a good review of it.  They saw the line and set the review aside.</p>
+<p>In the figure, make the votes secret and run it again.  The hints are the same, and the group does better, since every hint gets counted.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>When copying is sensible</h3>
+<p>Say each hint is right with probability \(p\), independently.  If the first two votes agree, they carry two hints.  The third person has one hint of their own.  If it disagrees, the evidence is still two against one, so the sensible choice is to follow the crowd.  The fourth person knows that the third would have done this in any case, and learns nothing from the third vote.  From there on, nobody’s hint is recorded.</p>
+<p>The vote count behaves like a random walk that stops at \(+2\) or \(-2\).  The chance that it stops at the wrong side is</p>
+<p>\[ \frac{(1-p)^2}{p^2+(1-p)^2}, \]</p>
+<p>which is 22% at \(p=0.65\), no matter how many people are in the line.  With 25 secret votes, the majority is wrong about 6% of the time, and more voters keep lowering it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Cascades are fragile, and why that helps</h3>
+<p>In the model of Bikhchandani, Hirshleifer and Welch (1992), the public belief is a martingale that stops moving once it is strong enough to overrule any private signal.  With bounded likelihood ratios, this happens in finite time almost surely, and with positive probability on the wrong side.  If private signals can be arbitrarily strong, learning is eventually correct (Smith and Sørensen, 2000).</p>
+<p>A cascade rests on about two signals’ worth of evidence, so one credible public disclosure can reverse it.  In experiments people put more weight on their own signal than the model does, which breaks cascades earlier and makes the group more accurate.</p>
+<p>Conformity is a different mechanism.  In the model used in the blog post, a late voter blends an independent judgment with the running tally, \((1-\gamma)\,p_{\text{own}}+\gamma\,p_{\text{tally}}\).  This is a reinforcement process of Pólya urn type, where early votes have a lasting effect on the final share.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">In a hiring meeting, the most senior person speaks first and everyone agrees.  What is the cheapest improvement?</p>
+    <button type="button" data-say="If they hear the first opinion before giving their own, they add little.">Invite more people</button>
+    <button type="button" data-ok data-say="The same people with the same information, and their opinions are now separate.">Have everyone write down a score before anyone speaks</button>
+    <button type="button" data-say="More talk after an early opinion tends to collect reasons for it.">Let the meeting run longer</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Condorcet’s jury theorem says that if each of \(n\) independent voters is right with probability \(p>\tfrac12\), then the majority is right with probability tending to 1.  Independence is doing the work.  Copying leaves \(p\) alone and removes the independence.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Averaging many models helps only as far as their errors differ.  A random forest goes out of its way to make its members disagree, by giving each one different rows and columns.  Five copies of one model are one model.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Did people write down their view before hearing everyone else’s?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/games-and-groups/weigh-the-clues/">How much is a clue worth?</a></span><span><a href="/tutoring/games-and-groups/">All of Games and group decisions</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 170, h: 250 }), r = T.rng(42), N = 25; let pr = .65, secret = false, L = [], st = { secret: [0, 0], open: [0, 0] };
+function line() { const h = T.range(N, () => r() < pr ? 1 : -1), v = []; let s = 0; h.forEach(x => { const c = secret || Math.abs(s) < 2 ? x : Math.sign(s); v.push([x, c, !secret && Math.abs(s) >= 2]); if (secret || Math.abs(s) < 2) s += c; }); return v; }
+const won = v => T.sum(v.map(x => x[1])) > 0, run = k => { for (let i = 0; i < k; i++) { L = line(); const b = st[secret ? "secret" : "open"]; b[1]++; b[0] += won(L) ? 0 : 1; } };
+function draw() {
+  p.clear(); const per = p.small ? 9 : 13, s = p.small ? 44 : 53, x0 = (p.W - per * s) / 2; L.forEach(([h, v, cp], i) => { const x = x0 + (i % per) * s, y = 10 + Math.floor(i / per) * 76; p.rect(x + 3, y, s - 8, 38, v > 0 ? C.green : C.orange, { rx: 3, opacity: cp ? .42 : 1 }); if (cp) p.text(x + s / 2 - 1, y + 24, "copy", { at: "middle", size: 11, c: C.text }); p.dot(x + s / 2 - 1, y + 51, 5, h > 0 ? C.green : C.orange); });
+  const f = ([a, n]) => n ? `${a} of ${n} (${Math.round(100 * a / n)}%)` : "not tried", c = L.filter(x => x[2]).length; T.read("a-r", [["wrong majority, votes in the open", f(st.open)], ["wrong majority, secret votes", f(st.secret)], ["people who copied", c]]);
+  T.say("a-s", secret ? (won(L) ? "Every hint was counted, and the majority is right." : "Every hint was counted, and the hints were unlucky this time.") : c > 18 ? `${c} of ${N} ignored their own hint and followed the line.  ` + (won(L) ? "They happen to be right." : "They are wrong, and many had a hint that said so.") : `${c} people copied in this line.`);
+}
+T.button("a-b", "New line", () => { run(1); draw(); }, { cls: "go" }); T.button("a-b", "Run 200 lines", () => { run(200); draw(); }); T.toggle("a-b", "secret votes", false, v => { secret = v; run(1); draw(); }); T.slider("a-c", { label: "how often a hint is right", min: .5, max: .95, step: .01, value: pr, fmt: v => Math.round(v * 100) + "%" }, v => { pr = v; st = { secret: [0, 0], open: [0, 0] }; run(1); draw(); }); run(1); draw();
+})();
+</script>
+</body>
+</html>

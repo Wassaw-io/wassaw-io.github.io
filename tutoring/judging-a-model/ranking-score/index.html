@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How good is a ranking?  Pick two people and guess · Tutoring · Joseph Park</title>
+<meta name="description" content="AUC explained with a guessing game: draw one customer who left and one who stayed, and count how often the model ranks them correctly.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How good is a ranking?  Pick two people and guess">
+<meta property="og:description" content="AUC explained with a guessing game: draw one customer who left and one who stayed, and count how often the model ranks them correctly.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/ranking-score/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/ranking-score/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>How good is a ranking?  Pick two people and guess</h1>
+  <p class="lede">A model gives every customer a score.  The fairest first question is whether the customers who left got higher scores than the ones who stayed, and a guessing game answers it.</p>
+  <p class="seen">Used on this site in <a href="/work/ml-lifecycle/">When to stop tuning</a>, <a href="/work/fraud-review/">Fraud review queue</a>, <a href="/work/tutoring-retention/">The churn rate is the wrong number</a>.</p>
+
+<div class="viz">
+  <h3>Draw a pair, and see whether the model ranks it correctly</h3>
+  <p class="sub">Each hill shows the scores a model gave to one group.  A pair is one person from each hill.  The model is right when the person who left has the higher score.</p>
+  <div class="controls" id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say short" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Start with a coin</h3>
+<p>Suppose you have two envelopes.  One holds the name of a customer who quit last month, and the other holds the name of a customer who stayed.  You have to say which is which.  With no information you are right half the time.</p>
+<p>Now a model gives each customer a score.  You open both envelopes, look up both scores, and point at the higher one.  Do this many times and write down the share you got right.  That share is called the <strong>AUC</strong>, and it is the number on the model page of this site.</p>
+<p>The churn model there scored 0.598.  On a school test, 60% would be a poor grade, but here the floor is 50 and not 0.  The model puts about six pairs in ten in the right order, where a coin gets five.  That is a small edge, and it is an honest one.</p>
+<h3>Why not count right answers?</h3>
+<p>The model never said “this person will leave.”  It only gave a number, and somebody still has to pick a cutoff.  Counting right answers judges the cutoff as much as the model.  The pair game judges the ranking alone.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Slide the cutoff and draw the curve</h3>
+<p>Pick a cutoff \(c\) and flag everyone above it.  Two rates matter: the share of leavers you flag (true positive rate) and the share of stayers you flag by mistake (false positive rate).  Each cutoff gives one point, and all of them together trace the ROC curve.</p>
+<div class="viz">
+  <h3>One cutoff is one point on the curve</h3>
+  <p class="sub">Move the cutoff.  The shaded parts of the hills are the two rates, and the dot on the right is the same two numbers.</p>
+  <div class="controls" id="b-c"></div>
+  <svg id="b"></svg>
+</div>
+<p>The area under that curve equals the share of pairs ranked correctly, which is worth proving once.  If the scores are \(X_1 \sim N(d,1)\) for leavers and \(X_0 \sim N(0,1)\) for stayers, then \(X_1 - X_0 \sim N(d, 2)\), so</p>
+<p>\[ \mathrm{AUC} = \Pr(X_1 > X_0) = \Phi\!\left(\frac{d}{\sqrt 2}\right). \]</p>
+<p>An AUC of 0.60 corresponds to hills whose centers are only about a third of a standard deviation apart.  Set the slider above to that value and the overlap is most of the picture.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>A two-sample U-statistic, and what it leaves out</h3>
+<p>With \(n_1\) leavers and \(n_0\) stayers, the empirical AUC is the Mann-Whitney statistic divided by \(n_1 n_0\), with ties counted as one half:</p>
+<p>\[ \widehat{\mathrm{AUC}} = \frac{1}{n_1 n_0}\sum_{i}\sum_{j} \Big( \mathbf 1[x_i > y_j] + \tfrac12 \mathbf 1[x_i = y_j] \Big) \;\longrightarrow\; \int F_0 \, dF_1 . \]</p>
+<p>DeLong’s variance estimate follows from its Hoeffding decomposition.  It assumes independent rows, so when one customer supplies many rows the interval has to come from resampling customers instead.</p>
+<p>Three limits are worth stating to a client.  First, AUC is unchanged by any increasing transformation of the score, so it says nothing about whether a stated 20% means 20%.  Second, it averages over every cutoff, including many nobody would use, and for rare events the top of the list is what matters (average precision is usually the better summary there).  Third, Hand (2009) showed that reading AUC as an expected cost implies a distribution of cost ratios that changes with the classifier, so two models are not being judged on the same terms.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Someone multiplies every score by ten and adds three.  What happens to the AUC?</p>
+    <button type="button" data-ok data-say="The pair game only looks at which of two scores is higher, and that did not change.">Nothing.  The order of the customers is the same</button>
+    <button type="button" data-say="The scores are further apart, but so are their spreads.  Each pair still comes out in the same order.">It goes up, since the scores are further apart</button>
+    <button type="button" data-say="The number of customers affects how precisely you know the AUC, not how it responds to rescaling.">It depends on how many customers there are</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>AUC is the measure of the set \(\{(x,y) : x > y\}\) under the product of the two score distributions.  Integrating out one variable gives \(\int F_0\,dF_1\).  An increasing map \(g\) sends that set to itself, so AUC depends on the order of the scores and on nothing else.  That one remark explains both why it is so convenient and why it cannot see calibration.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>This is the picture of a detector separating signal from background.  The distance between the hills in units of their width is the discriminability \(d'\), and \(\mathrm{AUC} = \Phi(d'/\sqrt2)\).  A separation of three widths gives 0.983.  The churn model has a separation of about 0.35, so it is closer to a weak signal you would average over many events than to anything you would claim from one.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Sort everyone by score and count inversions, meaning a stayer placed above a leaver.  AUC is one minus the number of inversions divided by the number of pairs, so a merge sort computes it in \(O(n \log n)\).  In practice, sum the ranks:</p>
+<pre class="cmd">r = rankdata(score)               # 1 = lowest, ties share a rank
+auc = (r[left].sum() - n1*(n1+1)/2) / (n1*n0)</pre>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What share of pairs does the model put in the right order, and what does our current rule of thumb get on the same people?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/judging-a-model/">All of Judging a model</a></span><span><a href="/tutoring/judging-a-model/rare-events/">99.86% accurate, and it catches nothing</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(11), N = V.N, aucOf = d => N.cdf(d / Math.SQRT2), dOf = a => Math.SQRT2 * N.inv(a);
+const p = T.pen("a", { H: 290 }); let d = dOf(.6), n = 0, ok = 0, last = null;
+const hills = (p, o, d) => { const A = T.axes(p, { x: [-3.4, 5], y: [0, .46], yt: [], xt: [], m: { l: 14, r: 14, t: 22, b: 34, ...o } }); const pts = m => T.range(141, i => { const x = -3.4 + i * .06; return [x, N.pdf(x - m)]; }); A.area(pts(0), C.blue, .16); A.line(pts(0), C.blue); A.area(pts(d), C.orange, .16); A.line(pts(d), C.orange); p.line(A.x0, A.y0, A.x1, A.y0, C.line, 1); return A; };
+function draw() {
+  p.clear(); const A = hills(p, {}, d);
+  A.label(-1.25, .33, "stayed", { c: "#7fb0ee", at: "end" }); A.label(d + 1.25, .33, "left", { c: "#ee8a61" }); p.text(A.x0, p.H - 8, "lower score"); p.text(A.x1, p.H - 8, "higher score", { at: "end" });
+  if (last) { const [a, b] = last, good = b > a, y = .055; A.dot(a, y, 8, C.blue, { stroke: C.surface, "stroke-width": 2 }); A.dot(b, y, 8, C.orange, { stroke: C.surface, "stroke-width": 2 }); p.line(A.X(a), A.Y(y) + 14, A.X(b), A.Y(y) + 14, good ? C.green : C.gold, 3); }
+  T.read("a-r", [["pairs drawn", T.num(n)], ["ranked correctly", T.num(ok)], ["share correct", n ? (ok / n * 100).toFixed(1) + "%" : "–"], ["long-run share (AUC)", aucOf(d).toFixed(3)]]);
+  T.say("a-s", last ? (last[1] > last[0] ? "The person who left has the higher score, so this pair counts as <strong>right</strong>." : "The person who stayed has the higher score, so this pair counts as <strong>wrong</strong>.") : "Press a button to draw the first pair.");
+}
+const one = () => { const a = T.randn(r), b = d + T.randn(r); last = [a, b]; n++; if (b > a) ok++; };
+const reset = v => { d = v; n = ok = 0; last = null; draw(); if (run) run.stop(); };
+let run = null;
+T.button("a-c", "Draw one pair", () => { one(); draw(); }, { cls: "go" });
+run = T.player("a-c", { label: "Draw 500", ms: 40, before: () => { run.left = 50; }, step: () => { T.range(10, one); draw(); return --run.left > 0; } });
+T.choose("a-c", [{ label: "coin flip", value: 0 }, { label: "this site’s churn model", value: dOf(.598) }, { label: "its ceiling", value: dOf(.721) }, { label: "a strong model", value: dOf(.9) }], reset, 1); d = dOf(.598); draw();
+
+const q = T.pen("b", { H: 270, h: 460 }); let c = .6, e = dOf(.6);
+function roc() {
+  q.clear(); const s = q.small, half = s ? q.W : 400, A = T.axes(q, { x: [-3.4, 5], y: [0, .46], yt: [], xt: [], m: { l: 14, r: s ? 14 : q.W - half, t: 20, b: s ? 270 : 40 } });
+  const pts = m => T.range(141, i => { const x = -3.4 + i * .06; return [x, N.pdf(x - m)]; }), tail = m => pts(m).filter(v => v[0] >= c);
+  A.line(pts(0), C.blue); A.line(pts(e), C.orange); if (tail(0).length > 1) { A.area(tail(0), C.blue, .4); A.area(tail(e), C.orange, .3); } A.v(c, C.text, null, 2); A.label(c, .46, "cutoff", { at: "middle", dy: -7, c: C.text }); q.line(A.x0, A.y0, A.x1, A.y0, C.line, 1);
+  const fpr = 1 - N.cdf(c), tpr = 1 - N.cdf(c - e);
+  const B = T.axes(q, { x: [0, 1], y: [0, 1], xt: [0, .5, 1], yt: [0, .5, 1], xl: "stayers flagged", yl: "leavers flagged", m: s ? { l: 110, r: 70, t: 232, b: 42 } : { l: 480, r: 16, t: 28, b: 42 } });
+  B.line([[0, 0], [1, 1]], C.line, 1.5, { "stroke-dasharray": "4 4" }); const cv = T.range(121, i => { const x = 6 - i * .1; return [1 - N.cdf(x), 1 - N.cdf(x - e)]; }); B.area(cv, C.accent, .12, 0); B.line(cv, C.accent); B.dot(fpr, tpr, 6, C.text);
+  B.label(.97, .12, `${(tpr * 100).toFixed(0)}% caught`, { at: "end", c: C.text }); B.label(.97, .24, `${(fpr * 100).toFixed(0)}% false alarms`, { at: "end" });
+}
+const bc = T.$("b-c"); T.slider(bc, { label: "cutoff", min: -2.5, max: 4, step: .05, value: c, fmt: v => v.toFixed(2) }, v => { c = v; roc(); }); T.slider(bc, { label: "distance between hills", min: 0, max: 3, step: .05, value: .35, fmt: v => v.toFixed(2) }, v => { e = v; roc(); }); e = .35; roc();
+})();
+</script>
+</body>
+</html>

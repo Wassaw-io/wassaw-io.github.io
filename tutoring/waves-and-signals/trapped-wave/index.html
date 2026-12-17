@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A wave that stays put with the door open · Tutoring · Joseph Park</title>
+<meta name="description" content="Bound states in the continuum explained with two sources on a rope and an adjustable distance.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A wave that stays put with the door open">
+<meta property="og:description" content="Bound states in the continuum explained with two sources on a rope and an adjustable distance.">
+<meta property="og:image" content="https://wassaw.io/tutoring/waves-and-signals/trapped-wave/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/waves-and-signals/trapped-wave/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/waves-and-signals/">Waves, signals, and units</a></p>
+  <h1>A wave that stays put with the door open</h1>
+  <p class="lede">A wave in an open space usually leaves.  With two sources at the right distance, everything going outward cancels, and the motion stays between them with nothing in the way.</p>
+  <p class="seen">Used on this site in <a href="/research/materials-photonics-and-quasiparticles/">Materials, photonics, and quasiparticles</a>.</p>
+
+<div class="viz">
+  <h3>Two shakers on a long rope</h3>
+  <p class="sub">Both dots move up and down together.  Change the distance between them and watch the rope on the outside.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <svg id="b"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Two people and one long rope</h3>
+<p>One person in the middle of a long rope shakes it, and waves travel away on both sides.  Add a second person who shakes in time with the first.  Outside of the pair, the rope feels both waves at once.</p>
+<p>Put them half a wavelength apart.  By the time one person’s crest reaches the other, that other person is making a trough.  Crest plus trough is flat, so beyond them the rope lies still.  Between them the two waves pass through each other and keep the rope moving.</p>
+<p>Nobody built a wall.  The waves would be free to leave, and their sum outside is zero.  Noise-canceling headphones use the same arithmetic.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Where the outside goes quiet</h3>
+<p>Put the sources at \(\pm d/2\).  To the right of both, the waves add to</p>
+<p>\[ \cos\!\big(k(x+\tfrac d2)-\omega t\big)+\cos\!\big(k(x-\tfrac d2)-\omega t\big) = 2\cos\!\big(\tfrac{kd}{2}\big)\cos(kx-\omega t). \]</p>
+<p>The factor \(2\cos(kd/2)\) is zero when \(d = \tfrac12\lambda,\ \tfrac32\lambda,\ \tfrac52\lambda,\dots\)  The power that leaks out goes as its square, so near one of these distances the leak grows as \((d-d_0)^2\), and the ringing time goes as \(1/(d-d_0)^2\).</p>
+<p>That is the shape of the spike in the graphene study.  Two rings of heavier carbon on a tube play the part of the sources, and the quality factor shoots up at one separation, 6.1155 times the radius of the tube.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>An eigenvalue inside the continuous spectrum</h3>
+<p>A bound state in the continuum is a square-integrable eigenfunction whose eigenvalue lies inside the continuous spectrum.  Von Neumann and Wigner wrote down a potential with one in 1929.  The mechanism here is of Fabry-Perot type: each scatterer alone has a resonance that reflects fully at some frequency, and the pair traps a wave when the round-trip phase is a multiple of \(2\pi\).</p>
+<p>Two resonances with equal coupling \(\gamma\) to one channel have the effective Hamiltonian</p>
+<p>\[ H = \omega_0 I - i\frac{\gamma}{2}\begin{pmatrix}1 & e^{ikd}\\ e^{ikd} & 1\end{pmatrix},\qquad \omega_\pm = \omega_0 - i\frac{\gamma}{2}\big(1\pm e^{ikd}\big). \]</p>
+<p>At \(kd = m\pi\) one of the two has a real frequency and the other takes the whole width.  Generically this needs one tuned parameter for each open channel.  Symmetry can decouple some channels for free, which is why the \(m=0\) mode in the study is easier to trap than \(m=1\): torsion separates from the other two motions.</p>
+<p>In a finite or lossy sample, the state becomes a resonance with large and finite \(Q\).</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">The sources are set at exactly half a wavelength, and then the frequency drifts by 2%.  What happens?</p>
+    <button type="button" data-say="The distance is the same and the wavelength is not, so the distance is no longer half of it.">The wave stays trapped, since the sources did not move</button>
+    <button type="button" data-ok data-say="The leak grows with the square of the mismatch, so a 2% change lets out a small amount.">A little begins to leak</button>
+    <button type="button" data-say="Near the quiet distance the leak is small.  It grows as you move further from it.">All of it escapes at once</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The trapped state is a kernel element.  Let \(R\) send a pair of source amplitudes to the outgoing wave.  In general it has trivial kernel on the allowed frequencies.  A trapped state exists where the kernel becomes nontrivial, so one is looking for the zeros of a determinant along a parameter.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Superradiance and subradiance are the same two-by-two matrix.  Two emitters closer than a wavelength share one radiation channel.  Their in-phase combination emits twice as fast, and the out-of-phase one hardly emits.  The total width is conserved, so silence in one mode is paid for in the other.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Is this design robust, or does it depend on one dimension being exactly right?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/waves-and-signals/how-long-it-rings/">How long does it ring?</a></span><span><a href="/tutoring/waves-and-signals/whisper-budget/">Could you hear a speck of dust?</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 190, h: 190 }), q = T.pen("b", { H: 170, h: 180 }); let d = 1, t0 = 0, anti = false; const L = 8;
+function frame(t) {
+  t0 = t; p.clear(); const X = v => p.W / 2 + v / L * p.W, y0 = 98, k = 2 * Math.PI, w = 3.2, s = anti ? -1 : 1; p.line(0, y0, p.W, y0, C.grid, 1); const f = x => Math.cos(k * Math.abs(x + d / 2) - w * t) + s * Math.cos(k * Math.abs(x - d / 2) - w * t), pts = T.range(401, i => { const x = -L / 2 + L * i / 400; return [x, f(x)]; }), xy = a => a.map(([x, v]) => [X(x), y0 - 30 * v]); p.poly(xy(pts), "#4a6f99", 2); const inn = pts.filter(z => Math.abs(z[0]) <= d / 2 + .01); if (inn.length > 1) p.poly(xy(inn), C.blue, 3); [-d / 2, d / 2].forEach((x, i) => p.dot(X(x), y0 - 30 * Math.cos(w * t) * (i ? s : 1), 7, C.orange)); p.text(8, 18, "← outside", { size: 12 }); p.text(p.W - 8, 18, "outside →", { at: "end", size: 12 }); p.text(p.W / 2, 184, `${d.toFixed(2)} wavelengths apart`, { at: "middle", c: C.text });
+}
+const leak = x => anti ? Math.sin(Math.PI * x) ** 2 : Math.cos(Math.PI * x) ** 2;
+function side() { q.clear(); const A = T.axes(q, { x: [.1, 3], y: [0, 1.05], yt: [0, 1], yf: v => v * 100 + "%", xt: [.5, 1, 1.5, 2, 2.5, 3], xl: "distance between the shakers (wavelengths)", yl: "power that gets out" }); A.line(T.range(200, i => { const x = .1 + 2.9 * i / 199; return [x, leak(x)]; }), C.blue, 2); A.dot(d, leak(d), 6, C.orange); const l = leak(d); T.say("a-s", l < .002 ? "The rope outside is flat.  The motion is trapped between two shakers on an open rope." : l < .1 ? "Almost quiet outside.  A small part still gets away." : l > .9 ? "The two waves agree outside, so the pair sends out as much as it can." : "Part of the wave cancels outside, and part gets away."); }
+T.loop(p, frame, { box: "a-b" }); T.choose("a-b", [{ label: "move together", value: 0 }, { label: "move opposite", value: 1 }], v => { anti = !!v; side(); frame(t0); }); const sl = T.slider("a-c", { label: "distance", min: .1, max: 3, step: .01, value: d, fmt: v => v.toFixed(2) + " λ" }, v => { d = v; side(); frame(t0); }); T.button("a-b", "go to a quiet distance", () => sl.set(anti ? 2 : 1.5)); side();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "title": "Smug Alert! Against the Measured Prius Halo: What South Park Got Right About Green Signaling, and What Is Still Unsettled",
+  "date_iso": "2026-12-14",
+  "date_label": "December 14, 2026",
+  "subsection": "south-park",
+  "lenses": [
+    "econometrics",
+    "game_theory",
+    "applied_math"
+  ],
+  "lenses_label": "Econometrics, Signaling Theory & Applied Math",
+  "summary": "Scores four claims in the 2006 episode against Sexton and Sexton’s estimates of what Prius buyers pay to be seen in one.  The estimates support the episode on whether people pay for display and on where display is worth most.  They do not settle whether display is the main reason to buy the car, and the study did not measure whether it does net harm.",
+  "claim": "Hybrid buyers are motivated by smugness, the smug concentrates where like-minded owners cluster, and the display does more harm than the car does good.",
+  "expected_figures": [
+    "figures/smug_alert_halo.png"
+  ]
+}

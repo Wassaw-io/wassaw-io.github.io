@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tool call is a tree, so it can be checked like one · Applied category theory · Joseph Park</title>
+<meta name="description" content="Nested tool calls written by a language model are expression trees.  Typing every edge rejects the broken ones before anything runs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>A tool call is a tree, so it can be checked like one</h1>
+
+  <p class="lede">When a language model plans several tool calls, the result is a tree: each tool’s output goes into another tool’s input.  If every input and output has a precise type, then a broken plan can be found before anything is sent, and the message says which edge is wrong.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Can a plan be rejected before any tool runs?</span></p>
+    <p><span class="k">Method</span><span class="v">Give every tool a typed signature and check each edge of the tree</span></p>
+    <p><span class="k">Result</span><span class="v">With seven tools, 10.7 million trees can be written down at depth three or less, and 9 of them fit together</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Checking tool calls and structured output, with an error message the model can repair from</span></p>
+  </div>
+  <ul class="skills"><li>typed tool calls</li><li>structured output</li><li>validation</li><li>JavaScript</li></ul>
+
+  <p class="source">Starts from section 3 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where every statement of mathematics is a symbolic expression and every rule is a template with blanks.</p>
+
+<h2>Four plans for the same request</h2>
+
+  <p>The request is “Email Dana a summary of the March sales.”  Below are four plans a model could return.  Three of them look reasonable as text.</p>
+
+  <div class="viz">
+    <h3>Pick a plan and run the check</h3>
+    <p class="sub">Each edge carries the type that arrives and the type the slot needs.  Press Play to evaluate from the bottom up.</p>
+    <div class="controls" id="plans"></div>
+    <pre class="log" id="code"></pre>
+    <svg id="tree" viewBox="0 0 720 330" role="img" aria-label="Tree of nested tool calls with a type on every edge"></svg>
+    <div class="controls" id="play"></div>
+    <p class="say" id="msg"></p>
+  </div>
+
+  <p>The third plan is the interesting one.  Most tool schemas say that <code>to</code> is a string, and “Dana” is a string, so an ordinary schema check passes and the email goes nowhere.  Calling the type <code>Email</code> instead of <code>string</code> is what lets the check fail.</p>
+
+  <h2>The category theory</h2>
+
+  <p>Types are objects and tools are arrows between them.  A plan is a composite, and a composite only exists when the end of one arrow is the start of the next.  Once the arrows are typed, checking a plan of any depth costs one comparison for each edge.  The guarantee also composes: if every tool keeps its promise about its own output type, then the whole plan does.</p>
+
+  <p>The types can carry more than a format.  In the fourth plan both amounts are numbers and both are money, and the only difference is the currency.  Grading each quantity with its unit is the same step I use on physical systems, where a map that ignores how a quantity scales will accept a false analogy.</p>
+
+  <div class="viz">
+    <h3>How much the types rule out</h3>
+    <p class="sub">Number of distinct trees that can be written with these seven tools and two literals, on a log scale</p>
+    <svg id="count" role="img" aria-label="Bar chart of untyped and typed trees by depth"></svg>
+    <div id="leg"></div>
+    <details class="tablefall"><summary>Show the numbers</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>A gate in front of every tool</h3><p>The model writes the plan, the checker reads it, and only a plan that composes is run.  Nothing in the check is learned, so it gives the same verdict every time and can be unit tested.</p></div>
+    <div><h3>Repair messages</h3><p>“Slot <code>to</code> of <code>send</code> needs an Email and received a Name.  <code>lookup_email</code> turns a Name into an Email.”  A model has a much better chance of fixing that than of fixing “invalid input”, and the second sentence can be generated by searching the same types.</p></div>
+    <div><h3>Finer types in the schema</h3><p>Replace <code>string</code> and <code>number</code> in tool schemas with names such as customer id, order id, email, date in the store’s time zone, and US dollars.  This is cheap to do, and it targets mistakes that a plain JSON schema lets through.</p></div>
+  </div>
+
+<pre class="cmd">TOOLS = {
+  "lookup_email": (["Name"], "Email"),
+  "query_sales":  (["Month"], "Table"),
+  "summarize":    (["Table"], "Text"),
+  "total":        (["Table"], "USD"),
+  "convert":      (["USD", "Rate"], "EUR"),
+  "send":         (["Email", "Text"], "Receipt"),
+}
+
+def check(call):                          <span class="c"># returns a type, or raises with the edge</span>
+    if call.tool is None: return call.type
+    need, gives = TOOLS[call.tool]
+    for i, (arg, t) in enumerate(zip(call.args, need, strict=True)):
+        got = check(arg)
+        if got != t: raise TypeError(f"{call.tool} slot {i}: needs {t}, got {got}")
+    return gives</pre>
+
+  <h2>Limits</h2>
+
+  <p>A plan that type-checks can still be the wrong plan.  It may look up the wrong Dana or the wrong month, and no type will say so.  The check removes one class of failure, which leaves the evaluation set to measure the rest.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The tools generate a free multicategory (a colored operad) whose operations are the well-typed trees.  Let <i>N<sub>d</sub></i> be the number of untyped trees of depth at most <i>d</i>.  With three leaves (two literals and one tool with no input), four one-input tools and two two-input tools, <i>N</i><sub>0</sub> = 3 and <i>N<sub>d+1</sub></i> = 3 + 4<i>N<sub>d</sub></i> + 2<i>N<sub>d</sub></i><sup>2</sup>.  The typed count uses the same recursion with one counter for each type.  Both are computed in this page.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, player } = L, el = V.el;
+  const T = { lookup_email: [["Name"], "Email"], query_sales: [["Month"], "Table"], summarize: [["Table"], "Text"], total: [["Table"], "USD"], convert: [["USD", "Rate"], "EUR"], rate_today: [[], "Rate"], send: [["Email", "Text"], "Receipt"] };
+  const lit = (v, t) => ({ v, t }), f = (tool, ...k) => ({ tool, k });
+  const P = [["Correct", f("send", f("lookup_email", lit('"Dana"', "Name")), f("summarize", f("query_sales", lit('"March"', "Month"))))],
+    ["Arguments swapped", f("send", f("summarize", f("query_sales", lit('"March"', "Month"))), f("lookup_email", lit('"Dana"', "Name")))],
+    ["Name sent as email", f("send", lit('"Dana"', "Name"), f("summarize", f("query_sales", lit('"March"', "Month"))))],
+    ["Converted twice", f("convert", f("convert", f("total", f("query_sales", lit('"March"', "Month"))), f("rate_today")), f("rate_today"))]];
+  const txt = n => n.tool ? n.tool + "(" + n.k.map(txt).join(", ") + ")" : n.v;
+  let order = [], bad = null, pl = null;
+  function draw(root) {
+    const g = $("tree"); g.textContent = ""; order = []; bad = null; let x = 0; const ref = L.arrows(g), ge = el("g"), gn = el("g"); g.appendChild(ge); g.appendChild(gn);
+    const leaves = n => n.k && n.k.length ? n.k.reduce((s, c) => s + leaves(c), 0) : 1, tot = leaves(root), gap = Math.min(230, 560 / tot);
+    const place = (n, d) => { if (!n.k || !n.k.length) n.x = 360 - gap * (tot - 1) / 2 + gap * x++; else { n.k.forEach(c => place(c, d + 1)); n.x = n.k.reduce((s, c) => s + c.x, 0) / n.k.length; } n.y = 36 + d * 84; n.out = n.tool ? T[n.tool][1] : n.t; order.push(n); }; place(root, 0);
+    const spread = n => { (n.k || []).forEach((c, i) => { const need = T[n.tool][0][i], ok = c.out === need, sg = el("line", { x1: c.x, y1: c.y - 15, x2: n.x + (n.k.length > 1 ? (i ? 26 : -26) : 0), y2: n.y + 17, stroke: ok ? C.s3 : C.s2, "stroke-width": ok ? 1.8 : 2.6, "marker-end": ref(ok ? "g" : "b") }); ge.appendChild(sg); const side = n.k.length > 1 && !i ? -1 : 1, mx = (c.x + n.x + (n.k.length > 1 ? 26 * side : 0)) / 2; ge.appendChild(el("text", { class: "elabel", x: mx + side * 14, y: (c.y + n.y) / 2 + 4, "text-anchor": side < 0 ? "end" : "start", style: ok ? "" : "fill:#ee8a61" }, ok ? c.out : `${c.out}, needs ${need}`)); if (!ok && !bad) bad = { n, c, i, need }; spread(c); }); }; spread(root);
+    order.forEach(n => { const t = n.tool || n.v, w = t.length * 7.4 + 20; n.r = el("rect", { x: n.x - w / 2, y: n.y - 14, width: w, height: 28, rx: 4, fill: C.bg, stroke: C.line, "stroke-width": 1.5 }); gn.appendChild(n.r); gn.appendChild(el("text", { class: "nlabel", x: n.x, y: n.y + 4, "text-anchor": "middle" }, t)); });
+  }
+  const step = k => { const stop = order.findIndex(n => n.k && n.k.some((c, i) => c.out !== T[n.tool][0][i])); order.forEach((n, i) => { const hit = stop >= 0 && i === stop && k > stop; n.r.setAttribute("stroke", hit ? C.s2 : i < k && (stop < 0 || i < stop) ? C.s3 : C.line); n.r.setAttribute("stroke-width", i < k ? 2.4 : 1.5); });
+    const via = bad && Object.entries(T).find(([, [a, b]]) => a.length === 1 && a[0] === bad.c.out && b === bad.need);
+    $("msg").innerHTML = bad ? `<strong>Rejected before running.</strong>  Slot ${bad.i + 1} of <code>${bad.n.tool}</code> needs ${bad.need} and received ${bad.c.out}.` + (via ? `  <code>${via[0]}</code> turns a ${bad.c.out} into an ${bad.need}.` : "  No single tool makes that conversion.") : k >= order.length ? `<strong>Accepted.</strong>  All ${order.length - 1} edges fit, and the plan returns a ${order[order.length - 1].out}.` : "Every edge fits.  Press Play to run it from the bottom up."; };
+  function choose(i) { draw(P[i][1]); $("code").textContent = txt(P[i][1]); pl ? pl.reset(order.length) : pl = player($("play"), { n: order.length, draw: step, ms: 650 }); }
+  pick($("plans"), P.map(p => p[0]), (v, i) => choose(i), 2);
+  // counts
+  const un = [3], types = ["Name", "Month", "Rate", "Email", "Table", "Text", "USD", "EUR", "Receipt"], ty = [{ Name: 1, Month: 1, Rate: 1 }], sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+  for (let d = 0; d < 4; d++) { un.push(3 + 4 * un[d] + 2 * un[d] ** 2); const t = ty[d], n = { Name: 1, Month: 1, Rate: 1 }; for (const k in T) { const [a, b] = T[k]; if (a.length) n[b] = (n[b] || 0) + a.reduce((p, q) => p * (t[q] || 0), 1); } ty.push(n); }
+  const rows = un.slice(0, 4).map((u, d) => [d, u, sum(ty[d])]), s = $("count"), W = 720, H = 250, m = { l: 62, r: 20, t: 26, b: 42 }; s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const y = V.scale(0, 8, H - m.b, m.t), x = V.scale(-.5, 3.5, m.l, W - m.r); V.frame(s, { W, H, m, x, y, yt: [0, 2, 4, 6, 8], yfmt: v => v ? "10" + ["", "", "²", "", "⁴", "", "⁶", "", "⁸"][v] : "1", xt: [0, 1, 2, 3].map(v => ({ v, label: String(v) })), xlab: "depth of the tree", ylab: "trees" });
+  rows.forEach(([d, u, t]) => [[u, C.s1, -32, "untyped"], [t, C.s3, 2, "fits the types"]].forEach(([v, c, o, nm]) => { const h = Math.max(2, y(0) - y(Math.log10(v))), b = el("rect", { x: x(d) + o, y: y(0) - h, width: 30, height: h, rx: 3, fill: c }); s.appendChild(b); s.appendChild(el("text", { class: "bval", x: x(d) + o + 15, y: y(0) - h - 6, "text-anchor": "middle" }, v > 99999 ? (v / 1e6).toFixed(1) + "M" : v.toLocaleString())); L.hint(s, b, [`depth ${d}, ${nm}`, v.toLocaleString() + " trees"], W, [x(d) + o + 15, y(0) - h / 2]); }));
+  L.legend($("leg"), [[C.s1, "any tool in any slot"], [C.s3, "every edge fits"]]); V.table($("tab"), ["Depth at most", "Any tool in any slot", "Every edge fits"], rows.map(r => r.map(v => v.toLocaleString())));
+})();
+</script>
+
+</body>
+</html>

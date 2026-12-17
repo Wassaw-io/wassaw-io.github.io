@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“The battery does not last” scores zero · Tutoring · Joseph Park</title>
+<meta name="description" content="Lexicon sentiment scores explained with a small word list you can test on your own sentences.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="&quot;The battery does not last&quot; scores zero">
+<meta property="og:description" content="Lexicon sentiment scores explained with a small word list you can test on your own sentences.">
+<meta property="og:image" content="https://wassaw.io/tutoring/reading-and-seeing/word-scores/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/reading-and-seeing/word-scores/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/reading-and-seeing/">How machines read and see</a></p>
+  <h1>“The battery does not last” scores zero</h1>
+  <p class="lede">The quickest way to score a review is to add up points for words like “love” and “terrible.”  Many complaints contain no such word.</p>
+  <p class="seen">Used on this site in <a href="/work/feedback-mining/">Finding complaints in reviews</a>, <a href="/work/review-sentiment/">Review sentiment</a>.</p>
+
+<div class="viz">
+  <h3>Score your own sentence</h3>
+  <p class="sub">This page knows 40 scored words and how to flip one after “not.”  Three of the buttons are real review sentences from the case study.</p>
+  <div class="field"><input id="a-t" type="text" aria-label="A review sentence" value="The Battery does not last 12 hours."></div>
+  <div class="controls" id="a-b"></div>
+  <div class="log" id="a-l"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Listening only for swear words</h3>
+<p>Suppose you judged how upset your friends are by counting swear words.  You would notice the friend who yells.  You would miss the one who says quietly, “You said you would be there at six, and you came at nine.”</p>
+<p>A word-list score works like that.  “I hate this camera” gets a low score.  “The battery does not last 12 hours” gets zero, because every word in it is ordinary.  A person knows that twelve hours is what was promised.</p>
+<p>On 8,194 review sentences that people had labelled by hand, a standard word-list score caught 45% of the complaints.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>From a fixed list to learned weights</h3>
+<p>The score used in the case study, VADER, adds up word scores \(s\) and squeezes the total into \((-1,1)\) with \(s/\sqrt{s^2+15}\).  The weights are fixed in advance and are the same for cameras and for hotels.</p>
+<p>Logistic regression learns the weights from labelled examples instead:</p>
+<p>\[ \Pr(\text{complaint}\mid x) = \frac{1}{1+e^{-(b + w\cdot x)}}, \]</p>
+<p>where \(x\) holds the words and word pairs in the sentence.  “Not last” can now carry evidence of its own.  On products the model had not seen, this raised the share of complaints caught from 45% to 53%.  That is better, and it is still far from reading.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Why labels from elsewhere help only so much</h3>
+<p>The weights learned on other products estimate \(p(y\mid x)\) averaged over them.  For many words that conditional changes sign with the domain: “small” is praise for a camera and a complaint about a screen.  More out-of-domain labels reduce variance and leave that bias in place, so the learning curve levels off.  Fifty labels from the target product were worth more than hundreds from elsewhere.</p>
+<p>If the goal is a <em>rate</em> of complaints, classification is the long way around.  A classifier with sensitivity \(a\) and false positive rate \(b\) reports \(a\pi + b(1-\pi)\) for a true rate \(\pi\).  This can be inverted, but \(a\) and \(b\) must be known in the target domain.  A random sample of 300 labelled sentences estimates \(\pi\approx 0.17\) within about 4 points and needs no model.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A dashboard shows negative reviews fell from 12% to 9% using a word-list score.  What should you check first?</p>
+    <button type="button" data-ok data-say="The score misses many complaints, so a change in how people phrase things can move it on its own.">Whether the drop also appears in a small random sample read by a person</button>
+    <button type="button" data-say="The trouble is what is being counted.">Whether the chart has enough decimal places</button>
+    <button type="button" data-say="The same score can still miss a new kind of complaint, such as one about a recent defect.">Nothing, since the same score was used both times</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>A word-count score is linear in the counts, so it assigns the same value to every reordering of a sentence.  “The food was good, not bad” and “The food was bad, not good” are the same point in that space.  The rule for “not” is a small patch on that symmetry.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>A word list is a set of <code>grep</code> patterns for anger.  It is fast, its misses are easy to explain, and its recall is set by whoever wrote the patterns.  Measure recall on a labelled sample before building a dashboard on it.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Of the complaints a person would find, what share does this score catch?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/reading-and-seeing/">All of How machines read and see</a></span><span><a href="/tutoring/reading-and-seeing/look-alikes/">Nearly the same words, and a different thing</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, L = { love: 3.2, great: 3.1, excellent: 2.7, amazing: 2.8, good: 1.9, best: 3.2, nice: 1.8, happy: 2.7, perfect: 2.7, easy: 1.9, like: 1.5, works: .8, recommend: 1.5, fantastic: 2.6, enjoy: 2.2, beautiful: 2.9, sturdy: 1.2, impressed: 2.1, fun: 2.3, better: 1.9, hate: -2.7, terrible: -2.1, awful: -2, bad: -2.5, worst: -3.1, horrible: -2.5, poor: -2.1, broken: -1.4, useless: -1.8, annoying: -1.7, disappointed: -1.9, waste: -1.8, problem: -1.7, problems: -1.7, wrong: -2.1, fail: -2.5, failed: -2.3, cheap: -.8, worse: -2.1, angry: -2.3 }, p = T.pen("a", { H: 78, h: 78 }), t = T.$("a-t"), esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function draw() {
+  const ws = t.value.slice(0, 240).split(/\s+/).filter(Boolean); let s = 0, hits = 0, neg = 0; const out = ws.map(w => { const k = w.toLowerCase().replace(/[^a-z']/g, ""); let v = Object.hasOwn(L, k) ? L[k] : 0; if (v && neg > 0) v *= -.74; if (v) { s += v; hits++; } neg = /^(not|no|never|cannot)$|n't$/.test(k) ? 3 : neg - 1; return v ? `<span class="${v > 0 ? "g" : "b"}">${esc(w)} ${v > 0 ? "+" : ""}${v.toFixed(1)}</span>` : `<span class="d">${esc(w)}</span>`; });
+  T.$("a-l").innerHTML = out.join(" ") || "Type something above."; const z = s / Math.sqrt(s * s + 15); p.clear(); const x0 = 24, w = p.W - 48, X = v => x0 + (v + 1) / 2 * w; p.rect(x0, 26, w, 10, C.grid, { rx: 5 }); p.rect(X(-.05), 22, X(.05) - X(-.05), 18, "#39424a"); p.dot(X(z), 31, 9, z <= -.05 ? C.orange : z >= .05 ? C.green : C.muted, { stroke: C.surface, "stroke-width": 2 }); p.text(x0, 62, "negative"); p.text(x0 + w / 2, 62, "neutral", { at: "middle" }); p.text(x0 + w, 62, "positive", { at: "end" });
+  T.say("a-s", `Score <strong>${z.toFixed(2)}</strong> from ${hits} scored word${hits === 1 ? "" : "s"} out of ${ws.length}.  ` + (!hits ? "No word here is on the list, so the score has nothing to add up." : z <= -.05 ? "Counted as negative." : z >= .05 ? "Counted as positive." : "Counted as neutral."));
+}
+t.addEventListener("input", draw); [["battery", "The Battery does not last 12 hours."], ["crafted", "the entire unit was poorly crafted ."], ["first choice", "it's not my first choice in cameras,"], ["plain anger", "Terrible screen, worst camera I have owned."], ["sarcasm", "Great, it stopped working on day two.  Just perfect."], ["not bad", "Honestly not bad for the price."]].forEach(([n, s]) => T.button("a-b", n, () => { t.value = s; draw(); })); draw();
+})();
+</script>
+</body>
+</html>

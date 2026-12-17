@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every answer should come with its receipt · Applied category theory · Joseph Park</title>
+<meta name="description" content="Record which facts each step used and an answer can be traced, partly deleted, and repaired when a source turns out to be wrong.  An interactive provenance graph.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Every answer should come with its receipt</h1>
+
+  <p class="lede">An answer from an agent is usually the end of a chain of steps, each of which used some earlier facts.  If the chain is kept, three questions become easy.  Where did this come from?  What breaks if this source is wrong?  Is there a second way to get the same answer?</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">What has to be stored so that an answer can be checked and repaired?</span></p>
+    <p><span class="k">Method</span><span class="v">Keep facts and steps as a two-sided graph, and compute with it as a formula</span></p>
+    <p><span class="k">Result</span><span class="v">Two answers with the same text can differ in how many sources you would have to lose before they fall</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Citations that are computed, and targeted updates after a source is corrected</span></p>
+  </div>
+  <ul class="skills"><li>provenance</li><li>retrieval with citations</li><li>audit trails</li><li>semirings</li></ul>
+
+  <p class="source">Starts from sections 8 to 10 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where a token-event graph records every statement, every step, and which statements each step used.</p>
+
+<h2>Strike out a source</h2>
+
+  <p>The agent below answered a question from six documents: can the Harbor Supply order ship on Friday?  Squares are steps and boxes are facts.  Click a source to mark it as wrong, and everything that can no longer be supported turns orange.</p>
+
+  <div class="viz">
+    <h3>One answer, traced to its sources</h3>
+    <p class="sub">Click any box on the left to strike it out or restore it.  Press Play to replay the run.</p>
+    <div class="controls" id="play"></div>
+    <svg id="g" viewBox="0 0 720 440" role="img" aria-label="Graph of sources, steps and conclusions"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>The receipt is a formula</h2>
+
+  <p>Write “and” for facts used together in one step and “or” for two different ways to reach the same fact.  Then every conclusion has a formula over the sources.  The one for the answer above is computed from the graph:</p>
+
+  <pre class="cmd" id="formula"></pre>
+
+  <p>The same formula answers different questions, depending on what is put into it.  Put in true or false and it says whether the answer still stands.  Put in the cost of checking each source and it gives the cheapest set of checks that supports the answer.  Put in how confident you are in each source and it gives a lower bound on the confidence in the answer.</p>
+
+  <div class="viz">
+    <h3>One formula, three readings</h3>
+    <p class="sub">Move the confidence of each source.  The minutes are what it would take a person to check it.</p>
+    <div id="sl" class="two"></div>
+    <div class="readout" id="read"></div>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>The graph of facts and steps generates a category of derivations, in which steps can run side by side (and) and one after another.  Each reading above is a map from that category into a small arithmetic with its own “and” and “or”.  Because the map respects both, it can be computed step by step along the graph and never needs the whole history at once.  This is the sense in which composing a path composes its guarantees, which is the property the maps in my own work have to carry.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Citations computed by the pipeline</h3><p>Ask the model for small steps, each naming the ids of the facts it used.  Then build the citation list from the graph and not from the model’s memory of what it read.  A step that names an id that was never retrieved is rejected.</p></div>
+    <div><h3>Repair after a correction</h3><p>When a price list or a policy is replaced, look up which saved answers depend on the old one with no second support, and rerun only those.  The rest can be left alone, with a reason on record.</p></div>
+    <div><h3>Spending a reviewer’s time</h3><p>The minimum-cost reading says which sources to check first.  In the toy, checking four of the six documents is enough to support the answer.  It takes 24 minutes, where checking all six takes 42.</p></div>
+  </div>
+
+<pre class="cmd"><span class="c"># one line per step, written by the agent, checked by the pipeline</span>
+{"step": "s3", "uses": ["doc2#stock", "f1"], "gives": "f4",
+ "text": "40 pallets are free on Friday"}
+
+ok = all(u in known_ids for u in step["uses"])      <span class="c"># no invented sources</span></pre>
+
+  <h2>Limits</h2>
+
+  <p>The graph says which facts a step claims to use.  It does not prove that the step follows from them, so important steps need their own check.  The confidence reading treats the sources as separate and uses the weakest link in each chain, which is a cautious number and not a probability.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The formula is the provenance polynomial of Green, Karvounarakis and Tannen (2007), here in its simplified form with absorption (minimal supports).  The three readings are the homomorphisms into the Boolean, min-plus and max-min semirings.  In min-plus a source used twice would be paid for twice, so the page takes the cheapest minimal support directly, which counts every source once.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, player, slider } = L, el = V.el;
+  const F = { d1: ["order form", 60, 40, 4], d2: ["stock sheet", 60, 112, 3], d3: ["warehouse email", 60, 184, 6], d4: ["carrier page", 60, 256, 2], d5: ["carrier call log", 60, 328, 12], d6: ["credit report", 60, 400, 15], a: ["needs 30 pallets", 292, 40], b: ["40 pallets free", 292, 148], c: ["truck on Friday", 292, 292], e: ["credit is fine", 292, 400], g: ["stock covers order", 484, 94], h: ["yes, ships Friday", 640, 220] };
+  const E = [["s1", ["d1"], "a", 175, 40], ["s2", ["d2"], "b", 175, 112], ["s3", ["d3"], "b", 175, 184], ["s4", ["d4"], "c", 175, 256], ["s5", ["d5"], "c", 175, 328], ["s6", ["d6"], "e", 175, 400], ["s7", ["a", "b"], "g", 392, 94], ["s8", ["g", "c", "e"], "h", 560, 220]];
+  const dead = new Set(), conf = { d1: .95, d2: .9, d3: .7, d4: .85, d5: .6, d6: .9 }; let K = E.length;
+  const supports = () => { const S = {}; "d1 d2 d3 d4 d5 d6".split(" ").forEach(d => S[d] = [new Set([d])]); for (const [, u, o] of E) { let acc = [new Set()]; for (const x of u) acc = acc.flatMap(p => (S[x] || []).map(q => new Set([...p, ...q]))); S[o] = [...(S[o] || []), ...acc]; } return S; }, SUP = supports();
+  const alive = (up) => { const A = new Set(Object.keys(F).filter(k => k[0] === "d" && k.length === 2 && !dead.has(k))); E.slice(0, up).forEach(([, u, o]) => { if (u.every(x => A.has(x))) A.add(o); }); return A; };
+  const svg = $("g"), ref = L.arrows(svg), ge = el("g"), gn = el("g"); svg.append(ge, gn); const wide = k => F[k][0].length * 7.1 + 16, N = {}, S = {}, lines = [];
+  for (const [s, u, o, x, y] of E) { u.forEach(f => { const l = el("line", { x1: F[f][1] + wide(f) / 2, y1: F[f][2], x2: x - 10, y2: y, "stroke-width": 1.6 }); ge.appendChild(l); lines.push([l, s, f]); }); const l = el("line", { x1: x + 9, y1: y, x2: F[o][1] - wide(o) / 2 - 3, y2: F[o][2], "stroke-width": 1.6 }); ge.appendChild(l); lines.push([l, s, null]); S[s] = el("rect", { x: x - 8, y: y - 8, width: 16, height: 16, rx: 2 }); gn.appendChild(S[s]); }
+  for (const k in F) { const [t, x, y] = F[k], w = wide(k), g = el("g", { transform: `translate(${x},${y})` }); N[k] = el("rect", { x: -w / 2, y: -13, width: w, height: 26, rx: 4, fill: C.bg, "stroke-width": 1.7 }); g.append(N[k], el("text", { class: "nlabel", y: 4, "text-anchor": "middle" }, t)); if (k[0] === "d") { g.style.cursor = "pointer"; g.setAttribute("tabindex", 0); g.setAttribute("role", "button"); g.setAttribute("aria-label", "strike out " + t); const f = () => { dead.has(k) ? dead.delete(k) : dead.add(k); draw(); }; g.onclick = f; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; } gn.appendChild(g); }
+  function draw() { const A = alive(K), full = alive(E.length), made = new Set(E.slice(0, K).map(e => e[2])); for (const k in F) { const src = k.length === 2, seen = src || made.has(k); N[k].setAttribute("stroke", dead.has(k) ? C.s2 : !seen ? "#262c31" : A.has(k) ? C.s3 : C.s2); N[k].setAttribute("fill", dead.has(k) ? "#2a170f" : C.bg); N[k].parentNode.setAttribute("opacity", seen ? 1 : .35); }
+    const good = new Set(E.slice(0, K).filter(([, u]) => u.every(x => A.has(x))).map(e => e[0])), done = new Set(E.slice(0, K).map(e => e[0])); E.forEach(([s]) => S[s].setAttribute("fill", good.has(s) ? C.s3 : done.has(s) ? C.s2 : "#262c31")); lines.forEach(([l, s, f]) => { const g = good.has(s); l.setAttribute("stroke", g ? C.s3 : done.has(s) ? C.s2 : "#262c31"); if (!f) l.setAttribute("marker-end", ref(g ? "g" : done.has(s) ? "b" : "")); });
+    const left = SUP.h.filter(q => ![...q].some(d => dead.has(d))), names = q => [...q].map(d => F[d][0]).join(", "); V.readout($("out"), [["Answer", full.has("h") ? '<span class="pass">still supported</span>' : '<span class="fail">no longer supported</span>'], ["Ways to support it", left.length + " <small>of " + SUP.h.length + "</small>"], ["Sources struck out", dead.size]]);
+    const single = Object.keys(F).filter(d => d.length === 2 && !dead.has(d) && left.length && left.every(q => q.has(d))); $("say").innerHTML = !left.length ? `Nothing is left that supports the answer.  It should be withdrawn, and only the orange boxes need to be worked out again.` : `${single.length ? `If any one of these fails, the answer goes with it: <strong>${single.map(d => F[d][0]).join(", ")}</strong>.` : "No single source can bring the answer down."}  The stock and the truck each ${dead.size ? "had" : "have"} two independent sources.`; }
+  player($("play"), { n: E.length, start: E.length, ms: 600, draw: k => { K = k; draw(); } });
+  const P = (or) => or.length > 1 ? "(" + or.join(" or ") + ")" : or[0]; $("formula").textContent = `ships Friday  =  order form  and  ${P(["stock sheet", "warehouse email"])}  and  ${P(["carrier page", "carrier call log"])}  and  credit report`;
+  const box = $("sl"), cols = [document.createElement("div"), document.createElement("div")]; box.append(...cols); let ready = false;
+  function read() { const best = SUP.h.map(q => [...q]).sort((a, b) => a.reduce((s, d) => s + F[d][3], 0) - b.reduce((s, d) => s + F[d][3], 0))[0], weak = Math.max(...SUP.h.map(q => Math.min(...[...q].map(d => conf[d])))); V.readout($("read"), [["Stands?", '<span class="pass">yes</span>'], ["Least time to check", best.reduce((s, d) => s + F[d][3], 0) + " <small>min, " + best.length + " sources</small>"], ["Weakest link, best route", V.pct(weak)]]); }
+  Object.keys(conf).forEach((d, i) => slider(cols[i % 2], { label: `${F[d][0]} <span style="color:${C.dim}">(${F[d][3]} min)</span>`, min: 0, max: 100, value: conf[d] * 100, fmt: v => v + "%" }, v => { conf[d] = v / 100; ready && read(); })); ready = true; read();
+})();
+</script>
+
+</body>
+</html>

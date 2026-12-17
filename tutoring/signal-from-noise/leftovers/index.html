@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The broken sensor hiding in the leftovers · Tutoring · Joseph Park</title>
+<meta name="description" content="Residual analysis explained with a simulated thermometer that misreads in damp weather.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The broken sensor hiding in the leftovers">
+<meta property="og:description" content="Residual analysis explained with a simulated thermometer that misreads in damp weather.">
+<meta property="og:image" content="https://wassaw.io/tutoring/signal-from-noise/leftovers/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/signal-from-noise/leftovers/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/signal-from-noise/">Signal from noise</a></p>
+  <h1>The broken sensor hiding in the leftovers</h1>
+  <p class="lede">Subtract what a model predicted from what happened, and you have the leftovers.  If the model has captured everything, they look like static.  When they do not, they are telling you something.</p>
+  <p class="seen">Used on this site in <a href="/research/computational-climate-science/">Computational climate science</a>, <a href="/work/staffing-forecast/">Staff to the top of the forecast</a>.</p>
+
+<div class="viz">
+  <h3>Find the fault</h3>
+  <p class="sub">A simple model predicts daily temperature from the season.  One thermometer in this invented example reads low when the air is damp.  Choose what to plot the errors against.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The bathroom scale that is off on Sundays</h3>
+<p>Suppose a scale reads two pounds heavy on some days.  Average everything and you get a number that is a bit wrong, with a bit more wobble than you expected, and nothing looks strange.  Sort the errors by day of the week, and Sunday stands out.  On Sunday the scale is on the carpet.</p>
+<p>The fault was in the data from the start.  It became visible when the errors were lined up against the thing that caused them.</p>
+<p>In the published NASA work described on this site, the leftovers of a temperature model pointed to a sensor that was malfunctioning.  The model had been treating the fault as ordinary noise.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Which plot to draw</h3>
+<p>The usual advice is to plot residuals \(e_i = y_i - \hat y_i\) against fitted values.  That finds curvature and uneven spread.  It has little chance of finding a cause that is not in the model, because the fitted values do not contain it.</p>
+<p>So plot them against everything you have and left out: time, place, instrument, operator, weather.  Here the fault appears against humidity, and against the other two axes it only looks like extra scatter.  For time-ordered data also check whether each error predicts the next, with the autocorrelation \(r_1 = \sum e_t e_{t+1}/\sum e_t^2\).</p>
+<p>If a residual plot shows a pattern, the standard errors are suspect as well, since they were computed as if there were none.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>A test for “anything left”</h3>
+<p>Ordinary least squares residuals are orthogonal to every column that was fitted, so plotting them against included regressors shows no linear trend by construction.  Evidence of misspecification has to come from other functions of the data.  A general version regresses residuals on a flexible learner’s predictions, out of sample.  If \(\mathbb E[e\mid z]=0\) for the recorded variables \(z\), no learner should beat zero.</p>
+<p>Two cautions.  With many candidate axes, one will show a pattern by chance, so confirm it on later data.  And a pattern does not say whose fault it is.  A drop of \(1.8^\circ\) in damp air could be the instrument or real weather.  A second instrument at the same place settles it, and more modeling does not.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A delivery-time model has an average error of zero.  What does that tell you about its errors?</p>
+    <button type="button" data-say="An average of zero can be made of long stretches too high and long stretches too low.">They are random</button>
+    <button type="button" data-ok data-say="Most fitted models have average error near zero by construction.  Plot the errors against route, driver and hour.">Very little about whether there is a pattern</button>
+    <button type="button" data-say="If the errors follow a pattern, including that pattern will improve it.">The model cannot be improved</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Least squares is an orthogonal projection, and the residual is the component outside the model’s subspace.  Asking what the residual correlates with is asking which direction to add to the subspace next.  Gram-Schmidt does the same thing one vector at a time.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Neptune was found this way.  Uranus was predicted well and the leftovers had a pattern, which Le Verrier and Adams read as the pull of an unseen planet.  Mercury’s leftovers were read the same way, and there the cause was that Newton’s law needed replacing.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>A global error rate of 0.5% hides a single server failing half the time.  Grouping errors by host, version and region is a residual plot.  The grouping key that concentrates the errors is usually the cause or close to it.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What did the errors look like when you plotted them against time, location and equipment?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/signal-from-noise/counting-opinions/">A thousand rows, ten opinions</a></span><span><a href="/tutoring/signal-from-noise/zero-so-far/">Zero mistakes in 275 words</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(9), D = T.range(240, t => { const h = T.clamp(.6 + .2 * T.randn(r), .15, 1); return { t, h, fit: 18 + 9 * Math.sin(2 * Math.PI * (t - 60) / 365), e: .7 * T.randn(r) }; }), p = T.pen("a", { H: 320, h: 340 }); let ax = "fit", f = 1.8;
+const AX = { fit: ["predicted temperature (°C)", [8, 28], d => d.fit], t: ["day", [0, 240], d => d.t], h: ["humidity", [.1, 1], d => d.h] };
+function draw() {
+  const bad = d => d.h > .8, e0 = D.map(d => d.e - (bad(d) ? f : 0)), m = T.mean(e0), e = e0.map(v => v - m), [xl, x, g] = AX[ax]; p.clear();
+  const A = T.axes(p, { x, y: [-5, 3.5], yt: [-4, -2, 0, 2], xl, xf: ax === "h" ? v => Math.round(v * 100) + "%" : undefined, yl: "measured minus predicted (°C)" }); A.h(0, C.muted, null, 1); D.forEach((d, i) => A.dot(g(d), T.clamp(e[i], -5, 3.5), 3.4, ax === "h" && bad(d) && f > 0 ? C.orange : C.blue, { opacity: .8 })); if (ax === "h") A.v(.8, C.dim);
+  T.say("a-s", f === 0 ? "The sensor is working, and the errors look like static on every axis." : ax === "h" ? `Above 80% humidity the errors drop by about ${f.toFixed(1)} degrees.  The fault is plain on this axis.` : ax === "fit" ? `The errors average zero, with a spread of ${T.sd(e).toFixed(2)} degrees.  Some points are low, and nothing here says why.` : "Against time, the low readings are scattered through the record.  It looks like a noisy sensor rather than a faulty one.");
+}
+T.choose("a-b", [{ label: "against the prediction", value: "fit" }, { label: "against time", value: "t" }, { label: "against humidity", value: "h" }], v => { ax = v; draw(); }); T.slider("a-c", { label: "size of the fault", min: 0, max: 3, step: .1, value: f, fmt: v => v.toFixed(1) + " °C" }, v => { f = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

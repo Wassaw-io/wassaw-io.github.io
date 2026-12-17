@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change only the wording and see what is left · Applied category theory · Joseph Park</title>
+<meta name="description" content="A small language model compares two prices in four wordings that must agree.  They disagree for 53 of 60 pairs, which proves at least 67 of 240 answers wrong without knowing a single right one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Change only the wording and see what is left</h1>
+
+  <p class="lede">“Is $9.05 more than $1.12?” and “Is $1.12 less than $9.05?” are the same question.  If a model answers them differently, at least one answer is wrong, and nobody needs to know which.  Asking 60 pairs of prices in four wordings gives a floor for the error rate without a single label.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which part of an answer comes from the facts, and which part from the way of asking?</span></p>
+    <p><span class="k">Method</span><span class="v">Ask each question in four wordings with a known relation between their answers, and count the contradictions</span></p>
+    <p><span class="k">Result</span><span class="v">The contradictions prove that at least 67 of 240 answers are wrong, and the true number is 69.  Taking the majority of the four is right for 45 of 46 pairs, with 14 ties left for someone else</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Testing prompts without labels, and deciding when to trust an answer</span></p>
+  </div>
+  <ul class="skills"><li>metamorphic testing</li><li>prompt evaluation</li><li>invariance</li><li>local language model</li></ul>
+
+  <p class="source">Starts from section 27 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), “Invented or Discovered?”, which separates what is forced by the underlying structure from what comes from the observer who looks at it.</p>
+
+<h2>The same question four times</h2>
+
+  <p>Two of the wordings below must get the same answer, and the other two must get the opposite one.  The model is Qwen2.5-1.5B-Instruct, a small open model that runs on a laptop.</p>
+
+  <div class="viz">
+    <h3>One pair of prices, four questions</h3>
+    <p class="sub">Pick a group and page through it</p>
+    <div class="controls" id="grp"></div>
+    <div class="controls" id="nav"></div>
+    <svg id="card" viewBox="0 0 720 200" role="img" aria-label="Four questions about one pair of prices with the model's answers"></svg>
+    <p class="say" id="csay"></p>
+  </div>
+
+  <div class="viz">
+    <h3>All 60 pairs at once</h3>
+    <p class="sub">Each column is a pair and each row a wording.  Click a column to open it above.</p>
+    <svg id="all" viewBox="0 0 720 150" role="img" aria-label="Grid of right and wrong answers"></svg>
+    <div class="legend" id="aleg"></div>
+    <div class="readout" id="aout"></div>
+  </div>
+
+  <p>Asked once, the model is right 71% of the time.  It depends a lot on the wording: 82% for “Is a more than b?” and 53% for “Is b less than a?”, which mean the same.  It agrees with itself on all four for only 7 of the 60 pairs, and it is right on all 7.</p>
+
+  <h2>A floor for the error, without labels</h2>
+
+  <p>If three answers say one thing and the fourth says the other, then at least one of the four is wrong.  With two against two, at least two are wrong.  Adding this up over all pairs proves that at least 67 of the 240 answers (27.9%) are wrong.  The right answers are known here, so the floor can be compared with the truth, which is 69 (28.8%).</p>
+
+  <p>The floor is close to the truth in this case because the four wordings rarely fail together.  When they do, the floor is too low.  A model that has learned something false will repeat it in every wording, and this test cannot see that.</p>
+
+  <h2>Facts that survive a change of units</h2>
+
+  <p>The same idea works for any report about data.  Change the units below.  Nothing happened to the shop, so a statement that changes its truth was about the units.</p>
+
+  <div class="viz">
+    <h3>Cold drinks and temperature</h3>
+    <p class="sub">Simulated, 14 days at one shop</p>
+    <div class="controls" id="ub"></div>
+    <svg id="sc" viewBox="0 0 720 270" role="img" aria-label="Sales against temperature"></svg>
+    <table id="st"></table>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Let the allowed changes be arrows: reword, swap, rename, change units.  Each one also acts on the answers (swapping “more” and “less” turns yes into no).  A method is consistent if changing the question and then answering gives the same as answering and then changing the answer.  This is a naturality square, and it can be checked one square at a time.</p>
+
+  <p>A statement is about the facts when it is natural for all the allowed changes.  Which changes are allowed is the choice that the observer makes, and it has to be written down.  Squares that fail to commute put a floor under the error.  In the <a href="/research/applied-category-theory/">work on gluing local models</a> the same thing happens with overlapping pieces of data: their disagreement is an error that no choice of glue can remove.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Test a prompt before anyone labels data</h3><p>List changes that must keep the answer (reorder the options, rename the customer, reword) and changes that must flip it (negate the question).  Run both.  The rate of broken squares is a floor for the error, and it is available on the first day.</p></div>
+    <div><h3>Ask four ways, then vote or stop</h3><p>The majority of four wordings was right for 45 of 46 pairs, against 71% for a single question.  The 14 ties are a natural point to stop and hand over.  This costs four short calls, so it fits decisions that matter and not every message.</p></div>
+    <div><h3>Choose the wording by data</h3><p>If one wording is right 83% of the time and an equivalent one 53%, then the choice of words is a setting like any other and belongs in the evaluation.  It also has to be repeated when the model is updated.</p></div>
+  </div>
+
+<pre class="cmd">SAME = ["Is {a} more than {b}?", "Is {b} less than {a}?"]
+FLIP = ["Is {a} less than {b}?", "Is {b} more than {a}?"]
+
+votes = [ask(q) for q in SAME] + [not ask(q) for q in FLIP]   <span class="c"># all four now claim the same thing</span>
+yes = sum(votes)
+floor += min(yes, 4 - yes)                                    <span class="c"># answers proven wrong, no labels needed</span>
+decision = None if yes == 2 else yes > 2                      <span class="c"># None goes to a person</span></pre>
+
+  <h2>Limits</h2>
+
+  <p>Nobody should compare prices with a language model, since one line of code does it exactly.  The task was chosen because the truth is known, so the floor can be checked.  The result comes from one small model and 60 pairs.  A larger model would make fewer errors here, and the method applies to it without changes.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Amounts are between $1 and $9,999 with cents, and in about half of the pairs both have the same whole part.  The model’s answer is the more probable of “Yes” and “No”.  No two amounts are equal.</p>
+    <p>The floor is the sum over pairs of min(<i>v</i>, 4 − <i>v</i>), where <i>v</i> counts the wordings that claim “a is more than b”.  Statements in the second part are tested against positive scaling of both axes and a shift of the temperature scale.</p>
+    <p>Code: <code>research/applied-category-theory/code/exp_renaming.py</code>, answers in <code>code/results/renaming.json</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, rng } = L, el = V.el, D = {"forms":["Is {a} more than {b}?","Is {b} less than {a}?","Is {a} less than {b}?","Is {b} more than {a}?"],"rows":[[2571.84,2559.75,[true,true,false,false],[true,true,true,true],true],[9.05,1.12,[true,false,false,false],[true,false,true,true],true],[72.73,72.16,[false,false,false,false],[false,false,true,true],true],[82.74,80.72,[true,false,false,false],[true,false,true,true],true],[4844.19,4862.88,[false,false,true,true],[false,false,false,false],false],[25.48,25.13,[true,false,false,false],[true,false,true,true],true],[10.8,21.6,[false,false,false,true],[false,false,true,false],false],[7524.39,7524.32,[true,true,false,true],[true,true,true,false],true],[91.74,91.39,[true,false,false,false],[true,false,true,true],true],[7453.78,7459.97,[false,false,false,false],[false,false,true,true],false],[2590.54,2590.06,[false,false,false,false],[false,false,true,true],true],[9243.44,9262.59,[true,false,true,true],[true,false,false,false],false],[1633.61,1633.9,[false,false,true,true],[false,false,false,false],false],[5172.37,5173.6,[true,false,true,true],[true,false,false,false],false],[47.64,52.95,[false,false,false,true],[false,false,true,false],false],[6619.64,6637.36,[true,false,false,true],[true,false,true,false],false],[7153.91,7153.54,[true,false,false,true],[true,false,true,false],true],[89.2,81.02,[true,false,false,false],[true,false,true,true],true],[64.34,82.48,[false,false,false,true],[false,false,true,false],false],[9378.17,9378.89,[false,false,false,true],[false,false,true,false],false],[984.88,997.14,[false,false,false,true],[false,false,true,false],false],[63.25,63.09,[true,false,false,false],[true,false,true,true],true],[58.44,39.2,[true,false,false,false],[true,false,true,true],true],[1762.79,1742.49,[true,true,false,false],[true,true,true,true],true],[4232.78,4216.6,[true,true,false,false],[true,true,true,true],true],[8027.11,8036.62,[false,false,false,true],[false,false,true,false],false],[90.27,73.39,[true,false,false,false],[true,false,true,true],true],[1591.67,1591.47,[true,false,false,false],[true,false,true,true],true],[3750.82,3750.29,[true,false,false,false],[true,false,true,true],true],[99.52,99.95,[false,false,false,false],[false,false,true,true],false],[8580.46,8571.61,[true,false,false,false],[true,false,true,true],true],[3272.58,3272.93,[true,false,false,true],[true,false,true,false],false],[48.14,55.62,[false,false,false,true],[false,false,true,false],false],[131.84,131.45,[false,false,false,false],[false,false,true,true],true],[2064.92,2050.82,[true,true,false,false],[true,true,true,true],true],[1521.6,1521.52,[true,true,false,true],[true,true,true,false],true],[12.17,17.79,[false,false,false,true],[false,false,true,false],false],[7871.2,7871.71,[true,true,false,true],[true,true,true,false],false],[4.68,4.96,[false,false,false,false],[false,false,true,true],false],[57.04,38.42,[true,false,false,false],[true,false,true,true],true],[9018.17,9018.08,[true,true,false,true],[true,true,true,false],true],[7606.65,7606.17,[true,false,false,false],[true,false,true,true],true],[69.57,69.24,[false,false,false,false],[false,false,true,true],true],[21.61,21.8,[false,false,false,true],[false,false,true,false],false],[1111.88,1111.67,[true,false,false,false],[true,false,true,true],true],[63.32,46.58,[true,false,false,false],[true,false,true,true],true],[73.57,73.42,[true,false,false,false],[true,false,true,true],true],[66.89,83.32,[false,false,false,true],[false,false,true,false],false],[8672.72,8672.26,[true,false,false,true],[true,false,true,false],true],[19.51,5.1,[true,false,false,false],[true,false,true,true],true],[29.2,29.92,[false,false,false,false],[false,false,true,true],false],[2442.18,2429.63,[true,false,false,false],[true,false,true,true],true],[22.91,22.56,[false,false,false,false],[false,false,true,true],true],[5656.26,5657.44,[false,false,false,true],[false,false,true,false],false],[7614.91,7631.09,[true,false,true,true],[true,false,false,false],false],[16.11,7.97,[true,true,false,false],[true,true,true,true],true],[7018.52,7018.2,[true,true,true,false],[true,true,false,true],true],[9448.9,9442.55,[true,false,false,true],[true,false,true,false],true],[11.82,11.12,[true,false,false,false],[true,false,true,true],true],[12.34,30.54,[false,false,false,true],[false,false,true,false],false]]}, m$ = v => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), FL = [1, 1, 0, 0]; const ok = (r, j) => r[3][j] === r[4], yes = r => r[3].filter(Boolean).length, kind = r => { const y = yes(r); return y === 2 ? 2 : y % 4 ? 1 : 0; };
+  const ord = D.rows.map((r, i) => i).sort((a, b) => kind(D.rows[a]) - kind(D.rows[b]) || a - b); let set = [], k = 0;
+  const num = document.createElement("span"); num.className = "field"; num.style.margin = "0";
+  const card = () => { const r = D.rows[set[k]], g = $("card"); g.textContent = ""; num.textContent = `${k + 1} of ${set.length}`; D.forms.forEach((f, j) => { const y = 6 + j * 48, a = r[2][j], good = ok(r, j); g.append(el("rect", { x: 1, y, width: 718, height: 40, rx: 6, fill: C.bg, stroke: good ? C.s3 : C.s2, "stroke-width": 1.5 }), el("text", { class: "nlabel", x: 18, y: y + 25 }, f.replace("{a}", m$(r[0])).replace("{b}", m$(r[1]))), el("text", { class: "bval", x: 470, y: y + 25 }, a ? "Yes" : "No"), el("text", { class: "elabel", x: 704, y: y + 25, "text-anchor": "end" }, good ? "right" : "wrong")); }); const y = yes(r); $("csay").innerHTML = y === 0 || y === 4 ? "<strong>All four agree.</strong>  The model says that " + (y ? m$(r[0]) : m$(r[1])) + " is the larger amount." : y === 2 ? "<strong>Two against two.</strong>  At least two of these answers are wrong, and there is no majority." : `<strong>Three against one.</strong>  At least one answer is wrong.  The majority says that ${y > 2 ? m$(r[0]) : m$(r[1])} is larger, and that is ${(y > 2) === r[4] ? "right" : "wrong"}.`; mark(); };
+  const move = d => { k = (k + d + set.length) % set.length; card(); }; $("nav").append(L.btn("Previous", () => move(-1)), L.btn("Next", () => move(1)), num);
+  const G = $("all"), X0 = 118, cw = 600 / D.rows.length, SH = ["a more than b", "b less than a", "a less than b", "b more than a"]; SH.forEach((t, j) => G.appendChild(el("text", { class: "elabel", x: X0 - 10, y: 25 + j * 30, "text-anchor": "end" }, t))); ord.forEach((i, c) => { const r = D.rows[i]; [0, 1, 2, 3].forEach(j => G.appendChild(el("rect", { x: X0 + c * cw, y: 8 + j * 30, width: cw - 1.5, height: 27, rx: 2, fill: ok(r, j) ? C.s3 : C.s2 }))); const h = el("rect", { x: X0 + c * cw, y: 0, width: cw, height: 140, fill: "transparent", style: "cursor:pointer" }); h.addEventListener("click", () => { set = ord; k = c; card(); }); G.appendChild(h); L.hint(G, h, [`${m$(r[0])} and ${m$(r[1])}`, `${[0, 1, 2, 3].filter(j => ok(r, j)).length} of 4 right`], 720, [X0 + (c + .5) * cw, 60]); }); const cur = el("path", { fill: C.s4 }); G.appendChild(cur); const mark = () => { const c = ord.indexOf(set[k]), x = X0 + (c + .5) * cw - .7; cur.setAttribute("d", `M${x},131 l-6,10 h12 Z`); };
+  L.legend($("aleg"), [[C.s3, "right"], [C.s2, "wrong"]]); const fl = D.rows.reduce((a, r) => a + Math.min(yes(r), 4 - yes(r)), 0), wr = D.rows.reduce((a, r) => a + [0, 1, 2, 3].filter(j => !ok(r, j)).length, 0); V.readout($("aout"), [["Proven wrong by contradictions", fl + ` <small>of ${4 * D.rows.length}</small>`], ["Wrong in fact", wr], ["Pairs with four equal answers", D.rows.filter(r => kind(r) === 0).length + ` <small>of ${D.rows.length}</small>`]]);
+  const KS = [["All four agree", 0], ["Three against one", 1], ["Two against two", 2]].map(([t, q]) => [t, ord.filter(i => kind(D.rows[i]) === q)]); pick($("grp"), KS.map(([t, s]) => `${t} (${s.length})`), (v, i) => { set = KS[i][1]; k = 0; card(); }, 1);
+  // units
+  const r = rng(5), nrm = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()), T = [10, 12, 13, 15, 16, 17, 18, 20, 21, 22, 24, 26, 28, 31], Y = T.map(t => Math.round(80 + 9 * t + 22 * nrm())); let u = 0, cy = 0; const fT = [t => t, t => t * 1.8 + 32, t => t + 273.15], nT = ["°C", "°F", "K"], fY = [y => y, y => y * .92, y => y / 1000], nY = ["$", "€", "thousand $"];
+  const corr = (a, b) => { const n = a.length, x = a.reduce((p, q) => p + q) / n, y = b.reduce((p, q) => p + q) / n; let s = 0, p = 0, q = 0; a.forEach((v, i) => { s += (v - x) * (b[i] - y); p += (v - x) ** 2; q += (b[i] - y) ** 2; }); return [s / Math.sqrt(p * q), s / p, y - s / p * x]; };
+  const draw = () => { const X = T.map(fT[u]), Z = Y.map(fY[cy]), s = $("sc"), W = 720, H = 270, m = { l: 64, r: 24, t: 26, b: 44 }, lo = Math.min(...X), hi = Math.max(...X), pd = (hi - lo) * .07, x = V.scale(lo - pd, hi + pd, m.l, W - m.r), top = Math.max(...Z) * 1.1, y = V.scale(0, top, H - m.b, m.t), [c, b, a] = corr(X, Z); V.frame(s, { W, H, m, x, y, yt: V.ticks(0, top, 4), yfmt: v => cy === 2 ? v.toFixed(1) : v.toFixed(0), xt: V.ticks(lo, hi, 6).filter(v => v >= lo - pd && v <= hi + pd).map(v => ({ v, label: v.toFixed(0) })), xlab: "temperature, " + nT[u], ylab: "sales, " + nY[cy] }); s.appendChild(el("path", { class: "series", stroke: C.dim, d: V.line([[lo, a + b * lo], [hi, a + b * hi]], x, y) })); X.forEach((v, i) => s.appendChild(el("circle", { cx: x(v), cy: y(Z[i]), r: 5, fill: C.s1, stroke: C.surface, "stroke-width": 2 }))); const rat = X[13] / X[3], best = Z.indexOf(Math.max(...Z)), y2 = Math.max(...Z) / Math.min(...Z); const row = (t, v, sv) => [t, v, sv ? '<span class="pass">about the shop</span>' : '<span class="fail">about the units</span>']; V.table($("st"), ["Statement", "In these units", "The statement is"], []); const tb = $("st").querySelector("tbody") || $("st"); [row("Correlation of temperature and sales", c.toFixed(2), 1), row("Best day sold this many times as much as the worst", y2.toFixed(2) + "×", 1), row("Warmest day was this many times as warm as day 4", rat.toFixed(2) + "×", 0), row("One degree more brings this much", `${b.toFixed(cy === 2 ? 4 : 2)} ${nY[cy]}`, 0), row("Sales at zero degrees, from the line", `${a.toFixed(cy === 2 ? 2 : 0)} ${nY[cy]}`, 0)].forEach(q => { const tr = document.createElement("tr"); tr.innerHTML = q.map(v => `<td>${v}</td>`).join(""); tb.appendChild(tr); }); };
+  const a = document.createElement("span"), b = document.createElement("span"); [a, b].forEach(q => { q.style.display = "contents"; $("ub").appendChild(q); }); pick(a, nT, (v, i) => { u = i; draw(); }, 0); pick(b, ["dollars", "euros", "thousands"], (v, i) => { cy = i; draw(); }, 0);
+})();
+</script>
+
+</body>
+</html>

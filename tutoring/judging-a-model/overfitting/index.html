@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The student who memorized the practice exam · Tutoring · Joseph Park</title>
+<meta name="description" content="Overfitting and regularization explained by fitting polynomials to noisy points and checking them on new ones.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The student who memorized the practice exam">
+<meta property="og:description" content="Overfitting and regularization explained by fitting polynomials to noisy points and checking them on new ones.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/overfitting/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/overfitting/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>The student who memorized the practice exam</h1>
+  <p class="lede">A model with enough freedom can match its training data closely, noise included.  Matching the noise is what makes it worse on the next customer.</p>
+  <p class="seen">Used on this site in <a href="/work/fraud-review/">Fraud review queue</a>, <a href="/work/ml-lifecycle/">When to stop tuning</a>, <a href="/work/local-models/">Small locations can borrow from big ones</a>, <a href="/work/photo-sorting/">Sorting photos automatically</a>.</p>
+
+<div class="viz">
+  <h3>Fit the dots, then meet the new ones</h3>
+  <p class="sub">The model sees the 14 blue dots.  The hollow dots come from the same source later.  Raise the flexibility and watch the two errors part ways.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say short" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Two ways to study</h3>
+<p>One student learns how the problems work.  Another memorizes the answer key of the practice exam.  On the practice exam the second student wins.  On the real exam, with new numbers in the problems, the first one does.</p>
+<p>A curve can memorize too.  With flexibility 1 the model is a straight line, and it misses the shape.  Around 3 to 5 it follows the bends.  At 12 or 13 it passes through nearly every blue dot and swings widely between them.  Its practice score is excellent and its real score is poor.</p>
+<h3>The fix is a leash</h3>
+<p>Set the flexibility to 12, then raise the stiffness slider a little.  The curve still has all of its freedom, and it now pays a price for bending.  It calms down.  In the fraud study on this site, a model on its default settings lost, and the same model with a stronger penalty tied for first.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Two kinds of error</h3>
+<p>Suppose the points come from \(y = f(x) + \varepsilon\).  Averaging over many possible training sets, the error at a point splits into</p>
+<p>\[ \mathbb E\big[(y - \hat f(x))^2\big] = \underbrace{\big(f(x) - \mathbb E \hat f(x)\big)^2}_{\text{bias}^2} + \underbrace{\operatorname{Var}\hat f(x)}_{\text{variance}} + \sigma^2 . \]</p>
+<p>A stiff model has high bias.  A flexible one has high variance, meaning that a different 14 points would have given a very different curve.  Press “New points” a few times at flexibility 12 and you can see the variance directly.</p>
+<div class="viz">
+  <h3>Typical error over 60 fresh data sets</h3>
+  <p class="sub">Blue is the error on the points used for fitting.  Orange is the error on new points.  The logarithmic axis keeps the high-flexibility end on the page.</p>
+  <svg id="b"></svg>
+</div>
+<p>The stiffness slider is ridge regression.  It minimizes \(\lVert y - X\beta\rVert^2 + \lambda\lVert\beta\rVert^2\), with solution \(\hat\beta = (X^\top X + \lambda I)^{-1}X^\top y\).  Choose \(\lambda\) by the error on data held out from the fit.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Effective freedom, and the second descent</h3>
+<p>Counting coefficients is too crude once there is a penalty.  For a linear smoother \(\hat y = Hy\), the effective degrees of freedom are \(\operatorname{tr} H\), and for ridge</p>
+<p>\[ \operatorname{tr} H = \sum_j \frac{d_j^2}{d_j^2 + \lambda}, \]</p>
+<p>with \(d_j\) the singular values of \(X\).  Directions the data barely constrains (small \(d_j\)) are the first to be shrunk.  Early stopping of gradient descent filters the same directions, with \(1/(\eta t)\) playing roughly the part of \(\lambda\).</p>
+<p>The U-shaped curve is not the whole story.  Past the point where a model can interpolate its training data, the test error can fall again, since among the many interpolating solutions gradient descent tends to find one with small norm (Belkin et al., 2019).  Bartlett et al. (2020) give conditions on the covariance spectrum under which interpolation is harmless for linear regression.  So “more parameters than data” is not by itself a diagnosis.  The gap on held-out data is.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A model is 99% accurate on its training data and 71% on held-out data.  A simpler one is 78% on both.  Which would you deploy?</p>
+    <button type="button" data-say="That number comes from data the model has already seen.">The first, since 99% is higher</button>
+    <button type="button" data-ok data-say="Held-out performance is the estimate of use, and 78 beats 71.  The matching scores also suggest there may be room for a slightly more flexible model.">The second, since 78% is what you should expect on new cases</button>
+    <button type="button" data-say="The ceiling depends on what the data records.  It may well be near 78%.">Neither, since both should reach 99%</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>High-degree interpolation shows the Runge phenomenon: the polynomial through \(n\) equally spaced points can diverge near the ends as \(n\) grows.  Ridge is Tikhonov regularization of an ill-posed problem.  It replaces an unbounded inverse with a nearby bounded one and accepts a small bias in return.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Picture a thin elastic strip pulled toward the dots by springs.  The springs store energy when the strip misses a dot, and the strip stores energy when it bends.  The fitted curve is the shape with the least total energy, and the stiffness of the strip is the penalty.  A limp strip touches every dot, and a steel ruler touches few.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>A lookup table gets 100% on its training inputs and has learned nothing.  Minimum description length makes this precise: send the model and then the corrections it needs, and prefer the shortest total message.  A wild curve needs few corrections and a very long description of itself.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>How far apart are the score on the training data and the score on held-out data?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/leakage/">The test that was already in the homework</a></span><span><a href="/tutoring/judging-a-model/drift-alarm/">The alarm that goes off when business improves</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, f = x => Math.sin(2.6 * x) * .8 + .35 * x, p = T.pen("a", { H: 310 }), q = T.pen("b", { H: 250 }); let deg = 3, lam = 0, seed = 2;
+const basis = (x, d) => { const b = [1, x]; for (let k = 2; k <= d; k++) b.push(((2 * k - 1) * x * b[k - 1] - (k - 1) * b[k - 2]) / k); return b.slice(0, d + 1); };
+function solve(A, b) { const n = b.length; A = A.map((r, i) => [...r, b[i]]); for (let i = 0; i < n; i++) { let k = i; for (let j = i + 1; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[k][i])) k = j; [A[i], A[k]] = [A[k], A[i]]; for (let j = i + 1; j < n; j++) { const m = A[j][i] / A[i][i]; for (let l = i; l <= n; l++) A[j][l] -= m * A[i][l]; } } const x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = A[i][n]; for (let j = i + 1; j < n; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; } return x; }
+function fit(pts, d, l) { const B = pts.map(v => basis(v[0], d)), A = T.range(d + 1, i => T.range(d + 1, j => T.sum(B.map(b => b[i] * b[j])) + (i === j ? (i ? l : 0) + 1e-9 : 0))), b = T.range(d + 1, i => T.sum(B.map((v, k) => v[i] * pts[k][1]))), w = solve(A, b); return x => T.sum(basis(x, d).map((v, i) => v * w[i])); }
+const data = (r, n, jit) => T.range(n, i => { const x = jit ? -1 + 2 * r() : -1 + 2 * (i + .5) / n + .05 * (r() - .5); return [x, f(x) + .26 * T.randn(r)]; }), rms = (g, d) => Math.sqrt(T.mean(d.map(v => (v[1] - g(v[0])) ** 2)));
+function draw() {
+  const r = T.rng(seed), tr = data(r, 14), te = data(r, 60, 1), g = fit(tr, deg, lam); p.clear(); const A = T.axes(p, { x: [-1, 1], y: [-2, 2], xt: [], yt: [], m: { l: 12, r: 12, t: 12, b: 14 } });
+  const clip = v => T.clamp(v, -2.05, 2.05); A.line(T.range(81, i => [-1 + i / 40, f(-1 + i / 40)]), C.dim, 1.5, { "stroke-dasharray": "4 5" }); te.forEach(v => p.ring(A.X(v[0]), A.Y(clip(v[1])), 3.2, C.orange, 1.2, { opacity: .6 }));
+  A.line(T.range(241, i => [-1 + i / 120, clip(g(-1 + i / 120))]), C.accent, 2.5); tr.forEach(v => A.dot(v[0], clip(v[1]), 5.5, C.blue, { stroke: C.surface, "stroke-width": 1.5 })); A.label(-.97, 1.72, "dashed: the true shape", { size: 12 });
+  const a = rms(g, tr), b = rms(g, te); T.read("a-r", [["error on the dots it saw", a.toFixed(2)], ["error on new dots", b > 99 ? "over 99" : b.toFixed(2)], ["noise nobody can remove", "0.26"]]);
+  T.say("a-s", b > .55 && b > 1.8 * a ? "It has learned these fourteen dots, and not the shape they came from." : a > .42 ? "Too stiff.  It misses the shape for old dots and new ones alike." : "The two errors are close, so what it learned carries over.");
+}
+T.button("a-b", "New points", () => { seed++; draw(); }, { cls: "go" }); T.slider("a-c", { label: "flexibility", min: 0, max: 13, value: deg }, v => { deg = v; draw(); }); T.slider("a-c", { label: "stiffness (penalty)", min: 0, max: 10, step: .25, value: 0, fmt: v => v === 0 ? "none" : (.002 * (2 ** v)).toFixed(3) }, v => { lam = v === 0 ? 0 : .002 * 2 ** v; draw(); }); draw();
+const R = T.rng(77), tot = T.range(14, () => [0, 0]); T.range(60, () => { const tr = data(R, 14), te = data(R, 40, 1); T.range(14, d => { const g = fit(tr, d, 0); tot[d][0] += Math.log10(Math.max(rms(g, tr), 1e-3)) / 60; tot[d][1] += Math.log10(rms(g, te)) / 60; }); });
+{ q.clear(); const A = T.axes(q, { x: [0, 13], y: [-1.6, 1.2], yt: [-1.5, -1, -.5, 0, .5, 1], yf: v => (10 ** v).toFixed(v < 0 ? 2 : 1), xl: "flexibility", yl: "typical error", m: { r: q.small ? 20 : 120 } }); A.line(tot.map((t, d) => [d, t[0]]).filter(v => v[1] > -1.6), C.blue); A.line(tot.map((t, d) => [d, Math.min(1.2, t[1])]), C.orange); if (!q.small) { A.label(13, Math.min(1.2, tot[13][1]), "new points", { dx: 10, dy: 8, c: "#ee8a61" }); A.label(11, -1.35, "fitted points", { dx: 46, c: "#7fb0ee" }); } }
+})();
+</script>
+</body>
+</html>

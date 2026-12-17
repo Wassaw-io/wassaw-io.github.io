@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right 99.8% of the time, and it merged 70 customers into one · Applied category theory · Joseph Park</title>
+<meta name="description" content="Merging duplicate records is transitive, so a matcher that is right on 99.8% of different pairs can still fuse most of a customer list into one record.  An interactive simulation and a check that stops it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Right 99.8% of the time, and it merged 70 customers into one</h1>
+
+  <p class="lede">A matcher decides whether two records are the same customer.  Sameness is transitive, so every wrong yes joins two whole groups and not just two records.  Past a certain error rate, most of the list becomes one customer.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How good does a duplicate matcher have to be?</span></p>
+    <p><span class="k">Method</span><span class="v">Merge records as they are matched, and refuse a merge that would put two different tax numbers in one group</span></p>
+    <p><span class="k">Result</span><span class="v">With 100 customers and three records each, a false match rate of 0.2% is enough to fuse about 70 of them.  With the check, no two known-different customers are joined</span></p>
+    <p><span class="k">Use in AI</span><span class="v">A guard behind any model or embedding search that decides “same or different”</span></p>
+  </div>
+  <ul class="skills"><li>entity resolution</li><li>union-find</li><li>simulation</li><li>propose and dispose</li></ul>
+
+  <p class="source">Starts from section 4 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where simple equivalence rules make separate statements condense together like droplets.</p>
+
+<h2>Merge rules, one at a time</h2>
+
+  <p>Below are sixteen records that belong to seven customers.  Each switch is a rule for calling two records the same.  Color shows the true customer, and a line is a match made by a rule.</p>
+
+  <div class="viz">
+    <h3>Turn the rules on and watch the records condense</h3>
+    <p class="sub">Two of these customers work from the same building and share a front desk number.  Hover over a record to read it.</p>
+    <div class="controls" id="rules"></div>
+    <div class="controls" id="guard"></div>
+    <svg id="g" viewBox="0 0 720 360" role="img" aria-label="Sixteen records joined by matching rules"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>What happens at scale</h2>
+
+  <p>Now take 300 records for 100 customers, three each, and suppose that all true matches are found.  A matcher also says yes to some pairs that are different.  There are 44,550 such pairs, so even a small error rate produces many false matches, and each one joins two customers with everything already attached to them.</p>
+
+  <div class="viz">
+    <h3>The largest merged customer</h3>
+    <p class="sub">Simulated.  Average over 60 runs for each error rate, with one run drawn below</p>
+    <div id="sl"></div>
+    <svg id="curve" viewBox="0 0 720 290" role="img" aria-label="Line chart of the size of the largest merged customer against the false match rate"></svg>
+    <svg id="pack" viewBox="0 0 720 190" role="img" aria-label="One simulated run, with merged customers drawn as circles"></svg>
+    <p class="say short" id="ssay"></p>
+    <details class="tablefall"><summary>Show the numbers</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <p>A false match rate of 0.1% sounds good, and the largest record already contains about 16 customers in the average run.  At 0.2% it contains about 70.  Asking for a better matcher only moves the point where this happens, and it moves the wrong way as the list grows, since the number of pairs grows with the square of the number of records.</p>
+
+  <h2>The category theory</h2>
+
+  <p>A set of matches is a set of arrows, and the merged list is the quotient they generate.  The quotient is forced.  If A matches B and B matches C, then A and C are the same record in the result, whether or not anybody looked at that pair.  This is why a score on single pairs says little about the merged list.</p>
+
+  <p>The repair is the division of labor that the rest of this section uses.  An approximate matcher proposes, and structure decides.  Here the structure is a map from records to something that must not be mixed, such as a tax number.  A merge is allowed when the map still makes sense on the merged group, which means that the group contains at most one tax number.  Turn on the check above, and the front desk rule is refused where it would join two different companies.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Model-assisted deduplication</h3><p>Let the model or the embedding search propose pairs.  Merge them one at a time in order of confidence, and test the whole group (and not only the pair) for conflicts in tax number, date of birth, or contract number.  Conflicts go to a person along with the chain of matches that led there.</p></div>
+    <div><h3>Catalog and schema matching</h3><p>The same thing happens when supplier catalogs are merged.  Two sizes of one product are joined by a vague listing, and then prices get averaged across them.  Size and unit are the fields to protect.</p></div>
+    <div><h3>An alarm that needs no labels</h3><p>Watch the size of the largest group after every run.  A sudden jump means that a rule or a prompt has started to match too much, and it can be seen before anybody has checked a single pair.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The simulation places false matches at random.  Real ones collect around shared phones, shared addresses and common names, which makes the jump come sooner for those records and later for the rest.  The check can only use a field that is filled in, so two customers with no tax number on file can still be joined.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Merging is a union-find over records.  With <i>c</i> customers, false matches act as random edges between customers, so a giant group appears when the expected number of false matches passes about <i>c</i>/2, which is the Erdős–Rényi threshold.  With 100 customers of three records there are C(300,2) − 100·3 = 44,550 pairs of different customers, and the threshold is near 50 false matches, or a rate of 0.11%.</p>
+    <p>In category terms the merged list is the coequalizer of the two maps from matches to records.  The check asks that the partial map from records to tax numbers extend along the quotient.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, rng, uf, toggles, slider } = L, el = V.el;
+  const PAL = ["#3987e5", "#d95926", "#199e70", "#c98500", "#8ec7c1", "#b48ead", "#99a3ab"];
+  // customer, name, email, phone, city, tax id
+  const R = [[0, "Harbor Supply", "ap@harborsupply.com", "813-555-0142", "Tampa", "41-11"], [0, "Harbor Supply Co", "ap@harborsupply.com", "", "Tampa", ""], [0, "Harbor Supply", "", "(813) 555-0142", "Tampa", "41-11"],
+    [1, "Delta Tile", "info@deltatile.com", "813-555-0100", "Tampa", "52-07"], [1, "Delta Tile LLC", "info@deltatile.com", "813-555-0100", "Tampa", ""], [1, "Delta Tile", "pay@deltatile.com", "", "Tampa", "52-07"],
+    [2, "Pine Street Books", "hi@pinestreet.com", "813-555-0100", "Tampa", "63-90"], [2, "Pine St Books", "hi@pinestreet.com", "", "Tampa", "63-90"],
+    [3, "Northwind Parts", "parts@northwind.com", "407-555-0177", "Orlando", "77-31"], [3, "Northwind Parts", "", "", "Orlando", ""], [3, "Northwind", "parts@northwind.com", "407 555 0177", "Orlando", "77-31"],
+    [4, "Oak & Iron", "", "305-555-0119", "Miami", "80-12"], [4, "Oak and Iron", "shop@oakiron.com", "305-555-0119", "Miami", ""], [4, "Oak & Iron", "shop@oakiron.com", "", "Miami", "80-12"],
+    [5, "Northwind Travel", "go@nwtravel.com", "407-555-0150", "Orlando", "91-44"], [6, "Delta Tile", "sales@deltatilemia.com", "305-555-0166", "Miami", "28-55"]];
+  const dig = s => s.replace(/\D/g, ""), same = [["Same email", (a, b) => a[2] && a[2] === b[2]], ["Same phone, as typed", (a, b) => a[3] && a[3] === b[3]], ["Same phone digits", (a, b) => a[3] && dig(a[3]) === dig(b[3])], ["Same name and city", (a, b) => a[1] === b[1] && a[4] === b[4]], ["Same name", (a, b) => a[1] === b[1]]];
+  let on = [true, false, false, false, false], guard = false, G = null;
+  const nodes = R.map((r, i) => ({ id: i, color: PAL[r[0]], r: 9 })), all = []; for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) if (same.some(s => s[1](R[i], R[j]))) all.push({ a: i, b: j });
+  R.forEach((r, i) => { const a = r[0] / 7 * 2 * Math.PI - 1.2, k = R.slice(0, i).filter(q => q[0] === r[0]).length; nodes[i].x = 360 + 235 * Math.cos(a) + 46 * Math.cos(a + 2.1 * k); nodes[i].y = 180 + 118 * Math.sin(a) + 38 * Math.sin(a + 2.1 * k); });
+  G = L.graph($("g"), { W: 720, H: 360, nodes, edges: all, iter: 0, hint: n => { const r = R[n.id]; return [r[1], r[2] || "no email", (r[3] || "no phone") + ", " + r[4], r[5] ? "tax number " + r[5] : "no tax number"]; } });
+  function run() {
+    const u = uf(), tax = R.map(r => r[5]); R.forEach((_, i) => u.find(i)); const used = new Set(), no = new Set(), taxOf = i => { const s = new Set(); R.forEach((r, j) => r[5] && u.same(i, j) && s.add(r[5])); return s; };
+    all.forEach((e, k) => { if (!same.some((s, q) => on[q] && s[1](R[e.a], R[e.b]))) return; if (guard && !u.same(e.a, e.b)) { const t = new Set([...taxOf(e.a), ...taxOf(e.b)]); if (t.size > 1) { no.add(k); return; } } u.union(e.a, e.b); used.add(k); });
+    G.paint(() => ({}), e => { const k = all.indexOf(e); return used.has(k) ? { color: R[e.a][0] === R[e.b][0] ? C.s3 : C.s2, w: 2.4 } : no.has(k) ? { color: C.s4, w: 1.5, o: .9 } : { o: 0 }; });
+    let wrong = 0, missed = 0; for (let i = 0; i < 16; i++) for (let j = i + 1; j < 16; j++) { const t = R[i][0] === R[j][0], s = u.same(i, j); if (s && !t) wrong++; if (!s && t) missed++; }
+    const gs = u.groups(), big = gs.map(g => new Set(g.map(i => R[i][0])).size).sort((a, b) => b - a)[0];
+    V.readout($("out"), [["Groups", gs.length + " <small>of 7 customers</small>"], ["Pairs wrongly joined", wrong], ["True pairs missed", missed], ["Matches refused", no.size]]);
+    $("say").innerHTML = !used.size ? "No rule is on, so all sixteen records are separate." : big > 1 ? `<strong>${big} different customers are now one record.</strong>  Orange lines are matches between different customers.  ${wrong} pairs were joined, and only ${[...used].filter(k => R[all[k].a][0] !== R[all[k].b][0]).length} of them were matched directly.  The rest followed from transitivity.` : no.size ? `The yellow lines are matches that were refused, because the merged group would have had two tax numbers.` : missed ? `Every merge so far is right, and ${missed} true pairs are still separate.` : "All sixteen records are in the right seven groups.";
+  }
+  toggles($("rules"), same.map((s, i) => ({ label: s[0], on: i === 0 })), o => { on = o.slice(); run(); });
+  toggles($("guard"), [{ label: "Check: one tax number per group", on: false, color: C.s4 }], o => { guard = o[0]; run(); });
+  // scale
+  const N = 100, PAIRS = 44550; function sim(rate, r, keep) { let m = 0; const lam = PAIRS * rate; for (let i = 0; i < 12; i++) m += r(); let k = Math.max(0, Math.round(lam + Math.sqrt(lam * (1 - rate)) * (m - 6))); const u = uf(); for (let i = 0; i < N; i++) u.find(i); while (k-- > 0) { const a = Math.floor(r() * N); let b = Math.floor(r() * (N - 1)); if (b >= a) b++; u.union(a, b); } const g = u.groups().map(x => x.length).sort((a, b) => b - a); return keep ? g : g[0]; }
+  const xs = []; for (let i = 0; i <= 30; i++) xs.push(i / 10000); const r0 = rng(5), ys = xs.map(x => { let s = 0; for (let i = 0; i < 60; i++) s += sim(x, r0); return s / 60; });
+  const s = $("curve"), W = 720, H = 290, m = { l: 48, r: 20, t: 28, b: 46 }, x = V.scale(0, .003, m.l, W - m.r), y = V.scale(0, 100, H - m.b, m.t); let cur = 0.001;
+  function curve() { V.frame(s, { W, H, m, x, y, yt: [0, 25, 50, 75, 100], xt: [0, .0005, .001, .0015, .002, .0025, .003].map(v => ({ v, label: (v * 100).toFixed(2) + "%" })), xlab: "share of different pairs that the matcher calls the same", ylab: "customers in the largest merged record" });
+    s.appendChild(el("path", { class: "series", d: V.line(xs.map((v, i) => [v, ys[i]]), x, y), stroke: C.s1 })); const i = Math.round(cur * 10000); s.appendChild(el("line", { x1: x(cur), x2: x(cur), y1: m.t, y2: H - m.b, stroke: C.dim, "stroke-dasharray": "3 4" })); s.appendChild(el("circle", { cx: x(cur), cy: y(ys[i]), r: 5, fill: C.s1, stroke: C.surface, "stroke-width": 2 })); V.tip(s, x(cur), Math.max(40, y(ys[i]) - 16), [`rate ${(cur * 100).toFixed(2)}%`, `largest: ${ys[i].toFixed(0)} customers`], W); }
+  function pack() { const g = $("pack"), gr = sim(cur, rng(Math.round(cur * 1e6) + 3), true); g.textContent = ""; let X = 16, Y = 0; const big = gr[0], R0 = Math.sqrt(big) * 8.6; g.appendChild(el("circle", { cx: 14 + R0, cy: 95, r: R0, fill: big > 1 ? C.s2 : C.s3, opacity: .85 })); g.appendChild(el("text", { class: "nlabel", x: 14 + R0, y: 99, "text-anchor": "middle" }, big)); X = 14 + 2 * R0 + 24; let row = 22, mx = 0; gr.slice(1).forEach(v => { const q = Math.sqrt(v) * 8; if (row + q * 2 > 182) { row = 22; X += mx * 2 + 7; mx = 0; } if (X + q * 2 < 712) { g.appendChild(el("circle", { cx: X + q, cy: row + q - 8, r: q - 1, fill: v > 1 ? C.s4 : C.s3, opacity: .85 })); } mx = Math.max(mx, q); row += q * 2 + 5; });
+    $("ssay").innerHTML = `At ${(cur * 100).toFixed(2)}%, about ${Math.round(PAIRS * cur)} false matches are expected.  In this run 100 customers became <strong>${gr.length}</strong> records, and the largest one contains <strong>${big}</strong> customers.`; }
+  slider($("sl"), { label: "False match rate", min: 0, max: 30, value: 10, fmt: v => (v / 100).toFixed(2) + "%" }, v => { cur = v / 10000; curve(); pack(); });
+  V.hover(s, W, p => { if (p == null) return; const v = Math.max(0, Math.min(30, Math.round(x.inv(p) * 10000))); cur = v / 10000; curve(); });
+  V.table($("tab"), ["False match rate", "Expected false matches", "Largest merged record"], xs.filter((_, i) => i % 5 === 0).map((v, i) => [(v * 100).toFixed(2) + "%", Math.round(v * PAIRS), ys[i * 5].toFixed(1) + " customers"]));
+})();
+</script>
+
+</body>
+</html>

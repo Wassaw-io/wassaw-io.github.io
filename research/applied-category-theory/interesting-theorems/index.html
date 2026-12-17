@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report only what does not already follow · Applied category theory · Joseph Park</title>
+<meta name="description" content="Revenue is up 6.4%, units are up 6.4%, and prices did not move.  That is two findings and not three.  A test that removes every statement the earlier ones already imply.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Report only what does not already follow</h1>
+
+  <p class="lede">Ask an AI for insights on a sales table and it will return twelve.  Revenue rose, units rose, the average order fell, margin fell, and so on.  Many of them are the same fact seen from another side.  A finding is worth a reader’s time when it does not follow from the ones above it, and for business numbers that can be tested exactly.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which findings in a report are new, and which follow from the others?</span></p>
+    <p><span class="k">Method</span><span class="v">Write each finding as an equation between metrics, and keep it only if the earlier ones do not already imply it</span></p>
+    <p><span class="k">Result</span><span class="v"><span id="sr">Most of the twelve findings follow from the others</span></span></p>
+    <p><span class="k">Use in AI</span><span class="v">Shorter automatic reports, fewer duplicate alerts, and summaries that do not repeat themselves</span></p>
+  </div>
+  <ul class="skills"><li>reporting</li><li>linear algebra</li><li>alert design</li><li>closure operators</li></ul>
+
+  <p class="source">Starts from section 26 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022).  It reports that the theorems of logic that got names in textbooks are nearly the ones that cannot be proved from the shorter theorems before them.</p>
+
+<h2>Twelve findings, read from the top</h2>
+
+  <p>The table below has twelve true statements about one month at a shop.  Drag them, or use the arrows, to change the order.  A statement turns gray as soon as it follows from the ones above it.</p>
+
+  <div class="viz">
+    <h3>Which lines tell the reader something?</h3>
+    <p class="sub">A made-up shop.  All changes are against the previous month.</p>
+    <div class="controls" id="bt"></div>
+    <ol id="list" class="finds"></ol>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <p>The number of lines that survive is the same for every order, and which lines survive depends on it.  So the order is an editorial choice.  Put the statements that a reader can act on first (a price change, a supplier’s cost) and let the totals follow from them.</p>
+
+  <h2>A year of automatic reports</h2>
+
+  <div class="viz">
+    <h3>Lines sent each week, and lines with news</h3>
+    <p class="sub">Simulated.  A tool reports every metric that moved by more than the limit.</p>
+    <div id="lim"></div>
+    <svg id="yr" viewBox="0 0 720 250" role="img" aria-label="Number of findings in each of 52 weeks"></svg>
+    <div class="legend" id="yleg"></div>
+    <div class="readout" id="yout"></div>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>“Everything that follows from this set” is a closure operator.  It only adds statements, a larger set has a larger closure, and doing it twice changes nothing.  In category theory this is a monad on an ordered set, and the statements worth reporting are the ones outside the closure of what came before.</p>
+
+  <p>The rule is the same for theorems and for metrics, and only the meaning of “follows” changes.  For theorems it is proof, which can take a very long search.  For metrics tied together by multiplication it is linear algebra on logarithms, so the test is fast and exact.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Filter generated insights</h3><p>Let the model propose as many findings as it likes, each as a sentence together with a small equation.  Code checks that the numbers are right and drops the findings that follow from earlier ones.  The reader gets the short list, with the dropped lines available on request.</p></div>
+    <div><h3>One alert and not nine</h3><p>When orders fall, then revenue, margin, tax and shipping fall with them, and each has its own alert.  Given how the metrics are defined, only the alert that does not follow from the others needs to wake someone up.</p></div>
+    <div><h3>Summaries of long threads</h3><p>For text there is no linear algebra, but the question still helps: “Does line 5 follow from lines 1 to 4?”  A model can answer this one line at a time, and that is easier for it than writing a short summary in one go.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The test needs to know how the metrics are defined, and it knows nothing about importance.  A line can be new and dull, or it can follow from others and still be the one sentence that the owner wants to see.  The measured changes have rounding in them, so a real version allows a small tolerance before it says that something follows.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>There are seven base quantities: visits, conversion, items per order, price, unit cost, returns rate and fixed cost per order.  Every finding is a vector of exponents over these, such as revenue = visits × conversion × items × price.  The finding “revenue changed by <i>x</i>%” fixes one linear combination of the seven logarithms.  It follows from earlier findings if its vector lies in their span, which is tested by Gaussian elimination with fractions.  The size of the surviving list is the rank of the matrix, and this does not depend on the order.</p>
+    <p>Margin is included as the ratio of price to unit cost, so that it is a product and not a difference.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider, rng } = L, el = V.el; const B = ["visits", "conversion", "items per order", "price", "unit cost", "returns", "handling"], X = [.04, .077, -.05, 0, .06, 0, 0];
+  const F = [["Revenue", [1, 1, 1, 1, 0, 0, 0]], ["Units sold", [1, 1, 1, 0, 0, 0, 0]], ["Orders", [1, 1, 0, 0, 0, 0, 0]], ["Average order value", [0, 0, 1, 1, 0, 0, 0]], ["Revenue per visit", [0, 1, 1, 1, 0, 0, 0]], ["Price over unit cost", [0, 0, 0, 1, -1, 0, 0]], ["Cost of goods", [1, 1, 1, 0, 1, 0, 0]], ["Visits", [1, 0, 0, 0, 0, 0, 0]], ["Conversion rate", [0, 1, 0, 0, 0, 0, 0]], ["Items per order", [0, 0, 1, 0, 0, 0, 0]], ["Average price", [0, 0, 0, 1, 0, 0, 0]], ["Unit cost from supplier", [0, 0, 0, 0, 1, 0, 0]]].map(([n, v]) => ({ n, v, ch: Math.exp(v.reduce((a, w, i) => a + w * Math.log(1 + X[i]), 0)) - 1 }));
+  const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a); const reduce = (rows, v) => { v = v.slice(); rows.forEach(([p, r]) => { if (v[p]) { const a = v[p], b = r[p]; v = v.map((x, i) => x * b - r[i] * a); const g = v.reduce((x, y) => gcd(x, y), 0) || 1; v = v.map(x => x / g); } }); return v; };
+  const fresh = vs => { const R = []; return vs.map(v => { const w = reduce(R, v), p = w.findIndex(x => x); if (p < 0) return false; R.push([p, w]); return true; }); };
+  let O = F.map((_, i) => i); const st = document.createElement("style"); st.textContent = ".finds{list-style:none;margin:14px 0;padding:0}.finds li{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#2a3036);border-left:3px solid " + C.s1 + ";border-radius:4px;padding:7px 12px;margin:0 0 6px;cursor:grab;background:" + C.bg + "}.finds li.old{opacity:.5;border-left-color:" + C.dim + "}.finds li>span:first-child{flex:1}.finds li em{font-style:normal;font-size:13px;color:" + C.muted + "}.finds button{min-width:34px;padding:2px 8px}.finds li.drag{outline:2px solid " + C.s4 + "}@media(max-width:560px){.finds li{flex-wrap:wrap}.finds li em{order:5;width:100%}}"; document.head.appendChild(st);
+  const pc = v => Math.abs(v) < .0005 ? "unchanged" : `${v > 0 ? "up" : "down"} ${Math.abs(v * 100).toFixed(1)}%`;
+  // how a line follows: solve for coefficients by elimination over rationals
+  function how(i) { const prev = O.slice(0, i).filter((_, k) => FR[k]), m = prev.length, A = B.map((_, r) => [...prev.map(j => F[j].v[r]), F[O[i]].v[r]]); let row = 0; const piv = []; for (let c = 0; c < m; c++) { let p = -1; for (let r = row; r < 7; r++) if (Math.abs(A[r][c]) > 1e-9) { p = r; break; } if (p < 0) continue; [A[row], A[p]] = [A[p], A[row]]; const d = A[row][c]; A[row] = A[row].map(x => x / d); for (let r = 0; r < 7; r++) if (r !== row && Math.abs(A[r][c]) > 1e-9) { const f = A[r][c]; A[r] = A[r].map((x, k) => x - f * A[row][k]); } piv.push(c); row++; } const up = [], dn = []; piv.forEach((c, r) => { const v = A[r][m]; if (v > .01) up.push(F[prev[c]].n.toLowerCase()); else if (v < -.01) dn.push(F[prev[c]].n.toLowerCase()); }); return (up.join(" × ") || "1") + (dn.length ? " ÷ " + (dn.length > 1 ? `(${dn.join(" × ")})` : dn[0]) : ""); }
+  let FR = [], drag = null; function draw() { FR = fresh(O.map(i => F[i].v)); const ul = $("list"); ul.textContent = ""; O.forEach((f, i) => { const li = document.createElement("li"); li.draggable = true; li.className = FR[i] ? "" : "old"; const t = document.createElement("span"); t.textContent = `${F[f].n} ${pc(F[f].ch)}`; const e = document.createElement("em"); e.textContent = FR[i] ? "new" : "follows: " + how(i); const mv = d => { const j = i + d; if (j < 0 || j >= O.length) return; [O[i], O[j]] = [O[j], O[i]]; draw(); }, u = L.btn("↑", () => mv(-1)), w = L.btn("↓", () => mv(1)); u.setAttribute("aria-label", "move up"); w.setAttribute("aria-label", "move down"); li.append(t, e, u, w); li.addEventListener("dragstart", () => { drag = i; li.classList.add("drag"); }); li.addEventListener("dragover", ev => ev.preventDefault()); li.addEventListener("drop", ev => { ev.preventDefault(); if (drag === null) return; const [x] = O.splice(drag, 1); O.splice(i, 0, x); drag = null; draw(); }); ul.appendChild(li); }); const k = FR.filter(Boolean).length; V.readout($("out"), [["Findings", O.length], ["New to the reader", k], ["Already follow", O.length - k]]); $("say").innerHTML = `This report needs <strong>${k} lines</strong>.  The other ${O.length - k} can be worked out from them.`; return k; }
+  const set = o => { O = o.slice(); draw(); }, ix = s => F.findIndex(f => f.n === s); $("bt").append(L.btn("Totals first", () => set(F.map((_, i) => i))), L.btn("Causes first", () => set([...["Unit cost from supplier", "Average price", "Visits", "Conversion rate", "Items per order"].map(ix), ...F.map((_, i) => i).filter(i => !["Unit cost from supplier", "Average price", "Visits", "Conversion rate", "Items per order"].includes(F[i].n))])), L.btn("Shuffle", () => set(L.shuffle(F.map((_, i) => i), Math.random)))); const k0 = draw(); $("sr").parentNode.innerHTML = `Of twelve true findings about one month, ${k0} are new and ${12 - k0} follow from them, whatever the order`;
+  // a year
+  const r = rng(11), nrm = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()), SD = [.05, .04, .025, .01, .015], WK = [...Array(52)].map(() => { const x = SD.map(s => nrm() * s * (r() < .12 ? 3 : 1)); return F.map(f => f.v.slice(0, 5).reduce((a, w, i) => a + w * x[i], 0)); });
+  slider($("lim"), { label: "Report if it moved by", min: 1, max: 12, step: 1, value: 2, fmt: v => v + "%" }, v => { const t = WK.map(w => { const hit = F.filter((_, i) => Math.abs(Math.exp(w[i]) - 1) > v / 100); return [hit.length, fresh(hit.map(f => f.v)).filter(Boolean).length]; }), s = $("yr"), W = 720, H = 250, m = { l: 44, r: 16, t: 26, b: 44 }, x = V.scale(0, 52, m.l, W - m.r), y = V.scale(0, 12, H - m.b, m.t); V.frame(s, { W, H, m, x, y, yt: [0, 3, 6, 9, 12], xt: [1, 13, 26, 39, 52].map(q => ({ v: q - .5, label: q })), xlab: "week", ylab: "lines" }); t.forEach(([a, b], i) => { const w = x(1) - x(0) - 3, q = el("rect", { x: x(i) + 1.5, y: y(a), width: w, height: Math.max(0, y(b) - y(a) - (b && a > b ? 1.5 : 0)), fill: C.dim, rx: 1.5 }), p = el("rect", { x: x(i) + 1.5, y: y(b), width: w, height: y(0) - y(b), fill: C.s1, rx: 1.5 }), h = el("rect", { x: x(i), y: m.t, width: w + 3, height: H - m.b - m.t, fill: "transparent" }); s.append(q, p, h); L.hint(s, h, [`week ${i + 1}`, `${a} lines sent`, `${b} with news`], W, [x(i + .5), y(a)]); }); const A = t.reduce((a, q) => a + q[0], 0), Bn = t.reduce((a, q) => a + q[1], 0); V.readout($("yout"), [["Lines sent in a year", A], ["Lines with news", Bn], ["Lines a reader could skip", A ? V.pct(1 - Bn / A) : "0%"]]); });
+  L.legend($("yleg"), [[C.s1, "does not follow from the others"], [C.dim, "follows from the others"]]);
+})();
+</script>
+
+</body>
+</html>

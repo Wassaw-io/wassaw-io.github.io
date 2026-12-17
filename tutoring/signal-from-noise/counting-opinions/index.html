@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A thousand rows, ten opinions · Tutoring · Joseph Park</title>
+<meta name="description" content="Clustered data, the design effect and why a bootstrap over rows gives intervals that are too narrow.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A thousand rows, ten opinions">
+<meta property="og:description" content="Clustered data, the design effect and why a bootstrap over rows gives intervals that are too narrow.">
+<meta property="og:image" content="https://wassaw.io/tutoring/signal-from-noise/counting-opinions/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/signal-from-noise/counting-opinions/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/signal-from-noise/">Signal from noise</a></p>
+  <h1>A thousand rows, ten opinions</h1>
+  <p class="lede">Ask ten stores a hundred questions each, and you have a thousand rows.  If rows from one store resemble each other, you know far less than a thousand rows suggests.</p>
+  <p class="seen">Used on this site in <a href="/research/applied-and-computational-mathematics/">Applied and computational mathematics</a>, <a href="/work/review-sentiment/">Review sentiment</a>, <a href="/work/feedback-mining/">Finding complaints in reviews</a>.</p>
+
+<div class="viz">
+  <h3>Forty surveys of ten stores</h3>
+  <p class="sub">Each line is one survey’s 95% interval for the same true average, marked in white.  Orange lines missed it.  About 2 in 40 should miss.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Asking one family a hundred times</h3>
+<p>You want to know the town’s favorite pizza topping.  You ask a hundred people, and all of them are from the same four families.  Did you learn what a hundred people think?  Closer to four, since families eat together.</p>
+<p>The same thing happens with a thousand sales records from ten stores.  The records from one store share a manager, a street and a landlord.  Asking that store for another hundred records tells you more about that store, and nothing about the others.</p>
+<p>Slide “how alike rows in a store are” up and look at the orange lines.  The survey is claiming to be sure of things it does not know.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>The design effect</h3>
+<p>Take \(k\) rows from each group, and let \(\rho\) be the correlation between two rows of one group.  Then the variance of the overall average is larger than the textbook formula by the factor</p>
+<p>\[ \text{deff} = 1 + (k-1)\rho . \]</p>
+<p>With \(k = 100\) and \(\rho = 0.2\) this is 20.8, so the honest interval is \(\sqrt{20.8}\approx 4.6\) times wider.  The thousand rows carry the information of about \(1000/20.8 \approx 48\) independent ones.</p>
+<p>The fix is short.  Average within each store first, then treat the ten averages as the data, or run a bootstrap that resamples whole stores.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Few clusters</h3>
+<p>The cluster-robust variance \((X^\top X)^{-1}\big(\sum_g X_g^\top \hat u_g\hat u_g^\top X_g\big)(X^\top X)^{-1}\) is consistent as the number of clusters grows, and the number of rows does not help.  With ten clusters it is biased down and the normal critical value is too small.  Using a \(t\) reference with \(G-1\) degrees of freedom helps, and the wild cluster bootstrap helps more when cluster sizes are uneven.</p>
+<p>The choice of cluster is an assumption about dependence.  If treatment was assigned by region, cluster by region, even though the data has store identifiers.  If there are four regions, no standard error calculation will rescue the design, and the write-up should say so.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">You have 5 stores with 2,000 receipts each and can afford more data.  What helps most for a chain-wide average?</p>
+    <button type="button" data-say="The receipts are already plentiful.  The uncertainty comes from having seen only five stores.">2,000 more receipts from each of the 5 stores</button>
+    <button type="button" data-ok data-say="Fewer rows, and three times as many stores, which is the part that was scarce.">200 receipts from each of 10 new stores</button>
+    <button type="button" data-say="Rows count equally only when they are independent.">Either, since both add 2,000 rows or more</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>It is the difference between random and systematic error.  Reading one ruler a hundred times averages away the jitter in your eye and keeps whatever is wrong with the ruler.  Ten rulers read ten times each is a better experiment than one ruler read a hundred times.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Ten thousand benchmark runs on one machine measure that machine.  The variation that matters for a release comes from different machines, so the number to report beside the average is how many machines were used.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What is the independent unit here: the row, the customer, or the store?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/signal-from-noise/across-and-within/">Better reviews, higher sales, and no forecast</a></span><span><a href="/tutoring/signal-from-noise/leftovers/">The broken sensor hiding in the leftovers</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 330, h: 360 }); let rho = .2, byStore = false, seed = 3;
+function draw() {
+  const r = T.rng(seed), G = 10, k = 100, R = T.range(40, () => { const gs = T.range(G, () => Math.sqrt(rho) * T.randn(r)), e = gs.map(g => g + Math.sqrt((1 - rho) / k) * T.randn(r)), m = T.mean(e), s = T.sd(e); return [m, byStore ? 2.262 * s / Math.sqrt(G) : 1.96 * Math.sqrt(1 / (G * k))]; });
+  p.clear(); const A = T.axes(p, { x: [0, 41], y: [-0.9, 0.9], yt: [-.5, 0, .5], xt: [], xl: "forty separate surveys", yl: "error in the estimated average" }); A.h(0, C.text, null, 1.5); let miss = 0;
+  R.forEach(([m, w], i) => { const bad = Math.abs(m) > w; miss += bad; const c = bad ? C.orange : C.blue; p.line(A.X(i + 1), A.Y(T.clamp(m - w, -0.9, 0.9)), A.X(i + 1), A.Y(T.clamp(m + w, -0.9, 0.9)), c, 3); A.dot(i + 1, T.clamp(m, -0.9, 0.9), 3, c); });
+  const d = 1 + (k - 1) * rho; T.read("a-r", [["missed the truth", `${miss} of 40`], ["rows in each survey", "1,000"], ["worth this many independent rows", T.num(1000 / d)]]);
+  T.say("a-s", byStore ? `Treating the ten store averages as the data gives wider intervals, and ${miss} of 40 missed.  The width is the honest part.` : rho === 0 ? "Rows from one store are no more alike than any others, so counting rows is fine." : `Counting every row as independent, ${miss} of 40 intervals missed, and each of them claims to be right 95% of the time.`);
+}
+T.choose("a-b", [{ label: "count the rows", value: 0 }, { label: "count the stores", value: 1 }], v => { byStore = !!v; draw(); }); T.button("a-b", "New surveys", () => { seed++; draw(); }, { cls: "go" }); T.slider("a-c", { label: "how alike rows in a store are", min: 0, max: .6, step: .02, value: rho, fmt: v => v.toFixed(2) }, v => { rho = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

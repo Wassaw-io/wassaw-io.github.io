@@ -1,0 +1,2216 @@
+{
+ "invoices": 32,
+ "strict": {
+  "accepted": 11,
+  "money_right": 11
+ },
+ "money_right": 26,
+ "accepted": 26,
+ "accepted_money_right": 26,
+ "sent_to_person": 6,
+ "sent_but_right": 0,
+ "accepted_number_wrong": 0,
+ "by_layout": {
+  "0": [
+   7,
+   8
+  ],
+  "1": [
+   7,
+   8
+  ],
+  "2": [
+   8,
+   8
+  ],
+  "3": [
+   4,
+   8
+  ]
+ },
+ "blind_spots": {
+  "one digit wrong in a quantity": {
+   "accepted": 0,
+   "tried": 1143
+  },
+  "one digit wrong in a unit price": {
+   "accepted": 0,
+   "tried": 3483
+  },
+  "one digit wrong in a line amount": {
+   "accepted": 0,
+   "tried": 4023
+  },
+  "quantity and unit price swapped": {
+   "accepted": 95,
+   "tried": 95
+  },
+  "a line left out": {
+   "accepted": 0,
+   "tried": 95
+  },
+  "one digit wrong in the subtotal": {
+   "accepted": 0,
+   "tried": 1548
+  },
+  "one digit wrong in the tax": {
+   "accepted": 0,
+   "tried": 1215
+  },
+  "one digit wrong in the total": {
+   "accepted": 0,
+   "tried": 1566
+  },
+  "one digit wrong in the invoice number": {
+   "accepted": 1152,
+   "tried": 1152
+  }
+ },
+ "rows": [
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE A3374\nQty  Description  Unit price  Amount\n5  HDMI cable  54.56  272.80\n12  storage bin  4.49  53.88\nSubtotal 326.68\nDiscount 5% -16.33\nShipping 25.00\nSales tax 7% 21.72\nTotal 357.07",
+   "truth": {
+    "number": "A3374",
+    "lines": [
+     {
+      "item": "HDMI cable",
+      "qty": 5,
+      "unit": 54.56,
+      "amount": 272.8
+     },
+     {
+      "item": "storage bin",
+      "qty": 12,
+      "unit": 4.49,
+      "amount": 53.88
+     }
+    ],
+    "subtotal": 326.68,
+    "discount": 16.33,
+    "shipping": 25.0,
+    "tax": 21.72,
+    "total": 357.07
+   },
+   "raw": "number: A3374\nline: 5 | 54.56 | 272.80\nline: 12 | 4.49 | 53.88\nsubtotal: 326.68\ndiscount: -16.33\nshipping: 25.00\ntax: 21.72\ntotal: 357.07",
+   "read": {
+    "number": "A3374",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 54.56,
+      "amount": 272.8
+     },
+     {
+      "qty": 12.0,
+      "unit": 4.49,
+      "amount": 53.88
+     }
+    ],
+    "subtotal": 326.68,
+    "discount": 16.33,
+    "shipping": 25.0,
+    "tax": 21.72,
+    "total": 357.07
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. A3536   Previous balance 679.87 (paid, thank you)\nDescription / Unit price / Qty / Amount\nbox cutter / 138.19 / 8 / 1,105.52\ncopy paper / 173.08 / 24 / 4,153.92\nSubtotal 5,259.44\nShipping 12.50\nSales tax 7% 368.16\nAMOUNT DUE 5,640.10",
+   "truth": {
+    "number": "A3536",
+    "lines": [
+     {
+      "item": "box cutter",
+      "qty": 8,
+      "unit": 138.19,
+      "amount": 1105.52
+     },
+     {
+      "item": "copy paper",
+      "qty": 24,
+      "unit": 173.08,
+      "amount": 4153.92
+     }
+    ],
+    "subtotal": 5259.44,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 368.16,
+    "total": 5640.1
+   },
+   "raw": "number: A3536\nline: 8 | 138.19 | 1,105.52\nline: 24 | 173.08 | 4,153.92\nsubtotal: 5259.44\ndiscount: 0.00\nshipping: 12.50\ntax: 368.16\namount due: 5640.10",
+   "read": {
+    "number": "A3536",
+    "lines": [
+     {
+      "qty": 8.0,
+      "unit": 138.19,
+      "amount": 1105.52
+     },
+     {
+      "qty": 24.0,
+      "unit": 173.08,
+      "amount": 4153.92
+     }
+    ],
+    "subtotal": 5259.44,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 368.16,
+    "total": 5640.1
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill A4233\n10 x ink cartridge at $136.55 each ........ $1,365.50\n10 x copy paper at $126.42 each ........ $1,264.20\nSubtotal 2,629.70\nSales tax 7% 184.08\nTotal 2,813.78",
+   "truth": {
+    "number": "A4233",
+    "lines": [
+     {
+      "item": "ink cartridge",
+      "qty": 10,
+      "unit": 136.55,
+      "amount": 1365.5
+     },
+     {
+      "item": "copy paper",
+      "qty": 10,
+      "unit": 126.42,
+      "amount": 1264.2
+     }
+    ],
+    "subtotal": 2629.7,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 184.08,
+    "total": 2813.78
+   },
+   "raw": "number: A4233\nline: 10 | 136.55 | 1365.50\nline: 10 | 126.42 | 1264.20\nsubtotal: 2629.70\ndiscount: 0.00\nsales_tax: 184.08\ntotal: 2813.78",
+   "read": {
+    "number": "A4233",
+    "lines": [
+     {
+      "qty": 10.0,
+      "unit": 136.55,
+      "amount": 1365.5
+     },
+     {
+      "qty": 10.0,
+      "unit": 126.42,
+      "amount": 1264.2
+     }
+    ],
+    "subtotal": 2629.7,
+    "discount": 0.0,
+    "tax": 184.08,
+    "total": 2813.78,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 88561   Invoice A9053\nItem | Amount | Qty | Price\nfloor mat | 820.80 | 10 | 82.08\nink cartridge | 256.62 | 3 | 85.54\nhand truck | 708.70 | 10 | 70.87\nsteel shelf | 48.40 | 8 | 6.05\nSubtotal 1,834.52\nShipping 25.00\nSales tax 7% 128.42\nAMOUNT DUE 1,987.94",
+   "truth": {
+    "number": "A9053",
+    "lines": [
+     {
+      "item": "floor mat",
+      "qty": 10,
+      "unit": 82.08,
+      "amount": 820.8
+     },
+     {
+      "item": "ink cartridge",
+      "qty": 3,
+      "unit": 85.54,
+      "amount": 256.62
+     },
+     {
+      "item": "hand truck",
+      "qty": 10,
+      "unit": 70.87,
+      "amount": 708.7
+     },
+     {
+      "item": "steel shelf",
+      "qty": 8,
+      "unit": 6.05,
+      "amount": 48.4
+     }
+    ],
+    "subtotal": 1834.52,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 128.42,
+    "total": 1987.94
+   },
+   "raw": "number: A9053\nline: 10 | 82.08 | 820.80\nline: 3 | 85.54 | 256.62\nline: 10 | 70.87 | 708.70\nline: 8 | 6.05 | 48.40\nsubtotal: 1834.52\ndiscount: 0.00\nshipping: 25.00\ntax: 128.42\namount due: 1987.94",
+   "read": {
+    "number": "A9053",
+    "lines": [
+     {
+      "qty": 10.0,
+      "unit": 82.08,
+      "amount": 820.8
+     },
+     {
+      "qty": 3.0,
+      "unit": 85.54,
+      "amount": 256.62
+     },
+     {
+      "qty": 10.0,
+      "unit": 70.87,
+      "amount": 708.7
+     },
+     {
+      "qty": 8.0,
+      "unit": 6.05,
+      "amount": 48.4
+     }
+    ],
+    "subtotal": 1834.52,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 128.42,
+    "total": 1987.94
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE A6678\nQty  Description  Unit price  Amount\n12  steel shelf  19.62  235.44\n6  box cutter  73.18  439.08\n4  floor mat  2.96  11.84\n8  label roll  8.12  64.96\nSubtotal 751.32\nSales tax 7% 52.59\nTotal 803.91",
+   "truth": {
+    "number": "A6678",
+    "lines": [
+     {
+      "item": "steel shelf",
+      "qty": 12,
+      "unit": 19.62,
+      "amount": 235.44
+     },
+     {
+      "item": "box cutter",
+      "qty": 6,
+      "unit": 73.18,
+      "amount": 439.08
+     },
+     {
+      "item": "floor mat",
+      "qty": 4,
+      "unit": 2.96,
+      "amount": 11.84
+     },
+     {
+      "item": "label roll",
+      "qty": 8,
+      "unit": 8.12,
+      "amount": 64.96
+     }
+    ],
+    "subtotal": 751.32,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 52.59,
+    "total": 803.91
+   },
+   "raw": "number: A6678\nline: 12 | 19.62 | 235.44\nline: 6 | 73.18 | 439.08\nline: 4 | 2.96 | 11.84\nline: 8 | 8.12 | 64.96\nsubtotal: 751.32\ndiscount: 0.00\nsales_tax: 52.59\ntotal: 803.91",
+   "read": {
+    "number": "A6678",
+    "lines": [
+     {
+      "qty": 12.0,
+      "unit": 19.62,
+      "amount": 235.44
+     },
+     {
+      "qty": 6.0,
+      "unit": 73.18,
+      "amount": 439.08
+     },
+     {
+      "qty": 4.0,
+      "unit": 2.96,
+      "amount": 11.84
+     },
+     {
+      "qty": 8.0,
+      "unit": 8.12,
+      "amount": 64.96
+     }
+    ],
+    "subtotal": 751.32,
+    "discount": 0.0,
+    "tax": 52.59,
+    "total": 803.91,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. B3477   Previous balance 683.97 (paid, thank you)\nDescription / Unit price / Qty / Amount\nhand truck / 90.28 / 3 / 270.84\nbox cutter / 66.08 / 10 / 660.80\nstorage bin / 59.78 / 5 / 298.90\nSubtotal 1,230.54\nDiscount 5% -61.53\nShipping 12.50\nSales tax 7% 81.83\nAMOUNT DUE 1,263.34",
+   "truth": {
+    "number": "B3477",
+    "lines": [
+     {
+      "item": "hand truck",
+      "qty": 3,
+      "unit": 90.28,
+      "amount": 270.84
+     },
+     {
+      "item": "box cutter",
+      "qty": 10,
+      "unit": 66.08,
+      "amount": 660.8
+     },
+     {
+      "item": "storage bin",
+      "qty": 5,
+      "unit": 59.78,
+      "amount": 298.9
+     }
+    ],
+    "subtotal": 1230.54,
+    "discount": 61.53,
+    "shipping": 12.5,
+    "tax": 81.83,
+    "total": 1263.34
+   },
+   "raw": "number: B3477\nline: 3 | 90.28 | 270.84\nline: 10 | 66.08 | 660.80\nline: 5 | 59.78 | 298.90\nsubtotal: 1230.54\ndiscount: -61.53\nshipping: 12.50\ntax: 81.83\namount due: 1263.34",
+   "read": {
+    "number": "B3477",
+    "lines": [
+     {
+      "qty": 3.0,
+      "unit": 90.28,
+      "amount": 270.84
+     },
+     {
+      "qty": 10.0,
+      "unit": 66.08,
+      "amount": 660.8
+     },
+     {
+      "qty": 5.0,
+      "unit": 59.78,
+      "amount": 298.9
+     }
+    ],
+    "subtotal": 1230.54,
+    "discount": 61.53,
+    "shipping": 12.5,
+    "tax": 81.83,
+    "total": 1263.34
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill B1167\n12 x copy paper at $18.32 each ........ $219.84\n6 x packing tape at $161.03 each ........ $966.18\n10 x desk lamp at $155.89 each ........ $1,558.90\nSubtotal 2,744.92\nDiscount 5% -137.25\nShipping 12.50\nSales tax 7% 182.54\nTotal 2,802.71",
+   "truth": {
+    "number": "B1167",
+    "lines": [
+     {
+      "item": "copy paper",
+      "qty": 12,
+      "unit": 18.32,
+      "amount": 219.84
+     },
+     {
+      "item": "packing tape",
+      "qty": 6,
+      "unit": 161.03,
+      "amount": 966.18
+     },
+     {
+      "item": "desk lamp",
+      "qty": 10,
+      "unit": 155.89,
+      "amount": 1558.9
+     }
+    ],
+    "subtotal": 2744.92,
+    "discount": 137.25,
+    "shipping": 12.5,
+    "tax": 182.54,
+    "total": 2802.71
+   },
+   "raw": "number: B1167\nline: 12 | 18.32 | 219.84\nline: 6 | 161.03 | 966.18\nline: 10 | 155.89 | 1558.90\nsubtotal: 2744.92\ndiscount: 137.25\nshipping: 12.50\ntax: 182.54\ntotal: 2802.71",
+   "read": {
+    "number": "B1167",
+    "lines": [
+     {
+      "qty": 12.0,
+      "unit": 18.32,
+      "amount": 219.84
+     },
+     {
+      "qty": 6.0,
+      "unit": 161.03,
+      "amount": 966.18
+     },
+     {
+      "qty": 10.0,
+      "unit": 155.89,
+      "amount": 1558.9
+     }
+    ],
+    "subtotal": 2744.92,
+    "discount": 137.25,
+    "shipping": 12.5,
+    "tax": 182.54,
+    "total": 2802.71
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 94113   Invoice T2539\nItem | Amount | Qty | Price\nstorage bin | 615.10 | 5 | 123.02\ncopy paper | 69.90 | 5 | 13.98\nSubtotal 685.00\nDiscount 5% -34.25\nSales tax 7% 45.55\nAMOUNT DUE 696.30",
+   "truth": {
+    "number": "T2539",
+    "lines": [
+     {
+      "item": "storage bin",
+      "qty": 5,
+      "unit": 123.02,
+      "amount": 615.1
+     },
+     {
+      "item": "copy paper",
+      "qty": 5,
+      "unit": 13.98,
+      "amount": 69.9
+     }
+    ],
+    "subtotal": 685.0,
+    "discount": 34.25,
+    "shipping": 0.0,
+    "tax": 45.55,
+    "total": 696.3
+   },
+   "raw": "number: T2539\nline: 5 | 123.02 | 615.10\nline: 5 | 13.98 | 69.90\nsubtotal: 685.00\ndiscount: -34.25\nshipping: 0.00\ntax: 45.55\ntotal: 696.30",
+   "read": {
+    "number": "T2539",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 123.02,
+      "amount": 615.1
+     },
+     {
+      "qty": 5.0,
+      "unit": 13.98,
+      "amount": 69.9
+     }
+    ],
+    "subtotal": 685.0,
+    "discount": 34.25,
+    "shipping": 0.0,
+    "tax": 45.55,
+    "total": 696.3
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE A7351\nQty  Description  Unit price  Amount\n5  desk lamp  106.19  530.95\n8  ink cartridge  10.38  83.04\n3  hand truck  4.49  13.47\nSubtotal 627.46\nSales tax 7% 43.92\nTotal 671.38",
+   "truth": {
+    "number": "A7351",
+    "lines": [
+     {
+      "item": "desk lamp",
+      "qty": 5,
+      "unit": 106.19,
+      "amount": 530.95
+     },
+     {
+      "item": "ink cartridge",
+      "qty": 8,
+      "unit": 10.38,
+      "amount": 83.04
+     },
+     {
+      "item": "hand truck",
+      "qty": 3,
+      "unit": 4.49,
+      "amount": 13.47
+     }
+    ],
+    "subtotal": 627.46,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 43.92,
+    "total": 671.38
+   },
+   "raw": "number: A7351\nline: 5 | 106.19 | 530.95\nline: 8 | 10.38 | 83.04\nline: 3 | 4.49 | 13.47\nsubtotal: 627.46\ndiscount: 0.00\nsales_tax: 43.92\ntotal: 671.38",
+   "read": {
+    "number": "A7351",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 106.19,
+      "amount": 530.95
+     },
+     {
+      "qty": 8.0,
+      "unit": 10.38,
+      "amount": 83.04
+     },
+     {
+      "qty": 3.0,
+      "unit": 4.49,
+      "amount": 13.47
+     }
+    ],
+    "subtotal": 627.46,
+    "discount": 0.0,
+    "tax": 43.92,
+    "total": 671.38,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. A9936   Previous balance 561.00 (paid, thank you)\nDescription / Unit price / Qty / Amount\nHDMI cable / 57.33 / 3 / 171.99\nfloor mat / 44.99 / 1 / 44.99\nSubtotal 216.98\nShipping 25.00\nSales tax 7% 15.19\nAMOUNT DUE 257.17",
+   "truth": {
+    "number": "A9936",
+    "lines": [
+     {
+      "item": "HDMI cable",
+      "qty": 3,
+      "unit": 57.33,
+      "amount": 171.99
+     },
+     {
+      "item": "floor mat",
+      "qty": 1,
+      "unit": 44.99,
+      "amount": 44.99
+     }
+    ],
+    "subtotal": 216.98,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 15.19,
+    "total": 257.17
+   },
+   "raw": "number: A9936\nline: 3 | 57.33 | 171.99\nline: 1 | 44.99 | 44.99\nline: 1 | 25.00 | 25.00\nline: 1 | 7% | 15.19\nsubtotal: 216.98\ndiscount: 0.00\nshipping: 25.00\ntax: 15.19\namount due: 257.17",
+   "read": {
+    "number": "A9936",
+    "lines": [
+     {
+      "qty": 3.0,
+      "unit": 57.33,
+      "amount": 171.99
+     },
+     {
+      "qty": 1.0,
+      "unit": 44.99,
+      "amount": 44.99
+     },
+     {
+      "qty": 1.0,
+      "unit": 25.0,
+      "amount": 25.0
+     },
+     {
+      "qty": 1.0,
+      "unit": 7.0,
+      "amount": 15.19
+     }
+    ],
+    "subtotal": 216.98,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 15.19,
+    "total": 257.17
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": false,
+    "lines add up to subtotal": false,
+    "parts add up to total": true
+   },
+   "accepted": false,
+   "number_right": true,
+   "money_right": false
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill T8714\n5 x floor mat at $14.29 each ........ $71.45\n2 x label roll at $12.71 each ........ $25.42\n6 x steel shelf at $125.27 each ........ $751.62\n2 x packing tape at $124.27 each ........ $248.54\nSubtotal 1,097.03\nSales tax 7% 76.79\nTotal 1,173.82",
+   "truth": {
+    "number": "T8714",
+    "lines": [
+     {
+      "item": "floor mat",
+      "qty": 5,
+      "unit": 14.29,
+      "amount": 71.45
+     },
+     {
+      "item": "label roll",
+      "qty": 2,
+      "unit": 12.71,
+      "amount": 25.42
+     },
+     {
+      "item": "steel shelf",
+      "qty": 6,
+      "unit": 125.27,
+      "amount": 751.62
+     },
+     {
+      "item": "packing tape",
+      "qty": 2,
+      "unit": 124.27,
+      "amount": 248.54
+     }
+    ],
+    "subtotal": 1097.03,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 76.79,
+    "total": 1173.82
+   },
+   "raw": "number: T8714\nline: 5 | 14.29 | 71.45\nline: 2 | 12.71 | 25.42\nline: 6 | 125.27 | 751.62\nline: 2 | 124.27 | 248.54\nsubtotal: 1097.03\ndiscount: 0.00\nsales_tax: 76.79\ntotal: 1173.82",
+   "read": {
+    "number": "T8714",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 14.29,
+      "amount": 71.45
+     },
+     {
+      "qty": 2.0,
+      "unit": 12.71,
+      "amount": 25.42
+     },
+     {
+      "qty": 6.0,
+      "unit": 125.27,
+      "amount": 751.62
+     },
+     {
+      "qty": 2.0,
+      "unit": 124.27,
+      "amount": 248.54
+     }
+    ],
+    "subtotal": 1097.03,
+    "discount": 0.0,
+    "tax": 76.79,
+    "total": 1173.82,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 58893   Invoice A8859\nItem | Amount | Qty | Price\nHDMI cable | 1.93 | 1 | 1.93\nink cartridge | 753.85 | 5 | 150.77\nbox cutter | 838.30 | 10 | 83.83\nSubtotal 1,594.08\nSales tax 7% 111.59\nAMOUNT DUE 1,705.67",
+   "truth": {
+    "number": "A8859",
+    "lines": [
+     {
+      "item": "HDMI cable",
+      "qty": 1,
+      "unit": 1.93,
+      "amount": 1.93
+     },
+     {
+      "item": "ink cartridge",
+      "qty": 5,
+      "unit": 150.77,
+      "amount": 753.85
+     },
+     {
+      "item": "box cutter",
+      "qty": 10,
+      "unit": 83.83,
+      "amount": 838.3
+     }
+    ],
+    "subtotal": 1594.08,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 111.59,
+    "total": 1705.67
+   },
+   "raw": "number: A8859\nline: 1 | 1.93 | 1 | 1.93\nline: 5 | 753.85 | 5 | 376.925\nline: 10 | 838.30 | 10 | 83.83\nsubtotal: 1594.08\ndiscount: 0.00\nsales_tax: 111.59\namount_due: 1705.67",
+   "read": {
+    "number": "A8859",
+    "lines": [
+     {
+      "qty": 1.0,
+      "unit": 1.93,
+      "amount": 1.0
+     },
+     {
+      "qty": 5.0,
+      "unit": 753.85,
+      "amount": 5.0
+     },
+     {
+      "qty": 10.0,
+      "unit": 838.3,
+      "amount": 10.0
+     }
+    ],
+    "bad": true,
+    "subtotal": 1594.08,
+    "discount": 0.0,
+    "tax": 111.59,
+    "total": 1705.67,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": false,
+    "quantity × price = amount": false,
+    "lines add up to subtotal": false,
+    "parts add up to total": true
+   },
+   "accepted": false,
+   "number_right": true,
+   "money_right": false
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE T2773\nQty  Description  Unit price  Amount\n4  floor mat  99.79  399.16\n24  box cutter  8.26  198.24\n3  wall clock  69.88  209.64\n3  packing tape  48.05  144.15\nSubtotal 951.19\nShipping 25.00\nSales tax 7% 66.58\nTotal 1,042.77",
+   "truth": {
+    "number": "T2773",
+    "lines": [
+     {
+      "item": "floor mat",
+      "qty": 4,
+      "unit": 99.79,
+      "amount": 399.16
+     },
+     {
+      "item": "box cutter",
+      "qty": 24,
+      "unit": 8.26,
+      "amount": 198.24
+     },
+     {
+      "item": "wall clock",
+      "qty": 3,
+      "unit": 69.88,
+      "amount": 209.64
+     },
+     {
+      "item": "packing tape",
+      "qty": 3,
+      "unit": 48.05,
+      "amount": 144.15
+     }
+    ],
+    "subtotal": 951.19,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 66.58,
+    "total": 1042.77
+   },
+   "raw": "number: T2773\nline: 4 | 99.79 | 399.16\nline: 24 | 8.26 | 198.24\nline: 3 | 69.88 | 209.64\nline: 3 | 48.05 | 144.15\nsubtotal: 951.19\ndiscount: 0.00\nshipping: 25.00\ntax: 66.58\ntotal: 1042.77",
+   "read": {
+    "number": "T2773",
+    "lines": [
+     {
+      "qty": 4.0,
+      "unit": 99.79,
+      "amount": 399.16
+     },
+     {
+      "qty": 24.0,
+      "unit": 8.26,
+      "amount": 198.24
+     },
+     {
+      "qty": 3.0,
+      "unit": 69.88,
+      "amount": 209.64
+     },
+     {
+      "qty": 3.0,
+      "unit": 48.05,
+      "amount": 144.15
+     }
+    ],
+    "subtotal": 951.19,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 66.58,
+    "total": 1042.77
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. B4905   Previous balance 558.27 (paid, thank you)\nDescription / Unit price / Qty / Amount\nstorage bin / 13.89 / 4 / 55.56\nHDMI cable / 24.57 / 5 / 122.85\nSubtotal 178.41\nSales tax 7% 12.49\nAMOUNT DUE 190.90",
+   "truth": {
+    "number": "B4905",
+    "lines": [
+     {
+      "item": "storage bin",
+      "qty": 4,
+      "unit": 13.89,
+      "amount": 55.56
+     },
+     {
+      "item": "HDMI cable",
+      "qty": 5,
+      "unit": 24.57,
+      "amount": 122.85
+     }
+    ],
+    "subtotal": 178.41,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 12.49,
+    "total": 190.9
+   },
+   "raw": "number: B4905\nline: 4 | 13.89 | 55.56\nline: 5 | 24.57 | 122.85\nsubtotal: 178.41\ndiscount: 0.00\nsales_tax: 12.49\namount_due: 190.90",
+   "read": {
+    "number": "B4905",
+    "lines": [
+     {
+      "qty": 4.0,
+      "unit": 13.89,
+      "amount": 55.56
+     },
+     {
+      "qty": 5.0,
+      "unit": 24.57,
+      "amount": 122.85
+     }
+    ],
+    "subtotal": 178.41,
+    "discount": 0.0,
+    "tax": 12.49,
+    "total": 190.9,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill A2226\n8 x storage bin at $89.90 each ........ $719.20\n3 x HDMI cable at $13.69 each ........ $41.07\n4 x desk lamp at $54.43 each ........ $217.72\nSubtotal 977.99\nShipping 12.50\nSales tax 7% 68.46\nTotal 1,058.95",
+   "truth": {
+    "number": "A2226",
+    "lines": [
+     {
+      "item": "storage bin",
+      "qty": 8,
+      "unit": 89.9,
+      "amount": 719.2
+     },
+     {
+      "item": "HDMI cable",
+      "qty": 3,
+      "unit": 13.69,
+      "amount": 41.07
+     },
+     {
+      "item": "desk lamp",
+      "qty": 4,
+      "unit": 54.43,
+      "amount": 217.72
+     }
+    ],
+    "subtotal": 977.99,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 68.46,
+    "total": 1058.95
+   },
+   "raw": "number: A2226\nline: 8 | 89.90 | 719.20\nline: 3 | 13.69 | 41.07\nline: 4 | 54.43 | 217.72\nsubtotal: 977.99\ndiscount: 0.00\nshipping: 12.50\ntax: 68.46\ntotal: 1058.95",
+   "read": {
+    "number": "A2226",
+    "lines": [
+     {
+      "qty": 8.0,
+      "unit": 89.9,
+      "amount": 719.2
+     },
+     {
+      "qty": 3.0,
+      "unit": 13.69,
+      "amount": 41.07
+     },
+     {
+      "qty": 4.0,
+      "unit": 54.43,
+      "amount": 217.72
+     }
+    ],
+    "subtotal": 977.99,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 68.46,
+    "total": 1058.95
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 66644   Invoice K3723\nItem | Amount | Qty | Price\nHDMI cable | 143.10 | 10 | 14.31\nfloor mat | 45.72 | 12 | 3.81\nSubtotal 188.82\nSales tax 7% 13.22\nAMOUNT DUE 202.04",
+   "truth": {
+    "number": "K3723",
+    "lines": [
+     {
+      "item": "HDMI cable",
+      "qty": 10,
+      "unit": 14.31,
+      "amount": 143.1
+     },
+     {
+      "item": "floor mat",
+      "qty": 12,
+      "unit": 3.81,
+      "amount": 45.72
+     }
+    ],
+    "subtotal": 188.82,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 13.22,
+    "total": 202.04
+   },
+   "raw": "number: K3723\nline: 10 | 14.31 | 143.10\nline: 12 | 3.81 | 45.72\nsubtotal: 188.82\ndiscount: 0.00\nsales_tax: 13.22\namount_due: 202.04",
+   "read": {
+    "number": "K3723",
+    "lines": [
+     {
+      "qty": 10.0,
+      "unit": 14.31,
+      "amount": 143.1
+     },
+     {
+      "qty": 12.0,
+      "unit": 3.81,
+      "amount": 45.72
+     }
+    ],
+    "subtotal": 188.82,
+    "discount": 0.0,
+    "tax": 13.22,
+    "total": 202.04,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE K5882\nQty  Description  Unit price  Amount\n8  copy paper  59.09  472.72\n1  packing tape  31.68  31.68\n4  box cutter  99.58  398.32\n10  HDMI cable  13.91  139.10\nSubtotal 1,041.82\nDiscount 5% -52.09\nShipping 12.50\nSales tax 7% 69.28\nTotal 1,071.51",
+   "truth": {
+    "number": "K5882",
+    "lines": [
+     {
+      "item": "copy paper",
+      "qty": 8,
+      "unit": 59.09,
+      "amount": 472.72
+     },
+     {
+      "item": "packing tape",
+      "qty": 1,
+      "unit": 31.68,
+      "amount": 31.68
+     },
+     {
+      "item": "box cutter",
+      "qty": 4,
+      "unit": 99.58,
+      "amount": 398.32
+     },
+     {
+      "item": "HDMI cable",
+      "qty": 10,
+      "unit": 13.91,
+      "amount": 139.1
+     }
+    ],
+    "subtotal": 1041.82,
+    "discount": 52.09,
+    "shipping": 12.5,
+    "tax": 69.28,
+    "total": 1071.51
+   },
+   "raw": "number: K5882\nline: 8 | 59.09 | 472.72\nline: 1 | 31.68 | 31.68\nline: 4 | 99.58 | 398.32\nline: 10 | 13.91 | 139.10\nsubtotal: 1041.82\ndiscount: 5.00\nshipping: 12.50\ntax: 69.28\ntotal: 1071.51",
+   "read": {
+    "number": "K5882",
+    "lines": [
+     {
+      "qty": 8.0,
+      "unit": 59.09,
+      "amount": 472.72
+     },
+     {
+      "qty": 1.0,
+      "unit": 31.68,
+      "amount": 31.68
+     },
+     {
+      "qty": 4.0,
+      "unit": 99.58,
+      "amount": 398.32
+     },
+     {
+      "qty": 10.0,
+      "unit": 13.91,
+      "amount": 139.1
+     }
+    ],
+    "subtotal": 1041.82,
+    "discount": 5.0,
+    "shipping": 12.5,
+    "tax": 69.28,
+    "total": 1071.51
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": false
+   },
+   "accepted": false,
+   "number_right": true,
+   "money_right": false
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. T3591   Previous balance 77.57 (paid, thank you)\nDescription / Unit price / Qty / Amount\nink cartridge / 4.54 / 2 / 9.08\nhand truck / 6.13 / 6 / 36.78\nSubtotal 45.86\nShipping 12.50\nSales tax 7% 3.21\nAMOUNT DUE 61.57",
+   "truth": {
+    "number": "T3591",
+    "lines": [
+     {
+      "item": "ink cartridge",
+      "qty": 2,
+      "unit": 4.54,
+      "amount": 9.08
+     },
+     {
+      "item": "hand truck",
+      "qty": 6,
+      "unit": 6.13,
+      "amount": 36.78
+     }
+    ],
+    "subtotal": 45.86,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 3.21,
+    "total": 61.57
+   },
+   "raw": "number: T3591\nline: 2 | 4.54 | 9.08\nline: 6 | 6.13 | 36.78\nsubtotal: 45.86\ndiscount: 0.00\nshipping: 12.50\ntax: 3.21\namount due: 61.57",
+   "read": {
+    "number": "T3591",
+    "lines": [
+     {
+      "qty": 2.0,
+      "unit": 4.54,
+      "amount": 9.08
+     },
+     {
+      "qty": 6.0,
+      "unit": 6.13,
+      "amount": 36.78
+     }
+    ],
+    "subtotal": 45.86,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 3.21,
+    "total": 61.57
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill A7037\n5 x label roll at $130.54 each ........ $652.70\n2 x steel shelf at $7.17 each ........ $14.34\nSubtotal 667.04\nSales tax 7% 46.69\nTotal 713.73",
+   "truth": {
+    "number": "A7037",
+    "lines": [
+     {
+      "item": "label roll",
+      "qty": 5,
+      "unit": 130.54,
+      "amount": 652.7
+     },
+     {
+      "item": "steel shelf",
+      "qty": 2,
+      "unit": 7.17,
+      "amount": 14.34
+     }
+    ],
+    "subtotal": 667.04,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 46.69,
+    "total": 713.73
+   },
+   "raw": "number: A7037\nline: 5 | 130.54 | 652.70\nline: 2 | 7.17 | 14.34\nsubtotal: 667.04\ndiscount: 0.00\nsales_tax: 46.69\ntotal: 713.73",
+   "read": {
+    "number": "A7037",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 130.54,
+      "amount": 652.7
+     },
+     {
+      "qty": 2.0,
+      "unit": 7.17,
+      "amount": 14.34
+     }
+    ],
+    "subtotal": 667.04,
+    "discount": 0.0,
+    "tax": 46.69,
+    "total": 713.73,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 59303   Invoice B5344\nItem | Amount | Qty | Price\nwall clock | 69.55 | 5 | 13.91\ncopy paper | 853.45 | 5 | 170.69\nSubtotal 923.00\nDiscount 5% -46.15\nShipping 12.50\nSales tax 7% 61.38\nAMOUNT DUE 950.73",
+   "truth": {
+    "number": "B5344",
+    "lines": [
+     {
+      "item": "wall clock",
+      "qty": 5,
+      "unit": 13.91,
+      "amount": 69.55
+     },
+     {
+      "item": "copy paper",
+      "qty": 5,
+      "unit": 170.69,
+      "amount": 853.45
+     }
+    ],
+    "subtotal": 923.0,
+    "discount": 46.15,
+    "shipping": 12.5,
+    "tax": 61.38,
+    "total": 950.73
+   },
+   "raw": "number: B5344\nline: 5 | 13.91 | 695.50\nline: 5 | 170.69 | 853.45\nsubtotal: 923.00\ndiscount: -46.15\nshipping: 12.50\ntax: 61.38\namount due: 950.73",
+   "read": {
+    "number": "B5344",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 13.91,
+      "amount": 695.5
+     },
+     {
+      "qty": 5.0,
+      "unit": 170.69,
+      "amount": 853.45
+     }
+    ],
+    "subtotal": 923.0,
+    "discount": 46.15,
+    "shipping": 12.5,
+    "tax": 61.38,
+    "total": 950.73
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": false,
+    "lines add up to subtotal": false,
+    "parts add up to total": true
+   },
+   "accepted": false,
+   "number_right": true,
+   "money_right": false
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE A4454\nQty  Description  Unit price  Amount\n12  storage bin  53.09  637.08\n10  desk lamp  161.25  1,612.50\n2  hand truck  115.90  231.80\n12  steel shelf  13.77  165.24\nSubtotal 2,646.62\nShipping 25.00\nSales tax 7% 185.26\nTotal 2,856.88",
+   "truth": {
+    "number": "A4454",
+    "lines": [
+     {
+      "item": "storage bin",
+      "qty": 12,
+      "unit": 53.09,
+      "amount": 637.08
+     },
+     {
+      "item": "desk lamp",
+      "qty": 10,
+      "unit": 161.25,
+      "amount": 1612.5
+     },
+     {
+      "item": "hand truck",
+      "qty": 2,
+      "unit": 115.9,
+      "amount": 231.8
+     },
+     {
+      "item": "steel shelf",
+      "qty": 12,
+      "unit": 13.77,
+      "amount": 165.24
+     }
+    ],
+    "subtotal": 2646.62,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 185.26,
+    "total": 2856.88
+   },
+   "raw": "number: A4454\nline: 12 | 53.09 | 637.08\nline: 10 | 161.25 | 1612.50\nline: 2 | 115.90 | 231.80\nline: 12 | 13.77 | 165.24\nsubtotal: 2646.62\ndiscount: 0.00\nshipping: 25.00\ntax: 185.26\ntotal: 2856.88",
+   "read": {
+    "number": "A4454",
+    "lines": [
+     {
+      "qty": 12.0,
+      "unit": 53.09,
+      "amount": 637.08
+     },
+     {
+      "qty": 10.0,
+      "unit": 161.25,
+      "amount": 1612.5
+     },
+     {
+      "qty": 2.0,
+      "unit": 115.9,
+      "amount": 231.8
+     },
+     {
+      "qty": 12.0,
+      "unit": 13.77,
+      "amount": 165.24
+     }
+    ],
+    "subtotal": 2646.62,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 185.26,
+    "total": 2856.88
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. B5144   Previous balance 206.73 (paid, thank you)\nDescription / Unit price / Qty / Amount\nsteel shelf / 18.01 / 6 / 108.06\nstorage bin / 87.88 / 3 / 263.64\nSubtotal 371.70\nSales tax 7% 26.02\nAMOUNT DUE 397.72",
+   "truth": {
+    "number": "B5144",
+    "lines": [
+     {
+      "item": "steel shelf",
+      "qty": 6,
+      "unit": 18.01,
+      "amount": 108.06
+     },
+     {
+      "item": "storage bin",
+      "qty": 3,
+      "unit": 87.88,
+      "amount": 263.64
+     }
+    ],
+    "subtotal": 371.7,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 26.02,
+    "total": 397.72
+   },
+   "raw": "number: B5144\nline: 6 | 18.01 | 108.06\nline: 3 | 87.88 | 263.64\nsubtotal: 371.70\ndiscount: 0.00\nsales_tax: 26.02\namount_due: 397.72",
+   "read": {
+    "number": "B5144",
+    "lines": [
+     {
+      "qty": 6.0,
+      "unit": 18.01,
+      "amount": 108.06
+     },
+     {
+      "qty": 3.0,
+      "unit": 87.88,
+      "amount": 263.64
+     }
+    ],
+    "subtotal": 371.7,
+    "discount": 0.0,
+    "tax": 26.02,
+    "total": 397.72,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill A1061\n5 x box cutter at $1.77 each ........ $8.85\n1 x wall clock at $73.78 each ........ $73.78\n5 x hand truck at $14.99 each ........ $74.95\nSubtotal 157.58\nShipping 25.00\nSales tax 7% 11.03\nTotal 193.61",
+   "truth": {
+    "number": "A1061",
+    "lines": [
+     {
+      "item": "box cutter",
+      "qty": 5,
+      "unit": 1.77,
+      "amount": 8.85
+     },
+     {
+      "item": "wall clock",
+      "qty": 1,
+      "unit": 73.78,
+      "amount": 73.78
+     },
+     {
+      "item": "hand truck",
+      "qty": 5,
+      "unit": 14.99,
+      "amount": 74.95
+     }
+    ],
+    "subtotal": 157.58,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 11.03,
+    "total": 193.61
+   },
+   "raw": "number: A1061\nline: 5 | 1.77 | 8.85\nline: 1 | 73.78 | 73.78\nline: 5 | 14.99 | 74.95\nsubtotal: 157.58\ndiscount: 0.00\nshipping: 25.00\ntax: 11.03\ntotal: 193.61",
+   "read": {
+    "number": "A1061",
+    "lines": [
+     {
+      "qty": 5.0,
+      "unit": 1.77,
+      "amount": 8.85
+     },
+     {
+      "qty": 1.0,
+      "unit": 73.78,
+      "amount": 73.78
+     },
+     {
+      "qty": 5.0,
+      "unit": 14.99,
+      "amount": 74.95
+     }
+    ],
+    "subtotal": 157.58,
+    "discount": 0.0,
+    "shipping": 25.0,
+    "tax": 11.03,
+    "total": 193.61
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 36055   Invoice K8516\nItem | Amount | Qty | Price\npacking tape | 1,374.60 | 10 | 137.46\nfloor mat | 1.51 | 1 | 1.51\nwall clock | 766.90 | 10 | 76.69\nbox cutter | 751.68 | 24 | 31.32\nSubtotal 2,894.69\nShipping 12.50\nSales tax 7% 202.63\nAMOUNT DUE 3,109.82",
+   "truth": {
+    "number": "K8516",
+    "lines": [
+     {
+      "item": "packing tape",
+      "qty": 10,
+      "unit": 137.46,
+      "amount": 1374.6
+     },
+     {
+      "item": "floor mat",
+      "qty": 1,
+      "unit": 1.51,
+      "amount": 1.51
+     },
+     {
+      "item": "wall clock",
+      "qty": 10,
+      "unit": 76.69,
+      "amount": 766.9
+     },
+     {
+      "item": "box cutter",
+      "qty": 24,
+      "unit": 31.32,
+      "amount": 751.68
+     }
+    ],
+    "subtotal": 2894.69,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 202.63,
+    "total": 3109.82
+   },
+   "raw": "number: K8516\nline: 10 | 137.46 | 1,374.60\nline: 1 | 1.51 | 1.51\nline: 10 | 76.69 | 766.90\nline: 24 | 31.32 | 751.68\nsubtotal: 2894.69\ndiscount: 0.00\nshipping: 12.50\ntax: 202.63\ntotal: 3109.82",
+   "read": {
+    "number": "K8516",
+    "lines": [
+     {
+      "qty": 10.0,
+      "unit": 137.46,
+      "amount": 1374.6
+     },
+     {
+      "qty": 1.0,
+      "unit": 1.51,
+      "amount": 1.51
+     },
+     {
+      "qty": 10.0,
+      "unit": 76.69,
+      "amount": 766.9
+     },
+     {
+      "qty": 24.0,
+      "unit": 31.32,
+      "amount": 751.68
+     }
+    ],
+    "subtotal": 2894.69,
+    "discount": 0.0,
+    "shipping": 12.5,
+    "tax": 202.63,
+    "total": 3109.82
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE K1946\nQty  Description  Unit price  Amount\n3  label roll  152.99  458.97\n2  ink cartridge  13.96  27.92\n12  packing tape  99.61  1,195.32\n4  box cutter  164.07  656.28\nSubtotal 2,338.49\nDiscount 5% -116.92\nSales tax 7% 155.51\nTotal 2,377.08",
+   "truth": {
+    "number": "K1946",
+    "lines": [
+     {
+      "item": "label roll",
+      "qty": 3,
+      "unit": 152.99,
+      "amount": 458.97
+     },
+     {
+      "item": "ink cartridge",
+      "qty": 2,
+      "unit": 13.96,
+      "amount": 27.92
+     },
+     {
+      "item": "packing tape",
+      "qty": 12,
+      "unit": 99.61,
+      "amount": 1195.32
+     },
+     {
+      "item": "box cutter",
+      "qty": 4,
+      "unit": 164.07,
+      "amount": 656.28
+     }
+    ],
+    "subtotal": 2338.49,
+    "discount": 116.92,
+    "shipping": 0.0,
+    "tax": 155.51,
+    "total": 2377.08
+   },
+   "raw": "number: K1946\nline: 3 | 152.99 | 458.97\nline: 2 | 13.96 | 27.92\nline: 12 | 99.61 | 1195.32\nline: 4 | 164.07 | 656.28\nsubtotal: 2338.49\ndiscount: -116.92\nshipping: 0.00\ntax: 155.51\ntotal: 2377.08",
+   "read": {
+    "number": "K1946",
+    "lines": [
+     {
+      "qty": 3.0,
+      "unit": 152.99,
+      "amount": 458.97
+     },
+     {
+      "qty": 2.0,
+      "unit": 13.96,
+      "amount": 27.92
+     },
+     {
+      "qty": 12.0,
+      "unit": 99.61,
+      "amount": 1195.32
+     },
+     {
+      "qty": 4.0,
+      "unit": 164.07,
+      "amount": 656.28
+     }
+    ],
+    "subtotal": 2338.49,
+    "discount": 116.92,
+    "shipping": 0.0,
+    "tax": 155.51,
+    "total": 2377.08
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. T8486   Previous balance 661.14 (paid, thank you)\nDescription / Unit price / Qty / Amount\ncopy paper / 135.96 / 12 / 1,631.52\nink cartridge / 173.95 / 10 / 1,739.50\nfloor mat / 121.72 / 8 / 973.76\nSubtotal 4,344.78\nDiscount 5% -217.24\nShipping 25.00\nSales tax 7% 288.93\nAMOUNT DUE 4,441.47",
+   "truth": {
+    "number": "T8486",
+    "lines": [
+     {
+      "item": "copy paper",
+      "qty": 12,
+      "unit": 135.96,
+      "amount": 1631.52
+     },
+     {
+      "item": "ink cartridge",
+      "qty": 10,
+      "unit": 173.95,
+      "amount": 1739.5
+     },
+     {
+      "item": "floor mat",
+      "qty": 8,
+      "unit": 121.72,
+      "amount": 973.76
+     }
+    ],
+    "subtotal": 4344.78,
+    "discount": 217.24,
+    "shipping": 25.0,
+    "tax": 288.93,
+    "total": 4441.47
+   },
+   "raw": "number: T8486\nline: 12 | 135.96 | 1,631.52\nline: 10 | 173.95 | 1,739.50\nline: 8 | 121.72 | 973.76\nsubtotal: 4344.78\ndiscount: -217.24\nshipping: 25.00\ntax: 288.93\namount due: 4441.47",
+   "read": {
+    "number": "T8486",
+    "lines": [
+     {
+      "qty": 12.0,
+      "unit": 135.96,
+      "amount": 1631.52
+     },
+     {
+      "qty": 10.0,
+      "unit": 173.95,
+      "amount": 1739.5
+     },
+     {
+      "qty": 8.0,
+      "unit": 121.72,
+      "amount": 973.76
+     }
+    ],
+    "subtotal": 4344.78,
+    "discount": 217.24,
+    "shipping": 25.0,
+    "tax": 288.93,
+    "total": 4441.47
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill A3731\n10 x box cutter at $17.03 each ........ $170.30\n6 x wall clock at $46.41 each ........ $278.46\n6 x storage bin at $14.15 each ........ $84.90\n10 x copy paper at $4.55 each ........ $45.50\nSubtotal 579.16\nSales tax 7% 40.54\nTotal 619.70",
+   "truth": {
+    "number": "A3731",
+    "lines": [
+     {
+      "item": "box cutter",
+      "qty": 10,
+      "unit": 17.03,
+      "amount": 170.3
+     },
+     {
+      "item": "wall clock",
+      "qty": 6,
+      "unit": 46.41,
+      "amount": 278.46
+     },
+     {
+      "item": "storage bin",
+      "qty": 6,
+      "unit": 14.15,
+      "amount": 84.9
+     },
+     {
+      "item": "copy paper",
+      "qty": 10,
+      "unit": 4.55,
+      "amount": 45.5
+     }
+    ],
+    "subtotal": 579.16,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 40.54,
+    "total": 619.7
+   },
+   "raw": "number: A3731\nline: 10 | 17.03 | 170.30\nline: 6 | 46.41 | 278.46\nline: 6 | 14.15 | 84.90\nline: 10 | 4.55 | 45.50\nsubtotal: 579.16\ndiscount: 0.00\nsales_tax: 40.54\ntotal: 619.70",
+   "read": {
+    "number": "A3731",
+    "lines": [
+     {
+      "qty": 10.0,
+      "unit": 17.03,
+      "amount": 170.3
+     },
+     {
+      "qty": 6.0,
+      "unit": 46.41,
+      "amount": 278.46
+     },
+     {
+      "qty": 6.0,
+      "unit": 14.15,
+      "amount": 84.9
+     },
+     {
+      "qty": 10.0,
+      "unit": 4.55,
+      "amount": 45.5
+     }
+    ],
+    "subtotal": 579.16,
+    "discount": 0.0,
+    "tax": 40.54,
+    "total": 619.7,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 78212   Invoice B4336\nItem | Amount | Qty | Price\nhand truck | 30.92 | 2 | 15.46\nHDMI cable | 16.08 | 12 | 1.34\nSubtotal 47.00\nSales tax 7% 3.29\nAMOUNT DUE 50.29",
+   "truth": {
+    "number": "B4336",
+    "lines": [
+     {
+      "item": "hand truck",
+      "qty": 2,
+      "unit": 15.46,
+      "amount": 30.92
+     },
+     {
+      "item": "HDMI cable",
+      "qty": 12,
+      "unit": 1.34,
+      "amount": 16.08
+     }
+    ],
+    "subtotal": 47.0,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 3.29,
+    "total": 50.29
+   },
+   "raw": "number: B4336\nline: 2 | 16.08 | 12 | 1.34\nline: 1 | 30.92 | 2 | 15.46\nsubtotal: 47.00\ndiscount: 0.00\nsales_tax: 3.29\namount_due: 50.29",
+   "read": {
+    "number": "B4336",
+    "lines": [
+     {
+      "qty": 2.0,
+      "unit": 16.08,
+      "amount": 12.0
+     },
+     {
+      "qty": 1.0,
+      "unit": 30.92,
+      "amount": 2.0
+     }
+    ],
+    "bad": true,
+    "subtotal": 47.0,
+    "discount": 0.0,
+    "tax": 3.29,
+    "total": 50.29,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": false,
+    "quantity × price = amount": false,
+    "lines add up to subtotal": false,
+    "parts add up to total": true
+   },
+   "accepted": false,
+   "number_right": true,
+   "money_right": false
+  },
+  {
+   "layout": 0,
+   "text": "Harbor Supply    INVOICE T5326\nQty  Description  Unit price  Amount\n6  hand truck  129.93  779.58\n1  copy paper  27.43  27.43\n24  HDMI cable  10.16  243.84\n5  packing tape  15.75  78.75\nSubtotal 1,129.60\nDiscount 5% -56.48\nShipping 12.50\nSales tax 7% 75.12\nTotal 1,160.74",
+   "truth": {
+    "number": "T5326",
+    "lines": [
+     {
+      "item": "hand truck",
+      "qty": 6,
+      "unit": 129.93,
+      "amount": 779.58
+     },
+     {
+      "item": "copy paper",
+      "qty": 1,
+      "unit": 27.43,
+      "amount": 27.43
+     },
+     {
+      "item": "HDMI cable",
+      "qty": 24,
+      "unit": 10.16,
+      "amount": 243.84
+     },
+     {
+      "item": "packing tape",
+      "qty": 5,
+      "unit": 15.75,
+      "amount": 78.75
+     }
+    ],
+    "subtotal": 1129.6,
+    "discount": 56.48,
+    "shipping": 12.5,
+    "tax": 75.12,
+    "total": 1160.74
+   },
+   "raw": "number: T5326\nline: 6 | 129.93 | 779.58\nline: 1 | 27.43 | 27.43\nline: 24 | 10.16 | 243.84\nline: 5 | 15.75 | 78.75\nsubtotal: 1129.60\ndiscount: -56.48\nshipping: 12.50\ntax: 75.12\ntotal: 1160.74",
+   "read": {
+    "number": "T5326",
+    "lines": [
+     {
+      "qty": 6.0,
+      "unit": 129.93,
+      "amount": 779.58
+     },
+     {
+      "qty": 1.0,
+      "unit": 27.43,
+      "amount": 27.43
+     },
+     {
+      "qty": 24.0,
+      "unit": 10.16,
+      "amount": 243.84
+     },
+     {
+      "qty": 5.0,
+      "unit": 15.75,
+      "amount": 78.75
+     }
+    ],
+    "subtotal": 1129.6,
+    "discount": 56.48,
+    "shipping": 12.5,
+    "tax": 75.12,
+    "total": 1160.74
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 1,
+   "text": "Pine Street Office\nInvoice no. T4571   Previous balance 522.95 (paid, thank you)\nDescription / Unit price / Qty / Amount\ncopy paper / 2.72 / 24 / 65.28\nink cartridge / 82.47 / 3 / 247.41\npacking tape / 27.85 / 10 / 278.50\nSubtotal 591.19\nSales tax 7% 41.38\nAMOUNT DUE 632.57",
+   "truth": {
+    "number": "T4571",
+    "lines": [
+     {
+      "item": "copy paper",
+      "qty": 24,
+      "unit": 2.72,
+      "amount": 65.28
+     },
+     {
+      "item": "ink cartridge",
+      "qty": 3,
+      "unit": 82.47,
+      "amount": 247.41
+     },
+     {
+      "item": "packing tape",
+      "qty": 10,
+      "unit": 27.85,
+      "amount": 278.5
+     }
+    ],
+    "subtotal": 591.19,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 41.38,
+    "total": 632.57
+   },
+   "raw": "number: T4571\nline: 24 | 2.72 | 65.28\nline: 3 | 82.47 | 247.41\nline: 10 | 27.85 | 278.50\nsubtotal: 591.19\ndiscount: 0.00\nsales_tax: 41.38\namount_due: 632.57",
+   "read": {
+    "number": "T4571",
+    "lines": [
+     {
+      "qty": 24.0,
+      "unit": 2.72,
+      "amount": 65.28
+     },
+     {
+      "qty": 3.0,
+      "unit": 82.47,
+      "amount": 247.41
+     },
+     {
+      "qty": 10.0,
+      "unit": 27.85,
+      "amount": 278.5
+     }
+    ],
+    "subtotal": 591.19,
+    "discount": 0.0,
+    "tax": 41.38,
+    "total": 632.57,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 2,
+   "text": "Delta Tile  bill T5074\n10 x storage bin at $117.32 each ........ $1,173.20\n3 x box cutter at $15.64 each ........ $46.92\n3 x copy paper at $54.28 each ........ $162.84\nSubtotal 1,382.96\nDiscount 5% -69.15\nSales tax 7% 91.97\nTotal 1,405.78",
+   "truth": {
+    "number": "T5074",
+    "lines": [
+     {
+      "item": "storage bin",
+      "qty": 10,
+      "unit": 117.32,
+      "amount": 1173.2
+     },
+     {
+      "item": "box cutter",
+      "qty": 3,
+      "unit": 15.64,
+      "amount": 46.92
+     },
+     {
+      "item": "copy paper",
+      "qty": 3,
+      "unit": 54.28,
+      "amount": 162.84
+     }
+    ],
+    "subtotal": 1382.96,
+    "discount": 69.15,
+    "shipping": 0.0,
+    "tax": 91.97,
+    "total": 1405.78
+   },
+   "raw": "number: T5074\nline: 10 | 117.32 | 1173.20\nline: 3 | 15.64 | 46.92\nline: 3 | 54.28 | 162.84\nsubtotal: 1382.96\ndiscount: 69.15\nshipping: 0.00\ntax: 91.97\ntotal: 1405.78",
+   "read": {
+    "number": "T5074",
+    "lines": [
+     {
+      "qty": 10.0,
+      "unit": 117.32,
+      "amount": 1173.2
+     },
+     {
+      "qty": 3.0,
+      "unit": 15.64,
+      "amount": 46.92
+     },
+     {
+      "qty": 3.0,
+      "unit": 54.28,
+      "amount": 162.84
+     }
+    ],
+    "subtotal": 1382.96,
+    "discount": 69.15,
+    "shipping": 0.0,
+    "tax": 91.97,
+    "total": 1405.78
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": true,
+    "lines add up to subtotal": true,
+    "parts add up to total": true
+   },
+   "accepted": true,
+   "number_right": true,
+   "money_right": true
+  },
+  {
+   "layout": 3,
+   "text": "Northwind Parts\nOrder ref 90284   Invoice K5374\nItem | Amount | Qty | Price\nHDMI cable | 60.72 | 6 | 10.12\nbox cutter | 69.55 | 5 | 13.91\npacking tape | 179.48 | 1 | 179.48\ndesk lamp | 98.64 | 12 | 8.22\nSubtotal 408.39\nSales tax 7% 28.59\nAMOUNT DUE 436.98",
+   "truth": {
+    "number": "K5374",
+    "lines": [
+     {
+      "item": "HDMI cable",
+      "qty": 6,
+      "unit": 10.12,
+      "amount": 60.72
+     },
+     {
+      "item": "box cutter",
+      "qty": 5,
+      "unit": 13.91,
+      "amount": 69.55
+     },
+     {
+      "item": "packing tape",
+      "qty": 1,
+      "unit": 179.48,
+      "amount": 179.48
+     },
+     {
+      "item": "desk lamp",
+      "qty": 12,
+      "unit": 8.22,
+      "amount": 98.64
+     }
+    ],
+    "subtotal": 408.39,
+    "discount": 0.0,
+    "shipping": 0.0,
+    "tax": 28.59,
+    "total": 436.98
+   },
+   "raw": "number: K5374\nline: 6 | 10.12 | 607.20\nline: 5 | 13.91 | 395.50\nline: 1 | 179.48 | 179.48\nline: 12 | 8.22 | 106.68\nsubtotal: 408.39\ndiscount: 0.00\nsales_tax: 28.59\namount_due: 436.98",
+   "read": {
+    "number": "K5374",
+    "lines": [
+     {
+      "qty": 6.0,
+      "unit": 10.12,
+      "amount": 607.2
+     },
+     {
+      "qty": 5.0,
+      "unit": 13.91,
+      "amount": 395.5
+     },
+     {
+      "qty": 1.0,
+      "unit": 179.48,
+      "amount": 179.48
+     },
+     {
+      "qty": 12.0,
+      "unit": 8.22,
+      "amount": 106.68
+     }
+    ],
+    "subtotal": 408.39,
+    "discount": 0.0,
+    "tax": 28.59,
+    "total": 436.98,
+    "shipping": 0.0
+   },
+   "checks": {
+    "every field read": true,
+    "quantity × price = amount": false,
+    "lines add up to subtotal": false,
+    "parts add up to total": true
+   },
+   "accepted": false,
+   "number_right": true,
+   "money_right": false
+  }
+ ]
+}

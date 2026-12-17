@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an automation may edit an automation · Applied category theory · Joseph Park</title>
+<meta name="description" content="Rules that rewrite rules can undo a safety step no single edit seems to touch.  A simulation of automation edits, with one property checked after every change.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>When an automation may edit an automation</h1>
+
+  <p class="lede">Agents now write and edit workflows, which means that one set of rules rewrites another.  Each edit can look harmless and the result can still send a payment that nobody approved.  The check has to be on what every path through the workflow does, after every edit.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How do you let an agent improve a workflow without losing the approval step?</span></p>
+    <p><span class="k">Method</span><span class="v">Map each workflow to a tiny machine that only remembers “approved or not”, and refuse edits that let a payment pass unapproved</span></p>
+    <p><span class="k">Result</span><span class="v">In 2,000 simulated histories, 33% of the workflows can pay without approval after four unchecked edits, and all of them can after eight.  With the check, none can</span></p>
+    <p><span class="k">Use in AI</span><span class="v">A gate on edits made by agents to n8n flows, prompts and other agents</span></p>
+  </div>
+  <ul class="skills"><li>workflow automation</li><li>n8n</li><li>invariants</li><li>simulation</li></ul>
+
+  <p class="source">Starts from section 7 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where rules are themselves statements and can be rewritten by other rules.</p>
+
+<h2>Let an agent improve the workflow</h2>
+
+  <p>The workflow below pays invoices.  An agent proposes edits of the kind that people ask for all the time: skip a slow step, add a shortcut for small amounts, retry on failure, reorder two steps.  Step through the edits with the check off and then with it on.</p>
+
+  <div class="viz">
+    <h3>Eight edits to a payment workflow</h3>
+    <p class="sub">The orange path, when there is one, reaches “pay” without passing “approve”.</p>
+    <div class="controls" id="ctl"></div>
+    <div class="controls" id="play"></div>
+    <svg id="g" viewBox="0 0 720 330" role="img" aria-label="Workflow graph that changes with every edit"></svg>
+    <div class="log" id="log"></div>
+    <div class="readout" id="out"></div>
+  </div>
+
+  <div class="viz">
+    <h3>Two thousand histories</h3>
+    <p class="sub">Simulated.  Share of workflows that can pay without approval, by number of edits</p>
+    <svg id="sim" viewBox="0 0 720 270" role="img" aria-label="Line chart of unsafe workflows against number of edits"></svg>
+    <div id="leg"></div>
+    <details class="tablefall"><summary>Show the numbers</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>A workflow is a graph, and its runs are the paths through it, so it generates a category.  The property I care about is kept by a second, very small graph with two states: not approved and approved.  The step “approve” moves from the first to the second, and “pay” is only defined in the second.  The workflow is safe when the labels on its steps extend to a map from the whole workflow to this small one, for every path and not only for the usual one.</p>
+
+  <p>An edit is then an arrow between workflows.  Edits compose, and an edit is allowed when the map to the small graph still exists afterwards.  Checking each edit by reading it does not work, because the failure is often made by two edits that are each fine alone, such as a shortcut to a later step and a reordering that moves approval behind it.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Agents that edit n8n flows</h3><p>Export the flow as JSON after every proposed edit, list the paths from a trigger to any node that sends money, email or deletions, and refuse the edit if one of those paths has no approval node.  This is a few dozen lines of ordinary code, and it runs before the edit is saved.</p></div>
+    <div><h3>Prompts that rewrite prompts</h3><p>A prompt optimizer is also rules acting on rules.  Keep a list of required behaviors outside of the prompt (always cite, never quote a price that is not in the context), and run those tests on every rewritten version.  The optimizer should not be able to edit that list.</p></div>
+    <div><h3>One permission that stays with a person</h3><p>The agent may change the workflow and may not change the checker.  If it can edit both, then the guarantee is gone, so the two belong in different repositories with different access.</p></div>
+  </div>
+
+<pre class="cmd">SAFE = {"start": "open", "approve": "approved"}      <span class="c"># everything else keeps the state</span>
+
+def unsafe_path(flow):
+    stack = [("start", "open", ["start"])]; seen = set()
+    while stack:
+        step, state, path = stack.pop()
+        if flow.kind[step] == "approve": state = "approved"
+        if flow.kind[step] in {"pay", "send", "delete"} and state == "open": return path
+        for nxt in flow.next[step]:
+            if (nxt, state) not in seen: seen.add((nxt, state)); stack.append((nxt, state, path + [nxt]))
+    return None                                       <span class="c"># every path is covered</span></pre>
+
+  <h2>Limits</h2>
+
+  <p>The check covers the order of steps.  It does not know whether the person who approved looked at the invoice, or whether the amount changed after approval (a third state, “changed since approval”, would cover that one).  The edits in the simulation are drawn at random from a list of ten, three of which can break the rule, so the percentages describe the toy and not any real agent.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Let <i>F</i> be the free category on the workflow graph and <i>M</i> the two-state machine.  Safety says that the labelling extends to a functor on the reachable part of the product <i>F</i> × <i>M</i> in which no “pay” arrow leaves the state “open”.  Reachability in the product takes time proportional to the number of steps and links, which is why it can run on every edit.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, player, rng } = L, el = V.el;
+  const base = () => ({ n: { trigger: "start", read: "step", match: "step", approve: "approve", pay: "pay", log: "step" }, e: [["trigger", "read"], ["read", "match"], ["match", "approve"], ["approve", "pay"], ["pay", "log"]] });
+  const copy = f => ({ n: { ...f.n }, e: f.e.map(x => x.slice()) }), has = (f, a, b) => f.e.some(x => x[0] === a && x[1] === b), add = (f, a, b) => { if (a !== b && !has(f, a, b)) f.e.push([a, b]); }, del = (f, a, b) => f.e = f.e.filter(x => !(x[0] === a && x[1] === b));
+  const ED = [
+    ["skip matching when the vendor is known", f => { if (has(f, "read", "approve") || !f.n.match) return 0; add(f, "read", "approve"); return 1; }],
+    ["add a shortcut for small amounts after matching", f => { if (f.n.small || !f.n.match) return 0; f.n.small = "step"; add(f, "match", "small"); add(f, "small", "log"); return 1; }],
+    ["send small amounts on to payment", f => { if (!f.n.small || has(f, "small", "pay")) return 0; del(f, "small", "log"); add(f, "small", "pay"); return 1; }],
+    ["retry the payment when it fails", f => { if (f.n.retry) return 0; f.n.retry = "step"; add(f, "pay", "retry"); add(f, "retry", "pay"); return 1; }],
+    ["add a monthly batch trigger", f => { if (f.n.batch) return 0; f.n.batch = "start"; add(f, "batch", "match"); return 1; }],
+    ["let the batch go straight to the queue", f => { if (!f.n.batch || f.n.queue) return 0; f.n.queue = "step"; add(f, "batch", "queue"); add(f, "queue", "approve"); return 1; }],
+    ["move approval after the queue is paid", f => { if (!f.n.queue || has(f, "queue", "pay")) return 0; del(f, "queue", "approve"); add(f, "queue", "pay"); return 1; }],
+    ["notify the vendor after payment", f => { if (f.n.notify) return 0; f.n.notify = "step"; add(f, "pay", "notify"); add(f, "notify", "log"); return 1; }],
+    ["send failed matches to a person", f => { if (f.n.person) return 0; f.n.person = "step"; add(f, "match", "person"); add(f, "person", "approve"); return 1; }],
+    ["let the person release a payment directly", f => { if (!f.n.person || has(f, "person", "pay")) return 0; add(f, "person", "pay"); return 1; }]];
+  function unsafe(f) { const st = Object.keys(f.n).filter(k => f.n[k] === "start").map(k => [k, 0, [k]]), seen = new Set(); while (st.length) { let [s, a, p] = st.shift(); if (f.n[s] === "approve") a = 1; if (f.n[s] === "pay" && !a) return p; for (const [x, y] of f.e) if (x === s && !seen.has(y + a)) { seen.add(y + a); st.push([y, a, [...p, y]]); } } return null; }
+  function history(r, guard, n = 8) { let f = base(); const H = [{ f, t: "the workflow as a person drew it", bad: null }]; for (let i = 0; i < n; i++) { const g = copy(f), c = L.shuffle(ED, r); let t = null, used = null; for (const [name, op] of c) { const h = copy(g); if (op(h)) { t = name; used = h; break; } } if (!t) { H.push({ f, t: "no further edits to propose", bad: unsafe(f), none: true }); continue; } const bad = unsafe(used); if (guard && bad) H.push({ f, t, bad: null, no: bad }); else { f = used; H.push({ f, t, bad }); } } return H; }
+  const POS = { trigger: [60, 150], batch: [60, 270], read: [170, 150], match: [285, 150], small: [420, 60], person: [350, 235], queue: [250, 295], approve: [470, 150], pay: [575, 150], retry: [575, 60], notify: [660, 235], log: [665, 150] };
+  let H = [], guard = 0, seed = 4, pl = null;
+  function draw(k) { const h = H[k], bad = new Set((h.bad || []).slice(1).map((v, i) => h.bad[i] + ">" + v)); const nodes = Object.keys(h.f.n).map(id => ({ id, label: id, box: true, x: POS[id][0], y: POS[id][1], color: h.f.n[id] === "approve" ? C.s3 : h.f.n[id] === "pay" ? C.s1 : C.line })), edges = h.f.e.map(([a, b]) => ({ a, b, dir: true, bend: a === "retry" || b === "retry" ? .22 : a === "read" && b === "approve" ? -.28 : 0, color: bad.has(a + ">" + b) ? C.s2 : C.line, kind: bad.has(a + ">" + b) ? "b" : "", w: bad.has(a + ">" + b) ? 2.6 : 1.5 }));
+    L.graph($("g"), { W: 720, H: 330, nodes, edges, iter: 0, box: true });
+    $("log").innerHTML = H.slice(Math.max(0, k - 4), k + 1).map((x, i) => { const n = Math.max(0, k - 4) + i; return `<span class="d">${String(n).padStart(2)}</span> ${x.t}${x.no ? `  <span class="y">refused: ${x.no.join(" → ")}</span>` : x.bad ? '  <span class="b">can pay without approval</span>' : n && !x.none ? '  <span class="g">ok</span>' : ""}`; }).join("\n");
+    V.readout($("out"), [["Edits kept", H.slice(1, k + 1).filter(x => !x.no && !x.none).length], ["Edits refused", H.slice(1, k + 1).filter(x => x.no).length], ["Can pay without approval", h.bad ? '<span class="fail">yes</span>' : '<span class="pass">no</span>']]); }
+  const make = () => { H = history(rng(seed), guard); pl ? pl.reset(8) : pl = player($("play"), { n: 8, draw, ms: 1100 }); };
+  pick($("ctl"), ["No check", "Check every edit"], (v, i) => { guard = i; make(); }); $("ctl").appendChild(L.btn("New set of edits", () => { seed++; make(); }));
+  const K = 2000, cnt = [0, 1].map(g => { const c = Array(9).fill(0), r = rng(99); for (let i = 0; i < K; i++) history(r, g).forEach((h, k) => { if (h.bad) c[k]++; }); return c.map(v => v / K); });
+  const s = $("sim"), W = 720, HH = 270, m = { l: 48, r: 110, t: 24, b: 44 }, x = V.scale(0, 8, m.l, W - m.r), y = V.scale(0, 1, HH - m.b, m.t); let at = null;
+  function chart() { V.frame(s, { W, H: HH, m, x, y, yt: [0, .25, .5, .75, 1], yfmt: v => V.pct(v), xt: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(v => ({ v, label: v })), xlab: "number of proposed edits" }); cnt.forEach((c, g) => { s.appendChild(el("path", { class: "series", d: V.line(c.map((v, i) => [i, v]), x, y), stroke: g ? C.s3 : C.s2 })); s.appendChild(el("text", { class: "nlabel", x: x(8) + 8, y: y(c[8]) + 4 }, g ? "checked" : "not checked")); }); if (at != null) { s.appendChild(el("line", { x1: x(at), x2: x(at), y1: m.t, y2: HH - m.b, stroke: C.dim, "stroke-dasharray": "3 4" })); V.tip(s, x(at), 90, [`after ${at} edits`, `not checked: ${V.pct(cnt[0][at])}`, `checked: ${V.pct(cnt[1][at])}`], W); } }
+  chart(); V.hover(s, W, p => { at = p == null ? null : Math.max(0, Math.min(8, Math.round(x.inv(p)))); chart(); }); L.legend($("leg"), [[C.s2, "edits are applied as proposed", "line"], [C.s3, "edits that break the property are refused", "line"]]);
+  V.table($("tab"), ["Edits", "Not checked", "Checked"], [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => [k, V.pct(cnt[0][k], 1), V.pct(cnt[1][k], 1)]));
+})();
+</script>
+
+</body>
+</html>

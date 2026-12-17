@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long do people stay, when some have not left yet? · Tutoring · Joseph Park</title>
+<meta name="description" content="Survival curves and censoring explained with memberships on a calendar and a date you can move.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How long do people stay, when some have not left yet?">
+<meta property="og:description" content="Survival curves and censoring explained with memberships on a calendar and a date you can move.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/still-here/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/still-here/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>How long do people stay, when some have not left yet?</h1>
+  <p class="lede">A customer who joined seven months ago and is still here has no final number, only “at least seven months.”  Leaving those customers out is the most common mistake in measuring how long people stay.</p>
+  <p class="seen">Used on this site in <a href="/work/tutoring-retention/">The churn rate is the wrong number</a>, <a href="/Blog/traitors/2026-11-16-quiet-vs-loud-survival-evaluation/">Do quiet players survive The Traitors? (blog)</a>.</p>
+
+<div class="viz">
+  <h3>Move today’s date</h3>
+  <p class="sub">Twelve of 400 simulated memberships.  A bar that reaches the line belongs to somebody who is still a member today, so the rest of it is hidden from you.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>“At least” is information</h3>
+<p>You want to know how long people keep a gym membership.  On June 1 you look at the list.  Some people quit, and you know how long they lasted.  Others are still members.  What number do you write down for them?</p>
+<p>If you leave them out, you keep mostly the people who quit quickly, and your answer is too short.  If you pretend they all quit today, your answer is too short again.  What you do know about each of them is that they lasted <strong>at least</strong> this long.</p>
+<p>The trick is to use each person for as long as you can see them.  Ask, month by month: of the people I could still see at the start of this month, what share left during it?  Somebody who joined in January counts for January to May and then drops out of the question, without being called a quitter.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Build the curve by hand</h3>
+<p>Line people up by how long you have watched them.  Each time somebody leaves, multiply the running survival by the share of those still watched who did <em>not</em> leave.  When somebody is only lost from view, nothing is multiplied, and the group at risk gets smaller by one.</p>
+<div class="viz">
+  <h3>Eight members, one step at a time</h3>
+  <p class="sub">Filled marks are people who left.  Open marks are people who were still members when the record ends.</p>
+  <div class="controls" id="b-c"></div>
+  <svg id="b"></svg>
+  <p class="say short" id="b-s"></p>
+</div>
+<p>In symbols, with \(d_i\) leaving and \(n_i\) at risk at the \(i\)th departure time,</p>
+<p>\[ \hat S(t) = \prod_{t_i \le t}\left(1 - \frac{d_i}{n_i}\right). \]</p>
+<p>This is the Kaplan-Meier estimate.  The median stay is where the curve crosses one half.  In the case study on this site, two in five students had not left yet, and treating their spells as finished understated the median by 35%.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>A product integral, and the assumption it needs</h3>
+<p>Let \(N(t)\) count departures and \(Y(t)\) the number at risk.  The Nelson-Aalen estimator \(\hat\Lambda(t) = \int_0^t Y^{-1}\,dN\) minus its target is a martingale, and the Kaplan-Meier curve is the product integral \(\hat S(t) = \prod_{s\le t}\big(1 - d\hat\Lambda(s)\big)\).  The martingale central limit theorem gives Greenwood’s formula,</p>
+<p>\[ \widehat{\operatorname{Var}}\,\hat S(t) = \hat S(t)^2 \sum_{t_i\le t} \frac{d_i}{n_i(n_i-d_i)} . \]</p>
+<p>All of it rests on independent censoring: given what is modeled, being lost from view says nothing about when somebody would have left.  An end-of-study cutoff usually satisfies this.  Customers who are dropped from the database because they went quiet do not, and no amount of data reveals the violation from the data alone.</p>
+<p>The Cox model, \(h(t\mid x) = h_0(t)\,e^{\beta^\top x}\), keeps the baseline unspecified and estimates \(\beta\) from the order of departures.  Each departure asks who, out of everyone still at risk, was the one to leave.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A streaming service reports an average subscription length using only subscribers who have cancelled.  The reported figure is most likely</p>
+    <button type="button" data-ok data-say="Long-lasting subscribers are the ones most likely to still be subscribed, so they are the ones left out.">too short</button>
+    <button type="button" data-say="The people missing from the average are still subscribed, and they tend to be the ones who stay longest.">too long</button>
+    <button type="button" data-say="A larger sample makes the same wrong number more precise.">about right, if the sample is large</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The survival function solves \(dS = -S\,d\Lambda\), and its solution for a general right-continuous \(\Lambda\) is the product integral.  For a smooth hazard it is \(e^{-\Lambda(t)}\).  For a hazard made of jumps it is the finite product above.  One formula covers both, which is why the discrete estimate and the continuous theory agree so neatly.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>This is measuring a half-life when the run ends before every nucleus has decayed.  Nobody discards the undecayed ones.  The decay rate is the number of decays divided by the total time observed, summed over all nuclei, decayed or not.  Kaplan-Meier is the same count done in short slices, so the rate may change from slice to slice.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Measure a service’s response time by averaging only the requests that have returned, and an outage looks like an improvement, since the slow ones are still in flight.  Timed-out and in-flight requests are censored observations.  They belong in the latency report as “at least 30 seconds.”</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Does our average length of stay leave out the customers who are still here?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/customers-and-money/">All of Customers, time, and money</a></span><span><a href="/tutoring/customers-and-money/falling-churn/">The churn rate falls, and nobody changed</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(12), N = 400, M = 11, mem = T.range(N, () => ({ s: 30 * r(), d: -M * Math.log(1 - r()) })), TRUE = M * Math.LN2, show = mem.slice(3, 15).sort((a, b) => a.s - b.s), p = T.pen("a", { H: 300, h: 320 }); let now = 24;
+const med = a => a.length ? T.quant(a, .5) : 0;
+function km(obs) { obs = obs.slice().sort((a, b) => a[0] - b[0]); let n = obs.length, S = 1; for (const [t, e] of obs) { if (e) { S *= 1 - 1 / n; if (S <= .5) return t; } n--; } return null; }
+function draw() {
+  p.clear(); const A = T.axes(p, { x: [0, 60], y: [0, 12], yt: [], xt: [0, 12, 24, 36, 48, 60], xl: "months on the calendar", m: { l: 12, r: 12, t: 24, b: 42 } });
+  show.forEach((m, i) => { const y = A.Y(11.5 - i), end = m.s + m.d; if (m.s >= now) return; const e = Math.min(end, now), live = end > now; p.rect(A.X(m.s), y - 6, A.X(e) - A.X(m.s), 12, live ? C.blue : "#5a646b", { rx: 2 }); if (live) p.line(A.X(e) + 2, y, A.X(Math.min(60, end)), y, C.blue, 1.5, { "stroke-dasharray": "2 4", opacity: .45 }); else p.dot(A.X(e), y, 4, C.orange); });
+  p.line(A.X(now), A.y1 - 6, A.X(now), A.y0, C.text, 2); p.text(A.X(now), A.y1 - 10, "today", { at: now > 54 ? "end" : "middle", c: C.text });
+  const obs = mem.filter(m => m.s < now).map(m => [Math.min(m.d, now - m.s), m.d <= now - m.s]), gone = obs.filter(o => o[1]).map(o => o[0]), k = km(obs), f = v => v == null ? "not reached" : v.toFixed(1) + " months";
+  T.read("a-r", [["only those who left", f(med(gone))], ["pretend all left today", f(med(obs.map(o => o[0])))], ["count each while visible", f(k)], ["the true median", f(TRUE)]]);
+  T.say("a-s", `${obs.filter(o => !o[1]).length} of ${obs.length} members are still here today.  ` + (now < 14 ? "With so short a record, the first two answers are far too low." : now > 50 ? "Almost everyone has left by now, so the three answers nearly agree." : "The first two answers are too low.  The third uses the same list and comes much closer."));
+}
+T.slider("a-c", { label: "today is month", min: 6, max: 60, value: now }, v => { now = v; draw(); }); draw();
+const E = [[2, 1], [3, 1], [5, 0], [6, 1], [8, 1], [9, 0], [12, 1], [14, 0]], q = T.pen("b", { H: 260 }); let k = 0;
+function step() {
+  q.clear(); const A = T.axes(q, { x: [0, 15], y: [0, 1], yt: [0, .5, 1], yf: v => v * 100 + "%", xl: "months since joining", yl: "still members" }); let S = 1, n = 8, pts = [[0, 1]], msg = "Everyone starts as a member, so the curve starts at 100%.";
+  E.slice(0, k).forEach(([t, e]) => { pts.push([t, S]); if (e) { const S2 = S * (1 - 1 / n); msg = `Month ${t}: one of ${n} leaves.  ${(S * 100).toFixed(1)}% × ${n - 1}/${n} = <strong>${(S2 * 100).toFixed(1)}%</strong>.`; S = S2; pts.push([t, S]); } else msg = `Month ${t}: somebody goes out of view while still a member.  The curve stays at ${(S * 100).toFixed(1)}%, and ${n - 1} remain at risk.`; n--; });
+  A.line(pts, C.blue, 2.5); E.forEach(([t, e], i) => { const x = A.X(t), y = A.y0 - 9; e ? q.dot(x, y, 5, i < k ? C.orange : "#4a545b") : q.ring(x, y, 4.5, i < k ? C.blue : "#4a545b", 2); }); T.say("b-s", msg);
+}
+T.button("b-c", "Next event", () => { k = k >= E.length ? 0 : k + 1; step(); }, { cls: "go" }); T.button("b-c", "Start over", () => { k = 0; step(); }); step();
+})();
+</script>
+</body>
+</html>

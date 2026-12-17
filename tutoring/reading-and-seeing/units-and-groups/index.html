@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The customer groups that were only dollar signs · Tutoring · Joseph Park</title>
+<meta name="description" content="k-means clustering and feature scaling explained with 160 simulated shoppers.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The customer groups that were only dollar signs">
+<meta property="og:description" content="k-means clustering and feature scaling explained with 160 simulated shoppers.">
+<meta property="og:image" content="https://wassaw.io/tutoring/reading-and-seeing/units-and-groups/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/reading-and-seeing/units-and-groups/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/reading-and-seeing/">How machines read and see</a></p>
+  <h1>The customer groups that were only dollar signs</h1>
+  <p class="lede">Grouping software puts customers together when they are close.  If one column is in dollars and another is a percentage, “close” means close in dollars.</p>
+  <p class="seen">Used on this site in <a href="/work/customer-segments/">Customer segments and pairings</a>.</p>
+
+<div class="viz">
+  <h3>Same shoppers, three rulers</h3>
+  <p class="sub">There are four kinds of shopper in this simulation: low or high spending, with or without coupons.  Colors are the groups the software finds.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Which cities are neighbors?</h3>
+<p>Say you describe people by height in meters and salary in dollars.  Two people differ by 0.3 meters, which is a lot.  They also differ by 300 dollars, which is nothing.  A computer that adds up the differences sees 300 and 0.3, and it decides height does not matter.</p>
+<p>Switch height to millimeters and the answer changes, with the same people.  Nothing about them changed, only the ruler.  The fix is to ask of every column, “is this difference large <em>for this column</em>?”</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Distance, then means</h3>
+<p>k-means looks for centers \(\mu_1,\dots,\mu_k\) that minimize</p>
+<p>\[ \sum_i \min_j \lVert x_i-\mu_j\rVert^2 . \]</p>
+<p>It alternates two steps: send each point to its nearest center, then move each center to the average of its points.  Neither step can raise the total, so it stops, although possibly at a poor arrangement.  That is why it is run from several random starts.</p>
+<p>The squared distance adds columns together.  A column with standard deviation 500 contributes about a million times more than one with standard deviation 0.3.  Dividing each column by its standard deviation puts them level.  In the case study on this site, that step raised agreement with the real shopping behaviors from 0.16 to 0.83.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Scaling is a modeling choice</h3>
+<p>k-means is the small-variance limit of a Gaussian mixture with equal spherical covariances.  Standardizing replaces the metric \(I\) with \(\operatorname{diag}(\sigma_j^{-2})\), and using Mahalanobis distance with the pooled within-cluster covariance would be the natural choice if the clusters were known.  They are not, so the total variance stands in.  This can hurt: a column’s total variance is large precisely when it separates groups, and dividing by it reduces the separation.</p>
+<p>The silhouette score is computed in the same metric as the clustering, so it cannot say which metric is right.  Raw dollars often give a higher silhouette than standardized features.  Outside evidence is needed, such as whether the groups respond differently to an offer.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">You add “number of website clicks” (0 to 50,000) to a customer table and the groups change a lot.  What is the likely reason?</p>
+    <button type="button" data-say="They might, and you could not tell from this, since any column with numbers that large would take over.">Clicks reveal the true segments</button>
+    <button type="button" data-ok data-say="Standardize and run it again before reading anything into the groups.">The new column has the largest numbers, so it dominates the distance</button>
+    <button type="button" data-say="More groups would cut the same column into more bands.">The software needs more groups</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>Adding meters to dollars is a units error, and a distance across mixed columns does it silently.  Dividing by a characteristic scale for each column makes every term dimensionless, as one would do before comparing terms in an equation of motion.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a sort by a composite key where one field overwhelms the rest.  If the score is <code>price * 1000 + rating</code>, the rating only breaks ties.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Were the columns put on one scale before the customers were grouped?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/reading-and-seeing/sliding-window/">How a computer finds an edge</a></span><span><a href="/tutoring/reading-and-seeing/milk-again/">People who buy anything also buy milk</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(4), G = [[.12, 620], [.12, 1500], [.68, 620], [.68, 1500]], D = T.range(160, i => { const g = i % 4; return { g, d: T.clamp(G[g][0] + .07 * T.randn(r), 0, 1), s: Math.max(50, G[g][1] + 190 * T.randn(r)) }; }), pal = [C.blue, C.orange, C.green, C.gold, "#b07cc6", C.muted], p = T.pen("a", { H: 340, h: 360 }); let sc = 0, k = 4;
+function km(X, k) { let best = null; for (let t = 0; t < 12; t++) { const q = T.rng(t + 1); let c = T.shuffle(X, q).slice(0, k), z = []; for (let it = 0; it < 40; it++) { const y = X.map(x => { let b = 0, bd = 1 / 0; c.forEach((m, j) => { const d = (x[0] - m[0]) ** 2 + (x[1] - m[1]) ** 2; if (d < bd) { bd = d; b = j; } }); return b; }); if (y.every((v, i) => v === z[i])) break; z = y; c = c.map((m, j) => { const a = X.filter((_, i) => z[i] === j); return a.length ? [T.mean(a.map(v => v[0])), T.mean(a.map(v => v[1]))] : m; }); } const e = T.sum(X.map((x, i) => (x[0] - c[z[i]][0]) ** 2 + (x[1] - c[z[i]][1]) ** 2)); if (!best || e < best.e) best = { e, z }; } return best.z; }
+const c2 = n => n * (n - 1) / 2, ari = (a, b) => { const m = {}, u = {}, v = {}; a.forEach((x, i) => { const q = x + "," + b[i]; m[q] = (m[q] || 0) + 1; u[x] = (u[x] || 0) + 1; v[b[i]] = (v[b[i]] || 0) + 1; }); const S = o => T.sum(Object.values(o).map(c2)), I = S(m), A = S(u), B = S(v), E = A * B / c2(a.length); return (I - E) / ((A + B) / 2 - E); };
+function draw() {
+  const ms = T.mean(D.map(d => d.s)), ss = T.sd(D.map(d => d.s)), md = T.mean(D.map(d => d.d)), sd = T.sd(D.map(d => d.d)), X = D.map(d => sc === 0 ? [d.d, d.s] : sc === 1 ? [d.d, d.s / 1000] : [(d.d - md) / sd, (d.s - ms) / ss]), z = km(X, k), o = T.range(k, j => j).sort((a, b) => T.mean(D.filter((_, i) => z[i] === a).map(d => d.s + 300 * d.d)) - T.mean(D.filter((_, i) => z[i] === b).map(d => d.s + 300 * d.d))); p.clear();
+  const A = T.axes(p, { x: [0, 1], y: [0, 2200], xf: v => Math.round(v * 100) + "%", yf: v => "$" + v, xl: "share of spending that used a coupon", yl: "spending per year", m: { l: 58 } }); D.forEach((d, i) => A.dot(d.d, Math.min(2190, d.s), 4.4, pal[o.indexOf(z[i])], { opacity: .9 }));
+  const a = ari(z, D.map(d => d.g)); T.read("a-r", [["agreement with the real kinds", a.toFixed(2)], ["1 is a full match, 0 is chance", ""]].slice(0, 1).concat([["groups", k]]));
+  T.say("a-s", sc === 0 ? "In dollars, the groups are horizontal bands.  Coupon use has no say in the result." : sc === 1 ? "In thousands of dollars both columns run from about 0 to 2, so coupon use counts again.  That was luck with the units." : k === 4 ? "With both columns on a fair scale, the four kinds of shopper come out." : `With both columns on a fair scale and ${k} groups, the split follows both columns.`);
+}
+T.choose("a-b", [{ label: "dollars", value: 0 }, { label: "thousands of dollars", value: 1 }, { label: "standardized", value: 2 }], v => { sc = v; draw(); }); T.slider("a-c", { label: "number of groups", min: 2, max: 6, value: 4 }, v => { k = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

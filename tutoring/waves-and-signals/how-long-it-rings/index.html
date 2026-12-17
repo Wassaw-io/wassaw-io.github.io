@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long does it ring? · Tutoring · Joseph Park</title>
+<meta name="description" content="Quality factor and resonance explained with a simulated bell whose damping you can set.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How long does it ring?">
+<meta property="og:description" content="Quality factor and resonance explained with a simulated bell whose damping you can set.">
+<meta property="og:image" content="https://wassaw.io/tutoring/waves-and-signals/how-long-it-rings/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/waves-and-signals/how-long-it-rings/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/waves-and-signals/">Waves, signals, and units</a></p>
+  <h1>How long does it ring?</h1>
+  <p class="lede">Strike something and it rings for a while.  Physicists and engineers count roughly how many swings it makes before the energy is gone, and they call that number Q.</p>
+  <p class="seen">Used on this site in <a href="/research/materials-photonics-and-quasiparticles/">Materials, photonics, and quasiparticles</a>, <a href="/Blog/2026-11-09-smart-dust-tracking-evaluation/">Limits on microscopic radio tracking (blog)</a>.</p>
+
+<div class="viz">
+  <h3>Strike it, then push it</h3>
+  <p class="sub">On the left is the vibration after one tap.  On the right is how strongly it answers when pushed steadily at each frequency.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Pushing a swing</h3>
+<p>A child on a swing goes back and forth at one rate, set mostly by the length of the chains.  Push at that rate, and small pushes add up to a high ride.  Push at some other rate, and you are sometimes pushing against the motion, so little happens.</p>
+<p>Now suppose the swing is rusty.  It stops soon after you let go.  It is also less fussy about when you push, since it forgets old pushes quickly.  A smooth swing remembers, so your timing matters a lot.  Long ringing and being choosy about frequency are two views of one thing.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>The damped oscillator</h3>
+<p>\[ \ddot x + \frac{\omega_0}{Q}\,\dot x + \omega_0^2 x = F(t). \]</p>
+<p>After a tap the energy falls as \(e^{-\omega_0 t/Q}\).  One swing lasts \(2\pi/\omega_0\), so after \(Q\) swings the energy is down to \(e^{-2\pi}\approx 0.2\%\).  Under a steady push, the response at resonance is \(Q\) times the response to a constant force of the same size, and the half-power width is \(\Delta\omega \approx \omega_0/Q\).</p>
+<p>The graphene study on this site finds \(Q=6.63\times10^7\) at 64.9 GHz in an idealized model.  The energy then decays with time constant \(Q/\omega_0 = 6.63\times10^7/(2\pi\times 64.9\times10^9) \approx 0.16\) milliseconds.  That sounds short until you count about ten million swings in it.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Q as a complex frequency</h3>
+<p>An open system has outgoing boundary conditions, so its operator is not self-adjoint and its eigenvalues are complex, \(\omega=\omega_r - i\gamma/2\), with \(Q=\omega_r/\gamma\).  These are poles of the scattering matrix.  Near an isolated pole the response is Lorentzian, and with a smooth background it becomes a Fano profile.</p>
+<p>Numerically one truncates the outside with an absorbing layer, which is a complex change of coordinates.  Then \(\gamma\) can come from radiation or from the artificial layer, and a large \(Q\) is believable only if it does not move when the layer does.  In the study the result held for three layer strengths at each mesh.  However, \(Q\) itself changed from \(7.95\times10^6\) to \(6.63\times10^7\) to \(1.25\times10^7\) as the mesh was refined.  At a divergence, the computed \(Q\) mostly measures how close the grid point is to the true parameter, so “very large” is the supported statement, rather than the digits.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A radio has to pick out one station from many packed close together.  What sort of circuit does it want?</p>
+    <button type="button" data-ok data-say="A high Q responds to a narrow range of frequencies, so the neighboring stations stay quiet.">High Q</button>
+    <button type="button" data-say="A low Q answers to a wide range, so several stations come in together.">Low Q</button>
+    <button type="button" data-say="Choosing one frequency out of many is the thing Q describes.">Q does not matter for radios</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The decay in time and the width in frequency are a Fourier pair.  The transform of \(e^{-\gamma |t|/2}\) is a Lorentzian of width \(\gamma\).  Short in one variable means wide in the other, and the product has a lower limit.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>An exponential moving average has the same tradeoff.  With smoothing 0.99 it remembers about 100 samples, ignores noise and reacts late.  With 0.5 it reacts at once and passes every blip.  The memory length plays the role of Q.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Does this device need to respond quickly, or respond to only one frequency?  It is hard to have both.</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/waves-and-signals/">All of Waves, signals, and units</a></span><span><a href="/tutoring/waves-and-signals/trapped-wave/">A wave that stays put with the door open</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 270, h: 460 }); let lq = Math.log10(12);
+function draw() {
+  const Q = 10 ** lq; p.clear(); const A = T.axes(p, { x: [0, 30], y: [-1, 1], yt: [], xl: p.small ? "" : "swings after the tap", yl: p.small ? "swings after the tap" : "", m: p.small ? { l: 14, r: 14, t: 24, b: 280 } : { l: 14, r: 370, t: 28, b: 44 } }), pts = T.range(1201, i => { const s = i / 40; return [s, Math.exp(-Math.PI * s / Q) * Math.cos(2 * Math.PI * s)]; }); A.h(0, C.grid, null, 1); const e = T.range(61, i => [i / 2, Math.exp(-Math.PI * i / 2 / Q)]); A.line(e, C.dim, 1.2, { "stroke-dasharray": "3 4" }); A.line(pts, C.blue, 1.8);
+  const B = T.axes(p, { x: [.5, 1.5], y: [0, 1.05], yt: [], xt: [.5, 1, 1.5], xl: "push rate ÷ natural rate", m: p.small ? { l: 14, r: 14, t: 260, b: 44 } : { l: 394, r: 14, t: 28, b: 44 } }), f = w => 1 / Math.sqrt((1 - w * w) ** 2 + (w / Q) ** 2), g = T.range(801, i => .5 + i / 800), v = g.map(f), m = Math.max(...v); B.line(g.map((w, i) => [w, v[i] / m]), C.orange, 2); p.text(B.x0, B.y1 - 12, "strength of the answer", { size: 11.5, c: "#7f888f" });
+  T.read("a-r", [["Q", Q < 10 ? Q.toFixed(1) : T.num(Q)], ["energy left after 10 swings", (100 * Math.exp(-2 * Math.PI * 10 / Q)).toFixed(1) + "%"], ["width of the peak", (100 / Q).toFixed(1) + "% of its frequency"]]);
+  T.say("a-s", Q < 4 ? "It barely rings, and it answers to nearly any push." : Q < 60 ? "It rings for a few dozen swings at most, and the peak on the right has a clear width." : "It is still ringing at the end of the chart, and it answers only when the push is close to its own rate.");
+}
+const s = T.slider("a-c", { label: "Q", min: .2, max: 3.5, step: .02, value: lq, fmt: v => { const q = 10 ** v; return q < 10 ? q.toFixed(1) : T.num(q); } }, v => { lq = v; draw(); }); [["cushion", 2], ["guitar string", 400], ["tuning fork", 2000]].forEach(([n, q]) => T.button("a-b", `${n} (about ${T.num(q)})`, () => s.set(Math.log10(q)))); draw();
+})();
+</script>
+</body>
+</html>

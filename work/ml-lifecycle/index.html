@@ -163,6 +163,20 @@ python src/score.py check   <span class="c"># compare new data with training dat
     <p><strong>Drift.</strong>  PSI = Σ (<i>c</i><sub>i</sub> − <i>r</i><sub>i</sub>) ln(<i>c</i><sub>i</sub> / <i>r</i><sub>i</sub>), a symmetrized Kullback-Leibler divergence between binned distributions.  Bin edges come from the reference window and are then frozen, since recomputing them on current data hides the shift being measured.  The slider computes PSI for the binary paid feature directly from the shares, so it differs slightly from the measured values in the table (0.635 against 0.599 at 18%).</p>
   </details>
 
+  <!-- lessons:start -->
+  <h2>Lessons that explain the ideas here</h2>
+  <p>Each one starts with something to try, and is written at high school, undergraduate and graduate level.</p>
+  <ul class="plain">
+    <li><a href="/tutoring/judging-a-model/ranking-score/">How good is a ranking?  Pick two people and guess</a><br>What an AUC of 0.60 means, by drawing pairs of customers until the number settles.</li>
+    <li><a href="/tutoring/judging-a-model/calibration/">When 70% should mean 70%</a><br>Turn one dial until a network’s stated confidence matches how often it is right.</li>
+    <li><a href="/tutoring/judging-a-model/score-ceiling/">The best score anyone could get</a><br>Tune a model as hard as you like and watch it stop at a line set by what was never written down.</li>
+    <li><a href="/tutoring/judging-a-model/leakage/">The test that was already in the homework</a><br>Split the same data two ways, and watch a model with nothing to learn look excellent on one of them.</li>
+    <li><a href="/tutoring/judging-a-model/overfitting/">The student who memorized the practice exam</a><br>Bend a curve through every point, then see how it does on points it has not met.</li>
+    <li><a href="/tutoring/judging-a-model/drift-alarm/">The alarm that goes off when business improves</a><br>Two things can change under a model.  Only one of them breaks it, and the usual alarm watches the other.</li>
+    <li><a href="/tutoring/computing/how-far-from-best/">How far am I from the best answer?</a><br>Watch a search close in from above while a guarantee closes in from below.</li>
+  </ul>
+  <!-- lessons:end -->
+
   <div class="cta">
     <p>Have a model that looked good in testing and is now hard to trust, or a list that nobody acts on?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with a description of the problem and, if you can, a sample of the data.  I will tell you whether it is a few hours of work or a few weeks.</p>
   </div>

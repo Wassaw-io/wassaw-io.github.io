@@ -1,0 +1,206 @@
+{
+ "days": 42,
+ "per_day": 400,
+ "base": 0.05,
+ "tests": 40000,
+ "no_difference": {
+  "daily": {
+   "declared": 0.301875,
+   "declared_b": 0.1519,
+   "mean_days": 32.571125
+  },
+  "anytime": {
+   "declared": 0.01665,
+   "declared_b": 0.0084,
+   "mean_days": 41.60325
+  },
+  "fixed": {
+   "declared": 0.049325,
+   "declared_b": 0.025025,
+   "mean_days": 42.0
+  }
+ },
+ "false_alarms_by_looks": {
+  "1": 0.049325,
+  "2": 0.081475,
+  "3": 0.105775,
+  "6": 0.1526,
+  "14": 0.21535,
+  "21": 0.24645,
+  "42": 0.301875
+ },
+ "lifts": {
+  "0.05": {
+   "daily": {
+    "declared": 0.44155,
+    "declared_b": 0.38045,
+    "mean_days": 29.5917
+   },
+   "anytime": {
+    "declared": 0.06045,
+    "declared_b": 0.0593,
+    "mean_days": 40.86945
+   },
+   "fixed": {
+    "declared": 0.1782,
+    "declared_b": 0.1771,
+    "mean_days": 42.0
+   }
+  },
+  "0.1": {
+   "daily": {
+    "declared": 0.7301,
+    "declared_b": 0.70215,
+    "mean_days": 22.3998
+   },
+   "anytime": {
+    "declared": 0.25115,
+    "declared_b": 0.251,
+    "mean_days": 37.65815
+   },
+   "fixed": {
+    "declared": 0.5339,
+    "declared_b": 0.53385,
+    "mean_days": 42.0
+   }
+  },
+  "0.15": {
+   "daily": {
+    "declared": 0.93215,
+    "declared_b": 0.91825,
+    "mean_days": 14.9453
+   },
+   "anytime": {
+    "declared": 0.60375,
+    "declared_b": 0.60365,
+    "mean_days": 30.90515
+   },
+   "fixed": {
+    "declared": 0.86005,
+    "declared_b": 0.86005,
+    "mean_days": 42.0
+   }
+  },
+  "0.2": {
+   "daily": {
+    "declared": 0.99245,
+    "declared_b": 0.9847,
+    "mean_days": 9.96705
+   },
+   "anytime": {
+    "declared": 0.8794,
+    "declared_b": 0.8794,
+    "mean_days": 22.9602
+   },
+   "fixed": {
+    "declared": 0.98085,
+    "declared_b": 0.98085,
+    "mean_days": 42.0
+   }
+  },
+  "0.3": {
+   "daily": {
+    "declared": 1.0,
+    "declared_b": 0.99735,
+    "mean_days": 5.3722
+   },
+   "anytime": {
+    "declared": 0.99855,
+    "declared_b": 0.99855,
+    "mean_days": 12.32355
+   },
+   "fixed": {
+    "declared": 0.99995,
+    "declared_b": 0.99995,
+    "mean_days": 42.0
+   }
+  },
+  "0.4": {
+   "daily": {
+    "declared": 1.0,
+    "declared_b": 0.99935,
+    "mean_days": 3.56435
+   },
+   "anytime": {
+    "declared": 1.0,
+    "declared_b": 1.0,
+    "mean_days": 7.96835
+   },
+   "fixed": {
+    "declared": 1.0,
+    "declared_b": 1.0,
+    "mean_days": 42.0
+   }
+  }
+ },
+ "boundary": [
+  4.7973,
+  3.9021,
+  3.5641,
+  3.389,
+  3.284,
+  3.2156,
+  3.1684,
+  3.1346,
+  3.1098,
+  3.0911,
+  3.077,
+  3.0661,
+  3.0578,
+  3.0513,
+  3.0464,
+  3.0427,
+  3.0399,
+  3.0379,
+  3.0365,
+  3.0356,
+  3.0352,
+  3.0351,
+  3.0354,
+  3.0358,
+  3.0365,
+  3.0374,
+  3.0384,
+  3.0395,
+  3.0407,
+  3.0421,
+  3.0435,
+  3.0449,
+  3.0465,
+  3.048,
+  3.0496,
+  3.0513,
+  3.0529,
+  3.0546,
+  3.0563,
+  3.058,
+  3.0598,
+  3.0615
+ ],
+ "by_horizon": {
+  "7": {
+   "daily": 0.17015,
+   "anytime": 0.0032
+  },
+  "14": {
+   "daily": 0.2233,
+   "anytime": 0.00745
+  },
+  "42": {
+   "daily": 0.3113,
+   "anytime": 0.01575
+  },
+  "90": {
+   "daily": 0.367,
+   "anytime": 0.02115
+  },
+  "180": {
+   "daily": 0.4185,
+   "anytime": 0.02515
+  },
+  "365": {
+   "daily": 0.46845,
+   "anytime": 0.0289
+  }
+ }
+}

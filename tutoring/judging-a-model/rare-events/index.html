@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>99.86% accurate, and it catches nothing · Tutoring · Joseph Park</title>
+<meta name="description" content="Base rates, precision and recall explained with a grid of one thousand transactions and three sliders.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="99.86% accurate, and it catches nothing">
+<meta property="og:description" content="Base rates, precision and recall explained with a grid of one thousand transactions and three sliders.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/rare-events/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/rare-events/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>99.86% accurate, and it catches nothing</h1>
+  <p class="lede">When the thing you are looking for is rare, a program that always answers “no” gets an excellent accuracy score.  Two other questions tell you whether a detector is worth having.</p>
+  <p class="seen">Used on this site in <a href="/work/fraud-review/">Fraud review queue</a>, <a href="/work/attack-detection/">Attack detection</a>, <a href="/work/feedback-mining/">Finding complaints in reviews</a>.</p>
+
+<div class="viz">
+  <h3>A thousand transactions and one detector</h3>
+  <p class="sub">Each dot is a transaction.  Make fraud rarer and watch what happens to the flagged pile.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="legend" id="a-l"></div>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The lazy detector</h3>
+<p>A shop owner handles a thousand bills a day and two of them are counterfeit.  Somebody sells the owner a machine that is “99.8% accurate.”  It turns out to be a box with a green light that is always on.  It is right 998 times out of 1,000, and it has never found a fake bill.</p>
+<p>So when something is rare, ask two other questions.</p>
+<ul class="plain">
+  <li><strong>Of the fakes, how many did it catch?</strong>  This is called recall.</li>
+  <li><strong>Of the bills it flagged, how many were fake?</strong>  This is called precision.</li>
+</ul>
+<h3>Where the false alarms come from</h3>
+<p>Set the sliders above to a detector that catches 90% and wrongly flags only 2% of good bills.  That sounds excellent.  But 2% of 998 good bills is about 20 false alarms, against about 2 real fakes.  Most of the flagged pile is innocent, and nothing is wrong with the machine.  There were only more good bills to make mistakes on.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Bayes’ rule, in odds</h3>
+<p>Let \(\pi\) be the share of fraud, \(s\) the share of fraud the detector catches, and \(f\) the share of normal transactions it flags.  Among flagged transactions,</p>
+<p>\[ \text{precision} = \frac{\pi s}{\pi s + (1-\pi) f}, \qquad \frac{\text{precision}}{1-\text{precision}} = \frac{\pi}{1-\pi}\cdot\frac{s}{f}. \]</p>
+<p>The second form is easier to carry around.  The odds before the flag are multiplied by \(s/f\), and that ratio is everything the detector contributes.  A detector with \(s/f = 45\) turns odds of 1 in 500 into odds of about 1 in 11.</p>
+<div class="viz">
+  <h3>The same detector, in places where fraud is more or less common</h3>
+  <p class="sub">Share of flags that are real against how common fraud is, for a detector that catches 90%.  Note the logarithmic axis.</p>
+  <div id="b-c"></div>
+  <svg id="b"></svg>
+</div>
+<p>This is why a precision measured on a test set with half fraud and half normal tells you little about use.  Precision depends on \(\pi\), whereas \(s\) and \(f\) do not.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>The threshold is a price</h3>
+<p>If a missed fraud costs \(c_m\) and a needless review costs \(c_r\), flagging is worth it when the posterior satisfies</p>
+<p>\[ \Pr(\text{fraud}\mid x) > \frac{c_r}{c_r + c_m}, \quad\text{or equivalently}\quad \frac{p_1(x)}{p_0(x)} > \frac{(1-\pi)\,c_r}{\pi\, c_m}. \]</p>
+<p>By the Neyman-Pearson lemma the likelihood ratio also gives the highest recall at any fixed false positive rate, so the costs and the base rate choose a point on one optimal curve.  The default cutoff of 0.5 is the special case of equal costs, and few businesses have those.</p>
+<p>Average precision has the base rate as its floor, so values from two data sets with different \(\pi\) cannot be compared directly.  In the fraud study the floor is 0.0014.  For a review team with a fixed capacity \(k\), precision at \(k\) or dollars caught at \(k\) is closer to the decision than any average over depths.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A detector catches 99% of fraud and wrongly flags 1% of normal transactions.  One transaction in 1,000 is fraud.  A transaction has just been flagged.  About how likely is it to be fraud?</p>
+    <button type="button" data-say="That is the chance of a flag given fraud.  The question runs the other way, starting from a flag.">99%</button>
+    <button type="button" data-say="Closer, but normal transactions outnumber fraud by 999 to 1, and 1% of a very large pile is still large.">50%</button>
+    <button type="button" data-ok data-say="In 100,000 transactions there are 100 frauds, 99 of them flagged, and 999 normal ones flagged.  99 out of 1,098 is about 9%.">9%</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Write everything in log-odds and Bayes’ rule becomes addition: the prior plus \(\log(s/f)\).  A rare event starts far down a number line, at about \(-6.6\) for one in 700, and one flag moves it up by a fixed step.  Two independent flags move it twice as far, which is why a second, different check is so much better than a stricter version of the first.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>This is a counting experiment with a large background.  Recall is the signal efficiency, and \((1-\pi)f\) is the background that survives the cuts.  Tightening the cuts trades one for the other, and when the signal is one part in 700 almost all of the effort goes into rejecting background.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Intrusion detection has a name for this, the base rate fallacy (Axelsson, 2000).  A filter with a 1% false positive rate, put in front of a million lookups of which 100 are real, produces ten thousand false hits.  The fix is the same as in systems work: put a cheap, loose filter first and an expensive, strict check second, and measure the pair together.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Out of a hundred things this system flags, how many are real, and how many real ones does it miss?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/ranking-score/">How good is a ranking?  Pick two people and guess</a></span><span><a href="/tutoring/judging-a-model/calibration/">When 70% should mean 70%</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { W: 720, H: 292, w: 420, h: 440 }), N = 1000, order = T.shuffle(T.range(N), T.rng(3));
+let pi = .02, s = .9, f = .02;
+function draw() {
+  p.clear(); const cols = p.small ? 28 : 50, dx = (p.W - 16) / cols, dy = p.small ? 12 : 14, P = Math.max(1, Math.round(N * pi)), hit = Math.round(P * s), fa = Math.round((N - P) * f);
+  order.forEach((cell, k) => { const x = 8 + dx * (cell % cols + .5), y = 8 + dy * (Math.floor(cell / cols) + .5), real = k < P, flag = real ? k < hit : k < P + fa;
+    if (real && flag) p.dot(x, y, 4.6, C.green); else if (real) p.ring(x, y, 3.6, C.orange, 2.2); else p.dot(x, y, flag ? 4.6 : 2, flag ? C.gold : "#4a545b"); });
+  const acc = (hit + N - P - fa) / N, pr = hit + fa ? hit / (hit + fa) : 0;
+  T.read("a-r", [["accuracy", (acc * 100).toFixed(1) + "%"], ["always saying no", ((N - P) / N * 100).toFixed(1) + "%"], ["recall", (hit / P * 100).toFixed(0) + "%"], ["precision", hit + fa ? (pr * 100).toFixed(0) + "%" : "–"]]);
+  T.say("a-s", hit + fa === 0 ? "Nothing is flagged.  Accuracy still looks good." : `${hit + fa} transactions are flagged and ${hit} of them are fraud.  ` + (acc < (N - P) / N ? "A box that always says no would score <strong>higher</strong> on accuracy than this detector." : "Accuracy beats the box that always says no, if only slightly."));
+}
+T.legend("a-l", [[C.green, "fraud, flagged", "round"], [C.orange, "fraud, missed", "round"], [C.gold, "normal, flagged by mistake", "round"], ["#4a545b", "normal, left alone", "round"]]);
+const pc = v => (v * 100).toFixed(1) + "%"; T.slider("a-c", { label: "how common fraud is", min: .002, max: .2, step: .002, value: pi, fmt: pc }, v => { pi = v; draw(); }); T.slider("a-c", { label: "fraud caught", min: 0, max: 1, step: .05, value: s, fmt: v => (v * 100).toFixed(0) + "%" }, v => { s = v; draw(); }); T.slider("a-c", { label: "normal flagged by mistake", min: 0, max: .1, step: .005, value: f, fmt: pc }, v => { f = v; draw(); }); draw();
+
+const q = T.pen("b", { H: 290 }); let g = .02;
+function curve() {
+  q.clear(); const tk = [-4, -3, -2, -1, 0], A = T.axes(q, { x: [-4, 0], y: [0, 1], xt: tk, xf: v => ["1 in 10,000", "1 in 1,000", "1 in 100", "1 in 10", "all"][v + 4], yf: v => Math.round(v * 100) + "%", yl: "flags that are real", m: { r: 34 } }), prec = v => { const x = 10 ** v; return x * .9 / (x * .9 + (1 - x) * g); };
+  const pts = T.range(101, i => [-4 + i * .04, prec(-4 + i * .04)]); A.area(pts, C.blue, .12); A.line(pts, C.blue);
+  [[Math.log10(.00144), "the fraud study"], [Math.log10(.02), "1 in 50"]].forEach(([x, t]) => { const y = prec(x); A.dot(x, y, 5, C.text); A.label(x, y, t + "  " + (y * 100).toFixed(0) + "%", { dx: 9, dy: y > .8 ? 18 : -9, c: C.text, at: x > -.8 ? "end" : "start" }); });
+}
+T.slider("b-c", { label: "normal flagged by mistake", min: .001, max: .1, step: .001, value: g, fmt: pc }, v => { g = v; curve(); }); curve();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A detector only knows what it has been shown · Tutoring · Joseph Park</title>
+<meta name="description" content="Out-of-distribution failure explained with a draggable cluster of new attacks, a trained classifier and an anomaly detector.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A detector only knows what it has been shown">
+<meta property="og:description" content="Out-of-distribution failure explained with a draggable cluster of new attacks, a trained classifier and an anomaly detector.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/new-kinds/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/new-kinds/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>A detector only knows what it has been shown</h1>
+  <p class="lede">A model can be nearly flawless on the kind of problem it was trained on and blind to the next kind.  Move a new attack around and see where the blind spots are.</p>
+  <p class="seen">Used on this site in <a href="/work/attack-detection/">Attack detection</a>.</p>
+
+<div class="viz">
+  <h3>Drag the new attack (the open diamonds)</h3>
+  <p class="sub">Blue dots are normal traffic and orange dots are the one attack the classifier was trained on.  Shading shows where the detector raises an alarm.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The guard with one photograph</h3>
+<p>A guard is given a photograph of one shoplifter and told to stop that person.  The guard does it well.  A second shoplifter walks in, looks nothing like the photograph, and walks out with a television.  The guard was not bad at the job.  The job was smaller than everyone thought.</p>
+<p>There is another kind of guard, who has no photographs and has watched normal customers for a year.  This guard stops anybody who acts strangely.  That catches some new thieves.  It also bothers people who are only unusual, and it misses a thief who behaves like everyone else.</p>
+<p>Switch between the two guards above, then drag the new attack.  Both have blind spots, and the blind spots are in different places.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Why a 99.97% score can mean so little</h3>
+<p>Cross-validation shuffles one data set, so every fold contains the same kinds of attack.  It estimates the error on <em>more of the same</em>.  To learn about new kinds you have to hold out whole kinds: train without port scans, then test on port scans.  In the study on this site, that took the score from 99.97% to under 0.1%.</p>
+<p>Add labelled examples of the new attack with the slider.  The classifier here votes among the 7 nearest training points, and it begins to see the new region once a handful of examples sit in it.</p>
+<p>The other control is the alarm budget.  If \(N\) normal events arrive each day and a share \(f\) of them is flagged, the team gets \(Nf\) false alarms a day.  With 530,000 normal events, even 1% is about 5,300 alarms.  A threshold is a staffing decision.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>No free lunch without an assumption about where</h3>
+<p>Let \(P_0\) be normal traffic and \(Q\) the new attack.  If \(Q\) may be anything, then for any detector there is a \(Q\) supported where it stays silent, so no bound on the miss rate exists.  Every method buys a guarantee with an assumption.</p>
+<ul class="plain">
+  <li>Anomaly detection assumes attacks fall where \(p_0(x)\) is small, and then a level set \(\{p_0 \le t\}\) is optimal against a uniform alternative.  In high dimension the density itself is hard to estimate, and “rare” and “harmful” need not coincide.</li>
+  <li>Domain adaptation assumes \(Q\) is close to a known attack in some divergence, and the bound degrades with that distance.</li>
+  <li>A few labelled examples replace the assumption with evidence.  Here that is usually the cheapest route, which is also what the study found.</li>
+</ul>
+<p>One caution about the third route: examples from the same attack session as the test set show that a repeat can be caught, and a variant may still get through.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A vendor says its detector scored 99.9% in cross-validation.  What is the most useful next question?</p>
+    <button type="button" data-say="The precision of the number is not the problem.  The question is what the number is about.">What is the score to one more decimal place?</button>
+    <button type="button" data-ok data-say="That is the closest thing to the situation the detector will be in after it is deployed.">What did it score on a type of event that was left out of training?</button>
+    <button type="button" data-say="The architecture may matter, but it does not tell you whether the test resembled use.">How many layers does it have?</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>A fitted function is pinned down where there is data and is a matter of convention everywhere else.  Interpolation has theorems behind it.  Extrapolation has an assumption about the function class behind it, and the theorem is only as good as that assumption.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>An instrument calibrated between 0 and 100 degrees prints a number at 900 degrees as well.  The number comes from the fitted calibration curve, and nothing has tested the curve there.  A good instrument also reports when it is outside its range, which is the part that most classifiers leave out.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Security tools have long come in these two kinds.  Signature matching is precise and blind to anything new.  Anomaly detection can see new things and is noisy.  Many production systems run both, and route the disagreements to a person.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>How did this detector do on a kind of problem that was held out of its training?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/drift-alarm/">The alarm that goes off when business improves</a></span><span><a href="/tutoring/judging-a-model/">All of Judging a model</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(8), p = T.pen("a", { H: 380, h: 400 }), S = p.W, HH = p.H, nrm = T.range(170, () => [.34 + .085 * T.randn(r), .52 + .1 * T.randn(r)]), atk = T.range(60, () => [.76 + .035 * T.randn(r), .26 + .045 * T.randn(r)]), off = T.range(70, () => [.032 * T.randn(r), .04 * T.randn(r)]);
+let cx = .62, cy = .72, k = 0, mode = "cls", budget = .02; const as = p.W / p.H;
+const d2 = (a, b) => ((a[0] - b[0]) * as) ** 2 + (a[1] - b[1]) ** 2, nb = () => off.map(o => [cx + o[0], cy + o[1]]);
+const cls = B => { const tr = [...nrm.map(v => [v, 0]), ...atk.map(v => [v, 1]), ...B.slice(0, k).map(v => [v, 1])]; return x => { const best = []; for (const [v, y] of tr) { const d = d2(v, x); if (best.length < 7 || d < best[6][0]) { best.push([d, y]); best.sort((a, b) => a[0] - b[0]); if (best.length > 7) best.pop(); } } return best.filter(b => b[1]).length >= 4; }; };
+const dens = x => { let s = 0; for (const v of nrm) s += Math.exp(-d2(v, x) / (2 * .042 ** 2)); return s; }, dn = nrm.map(v => dens(v) - 1).sort((a, b) => a - b), cut = () => dn[Math.floor(budget * dn.length)], ano = () => { const t = cut(); return x => dens(x) < t; };
+const g = { bg: p.group(), pts: p.group() };
+function draw() {
+  const B = nb(), det = mode === "cls" ? cls(B) : ano(), nx = p.small ? 34 : 60, ny = 32, w = S / nx, h = HH / ny; g.bg.textContent = ""; g.pts.textContent = "";
+  p.into(g.bg, () => { let d = ""; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (det([(i + .5) / nx, (j + .5) / ny])) d += `M${(i * w).toFixed(1)},${(j * h).toFixed(1)}h${w.toFixed(2)}v${h.toFixed(2)}h${(-w).toFixed(2)}Z`; p.path(d || "M0,0", "none", 0, { fill: C.gold, opacity: .17 }); });
+  p.into(g.pts, () => { nrm.forEach(v => p.dot(v[0] * S, v[1] * HH, 3, C.blue, { opacity: .85 })); atk.forEach(v => p.dot(v[0] * S, v[1] * HH, 3, C.orange)); B.forEach((v, i) => { const x = v[0] * S, y = v[1] * HH, q = i < k ? 5.4 : 4.4; p.path(`M${x.toFixed(1)},${(y - q).toFixed(1)}l${q},${q}l${-q},${q}l${-q},${-q}Z`, C.text, i < k ? 0 : 1.4, { fill: i < k ? C.text : "none" }); });
+    p.text(.34 * S, .88 * HH, "normal", { at: "middle", c: "#7fb0ee" }); p.text(.76 * S, .09 * HH, "known attack", { at: "middle", c: "#ee8a61" }); p.text(T.clamp(cx, .14, .86) * S, T.clamp(cy + .17, 0, .97) * HH, "new attack", { at: "middle", c: C.text }); });
+  const test = B.slice(k), hit = test.filter(det).length, kn = atk.filter(det).length, fa = nrm.filter(v => mode === "cls" ? det(v) : dens(v) - 1 < cut()).length, q = hit / test.length;
+  T.read("a-r", [["known attack caught", Math.round(kn / atk.length * 100) + "%"], ["new attack caught", Math.round(q * 100) + "%"], ["normal flagged", (fa / nrm.length * 100).toFixed(1) + "%"]]);
+  T.say("a-s", mode === "cls" ? (q > .9 ? (k ? `With ${k} labelled examples, the classifier has learned that this region is trouble too.` : "The new attack sits closer to the old one than to normal traffic, so the classifier catches it.") : q < .1 ? "The classifier sees nothing.  This region is closer to normal traffic than to the one attack it knows." : "It catches part of the new attack, where that overlaps what it already knows.") : (q > .9 ? "Far from normal traffic, the anomaly detector catches it without having seen an example." : "Some of this attack looks normal enough to pass.  Raising the alarm budget helps, and it costs false alarms."));
+}
+const sl = [], vis = () => { sl[0].el.style.display = mode === "cls" ? "" : "none"; sl[1].el.style.display = mode === "ano" ? "" : "none"; };
+T.choose("a-b", [{ label: "classifier trained on the known attack", value: "cls" }, { label: "anomaly detector", value: "ano" }], v => { mode = v; vis(); draw(); });
+sl.push(T.slider("a-c", { label: "labelled examples of the new attack", min: 0, max: 40, value: 0 }, v => { k = v; draw(); }), T.slider("a-c", { label: "normal traffic you accept flagging", min: .005, max: .3, step: .005, value: budget, fmt: v => (v * 100).toFixed(1) + "%" }, v => { budget = v; draw(); })); vis();
+T.drag(p, { touch: "none", grab: (x, y) => Math.hypot(x / S - cx, y / HH - cy) < .16 ? [cx - x / S, cy - y / HH] : null, move: (o, x, y) => { cx = T.clamp(x / S + o[0], .08, .92); cy = T.clamp(y / HH + o[1], .1, .9); draw(); } }); draw();
+})();
+</script>
+</body>
+</html>

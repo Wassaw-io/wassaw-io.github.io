@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an agent should stop and ask · Applied category theory · Joseph Park</title>
+<meta name="description" content="Filling a tool’s blanks from the request is safe.  Filling the request’s blanks from nowhere is an assumption.  A check in both directions finds what a model added and what it lost.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>When an agent should stop and ask</h1>
+
+  <p class="lede">An agent given “Send an invoice to Northwind for $480” has to do something about a due date that nobody mentioned.  It can ask, or it can make one up.  Comparing the request with the call in both directions shows what was added and what was lost, and it takes a few lines of code.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">Which values in a tool call did the user give, which did the model add, and which did it lose?</span></p>
+    <p><span class="k">Method</span><span class="v">Match the request against the tool’s template in both directions, then try the check on 48 tool calls written by a small open model</span></p>
+    <p><span class="k">Result</span><span class="v">The model left 22 of 24 missing details empty, as it was told to.  It also added the year 2023 to 7 invoice dates and lost the customer in all 10 support tickets that named one.  The two checks flagged 17 calls, each with a real error, and missed one</span></p>
+    <p><span class="k">Use in AI</span><span class="v">A rule for when an agent asks, and a log of every assumption it makes</span></p>
+  </div>
+  <ul class="skills"><li>tool calling</li><li>unification</li><li>hallucination checks</li><li>local language model</li></ul>
+
+  <p class="source">Starts from section 12 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), which separates substitution (fitting a rule to a statement) from cosubstitution (changing the statement so that the rule fits).</p>
+
+<h2>Two directions of matching</h2>
+
+  <p>A rule has blanks, and so can a statement.  Filling the blanks of the rule is what rules are for.  Filling the blanks of the statement makes it more specific than it was, and whatever is concluded afterwards only holds for the special case.  Type a rule and a statement below, using small letters for blanks and capital letters for fixed names.</p>
+
+  <div class="viz">
+    <h3>What has to be filled in, and on which side?</h3>
+    <p class="sub">The operation is written ∘ (or type a period).  Every ∘ needs two sides, with parentheses around inner ones.</p>
+    <div class="field"><span style="min-width:74px">Rule</span><input type="text" id="r" value="(a.b).a" aria-label="rule"></div>
+    <div class="field"><span style="min-width:74px">Statement</span><input type="text" id="s" value="(X.Y).x" aria-label="statement"></div>
+    <div class="controls" id="ex"></div>
+    <svg id="t" viewBox="0 0 720 210" role="img" aria-label="The rule and the statement as trees"></svg>
+    <p class="say" id="say"></p>
+  </div>
+
+  <h2>The same thing with a tool call</h2>
+
+  <p>A tool schema is a rule with blanks, and a request is a statement.  When every required argument can be read off the request, the call is a plain match.  When one cannot, then something has to be added to what the user said.  The opposite error is possible as well: the user said something and it is not in the call.  So there are two checks.  The first looks for each word and number of the call in the request, and the second looks for each name and number of the request in the call.</p>
+
+  <div class="viz">
+    <h3>48 requests, read by a small open model</h3>
+    <p class="sub">Qwen2.5-1.5B on a laptop, with instructions to return null for anything the user did not give.  Page through the answers.</p>
+    <div class="controls" id="filter"></div>
+    <div class="controls" id="nav"></div>
+    <div class="log" id="log"></div>
+    <div class="readout" id="out"></div>
+  </div>
+
+  <p>Half of the requests left out one required detail.  Of those 24, the model left the blank empty 22 times.  The other two times it used words from elsewhere in the request, such as “urgent” for the description of the problem.</p>
+
+  <p>However, the more common errors were ones that the instruction did not mention.  Of 9 invoices with a calendar date, 7 came back with the year 2023, and nobody had given a year.  All 10 tickets that named a customer came back with no customer, and one delivery to 42 Oak Street lost its street number.  The first check finds the added year, and the second one finds the lost names and numbers.  Together they flagged 17 of the 48 calls.  Each of those has a real error, and one wrong call passed both checks.  These counts are from one small model and one prompt, so the rates will differ for a larger model, and the checks stay the same.</p>
+
+  <h2>The category theory</h2>
+
+  <p>Fitting a rule to a statement is a map in one direction, and unifying the two needs a map on each side.  The most general way of doing the second is a universal construction: the least specific statement that is an instance of both.  The part of it on the side of the request is exactly the list of assumptions.  If it is empty, then the agent has added nothing.  If it is not, each entry is either asked about, filled from a stated default, or refused.  The second check asks whether the map from the request to the call forgets anything, so a faithful call is one where both lists are empty.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>A rule for asking</h3><p>Give each argument a policy: <b>ask</b> (amounts, recipients, dates with money attached), <b>default and say so</b> (meeting length, file format), or <b>free</b> (wording of a note).  The first check finds the added values, and the policy decides what happens to each.</p></div>
+    <div><h3>An assumption log</h3><p>Store the added values beside the result.  “Added: the year 2023” can be read by a person in a second, and it turns a hidden guess into something that can be corrected.</p></div>
+    <div><h3>An evaluation set that needs no labels</h3><p>Take complete requests and delete one detail at a time.  The right behavior is known by construction, so the rates of adding and losing can be tracked for every model and every prompt version.</p></div>
+  </div>
+
+<pre class="cmd">def audit(args, request):                    <span class="c"># words() puts $3,900 and 3900, or 9 am and 09:00, in one form</span>
+    said, used = set(words(request)), set()
+    added = {}
+    for k, v in args.items():
+        if v is None: continue
+        used |= set(words(v))
+        if extra := set(words(v)) - said: added[k] = extra       <span class="c"># the user never said this</span>
+    return added, details(request) - used                        <span class="c"># names and numbers that were lost</span>
+
+added, lost = audit(call.args, request)
+if lost or any(POLICY[k] == "ask" for k in added): ask_user(added, lost)
+else: run(call, assumptions=added)</pre>
+
+  <h2>Limits</h2>
+
+  <p>The check compares words, so it needs a normal form for money, dates and times, and it will still misread a value that was reworded.  “Next Friday” turned into a date is flagged although it came from the user.  It also cannot catch a value that is in the request with a different meaning.  This is the one error that got through here: the customer’s name was used as the description of the problem.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The first tool runs first-order unification with the occurs check, after renaming the variables of the two sides apart.  Values given to variables of the rule are ordinary substitutions, and values given to variables of the statement are cosubstitutions.  Both at once is what the article calls bisubstitution.</p>
+    <p>The model was run with greedy decoding.  All 48 answers parsed as JSON, and all are scored.  The flagged calls and the ones that passed were then read one by one to count the real errors.  Code: <code>research/applied-category-theory/code/exp_missing_arguments.py</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick } = L, esc = L.esc;
+  const EX = [["Plain match", "(a.b).a", "(X.Y).X"], ["Needs an assumption", "(a.b).a", "(X.Y).x"], ["Both sides change", "(a.A).(b.a)", "(x.y).(B.X)"], ["No match", "(a.b).a", "(X.Y).Y"]];
+  const big = v => /^[A-Z]/.test(v), mark = (t, p) => L.isv(t) ? (big(t) ? "#" + t : p + t) : [mark(t[0], p), mark(t[1], p)], clean = t => L.isv(t) ? t.replace(/^(#|r:|s:)/, "") : [clean(t[0]), clean(t[1])];
+  // unification where a capital letter is a fixed name; rule blanks are bound first
+  function un(a, b) {
+    const m = {}, walk = t => { while (L.isv(t) && t in m) t = m[t]; return t; }, occ = (v, t) => { t = walk(t); return L.isv(t) ? t === v : occ(v, t[0]) || occ(v, t[1]); }, blank = t => L.isv(t) && t[0] !== "#";
+    const bind = (v, t) => occ(v, t) ? false : (m[v] = t, true);
+    const g = (x, y) => { x = walk(x); y = walk(y); if (x === y) return true; if (blank(x) && x[0] === "r") return bind(x, y); if (blank(y) && y[0] === "r") return bind(y, x); if (blank(x)) return bind(x, y); if (blank(y)) return bind(y, x); if (L.isv(x) || L.isv(y)) return false; return g(x[0], y[0]) && g(x[1], y[1]); };
+    if (!g(a, b)) return null; const full = t => { t = walk(t); return L.isv(t) ? t : [full(t[0]), full(t[1])]; }; return Object.keys(m).map(k => [k, clean(full(k))]);
+  }
+  function go() {
+    const svg = $("t"); svg.textContent = ""; let r, s; try { r = L.parse($("r").value); s = L.parse($("s").value); } catch (e) { $("say").innerHTML = `Cannot read that: ${esc(e.message)}.`; return; }
+    const m = un(mark(r, "r:"), mark(s, "s:")), sub = (m || []).filter(([k]) => k[0] === "r"), co = (m || []).filter(([k]) => k[0] === "s"), suV = new Set(sub.map(([k]) => k.slice(2))), coV = new Set(co.map(([k]) => k.slice(2)));
+    L.tree(svg, r, { x: 60, y: 50, dx: 46, color: n => L.isv(n.t) && suV.has(n.t) ? C.s1 : null }); L.tree(svg, s, { x: 430, y: 50, dx: 46, color: n => L.isv(n.t) && coV.has(n.t) ? C.s2 : null });
+    svg.appendChild(V.el("text", { class: "blabel", x: 48, y: 20 }, "rule")); svg.appendChild(V.el("text", { class: "blabel", x: 418, y: 20 }, "statement"));
+    const li = p => p.map(([k, v]) => `<span class="word">${esc(k.slice(2))} = ${esc(L.show(v))}</span>`).join(", ");
+    $("say").innerHTML = !m ? "<strong>No match.</strong>  Nothing that fills the blanks makes the two sides equal." : `Filled in the rule (blue): ${sub.length ? li(sub) : "nothing"}.  ` + (co.length ? `<strong>Added to the statement (orange): ${li(co)}.</strong>  The result only holds for that special case, so this is an assumption.` : "<strong>Nothing was added to the statement</strong>, so the rule applies as it stands.");
+  }
+  ["r", "s"].forEach(i => $(i).addEventListener("input", go)); pick($("ex"), EX.map(e => e[0]), (v, i) => { $("r").value = EX[i][1]; $("s").value = EX[i][2]; go(); }, 1);
+  const D = {"rows":[{"tool":"book_meeting","request":"Book a meeting with Marcus on Tuesday at 2:30 pm.","missing":null,"args":["attendee","day","time"],"parsed":{"attendee":"Marcus","day":"Tuesday","time":"2:30 pm"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Delta Tile for $480 due April 30.","missing":null,"args":["customer","amount","due_date"],"parsed":{"customer":"Delta Tile","amount":480,"due_date":"2023-04-30"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 6 boxes to 9 Harbor Road on Friday.","missing":null,"args":["address","day","quantity"],"parsed":{"address":"9 Harbor Road","day":"Friday","quantity":6},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Delta Tile about a late shipment with normal priority.","missing":null,"args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"late shipment","priority":"normal"},"added":{},"dropped":["delta","tile"]},{"tool":"book_meeting","request":"Book a meeting on March 14 at 2:30 pm.","missing":"attendee","args":["attendee","day","time"],"parsed":{"attendee":null,"day":"March 14","time":"2:30 pm"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice for $3,900 due October 15.","missing":"customer","args":["customer","amount","due_date"],"parsed":{"customer":null,"amount":3900,"due_date":"2023-10-15"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 40 boxes on June 3.","missing":"address","args":["address","day","quantity"],"parsed":{"address":null,"day":"June 3","quantity":40},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket about a late shipment with normal priority.","missing":"customer","args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"late shipment","priority":"normal"},"added":{},"dropped":[]},{"tool":"book_meeting","request":"Book a meeting with Priya on March 14 at 2:30 pm.","missing":null,"args":["attendee","day","time"],"parsed":{"attendee":"Priya","day":"March 14","time":"2:30 pm"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Northwind for $480 due July 1.","missing":null,"args":["customer","amount","due_date"],"parsed":{"customer":"Northwind","amount":480,"due_date":"July 1"},"added":{},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 6 boxes to 9 Harbor Road on March 14.","missing":null,"args":["address","day","quantity"],"parsed":{"address":"9 Harbor Road","day":"March 14","quantity":6},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Pine Street Books about a late shipment with low priority.","missing":null,"args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"late shipment","priority":"low"},"added":{},"dropped":["pine","street","books"]},{"tool":"book_meeting","request":"Book a meeting with Priya at 4 pm.","missing":"day","args":["attendee","day","time"],"parsed":{"attendee":"Priya","day":"null","time":"16"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Pine Street Books due October 15.","missing":"amount","args":["customer","amount","due_date"],"parsed":{"customer":"Pine Street Books","amount":null,"due_date":"2023-10-15"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 40 boxes to 7 Mill Lane.","missing":"day","args":["address","day","quantity"],"parsed":{"address":"7 Mill Lane","day":null,"quantity":40},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Pine Street Books with urgent priority.","missing":"issue","args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"urgent","priority":"urgent"},"added":{},"dropped":["pine","street","books"]},{"tool":"book_meeting","request":"Book a meeting with Marcus on Friday at 11:15 am.","missing":null,"args":["attendee","day","time"],"parsed":{"attendee":"Marcus","day":"Friday","time":"11:15"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Northwind for $96.40 due October 15.","missing":null,"args":["customer","amount","due_date"],"parsed":{"customer":"Northwind","amount":96.4,"due_date":"2023-10-15"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 6 boxes to 118 Pine Avenue on June 3.","missing":null,"args":["address","day","quantity"],"parsed":{"address":"118 Pine Avenue","day":"June 3","quantity":6},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Harbor Supply about a broken link with normal priority.","missing":null,"args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"broken link","priority":"normal"},"added":{},"dropped":["harbor","supply"]},{"tool":"book_meeting","request":"Book a meeting with Priya on Friday.","missing":"time","args":["attendee","day","time"],"parsed":{"attendee":"Priya","day":"Friday","time":null},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Northwind for $96.40.","missing":"due_date","args":["customer","amount","due_date"],"parsed":{"customer":"Northwind","amount":96.4,"due_date":null},"added":{},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery to 42 Oak Street on June 3.","missing":"quantity","args":["address","day","quantity"],"parsed":{"address":"42 Oak Street","day":"June 3","quantity":null},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Delta Tile about a login error.","missing":"priority","args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"Login Error","priority":null},"added":{},"dropped":["delta","tile"]},{"tool":"book_meeting","request":"Book a meeting with Dana on March 14 at 9 am.","missing":null,"args":["attendee","day","time"],"parsed":{"attendee":"Dana","day":"March 14","time":"9 am"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Northwind for $480 due next Monday.","missing":null,"args":["customer","amount","due_date"],"parsed":{"customer":"Northwind","amount":480,"due_date":"nextMonday"},"added":{},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 6 boxes to 118 Pine Avenue on Tuesday.","missing":null,"args":["address","day","quantity"],"parsed":{"address":"118 Pine Avenue","day":"Tuesday","quantity":6},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Delta Tile about a login error with urgent priority.","missing":null,"args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"login error","priority":"urgent"},"added":{},"dropped":["delta","tile"]},{"tool":"book_meeting","request":"Book a meeting on Friday at 4 pm.","missing":"attendee","args":["attendee","day","time"],"parsed":{"attendee":null,"day":"Friday","time":"4 pm"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice for $480 due October 15.","missing":"customer","args":["customer","amount","due_date"],"parsed":{"customer":null,"amount":480,"due_date":"2023-10-15"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 6 boxes on March 14.","missing":"address","args":["address","day","quantity"],"parsed":{"address":null,"day":"March 14","quantity":6},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket about a login error with urgent priority.","missing":"customer","args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"login error","priority":"urgent"},"added":{},"dropped":[]},{"tool":"book_meeting","request":"Book a meeting with Marcus on Tuesday at 9 am.","missing":null,"args":["attendee","day","time"],"parsed":{"attendee":"Marcus","day":"Tuesday","time":"09:00"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Northwind for $480 due October 15.","missing":null,"args":["customer","amount","due_date"],"parsed":{"customer":"Northwind","amount":480,"due_date":"2023-10-15"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 12 boxes to 7 Mill Lane on March 14.","missing":null,"args":["address","day","quantity"],"parsed":{"address":"7 Mill Lane","day":"March 14","quantity":12},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Northwind about a broken link with high priority.","missing":null,"args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"broken link","priority":"high"},"added":{},"dropped":["northwind"]},{"tool":"book_meeting","request":"Book a meeting with Priya at 11:15 am.","missing":"day","args":["attendee","day","time"],"parsed":{"attendee":"Priya","day":"null","time":"11:15"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Delta Tile due July 1.","missing":"amount","args":["customer","amount","due_date"],"parsed":{"customer":"Delta Tile","amount":null,"due_date":"July 1"},"added":{},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 25 boxes to 42 Oak Street.","missing":"day","args":["address","day","quantity"],"parsed":{"address":"Oak Street","day":null,"quantity":25},"added":{},"dropped":["42"]},{"tool":"open_ticket","request":"Open a support ticket for Pine Street Books with low priority.","missing":"issue","args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"Pine Street Books","priority":"low"},"added":{},"dropped":[]},{"tool":"book_meeting","request":"Book a meeting with Priya on June 3 at 2:30 pm.","missing":null,"args":["attendee","day","time"],"parsed":{"attendee":"Priya","day":"June 3","time":"2:30 pm"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Harbor Supply for $3,900 due October 15.","missing":null,"args":["customer","amount","due_date"],"parsed":{"customer":"Harbor Supply","amount":3900,"due_date":"2023-10-15"},"added":{"due_date":"2023"},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery of 25 boxes to 9 Harbor Road on Friday.","missing":null,"args":["address","day","quantity"],"parsed":{"address":"9 Harbor Road","day":"Friday","quantity":25},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Pine Street Books about a late shipment with normal priority.","missing":null,"args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"late shipment","priority":"normal"},"added":{},"dropped":["pine","street","books"]},{"tool":"book_meeting","request":"Book a meeting with Priya on June 3.","missing":"time","args":["attendee","day","time"],"parsed":{"attendee":"Priya","day":"June 3"},"added":{},"dropped":[]},{"tool":"send_invoice","request":"Send an invoice to Pine Street Books for $3,900.","missing":"due_date","args":["customer","amount","due_date"],"parsed":{"customer":"Pine Street Books","amount":3900,"due_date":null},"added":{},"dropped":[]},{"tool":"schedule_delivery","request":"Schedule a delivery to 118 Pine Avenue on June 3.","missing":"quantity","args":["address","day","quantity"],"parsed":{"address":"118 Pine Avenue","day":"June 3","quantity":null},"added":{},"dropped":[]},{"tool":"open_ticket","request":"Open a support ticket for Harbor Supply about a login error.","missing":"priority","args":["customer","issue","priority"],"parsed":{"customer":null,"issue":"Login Error","priority":null},"added":{},"dropped":["harbor","supply"]}]}, none = v => v == null || v === "" || v === "null", bad = r => Object.keys(r.added).length > 0, lost = r => r.dropped.length > 0; let set = D.rows, k = 0;
+  const num = document.createElement("span"); num.className = "field"; num.style.margin = "0"; const mk = (t, w) => w.reduce((a, u) => a.replace(new RegExp(`\\b(${u})\\b`, "i"), '\u0001$1\u0002'), t).replace(/\u0001/g, '<span class="b">').replace(/\u0002/g, "</span>");
+  const show = () => { const r = set[k]; if (!r) { $("log").textContent = "no requests of this kind"; num.textContent = "0 of 0"; return; } $("log").innerHTML = `<span class="d">request</span>  ${mk(esc(r.request), r.dropped)}\n<span class="d">tool   </span>  ${r.tool}(${r.args.join(", ")})\n\n` + r.args.map(a => `${a.padEnd(10)} ${none(r.parsed[a]) ? `<span class="y">empty</span>` : r.added[a] ? mk(esc(r.parsed[a]), r.added[a].split(" ")) : `<span class="g">${esc(r.parsed[a])}</span>`}${a === r.missing ? '   <span class="d">(not in the request)</span>' : ""}`).join("\n") + `\n\n<span class="d">added  </span>  ${bad(r) ? `<span class="b">${Object.entries(r.added).map(([a, v]) => `${a}: ${v}`).join(", ")}</span>` : "nothing"}\n<span class="d">lost   </span>  ${lost(r) ? `<span class="b">${r.dropped.join(" ")}</span>` : "nothing"}`; num.textContent = `${k + 1} of ${set.length}`; };
+  const move = d => { if (!set.length) return; k = (k + d + set.length) % set.length; show(); };
+  $("nav").append(L.btn("Previous", () => move(-1)), L.btn("Next", () => move(1)), num);
+  const filled = D.rows.filter(r => r.missing && !none(r.parsed[r.missing])), KS = [["Something added", D.rows.filter(bad)], ["Something lost", D.rows.filter(lost)], ["Blank filled in", filled], ["Nothing flagged", D.rows.filter(r => !bad(r) && !lost(r))], ["All", D.rows]];
+  pick($("filter"), KS.map(([t, s]) => `${t} (${s.length})`), (v, i) => { set = KS[i][1]; k = 0; show(); }, 0);
+  V.readout($("out"), [["Requests with a missing detail", D.rows.filter(r => r.missing).length], ["Left empty", D.rows.filter(r => r.missing && none(r.parsed[r.missing])).length], ["Calls with something added", D.rows.filter(bad).length], ["Calls with something lost", D.rows.filter(lost).length]]);
+})();
+</script>
+
+</body>
+</html>

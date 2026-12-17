@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A coin you can flip twice and get heads every time · Tutoring · Joseph Park</title>
+<meta name="description" content="Superposition, interference and measurement explained with one simulated qubit and two gates.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A coin you can flip twice and get heads every time">
+<meta property="og:description" content="Superposition, interference and measurement explained with one simulated qubit and two gates.">
+<meta property="og:image" content="https://wassaw.io/tutoring/quantum/coins-that-cancel/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/quantum/coins-that-cancel/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/quantum/">Quantum computing</a></p>
+  <h1>A coin you can flip twice and get heads every time</h1>
+  <p class="lede">Flip an ordinary coin twice and it is still random.  A quantum coin can come back to where it started, because its two paths can cancel.  That cancellation is what quantum computers are made to use.</p>
+  <p class="seen">Used on this site in <a href="/research/quantum-computation/">Quantum computation</a>.</p>
+
+<div class="viz">
+  <h3>Two flips with a twist in between</h3>
+  <p class="sub">Follow the two paths that end at 0 and the two that end at 1.  Arrows show the weight each path carries.  Arrows that point the same way add, and opposite ones cancel.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Chances do not cancel, and waves do</h3>
+<p>With an ordinary coin, the chance of heads after two flips is the chance of getting there one way plus the chance of getting there the other way: ¼ + ¼ = ½.  Chances are positive, so adding more ways makes something more likely.</p>
+<p>Quantum weights can be negative.  If one way of reaching tails has weight +½ and the other has −½, they add to zero, and tails does not happen.  Both ways of reaching heads have +½, so they add to 1.</p>
+<p>Now peek after the first flip.  You learn which path the coin took, so there is only one path left and nothing to cancel with.  The result is random again, and noise from outside does the same damage as peeking.  That is why quantum computers are so hard to build.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Two Hadamard gates and a phase</h3>
+<p>The flip is the matrix \(H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), and the twist multiplies the second entry by \(e^{i\varphi}\).  Starting from \((1,0)\):</p>
+<p>\[ H\,\mathrm{diag}(1,e^{i\varphi})\,H\begin{pmatrix}1\\0\end{pmatrix} = \tfrac12\begin{pmatrix}1+e^{i\varphi}\\ 1-e^{i\varphi}\end{pmatrix},\qquad P(0)=\cos^2\tfrac{\varphi}{2}. \]</p>
+<p>At \(\varphi=0\) the answer is 0 every time, since \(H^2=I\).  At \(\varphi=\pi\) it is 1 every time.  Measuring in the middle replaces the sum of two amplitudes by a sum of two probabilities, and then the answer is one half whatever \(\varphi\) is.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Where an advantage would come from</h3>
+<p>The state of \(n\) qubits has \(2^n\) amplitudes, and a measurement returns \(n\) bits (Holevo), so the size of the state is not by itself an advantage.  An algorithm has to arrange interference so that the wrong answers cancel.  This is known for problems with suitable structure, such as period finding, and generic search gains only a square root.</p>
+<p>The middle measurement is the dephasing channel \(\rho\mapsto\operatorname{diag}(\rho)\).  Partial dephasing multiplies the off-diagonal entries by \(v\in[0,1]\), so \(P(0)=\tfrac12(1+v\cos\varphi)\).  Over a circuit of depth \(L\) the visibility falls roughly as \(v^L\), which sets the useful depth without error correction.</p>
+<p>The studies on this site run on simulated circuits with 4 qubits, which have 16 amplitudes.  They test whether the <em>method</em> suits a problem, and they make no claim of speed.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">Why does peeking in the middle change the final result?</p>
+    <button type="button" data-say="In a careful experiment the push can be made very small, and the effect remains.">The measuring device pushes the coin</button>
+    <button type="button" data-ok data-say="The cancellation needs both paths to contribute, and a record of the path removes one of them.">Once the path is known, there is no second path left to cancel with</button>
+    <button type="button" data-say="Without peeking, the same setup gives 0 every time.">The result was random from the start</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Ordinary randomness is a stochastic matrix acting on vectors with \(\ell^1\) norm one.  A quantum step is a unitary matrix acting on vectors with \(\ell^2\) norm one.  A stochastic matrix with a stochastic inverse is a permutation, so genuine randomness cannot be undone by more randomness.  Unitary matrices all have inverses.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>This is the Mach-Zehnder interferometer.  The flips are half-silvered mirrors, the twist is a piece of glass in one arm, and the peek is a detector that records which arm the photon took.  The fringe contrast measures how little the surroundings learned about the path.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>“It tries every answer at once” is the usual description and a misleading one.  Reading the register gives one random answer.  The work in a quantum algorithm is in making the bad answers cancel before the read.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What does the quantum version do that ordinary software on one laptop cannot already do for this problem?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span><a href="/tutoring/quantum/">All of Quantum computing</a></span><span><a href="/tutoring/quantum/similarity-by-circuit/">Does this problem suit a quantum computer?  Check first</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 330, h: 360 }), r = T.rng(77); let phi = 0, peek = false, shots = [0, 0];
+const P0 = () => peek ? .5 : Math.cos(phi / 2) ** 2;
+function draw() {
+  p.clear(); const s = p.small, xs = s ? [32, 150, 268, 388] : [60, 250, 440, 640], ya = 90, yb = 210, col = [C.blue, C.gold]; [["start", 0], ["flip", 1], ["twist", 2], ["flip", 3]].forEach(([t], i) => { if (i) p.text((xs[i - 1] + xs[i]) / 2, 34, t, { at: "middle", c: C.text }); });
+  const n = (x, y, t, o = 1) => { p.dot(x, y, 17, "#222a30", { stroke: C.line, opacity: o }); p.text(x, y + 5, t, { at: "middle", c: C.text, size: 14, opacity: o }); }, L = (a, b, c, d, k) => p.line(a, b, c, d, k, 2.5, { opacity: .75 }); L(xs[0], ya, xs[1], ya, col[0]); L(xs[0], ya, xs[1], yb, col[1]); L(xs[1], ya, xs[2], ya, col[0]); L(xs[1], yb, xs[2], yb, col[1]); L(xs[2], ya, xs[3], ya - 5, col[0]); L(xs[2], yb, xs[3], ya + 5, col[1]); L(xs[2], ya, xs[3], yb - 5, col[0]); L(xs[2], yb, xs[3], yb + 5, col[1]);
+  n(xs[0], ya, "0"); [1, 2, 3].forEach(i => { n(xs[i], ya, "0"); n(xs[i], yb, "1"); }); if (peek) { p.text((xs[1] + xs[2]) / 2, 155, "someone looks", { at: "middle", c: "#ee8a61" }); p.ring((xs[1] + xs[2]) / 2, 150, s ? 56 : 62, C.orange, 1.3, { "stroke-dasharray": "3 4" }); }
+  const y0 = s ? 300 : 282, R = 36, dial = (cx, sg, t) => { p.text(cx - 64, y0 + 4, t, { at: "end", c: C.text }); p.ring(cx, y0, R, C.grid, 1.5); p.arrow(cx, y0 - 4, cx + R, y0 - 4, col[0], 3); p.arrow(cx, y0 + 4, cx + sg * R * Math.cos(phi), y0 + 4 - sg * R * Math.sin(phi), col[1], 3); }; dial(s ? 150 : 250, 1, "ends at 0"); dial(s ? 350 : 570, -1, "ends at 1");
+  const a = P0(), tot = shots[0] + shots[1]; T.read("a-r", [["chance of 0", (a * 100).toFixed(0) + "%"], ["chance of 1", ((1 - a) * 100).toFixed(0) + "%"], ["measured so far", tot ? `${shots[0]} zeros, ${shots[1]} ones` : "nothing yet"]]);
+  T.say("a-s", peek ? "With the path recorded, the two weights are not added together, and the twist makes no difference." : a > .99 ? "The two arrows at 0 agree and the two at 1 are opposite, so the coin returns to 0." : a < .01 ? "The twist has turned one path around.  Now the arrows at 0 cancel and the result is always 1." : "The arrows partly agree at both ends, so both results can happen.");
+}
+const z = () => { shots = [0, 0]; draw(); }; T.button("a-b", "Run 100 times", () => { for (let i = 0; i < 100; i++) shots[r() < P0() ? 0 : 1]++; draw(); }, { cls: "go" }); T.toggle("a-b", "peek in the middle", false, v => { peek = v; z(); }); T.slider("a-c", { label: "twist", min: 0, max: 360, step: 5, value: 0, fmt: v => v + "°" }, v => { phi = v * Math.PI / 180; z(); }); draw();
+})();
+</script>
+</body>
+</html>

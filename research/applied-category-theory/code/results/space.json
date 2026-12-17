@@ -1,0 +1,270 @@
+[
+ {
+  "rules": "AA ↔ B",
+  "words": 126,
+  "pairs": 7875,
+  "reachable": 0.13587301587301587,
+  "weights": [
+   [
+    1,
+    2
+   ]
+  ],
+  "unreachable": 6805,
+  "unreachable_rejected": 6805,
+  "nearest_reachable": 0.0,
+  "reachable_by_edit": {
+   "1": [
+    0,
+    703
+   ],
+   "2": [
+    690,
+    2470
+   ],
+   "3": [
+    202,
+    2969
+   ],
+   "4": [
+    169,
+    1387
+   ],
+   "5": [
+    7,
+    330
+   ],
+   "6": [
+    2,
+    16
+   ]
+  },
+  "one_step_pairs": 129,
+  "one_step_mean_edit": 2.0,
+  "spearman_among_reachable": 0.22453146276079086
+ },
+ {
+  "rules": "AB ↔ BA",
+  "words": 126,
+  "pairs": 7875,
+  "reachable": 0.07288888888888889,
+  "weights": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "unreachable": 7301,
+  "unreachable_rejected": 7301,
+  "nearest_reachable": 0.0,
+  "reachable_by_edit": {
+   "1": [
+    0,
+    703
+   ],
+   "2": [
+    411,
+    2470
+   ],
+   "3": [
+    77,
+    2969
+   ],
+   "4": [
+    83,
+    1387
+   ],
+   "5": [
+    2,
+    330
+   ],
+   "6": [
+    1,
+    16
+   ]
+  },
+  "one_step_pairs": 129,
+  "one_step_mean_edit": 2.0,
+  "spearman_among_reachable": 0.5469284658867046
+ },
+ {
+  "rules": "AB ↔ B",
+  "words": 126,
+  "pairs": 7875,
+  "reachable": 0.07288888888888889,
+  "weights": [
+   [
+    0,
+    1
+   ]
+  ],
+  "unreachable": 7301,
+  "unreachable_rejected": 6229,
+  "nearest_reachable": 0.18349928876244664,
+  "reachable_by_edit": {
+   "1": [
+    129,
+    703
+   ],
+   "2": [
+    320,
+    2470
+   ],
+   "3": [
+    97,
+    2969
+   ],
+   "4": [
+    27,
+    1387
+   ],
+   "5": [
+    1,
+    330
+   ],
+   "6": [
+    0,
+    16
+   ]
+  },
+  "one_step_pairs": 129,
+  "one_step_mean_edit": 1.0,
+  "spearman_among_reachable": 0.7978828541005326
+ },
+ {
+  "rules": "BA ↔ AAB",
+  "words": 126,
+  "pairs": 7875,
+  "reachable": 0.008634920634920634,
+  "weights": [
+   [
+    0,
+    1
+   ]
+  ],
+  "unreachable": 7807,
+  "unreachable_rejected": 6229,
+  "nearest_reachable": 0.0,
+  "reachable_by_edit": {
+   "1": [
+    0,
+    703
+   ],
+   "2": [
+    49,
+    2470
+   ],
+   "3": [
+    17,
+    2969
+   ],
+   "4": [
+    1,
+    1387
+   ],
+   "5": [
+    1,
+    330
+   ],
+   "6": [
+    0,
+    16
+   ]
+  },
+  "one_step_pairs": 49,
+  "one_step_mean_edit": 2.0,
+  "spearman_among_reachable": 0.9976048619715036
+ },
+ {
+  "rules": "ABA ↔ BB",
+  "words": 126,
+  "pairs": 7875,
+  "reachable": 0.01561904761904762,
+  "weights": [
+   [
+    1,
+    2
+   ]
+  ],
+  "unreachable": 7752,
+  "unreachable_rejected": 6805,
+  "nearest_reachable": 0.0,
+  "reachable_by_edit": {
+   "1": [
+    0,
+    703
+   ],
+   "2": [
+    97,
+    2470
+   ],
+   "3": [
+    15,
+    2969
+   ],
+   "4": [
+    10,
+    1387
+   ],
+   "5": [
+    0,
+    330
+   ],
+   "6": [
+    1,
+    16
+   ]
+  },
+  "one_step_pairs": 49,
+  "one_step_mean_edit": 2.0,
+  "spearman_among_reachable": 0.6597527566688766
+ },
+ {
+  "rules": "AAB ↔ BBA",
+  "words": 126,
+  "pairs": 7875,
+  "reachable": 0.007746031746031746,
+  "weights": [
+   [
+    1,
+    1
+   ]
+  ],
+  "unreachable": 7814,
+  "unreachable_rejected": 5208,
+  "nearest_reachable": 0.0,
+  "reachable_by_edit": {
+   "1": [
+    0,
+    703
+   ],
+   "2": [
+    0,
+    2470
+   ],
+   "3": [
+    49,
+    2969
+   ],
+   "4": [
+    11,
+    1387
+   ],
+   "5": [
+    1,
+    330
+   ],
+   "6": [
+    0,
+    16
+   ]
+  },
+  "one_step_pairs": 49,
+  "one_step_mean_edit": 3.0,
+  "spearman_among_reachable": 0.9981649830230137
+ }
+]

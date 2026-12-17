@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick six customers to call · Tutoring · Joseph Park</title>
+<meta name="description" content="Uplift modeling explained as a game: pick six of twenty-four customers to call, then compare with the riskiest-first rule.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pick six customers to call">
+<meta property="og:description" content="Uplift modeling explained as a game: pick six of twenty-four customers to call, then compare with the riskiest-first rule.">
+<meta property="og:image" content="https://wassaw.io/tutoring/customers-and-money/who-to-call/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/customers-and-money/who-to-call/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/customers-and-money/">Customers, time, and money</a></p>
+  <h1>Pick six customers to call</h1>
+  <p class="lede">You have time for six calls.  Most programs call the customers most likely to leave.  Try it your way first, then look at what each call would have done.</p>
+  <p class="seen">Used on this site in <a href="/work/who-to-call/">Calling the riskiest customers is worse than random</a>, <a href="/">Home</a>.</p>
+
+<div class="viz">
+  <h3>Choose six</h3>
+  <p class="sub">Each card shows a customer’s chance of leaving this year if nobody calls.  That is usually all a dashboard shows.  Pick six, then press the button.</p>
+  <div class="deck" id="a-d"></div>
+  <div class="controls" id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s">Pick six cards.</p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Four kinds of people</h3>
+<p>Think about reminding friends to come to your game.  Some would come anyway.  Some will not come whatever you say.  Some would forget without a reminder, and those are the ones worth texting.  And a few are on the fence and get annoyed when you push.</p>
+<p>A list sorted by “least likely to come” puts the hopeless ones on top.  You would spend your time on the people you cannot change.</p>
+<p>So the useful number is a <strong>difference</strong>: the chance with a call minus the chance without one.  The trouble is that you cannot see both for the same person.  Either you called or you did not.  The way around it is to flip a coin for a large group, call the heads, leave the tails alone, and compare similar people in the two halves.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>A difference nobody can observe directly</h3>
+<p>Write \(Y(1)\) for whether a customer stays if called and \(Y(0)\) if not.  The quantity to rank by is</p>
+<p>\[ \tau(x) = \mathbb E\big[\,Y(1) - Y(0) \,\big|\, X = x\,\big], \]</p>
+<p>and only one of the two outcomes is seen for each person.  When calls are assigned at random, the called and uncalled groups are alike on average, so \(\tau(x) = \mathbb E[Y\mid x, \text{called}] - \mathbb E[Y\mid x, \text{not called}]\), and both terms can be estimated.</p>
+<div class="viz">
+  <h3>How deep should you call?</h3>
+  <p class="sub">Extra customers kept in a simulated group of 2,000, calling from the top of each list.  The straight line is calling at random.</p>
+  <div id="b-c"></div>
+  <svg id="b"></svg>
+</div>
+<p>This is the Qini curve from the case study.  A ranking is useful to the extent that its curve rises above the diagonal.  The curve for “riskiest first” goes below it, since the top of that list is full of people who were leaving anyway.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Estimating the difference, and paying for it</h3>
+<p>Three standard constructions differ in where the two outcome surfaces are fitted.  The S-learner fits one model with the treatment as a feature, and regularization tends to shrink the effect toward zero.  The T-learner fits two models and subtracts them, so their separate errors add.  The X-learner (Künzel et al., 2019) imputes individual effects from the opposite arm’s model and regresses on those, which helps when one arm is much larger.</p>
+<p>With known or estimated propensity \(e(x)\), the doubly robust score</p>
+<p>\[ \psi = \hat\mu_1(x) - \hat\mu_0(x) + \frac{W\,(Y-\hat\mu_1(x))}{e(x)} - \frac{(1-W)\,(Y-\hat\mu_0(x))}{1-e(x)} \]</p>
+<p>has conditional mean \(\tau(x)\) if either the propensity or the outcome model is right.  It also gives an honest estimate of the value of any targeting rule, as the average of \(\psi - \text{cost}\) over the people the rule selects.</p>
+<p>The decision rule is then short: call when \(v\,\hat\tau(x) > c\), where \(v\) is the value of a saved customer and \(c\) the cost of a call.  If \(c/v\) is tiny, nearly everyone passes and the ranking earns little, which is what the case study found for an $18 call.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A company called its 500 riskiest customers, and 300 of them left anyway.  Did the calls work?</p>
+    <button type="button" data-say="They were chosen because they were likely to leave.  Perhaps 400 would have left without the calls.">No, since most of them left</button>
+    <button type="button" data-say="Some or all of those 200 might have stayed without a call.">Yes, since 200 stayed</button>
+    <button type="button" data-ok data-say="Without a similar group that was not called, the 300 has nothing to be compared with.">There is no way to tell from this</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Two regression surfaces sit over the same space, and the target is the height between them.  Ranking by one surface (risk) orders people by a different function altogether, and nothing forces the two orders to agree.  They can even be reversed, as they partly are in the game above.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>This is a differential measurement.  To weigh the effect of a field, you record the reading with the field on and with it off and subtract.  A single reading with the field on tells you the background plus the effect, and a large background is easily mistaken for a large effect.  Calling the riskiest customers is choosing samples by their background.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is an A/B test read per segment.  Logs from a system that chose whom to call by a rule do not answer the question, since the rule decided which outcomes were ever recorded.  Keep a small random slice in production and store the probability with which each action was chosen.  Later you can then evaluate rules you have not deployed.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What happened to the customers we deliberately did not contact?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/customers-and-money/customer-value/">What is a customer worth?</a></span><span><a href="/tutoring/customers-and-money/how-many-to-stock/">How many should you make, when too many and too few cost different amounts?</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(31), mk = (n, a, b, e0, e1, k) => T.range(n, () => ({ risk: a + (b - a) * r(), eff: e0 + (e1 - e0) * r(), k }));
+const all = T.shuffle([...mk(6, .84, .96, 0, .02, "leaves either way"), ...mk(7, .34, .66, .2, .34, "the call works"), ...mk(7, .03, .12, 0, .015, "stays either way"), ...mk(4, .24, .44, -.2, -.1, "the call backfires")], r), picks = new Set(), box = T.$("a-d"), p = T.pen("a", { H: 170, h: 250 }); let done = false;
+const sumE = a => T.sum(a.map(c => c.eff)), top = f => all.slice().sort((a, b) => f(b) - f(a)).slice(0, 6), pc = v => Math.round(v * 100) + "%";
+const btns = all.map((c, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.innerHTML = `${pc(c.risk)}<small>chance of leaving</small>`; b.onclick = () => { if (done) return; if (picks.has(i)) picks.delete(i); else if (picks.size < 6) picks.add(i); b.setAttribute("aria-pressed", picks.has(i)); go.disabled = picks.size !== 6; T.say("a-s", picks.size === 6 ? "Six chosen.  Press the button to make the calls." : `${picks.size} of 6 chosen.`); }; box.appendChild(b); return b; });
+function bars(rows) { p.clear(); const s = p.small, l = s ? 8 : 190, mx = 2.2, X = v => l + Math.max(0, v) / mx * (p.W - l - 96), h = s ? 60 : 40; rows.forEach(([t, v, c], i) => { const y = 8 + i * h + (s ? 16 : 0); p.text(s ? l : l - 12, s ? y - 5 : y + 17, t, { at: s ? "start" : "end", c: C.text }); p.rect(l, y, Math.max(2, X(v) - l), 24, c, { rx: 3 }); p.text(Math.max(l + 2, X(v)) + 8, y + 17, v.toFixed(2), { c: C.text }); }); }
+const base = () => bars([["your six calls", 0, C.blue], ["six riskiest", 0, C.orange], ["six at random", 0, C.dim], ["best possible six", 0, C.green]]);
+const go = T.button("a-c", "Make the calls", () => { done = true; go.disabled = true; all.forEach((c, i) => { btns[i].innerHTML = `${pc(c.risk)} → ${pc(T.clamp(c.risk - c.eff, 0, 1))}<small>${c.k}</small>`; btns[i].classList.add(c.k === "the call works" ? "hit" : c.k === "the call backfires" ? "miss" : "x"); }); const mine = sumE([...picks].map(i => all[i])), risky = sumE(top(c => c.risk)); bars([["your six calls", mine, C.blue], ["six riskiest", risky, C.orange], ["six at random", sumE(all) / 4, C.dim], ["best possible six", sumE(top(c => c.eff)), C.green]]);
+  T.say("a-s", `The bars count customers you can expect to keep because of the calls.  ${mine > risky + .3 ? "You beat the riskiest-first rule.  " : "Riskiest-first does about as badly as anything here.  "}The customers on the highest cards were leaving either way, and the calls that paid went to people near the middle.`); }, { cls: "go" }); go.disabled = true;
+T.button("a-c", "Pick the six riskiest for me", () => { if (done) return; picks.clear(); top(c => c.risk).forEach(c => picks.add(all.indexOf(c))); btns.forEach((b, i) => b.setAttribute("aria-pressed", picks.has(i))); go.disabled = false; T.say("a-s", "Those are the six a risk score would send you to."); });
+T.button("a-c", "Play again", () => { done = false; picks.clear(); go.disabled = true; btns.forEach((b, i) => { b.className = ""; b.setAttribute("aria-pressed", "false"); b.innerHTML = `${pc(all[i].risk)}<small>chance of leaving</small>`; }); base(); T.say("a-s", "Pick six cards."); }); base();
+const q = T.pen("b", { H: 280 }), G = [...mk(480, .75, .96, -.01, .02), ...mk(520, .3, .7, .12, .32), ...mk(760, .02, .15, 0, .015), ...mk(240, .2, .5, -.2, -.06)], cum = a => { let s = 0; return [0, ...a.map(c => s += c.eff)]; }, U = cum(G.slice().sort((a, b) => b.eff + .06 * Math.sin(b.risk * 900) - a.eff - .06 * Math.sin(a.risk * 900))), K = cum(G.slice().sort((a, b) => b.risk - a.risk)), tot = U[2000]; let dep = .2;
+function qini() { q.clear(); const A = T.axes(q, { x: [0, 1], y: [-5, 125], yt: [0, 40, 80, 120], xf: pc, xl: "share of customers called", yl: "extra customers kept" }), L = (a, c) => A.line(T.range(101, i => [i / 100, a[i * 20]]), c, 2.2); A.line([[0, 0], [1, tot]], C.dim, 1.5, { "stroke-dasharray": "5 4" }); L(K, C.orange); L(U, C.green); const i = Math.round(dep * 2000); A.v(dep, C.text); [[U[i], C.green, "#4fc597"], [K[i], C.orange, "#ee8a61"]].forEach(([v, c, t]) => { A.dot(dep, v, 5, c); A.label(dep, v, v.toFixed(0), { dx: dep > .9 ? -9 : 9, at: dep > .9 ? "end" : "start", dy: 5, c: t }); }); A.label(.5, 116, "ranked by uplift", { c: "#4fc597" }); A.label(.98, 12, "ranked by risk", { c: "#ee8a61", at: "end" }); }
+T.slider("b-c", { label: "share called", min: 0, max: 1, step: .05, value: dep, fmt: pc }, v => { dep = v; qini(); }); qini();
+})();
+</script>
+</body>
+</html>

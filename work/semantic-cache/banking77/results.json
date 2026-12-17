@@ -1,0 +1,1045 @@
+{
+"questions": 13083,
+"intents": 77,
+"orders": 3,
+"fixed": {
+"0.60": {
+"hit": 0.9477,
+"wrong_of_hits": 0.2808,
+"wrong_of_all": 0.2661,
+"stored": 683.6667
+},
+"0.65": {
+"hit": 0.9193,
+"wrong_of_hits": 0.2035,
+"wrong_of_all": 0.1871,
+"stored": 1056.0
+},
+"0.70": {
+"hit": 0.8769,
+"wrong_of_hits": 0.1515,
+"wrong_of_all": 0.1328,
+"stored": 1610.0
+},
+"0.75": {
+"hit": 0.812,
+"wrong_of_hits": 0.1077,
+"wrong_of_all": 0.0875,
+"stored": 2459.3333
+},
+"0.80": {
+"hit": 0.7167,
+"wrong_of_hits": 0.0744,
+"wrong_of_all": 0.0533,
+"stored": 3706.6667
+},
+"0.85": {
+"hit": 0.5839,
+"wrong_of_hits": 0.0494,
+"wrong_of_all": 0.0288,
+"stored": 5444.3333
+},
+"0.90": {
+"hit": 0.4084,
+"wrong_of_hits": 0.0331,
+"wrong_of_all": 0.0135,
+"stored": 7740.3333
+},
+"0.95": {
+"hit": 0.191,
+"wrong_of_hits": 0.0208,
+"wrong_of_all": 0.004,
+"stored": 10584.6667
+}
+},
+"verified": {
+"0.01": {
+"hit": 0.2636,
+"wrong_of_hits": 0.0163,
+"wrong_of_all": 0.0043,
+"stored": 2135.0
+},
+"0.02": {
+"hit": 0.3482,
+"wrong_of_hits": 0.024,
+"wrong_of_all": 0.0083,
+"stored": 2081.0
+},
+"0.05": {
+"hit": 0.47,
+"wrong_of_hits": 0.0389,
+"wrong_of_all": 0.0183,
+"stored": 1984.0
+},
+"0.1": {
+"hit": 0.5651,
+"wrong_of_hits": 0.056,
+"wrong_of_all": 0.0316,
+"stored": 1826.6667
+}
+},
+"pairs_above": {
+"0.60": {
+"pairs": 207103,
+"different": 0.602
+},
+"0.65": {
+"pairs": 119314,
+"different": 0.4644
+},
+"0.70": {
+"pairs": 68397,
+"different": 0.3197
+},
+"0.75": {
+"pairs": 38647,
+"different": 0.1928
+},
+"0.80": {
+"pairs": 20842,
+"different": 0.1052
+},
+"0.85": {
+"pairs": 10054,
+"different": 0.0537
+},
+"0.90": {
+"pairs": 3882,
+"different": 0.0273
+},
+"0.95": {
+"pairs": 889,
+"different": 0.0101
+}
+},
+"pairs": [
+[
+0.963,
+"How do I know where the funds come from?",
+"How do I know where my funds come from?",
+1,
+"verify source of funds",
+"verify source of funds"
+],
+[
+0.963,
+"My transfer was declined. Why did this happen?",
+"For what reason was my transfer declined?",
+1,
+"declined transfer",
+"declined transfer"
+],
+[
+0.958,
+"I need to reset my passcode. How do I do it?",
+"How can I reset the passcode if I need to do that?",
+1,
+"passcode forgotten",
+"passcode forgotten"
+],
+[
+0.958,
+"Someone used my card without my permission.",
+"Someone took my card without my permission.",
+0,
+"compromised card",
+"lost or stolen card"
+],
+[
+0.955,
+"Why was my card declined?",
+"What was the cause for my card to be declined?",
+0,
+"declined card payment",
+"declined cash withdrawal"
+],
+[
+0.951,
+"Why hasn't the transfer shown up in my account yet?",
+"Why isn't the transfer on my account showing up?",
+0,
+"transfer timing",
+"balance not updated after bank transfer"
+],
+[
+0.947,
+"How might  I change my PIN?",
+"Show me how to change my pin?",
+1,
+"change pin",
+"change pin"
+],
+[
+0.943,
+"Why was I charged a fee on a cash withdrawal?",
+"Why was there a fee for my cash withdrawal?",
+1,
+"cash withdrawal charge",
+"cash withdrawal charge"
+],
+[
+0.939,
+"Help me get the virtual card working.",
+"I can't seem to get my virtual card to work.",
+1,
+"virtual card not working",
+"virtual card not working"
+],
+[
+0.934,
+"My top up didn't go through",
+"My top up did not go through yet.",
+0,
+"top up failed",
+"pending top up"
+],
+[
+0.931,
+"What is the fee charged for using my card?",
+"How much does it cost in fees to use your card?",
+0,
+"card payment fee charged",
+"order physical card"
+],
+[
+0.93,
+"I want a refund",
+"I need my refund",
+0,
+"request refund",
+"Refund not showing up"
+],
+[
+0.928,
+"Could you please tell me how to activate my new card?",
+"What steps do I have to go through in order to activate my new card?",
+1,
+"activate my card",
+"activate my card"
+],
+[
+0.927,
+"My top-up was just cancelled.",
+"Looks like my top-up has been cancelled",
+0,
+"top up reverted",
+"top up failed"
+],
+[
+0.925,
+"What is the basis of your exchange rates?",
+"On what do you base your exchange rates?",
+1,
+"exchange rate",
+"exchange rate"
+],
+[
+0.924,
+"Could you please tell me how to activate my new card?",
+"How do I activate and link my new card?",
+0,
+"activate my card",
+"card linking"
+],
+[
+0.916,
+"Can I use an auto top-up option?",
+"Can I auto-top up?  How do I do it?",
+1,
+"automatic top up",
+"automatic top up"
+],
+[
+0.916,
+"How long will it take for my transfer to arrive?",
+"How long until my transfer goes through?",
+0,
+"transfer not received by recipient",
+"transfer timing"
+],
+[
+0.908,
+"What is a pending cash withdrawal?",
+"Why is the cash withdrawal under pending?",
+1,
+"pending cash withdrawal",
+"pending cash withdrawal"
+],
+[
+0.904,
+"What is the limit to a top-up?",
+"Is there a limit to my top-up?",
+1,
+"top up limits",
+"top up limits"
+],
+[
+0.904,
+"Where can I order my virtual card?",
+"How can I go about ordering a virtual card?",
+1,
+"getting virtual card",
+"getting virtual card"
+],
+[
+0.904,
+"Why can't I complete the transfer?",
+"Why can I not do a  transfer",
+0,
+"failed transfer",
+"beneficiary not allowed"
+],
+[
+0.9,
+"I have a problem with a transfer. It didn't work. Can you tell me why?",
+"Is there a reason behind why my transfer did not work?",
+0,
+"declined transfer",
+"failed transfer"
+],
+[
+0.89,
+"I can't transfer money from my account.",
+"I couldnt transfer money from my account.",
+0,
+"declined transfer",
+"failed transfer"
+],
+[
+0.887,
+"How can I check the source for my funds?",
+"I have to verify the source of my funds",
+1,
+"verify source of funds",
+"verify source of funds"
+],
+[
+0.878,
+"When I was traveling abroad, the exchange rate was applied wrong.",
+"You applied the wrong exchange rate while I was traveling outside the country.",
+0,
+"card payment wrong exchange rate",
+"wrong exchange rate for cash withdrawal"
+],
+[
+0.876,
+"My identity can't be verified.",
+"I'm not verifying my identity.",
+0,
+"unable to verify identity",
+"why verify identity"
+],
+[
+0.875,
+"My card got trapped inside an ATM, what should I do?",
+"What do I do if an ATM ate my card?",
+1,
+"card swallowed",
+"card swallowed"
+],
+[
+0.873,
+"I am having difficulties to verify my identity.",
+"I was told to verify my identity, how do I do that?",
+0,
+"unable to verify identity",
+"verify my identity"
+],
+[
+0.871,
+"My card is going to expire, what do I do?",
+"My card is due to expire",
+1,
+"card about to expire",
+"card about to expire"
+],
+[
+0.868,
+"Can you tell me why a refund I'm owed is not showing on my statement?",
+"Why isn't my refund showing up in my statement?",
+1,
+"Refund not showing up",
+"Refund not showing up"
+],
+[
+0.863,
+"I need to activate my card can you do that now?",
+"I just received my card and I'd like to activate it.",
+1,
+"activate my card",
+"activate my card"
+],
+[
+0.862,
+"For the identity verification, what do you need?",
+"What do I need to verify my identity",
+1,
+"verify my identity",
+"verify my identity"
+],
+[
+0.855,
+"When should I expect my card to arrive?",
+"I've been waiting a while for my card, is there a way to know when it will arrive?",
+0,
+"card delivery estimate",
+"card arrival"
+],
+[
+0.852,
+"How do I order a card?",
+"I will need to get a new card soon, how do I order?",
+0,
+"order physical card",
+"card about to expire"
+],
+[
+0.852,
+"I transferred some money but it is yet to arrive.",
+"I transferred some cash and it didn't arrive",
+0,
+"balance not updated after bank transfer",
+"transfer not received by recipient"
+],
+[
+0.84,
+"I do not know what this cash withdrawal is",
+"Can you tell me what the cash withdrawal is in my statement?",
+1,
+"cash withdrawal not recognised",
+"cash withdrawal not recognised"
+],
+[
+0.84,
+"Do I have to verify my identity?",
+"I need to verify my identity. How do I do that?",
+0,
+"why verify identity",
+"verify my identity"
+],
+[
+0.834,
+"Are there restrictions on disposable virtual cards?",
+"What is a disposable virtual card?",
+0,
+"disposable card limits",
+"get disposable virtual card"
+],
+[
+0.832,
+"I just initiated a transfer but I'd like to cancel it.",
+"I need a transfer cancelled.",
+1,
+"cancel transfer",
+"cancel transfer"
+],
+[
+0.832,
+"I have a problem with a transfer. It didn't work. Can you tell me why?",
+"Can you tell me why my transfer is failing and help resolve?",
+0,
+"declined transfer",
+"failed transfer"
+],
+[
+0.83,
+"I have my residency in the US, but I would love to get a card.",
+"can i get a card if i live in the US?",
+1,
+"country support",
+"country support"
+],
+[
+0.826,
+"Why does it say pending cash withdrawal on my statement?",
+"Can you tell me what the cash withdrawal is in my statement?",
+0,
+"pending cash withdrawal",
+"cash withdrawal not recognised"
+],
+[
+0.816,
+"Why was there an extra charge because I used my card to pay?",
+"Why do I have to pay extra for using my card?",
+1,
+"card payment fee charged",
+"card payment fee charged"
+],
+[
+0.815,
+"How do you get a virtual card?",
+"I'd like like to know where I can order a virtual card?",
+1,
+"getting virtual card",
+"getting virtual card"
+],
+[
+0.815,
+"There was a direct debit from my account and I didn't authorise it",
+"I don't recognize the direct debit payment on my account.",
+1,
+"direct debit payment not recognised",
+"direct debit payment not recognised"
+],
+[
+0.813,
+"What if my top up doesn't go through?",
+"My top-up didn't go through",
+0,
+"pending top up",
+"top up failed"
+],
+[
+0.813,
+"I won't verify my identity.",
+"my identity hasn't been verified and i can't edit my details, what's next",
+0,
+"why verify identity",
+"edit personal details"
+],
+[
+0.803,
+"How do I become aware of where my funds come from?",
+"How can I find the source for my available funds and money?",
+1,
+"verify source of funds",
+"verify source of funds"
+],
+[
+0.802,
+"How do I go about ordering another card?",
+"Where do I go to order my card?",
+0,
+"getting spare card",
+"order physical card"
+],
+[
+0.802,
+"The exchange rate was wrong?",
+"The exchange rate given to me after a purchase, was incorrect",
+0,
+"wrong exchange rate for cash withdrawal",
+"card payment wrong exchange rate"
+],
+[
+0.8,
+"i am under 18 and i am trying to verify my id. why wont it work?",
+"Why isn't my ID being verified?",
+1,
+"unable to verify identity",
+"unable to verify identity"
+],
+[
+0.8,
+"I purchased an item and the exchange rate was wrong",
+"I bought something in a foreign currency but the rate applied is wrong!",
+1,
+"card payment wrong exchange rate",
+"card payment wrong exchange rate"
+],
+[
+0.792,
+"Can I order a disposable virtual card?",
+"I'd like like to know where I can order a virtual card?",
+0,
+"get disposable virtual card",
+"getting virtual card"
+],
+[
+0.786,
+"How can I get my money that I didn't get from the ATM?",
+"The ATM didnt let me get cash",
+0,
+"wrong amount of cash received",
+"declined cash withdrawal"
+],
+[
+0.782,
+"I bought something and I take issue with the exchange rate applied.",
+"While abroad, I got cash, and the exchange rate applied is wrong.",
+0,
+"card payment wrong exchange rate",
+"wrong exchange rate for cash withdrawal"
+],
+[
+0.777,
+"I had trouble with an incorrect rate being applied when using the ATM with foreign currency.",
+"I am reluctant to use ATMs international because I don't get an accurate exchange rate",
+1,
+"wrong exchange rate for cash withdrawal",
+"wrong exchange rate for cash withdrawal"
+],
+[
+0.772,
+"My card needs to be activated asap",
+"what do i need to have with me to activate card",
+1,
+"activate my card",
+"activate my card"
+],
+[
+0.768,
+"What should I do when my card reaches its expiry date?",
+"How do I order a new card when my old one is ready to expire?",
+1,
+"card about to expire",
+"card about to expire"
+],
+[
+0.764,
+"Did I do something incorrectly? Where is my top-up?",
+"How did my top-up fail?",
+0,
+"pending top up",
+"top up failed"
+],
+[
+0.758,
+"I reside in the US, but I want a card.",
+"I live in the EU - can I get a card?",
+1,
+"country support",
+"country support"
+],
+[
+0.757,
+"What other currencies can I hang onto?",
+"Which foreign currencies do you accept for adding money?",
+0,
+"fiat currency support",
+"supported cards and currencies"
+],
+[
+0.754,
+"I'm having trouble verifying my ID.",
+"Where do I verify my identity?",
+0,
+"unable to verify identity",
+"verify my identity"
+],
+[
+0.742,
+"I did not have the right exchange rate applied to my situation of pulling out cash",
+"While abroad, I got cash, and the exchange rate applied is wrong.",
+1,
+"wrong exchange rate for cash withdrawal",
+"wrong exchange rate for cash withdrawal"
+],
+[
+0.738,
+"What is the purpose for verifying my identity?",
+"Why isn't my ID being verified?",
+0,
+"why verify identity",
+"unable to verify identity"
+],
+[
+0.736,
+"I'm having difficulty verifying my identity.",
+"I refuse to verify my identity.",
+0,
+"unable to verify identity",
+"why verify identity"
+],
+[
+0.735,
+"I must make several disposable cards every day.",
+"How many disposable cards per day am I allowed to have?",
+1,
+"disposable card limits",
+"disposable card limits"
+],
+[
+0.734,
+"Is there an issue with my card payment as it has not gone through.",
+"My card payment has been declined, why?",
+1,
+"declined card payment",
+"declined card payment"
+],
+[
+0.728,
+"Why is my ATM withdrawal still pending?",
+"Is my pending cash withdrawal processed?",
+1,
+"pending cash withdrawal",
+"pending cash withdrawal"
+],
+[
+0.728,
+"Why hasn't my top-up finished pending yet?",
+"Has my top-up been cancelled?",
+0,
+"pending top up",
+"top up reverted"
+],
+[
+0.725,
+"can you assist me with the auto top up ?",
+"Is there a way to top-up automatically?",
+1,
+"automatic top up",
+"automatic top up"
+],
+[
+0.724,
+"Please send me a disposable virtual card.",
+"Tell me why my virtual disposable card won't work.",
+0,
+"get disposable virtual card",
+"virtual card not working"
+],
+[
+0.721,
+"What are the limits to using disposable virtual cards?",
+"What is the process of obtaining a disposable virtual card",
+0,
+"disposable card limits",
+"get disposable virtual card"
+],
+[
+0.717,
+"Why can't I get cash out?",
+"Why am I unable to withdraw money even though in the past I've done it just fine?",
+1,
+"declined cash withdrawal",
+"declined cash withdrawal"
+],
+[
+0.697,
+"Help me.  My card doesn't work.",
+"I lost my card",
+0,
+"card not working",
+"lost or stolen card"
+],
+[
+0.697,
+"My card is missing.  Please help.",
+"how to get card pin?",
+0,
+"lost or stolen card",
+"get physical card"
+],
+[
+0.695,
+"what is the top up limit",
+"how much can i top up?",
+1,
+"top up limits",
+"top up limits"
+],
+[
+0.694,
+"The incorrect rate was used in my foreign purchase",
+"Why is the exchange rate wrong when I purchase something abroad?",
+1,
+"card payment wrong exchange rate",
+"card payment wrong exchange rate"
+],
+[
+0.694,
+"The refund on my account hasn't shown up",
+"Why isn't a recent refund on my statement?",
+1,
+"Refund not showing up",
+"Refund not showing up"
+],
+[
+0.689,
+"My card payment is pending.",
+"I have a pending transaction",
+0,
+"pending card payment",
+"pending transfer"
+],
+[
+0.683,
+"Where is the cash deposit I made?",
+"The cash deposit I made this morning has not been credited to my account",
+1,
+"balance not updated after cheque or cash deposit",
+"balance not updated after cheque or cash deposit"
+],
+[
+0.68,
+"Will you accept my credit card?",
+"Do you guys accept Visa or Mastercard?",
+0,
+"supported cards and currencies",
+"visa or mastercard"
+],
+[
+0.68,
+"I paid with my card and was charged extra",
+"I think a payment I made with a card was cancelled.",
+0,
+"card payment fee charged",
+"reverted card payment?"
+],
+[
+0.671,
+"I need to know the if there is a limit on the amount for auto top-up.",
+"If I don't have much money in the account can I auto top-up?",
+1,
+"automatic top up",
+"automatic top up"
+],
+[
+0.666,
+"I noticed my card payment was cancelled, can you tell me why?",
+"I do not recognize the card payment.",
+0,
+"reverted card payment?",
+"card payment not recognised"
+],
+[
+0.657,
+"My top is still pending.",
+"My top up hasn't gone through",
+1,
+"pending top up",
+"pending top up"
+],
+[
+0.657,
+"I can't seem to be able to use my card",
+"How can I add a new card?",
+0,
+"card not working",
+"card linking"
+],
+[
+0.656,
+"Are there restrictions on disposable virtual cards?",
+"Am I limited on the amount of disposable cards I can possess?",
+1,
+"disposable card limits",
+"disposable card limits"
+],
+[
+0.656,
+"Let me know the steps for the identity checks",
+"Why am I required to do an identity check?",
+0,
+"verify my identity",
+"why verify identity"
+],
+[
+0.649,
+"I received a fee I should not have.",
+"Why was I charged an extra fee when using the card?",
+1,
+"card payment fee charged",
+"card payment fee charged"
+],
+[
+0.637,
+"I see an unauthorized withdraw.",
+"Tell me why there is a charge on my cash withdrawl.",
+0,
+"cash withdrawal not recognised",
+"cash withdrawal charge"
+],
+[
+0.636,
+"My card payment is pending.",
+"I need to know if you will accept my credit card.",
+0,
+"pending card payment",
+"supported cards and currencies"
+],
+[
+0.634,
+"My card payment is pending.",
+"I was made to pay a fee for making a transaction with card.",
+0,
+"pending card payment",
+"card payment fee charged"
+],
+[
+0.631,
+"Some of my card payments look different than where I purchased products from. Why is that?",
+"There is a strange payment on my card.",
+1,
+"card payment not recognised",
+"card payment not recognised"
+],
+[
+0.63,
+"I'm looking at my statement, and my refund is not on there.",
+"I'm expecting a refund but it's no where to be seen",
+1,
+"Refund not showing up",
+"Refund not showing up"
+],
+[
+0.625,
+"How long will my cash withdrawal take",
+"There's an unauthorized cash withdraw",
+0,
+"pending cash withdrawal",
+"cash withdrawal not recognised"
+],
+[
+0.622,
+"what is the leadtime for a new card to show up in the mail?",
+"Why hasn't my card arrived yet?",
+0,
+"card delivery estimate",
+"card arrival"
+],
+[
+0.619,
+"Bank transfer to account did not show up, please help?",
+"I can still see money in my account after making a payment",
+1,
+"balance not updated after bank transfer",
+"balance not updated after bank transfer"
+],
+[
+0.618,
+"My statement shows different transaction times.",
+"Why do I have a transaction showing multiple times?",
+1,
+"transaction charged twice",
+"transaction charged twice"
+],
+[
+0.614,
+"How do I report my card lost or stolen?",
+"My card hasn't arrived in the mail yet. I ordered it two weeks ago. What can I do?",
+0,
+"lost or stolen card",
+"card arrival"
+],
+[
+0.613,
+"what is the cost for exchanging currencies?",
+"Do you offer a discount for those who perform frequent currency exchanges?",
+1,
+"exchange charge",
+"exchange charge"
+],
+[
+0.599,
+"I accidentally exceeded my PIN tries.  Please advise.",
+"What is the process for unlocking the pin?",
+1,
+"pin blocked",
+"pin blocked"
+],
+[
+0.599,
+"My refund is not showing up in my account. Where is it?",
+"I made a deposit but it is not showing up in my balance.",
+0,
+"Refund not showing up",
+"balance not updated after cheque or cash deposit"
+],
+[
+0.598,
+"Are there limitations to what currency I can hold?",
+"Which currencies will you exchange?",
+1,
+"fiat currency support",
+"fiat currency support"
+],
+[
+0.595,
+"What amount can I top-up?",
+"When will my top up process?",
+0,
+"top up limits",
+"pending top up"
+],
+[
+0.591,
+"Is there a tracking number for the card you sent me?",
+"I can't find my card! Can you help?",
+0,
+"card arrival",
+"lost or stolen card"
+],
+[
+0.589,
+"I have been charged with a fee for paying with my card.",
+"Are there any extra fees for adding money into the international card?",
+0,
+"card payment fee charged",
+"top up by card charge"
+],
+[
+0.587,
+"Why is my 'top up' not showing up in my wallet?",
+"Is it normal to have to verify my top-up or is something wrong?",
+0,
+"topping up by card",
+"verify top up"
+],
+[
+0.585,
+"I received my new card, but I don't see it in the app anywhere.  What do I do?",
+"How do I reactivate my card?",
+1,
+"card linking",
+"card linking"
+],
+[
+0.579,
+"My card is very close to expiring. When can I order a new one and how do I do so?",
+"I'd like to order an additional card",
+0,
+"card about to expire",
+"getting spare card"
+],
+[
+0.577,
+"I just topped off my card will I be charged for it?",
+"Do I get charged for a top up from a European bank?",
+1,
+"top up by card charge",
+"top up by card charge"
+],
+[
+0.569,
+"How can I check the exchange rate applied to my transaction?",
+"The exchange rate from my card payment isn't right.",
+1,
+"card payment wrong exchange rate",
+"card payment wrong exchange rate"
+],
+[
+0.565,
+"Why can't I see a transfer to my account?",
+"The money that I have transferred hasn't arrived yet.",
+1,
+"balance not updated after bank transfer",
+"balance not updated after bank transfer"
+],
+[
+0.561,
+"I want to transfer money to a beneficiary, but I couldn't.",
+"I got a message that I cannot name X as a beneficiary.",
+1,
+"beneficiary not allowed",
+"beneficiary not allowed"
+],
+[
+0.56,
+"My money transfer has not yet occurred",
+"i tried to do a transfer to an account but it didn't work",
+0,
+"pending transfer",
+"beneficiary not allowed"
+],
+[
+0.559,
+"There is an error, the app says I made an ATM withdrawal and I didn't.",
+"The ATM didn't give me enough money! I asked for more than it gave. What do I do?",
+0,
+"cash withdrawal not recognised",
+"wrong amount of cash received"
+]
+]
+}

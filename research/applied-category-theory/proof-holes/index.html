@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty plans, one strategy · Applied category theory · Joseph Park</title>
+<meta name="description" content="Two lists of steps can be the same plan in a different order, or two different plans.  Counting kinds of proof instead of proofs, with a score for how varied an agent’s attempts really are.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Twenty plans, one strategy</h1>
+
+  <p class="lede">Ask an agent for five solutions and you may get one solution five times, with the steps shuffled.  There is an exact way to say when two lists of steps are the same plan.  In one small system, twenty proofs turn out to be one proof in twenty disguises.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">How many different plans are in a list of plans?</span></p>
+    <p><span class="k">Method</span><span class="v">Join two plans when one small change turns one into the other, and count the groups that are left</span></p>
+    <p><span class="k">Result</span><span class="v">Twenty proofs of one statement form a single group.  Fifteen proofs of another form two, with a hole between them</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Scoring the real variety in sampled agent runs, and checking a run without demanding one exact order</span></p>
+  </div>
+  <ul class="skills"><li>agent evaluation</li><li>trajectories</li><li>proof homotopy</li><li>graph algorithms</li></ul>
+
+  <p class="source">Starts from section 18 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), on the topology of proof space.  The two rule systems and the counts of 20 and 15 proofs are his, and the script finds the same numbers.</p>
+
+<h2>The same statement, proved many ways</h2>
+
+  <p>Under the rules A ↔ BBB and BB ↔ A there are exactly 20 shortest proofs that A can be turned into ABA, each with seven steps.  Below, each column is one step further along, and each route from left to right is a proof.</p>
+
+  <div class="viz">
+    <h3>Walk from one proof to another</h3>
+    <p class="sub">Two proofs are neighbors when they differ in one intermediate word.  Press Play to visit them one small change at a time.</p>
+    <div class="controls" id="sys"></div>
+    <div class="controls" id="play"></div>
+    <svg id="g" viewBox="0 0 720 330" role="img" aria-label="All shortest proofs drawn as routes through a graph of words"></svg>
+    <svg id="n" viewBox="0 0 720 150" role="img" aria-label="Proofs as dots, joined when they differ in one word"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <p>In the first system every proof can be reached from every other one, so there is one kind of proof.  In the second system the 15 proofs fall into two groups that no small change connects.  The region between them is a hole: both routes go around it, and nothing fills it in.</p>
+
+  <p>The count depends on what is allowed as a small change.  If the only change allowed is to swap two neighboring steps that do not touch each other, then the first system has 6 kinds and not one.  Neither answer is wrong.  They are answers to different questions, so the choice has to be stated before anything is counted.</p>
+
+  <h2>Try it on an agent’s plan</h2>
+
+  <p>Here are six steps for closing the books at the end of the month.  Some of them need others to be finished first.  Any order that respects those needs is the same plan.</p>
+
+  <div class="viz">
+    <h3>Which of these are the same plan?</h3>
+    <p class="sub">Click a step to move it one place earlier.  A step that breaks a requirement turns orange.</p>
+    <div class="controls" id="plan"></div>
+    <svg id="dag" viewBox="0 0 720 190" role="img" aria-label="Which steps depend on which"></svg>
+    <div class="readout" id="pout"></div>
+    <p class="say" id="psay"></p>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Steps are arrows and proofs are paths.  Swapping two independent steps is a small square that commutes, and a whole chain of such swaps is a deformation of one path into another.  Two proofs that can be deformed into each other are the same up to homotopy.  Counting kinds of proof means counting pieces of the space of paths, and not counting paths.</p>
+
+  <p>Towers of Hanoi shows the same thing with a game.  With five disks the graph of positions has 121 independent loops.  Filling in the triangles where only the smallest disk moves leaves 40 of them, so most loops carry no real choice.</p>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>How varied are the samples?</h3><p>Sampling ten runs and voting only helps when the runs are independent.  Reduce each run to its steps and dependencies, count the kinds, and report that number beside the vote.  Ten runs of one kind are one opinion.</p></div>
+    <div><h3>Grading a trajectory</h3><p>Comparing a run with a reference list of tool calls marks correct runs as wrong when they read two files in the other order.  Comparing the dependency graphs does not.  The <a href="/work/agent-traces/">agent trace</a> case study uses the same graph to find the step to blame.</p></div>
+    <div><h3>Holes as missing knowledge</h3><p>Two kinds of solution that cannot be deformed into each other often mean that a fact is missing which would connect them, such as two ways of computing revenue that nobody has reconciled.  That is worth a question to a person.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>Deciding which steps are independent is the hard part in practice.  For tool calls it can be read off from what each call reads and writes, and for steps written in plain language it needs judgment.  The counts above are for shortest proofs only.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>The graph of proofs joins two shortest proofs that differ in exactly one intermediate word.  Its connected components are the kinds under the first notion (1 and 2 here).  The second notion joins proofs that differ by swapping two adjacent, non-overlapping rewrites, as in trace monoids, and gives 6 and 2.  Words are limited to ten letters.  Hanoi: the number of independent loops is E − V + 1, and filling triangles subtracts the rank of their boundary matrix.  Code: <code>research/applied-category-theory/code/exp_holes.py</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, player, uf } = L, el = V.el, D = {"s":[{"rules":"{A ↔ BBB, BB ↔ A}","from":"A","to":"ABA","steps":7,"paths":["A→BBB→AB→BBBB→ABB→AA→ABBB→ABA","A→BBB→AB→BBBB→ABB→AA→BBBA→ABA","A→BBB→AB→BBBB→ABB→BBBBB→ABBB→ABA","A→BBB→AB→BBBB→ABB→BBBBB→BBBA→ABA","A→BBB→AB→BBBB→BAB→BBBBB→ABBB→ABA","A→BBB→AB→BBBB→BAB→BBBBB→BBBA→ABA","A→BBB→AB→BBBB→BBA→AA→ABBB→ABA","A→BBB→AB→BBBB→BBA→AA→BBBA→ABA","A→BBB→AB→BBBB→BBA→BBBBB→ABBB→ABA","A→BBB→AB→BBBB→BBA→BBBBB→BBBA→ABA","A→BBB→BA→BBBB→ABB→AA→ABBB→ABA","A→BBB→BA→BBBB→ABB→AA→BBBA→ABA","A→BBB→BA→BBBB→ABB→BBBBB→ABBB→ABA","A→BBB→BA→BBBB→ABB→BBBBB→BBBA→ABA","A→BBB→BA→BBBB→BAB→BBBBB→ABBB→ABA","A→BBB→BA→BBBB→BAB→BBBBB→BBBA→ABA","A→BBB→BA→BBBB→BBA→AA→ABBB→ABA","A→BBB→BA→BBBB→BBA→AA→BBBA→ABA","A→BBB→BA→BBBB→BBA→BBBBB→ABBB→ABA","A→BBB→BA→BBBB→BBA→BBBBB→BBBA→ABA"],"swap_classes":6,"swap":[0,2,2,2,4,4,0,2,0,0,10,12,12,12,14,14,10,12,10,10],"one_word_classes":1,"one_word":[19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19]},{"rules":"{A → AA, A → BAAB}","from":"A","to":"BAABAABAAB","steps":5,"paths":["A→AA→AAA→AAAA→AAABAAB→BAABAABAAB","A→AA→AAA→AAAA→BAABAAA→BAABAABAAB","A→AA→AAA→AABAAB→AAABAAB→BAABAABAAB","A→AA→AAA→AABAAB→BAABABAAB→BAABAABAAB","A→AA→AAA→BAABAA→BAABAAA→BAABAABAAB","A→AA→AAA→BAABAA→BAABABAAB→BAABAABAAB","A→AA→ABAAB→AABAAB→AAABAAB→BAABAABAAB","A→AA→ABAAB→AABAAB→BAABABAAB→BAABAABAAB","A→AA→BAABA→BAABAA→BAABAAA→BAABAABAAB","A→AA→BAABA→BAABAA→BAABABAAB→BAABAABAAB","A→BAAB→BAAAB→BAAAAB→BAAAAAB→BAABAABAAB","A→BAAB→BAAAB→BAAAAB→BAABAABAB→BAABAABAAB","A→BAAB→BAAAB→BAAAAB→BABAABAAB→BAABAABAAB","A→BAAB→BAAAB→BABAABAB→BAABAABAB→BAABAABAAB","A→BAAB→BAAAB→BABAABAB→BABAABAAB→BAABAABAAB"],"swap_classes":2,"swap":[0,0,0,0,0,0,0,0,0,0,10,10,10,10,10],"one_word_classes":2,"one_word":[9,9,9,9,9,9,9,9,9,9,14,14,14,14,14]}],"h":[{"disks":2,"states":9,"moves":12,"loops":4,"loops_after_filling":1},{"disks":3,"states":27,"moves":39,"loops":13,"loops_after_filling":4},{"disks":4,"states":81,"moves":120,"loops":40,"loops_after_filling":13},{"disks":5,"states":243,"moves":363,"loops":121,"loops_after_filling":40}]}; let sys = 0, pl = null, G, N, tour, P;
+  function load(i) {
+    sys = i; P = D.s[i].paths.map(p => p.split("→")); const n = P[0].length, cols = [...Array(n).keys()].map(k => [...new Set(P.map(p => p[k]))].sort()), pos = new Map(), W = 720, H = 330; cols.forEach((c, k) => c.forEach((w, j) => pos.set(k + w, [44 + (W - 96) * k / (n - 1), H / 2 + (j - (c.length - 1) / 2) * Math.min(58, 290 / c.length)])));
+    const g = $("g"); g.textContent = ""; const seen = new Map(); P.forEach(p => p.slice(1).forEach((w, k) => { const a = k + p[k], b = (k + 1) + w; if (seen.has(a + b)) return; const [x1, y1] = pos.get(a), [x2, y2] = pos.get(b), l = el("line", { x1, y1, x2, y2, stroke: C.line, "stroke-width": 1.3 }); g.appendChild(l); seen.set(a + b, l); })); const lab = new Map(); pos.forEach(([x, y], k) => { const w = k.slice(1), c = el("rect", { x: x - w.length * 3.7 - 4, y: y - 9, width: w.length * 7.4 + 8, height: 18, rx: 3, fill: C.surface, stroke: C.line }); g.appendChild(c); g.appendChild(el("text", { class: "nlabel", x, y: y + 4, "text-anchor": "middle", style: "font-size:" + (w.length > 7 ? 9.5 : 11) + "px" }, w)); lab.set(k, c); });
+    G = { seen, lab }; // graph of proofs
+    const m = P.length, adj = P.map((p, a) => P.map((q, b) => a !== b && p.filter((w, k) => w !== q[k]).length === 1)), u = uf(); P.forEach((_, a) => { u.find(a); P.forEach((_, b) => adj[a][b] && u.union(a, b)); }); const comp = u.groups(), node = P.map((_, a) => ({ id: a, r: 8, hint: "proof " + (a + 1) })), edge = []; P.forEach((_, a) => P.forEach((_, b) => { if (a < b && adj[a][b]) edge.push({ a, b }); }));
+    comp.forEach((c, k) => c.forEach((a, j) => { node[a].x = 720 * (k + .5) / comp.length + 40 * Math.cos(j * 2.4) * Math.sqrt(j + 1); node[a].y = 75 + 14 * Math.sin(j * 2.4) * Math.sqrt(j + 1); }));
+    comp.forEach((c, k) => { const sub = c.map(a => node[a]), w = 720 / comp.length; sub.forEach(q => q.x -= w * k); L.layout(sub, edge.filter(e => c.includes(e.a)), { W: w, H: 150, len: 46, charge: 900, padx: 24, pady: 16, iter: 300 }); sub.forEach(q => q.x += w * k); }); N = L.graph($("n"), { W: 720, H: 150, nodes: node, edges: edge, iter: 0 });
+    // a walk that visits each group by small changes (depth first, with backtracking shown)
+    tour = []; const vis = new Set(); comp.forEach(c => { (function go(a) { vis.add(a); tour.push(a); for (let b = 0; b < m; b++) if (adj[a][b] && !vis.has(b)) { go(b); tour.push(a); } })(c[0]); }); while (tour.length > 1 && tour.indexOf(tour[tour.length - 1]) < tour.length - 1) tour.pop();
+    V.readout($("out"), [["Shortest proofs", m], ["Steps in each", n - 1], ["Kinds, one change at a time", comp.length], ["Kinds, swaps only", D.s[i].swap_classes]]);
+    const draw = k => { const a = tour[k], p = P[a], old = k ? P[tour[k - 1]] : null; G.seen.forEach(l => { l.setAttribute("stroke", C.line); l.setAttribute("stroke-width", 1.3); }); G.lab.forEach(c => c.setAttribute("stroke", C.line)); p.forEach((w, j) => { if (j) { const l = G.seen.get((j - 1) + p[j - 1] + j + w); l.setAttribute("stroke", C.accent); l.setAttribute("stroke-width", 3); } G.lab.get(j + w).setAttribute("stroke", old && old[j] !== w ? C.s4 : C.accent); }); const grp = comp.findIndex(c => c.includes(a)); N.paint(q => ({ color: q.id === a ? C.accent : comp[grp].includes(q.id) ? C.s1 : C.dim })); const ch = old ? p.map((w, j) => w !== old[j] ? `step ${j}: ${old[j]} became ${w}` : 0).filter(Boolean) : []; $("say").innerHTML = `Proof ${a + 1} of ${m}.  ` + (!old ? `<span class="word">${p.join(" → ")}</span>` : ch.length === 1 ? `One word changed (${ch[0]}).` : `<strong>No single change leads here.</strong>  This proof belongs to a different group, on the other side of the hole.`); };
+    pl ? (cur = draw, pl.reset(tour.length - 1)) : (cur = draw, pl = player($("play"), { n: tour.length - 1, ms: 700, draw: k => cur(k) })); }
+  let cur; pick($("sys"), D.s.map(x => `${x.rules.replace(/[{}]/g, "")} (${x.paths.length} proofs)`), (v, i) => load(i));
+  // the plan toy
+  const S = ["export bank file", "export sales", "match payments", "chase unpaid", "post journal", "write report"], NEED = [[2, 0], [2, 1], [3, 2], [4, 2], [5, 4]], PO = { 0: [90, 50], 1: [90, 140], 2: [270, 95], 3: [450, 40], 4: [450, 140], 5: [620, 140] }; let o = [0, 1, 2, 3, 4, 5];
+  const ok = q => NEED.every(([a, b]) => q.indexOf(b) < q.indexOf(a)), perms = a => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(p => [x, ...p])), tot = perms(o).filter(ok).length;
+  function plan() { const b = $("plan"); b.innerHTML = ""; o.forEach((s, i) => { const broken = NEED.some(([a, q]) => a === s && o.indexOf(q) > i), x = L.btn(`${i + 1}. ${S[s]}`, () => { if (i) { [o[i - 1], o[i]] = [o[i], o[i - 1]]; plan(); } }); x.setAttribute("aria-pressed", "true"); if (broken) x.style.borderColor = C.s2; b.appendChild(x); });
+    L.graph($("dag"), { W: 720, H: 190, box: true, iter: 0, nodes: S.map((s, i) => ({ id: i, label: `${o.indexOf(i) + 1}. ${s}`, x: PO[i][0], y: PO[i][1] })), edges: NEED.map(([a, q]) => { const bad = o.indexOf(q) > o.indexOf(a); return { a: q, b: a, dir: true, color: bad ? C.s2 : C.s3, kind: bad ? "b" : "g", w: 1.8 }; }) }); const good = ok(o);
+    V.readout($("pout"), [["This order", good ? '<span class="pass">the same plan</span>' : '<span class="fail">a broken plan</span>'], ["Orders that are this plan", tot + " <small>of 720</small>"], ["Exact match with 1 2 3 4 5 6", o.every((s, i) => s === i) ? "yes" : "no"]]); $("psay").innerHTML = good ? `A grader that compares lists would accept one of the ${tot} orders and reject the other ${tot - 1}, although all of them do the same work.` : `Orange steps start before something they need is finished.`; }
+  plan(); $("plan").after(L.btn("Shuffle into another valid order", () => { const v = perms([0, 1, 2, 3, 4, 5]).filter(ok); o = v[Math.floor(Math.random() * v.length)]; plan(); }));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+ "0.80": {
+  "hit": 0.7167,
+  "wrong_of_hits": 0.0744,
+  "stored": 3707,
+  "refused_right": 0,
+  "refused_wrong": 0
+ },
+ "0.80 checked": {
+  "hit": 0.6928,
+  "wrong_of_hits": 0.0745,
+  "stored": 4020,
+  "refused_right": 4464,
+  "refused_wrong": 285
+ },
+ "0.85": {
+  "hit": 0.5839,
+  "wrong_of_hits": 0.0494,
+  "stored": 5444,
+  "refused_right": 0,
+  "refused_wrong": 0
+ },
+ "0.85 checked": {
+  "hit": 0.5632,
+  "wrong_of_hits": 0.0502,
+  "stored": 5715,
+  "refused_right": 2866,
+  "refused_wrong": 99
+ },
+ "0.90": {
+  "hit": 0.4084,
+  "wrong_of_hits": 0.0331,
+  "stored": 7740,
+  "refused_right": 0,
+  "refused_wrong": 0
+ },
+ "0.90 checked": {
+  "hit": 0.3928,
+  "wrong_of_hits": 0.0326,
+  "stored": 7944,
+  "refused_right": 1615,
+  "refused_wrong": 38
+ },
+ "0.95": {
+  "hit": 0.191,
+  "wrong_of_hits": 0.0208,
+  "stored": 10585,
+  "refused_right": 0,
+  "refused_wrong": 0
+ },
+ "0.95 checked": {
+  "hit": 0.1823,
+  "wrong_of_hits": 0.0211,
+  "stored": 10698,
+  "refused_right": 578,
+  "refused_wrong": 6
+ }
+}

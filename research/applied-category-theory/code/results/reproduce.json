@@ -1,0 +1,67 @@
+[
+ [
+  "2-element models of x∘y = (y∘x)∘y",
+  6,
+  6
+ ],
+ [
+  "3-element models of x∘y = (y∘x)∘y",
+  221,
+  221
+ ],
+ [
+  "their codes",
+  "0, 1, 5, 7, 10, 15",
+  "0, 1, 5, 7, 10, 15"
+ ],
+ [
+  "2-element models of the single Boolean axiom (Nand and Nor)",
+  2,
+  2
+ ],
+ [
+  "3-element models of the single Boolean axiom",
+  0,
+  0
+ ],
+ [
+  "proofs of A ↔ ABA, words up to length 5",
+  20,
+  "20 of length 7, 6 classes"
+ ],
+ [
+  "proofs of A ↔ ABA, words up to length 6",
+  20,
+  "20 of length 7, 6 classes"
+ ],
+ [
+  "proofs of A ↔ ABA, words up to length 7",
+  20,
+  "20 of length 7, 6 classes"
+ ],
+ [
+  "proofs of A ↔ ABA, words up to length 8",
+  20,
+  "20 of length 7, 6 classes"
+ ],
+ [
+  "targets of {A→AA, A→BAAB} with 15 proofs, (target, steps, classes)",
+  "one, with two kinds",
+  "[('BAABAABAAB', 5, 2)]"
+ ],
+ [
+  "AB ↔ B with its negation after one step",
+  "none",
+  "[]"
+ ],
+ [
+  "AB ↔ BA with its negation after one step",
+  "yes",
+  "[('AB', 'AB'), ('BA', 'BA'), ('AB', 'BA')]"
+ ],
+ [
+  "laws with at most 2 operations (Equational Theories Project numbering)",
+  46,
+  46
+ ]
+]

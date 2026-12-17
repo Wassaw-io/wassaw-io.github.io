@@ -1,0 +1,375 @@
+{
+ "sets": 20,
+ "orders": 8,
+ "accuracy_single_order": 0.26875,
+ "same_answer_all_orders": 0,
+ "majority_accuracy": 0.4,
+ "accuracy_by_position_of_answer": [
+  0.875,
+  0.2,
+  0.0,
+  0.0
+ ],
+ "rows": [
+  {
+   "prices": {
+    "Alder": 326,
+    "Birch": 306,
+    "Cedar": 325,
+    "Maple": 330
+   },
+   "best": "Birch",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 306,
+    "Birch": 310,
+    "Cedar": 332,
+    "Maple": 315
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 148,
+    "Birch": 188,
+    "Cedar": 169,
+    "Maple": 167
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 401,
+    "Birch": 412,
+    "Cedar": 373,
+    "Maple": 368
+   },
+   "best": "Maple",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 1,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 287,
+    "Birch": 277,
+    "Cedar": 273,
+    "Maple": 302
+   },
+   "best": "Cedar",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 435,
+    "Birch": 397,
+    "Cedar": 433,
+    "Maple": 420
+   },
+   "best": "Birch",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 312,
+    "Birch": 318,
+    "Cedar": 310,
+    "Maple": 281
+   },
+   "best": "Maple",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 1,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 359,
+    "Birch": 412,
+    "Cedar": 392,
+    "Maple": 363
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 72,
+    "Birch": 82,
+    "Cedar": 126,
+    "Maple": 85
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 348,
+    "Birch": 396,
+    "Cedar": 376,
+    "Maple": 367
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 302,
+    "Birch": 318,
+    "Cedar": 277,
+    "Maple": 298
+   },
+   "best": "Cedar",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 199,
+    "Birch": 177,
+    "Cedar": 190,
+    "Maple": 159
+   },
+   "best": "Maple",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 1,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 384,
+    "Birch": 408,
+    "Cedar": 420,
+    "Maple": 396
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 283,
+    "Birch": 307,
+    "Cedar": 301,
+    "Maple": 253
+   },
+   "best": "Maple",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 1,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 190,
+    "Birch": 218,
+    "Cedar": 184,
+    "Maple": 202
+   },
+   "best": "Cedar",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 188,
+    "Birch": 191,
+    "Cedar": 223,
+    "Maple": 236
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  },
+  {
+   "prices": {
+    "Alder": 120,
+    "Birch": 101,
+    "Cedar": 149,
+    "Maple": 113
+   },
+   "best": "Birch",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 241,
+    "Birch": 238,
+    "Cedar": 291,
+    "Maple": 280
+   },
+   "best": "Birch",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 2,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 53,
+    "Birch": 99,
+    "Cedar": 98,
+    "Maple": 43
+   },
+   "best": "Maple",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 1,
+   "majority_right": false
+  },
+  {
+   "prices": {
+    "Alder": 304,
+    "Birch": 325,
+    "Cedar": 305,
+    "Maple": 306
+   },
+   "best": "Alder",
+   "answers": {
+    "Alder": 3,
+    "Birch": 2,
+    "Cedar": 2,
+    "Maple": 1
+   },
+   "distinct": 4,
+   "right": 3,
+   "majority_right": true
+  }
+ ]
+}

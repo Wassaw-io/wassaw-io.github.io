@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People who buy anything also buy milk · Tutoring · Joseph Park</title>
+<meta name="description" content="Confidence and lift in market basket analysis explained with two grids of a hundred baskets.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="People who buy anything also buy milk">
+<meta property="og:description" content="Confidence and lift in market basket analysis explained with two grids of a hundred baskets.">
+<meta property="og:image" content="https://wassaw.io/tutoring/reading-and-seeing/milk-again/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/reading-and-seeing/milk-again/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/reading-and-seeing/">How machines read and see</a></p>
+  <h1>People who buy anything also buy milk</h1>
+  <p class="lede">“72% of people who buy buns also buy milk” sounds like a discovery.  It is one only if fewer than 72% of everybody buys milk.</p>
+  <p class="seen">Used on this site in <a href="/work/customer-segments/">Customer segments and pairings</a>, <a href="/work/feedback-mining/">Finding complaints in reviews</a>.</p>
+
+<div class="viz">
+  <h3>Compare the two grids</h3>
+  <p class="sub">A hundred baskets with buns, beside a hundred ordinary baskets.  A filled square contains the second item.</p>
+  <div class="controls" id="a-b"></div>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>The amazing predictor of shoes</h3>
+<p>“95% of people who failed the test were wearing shoes.”  True, and useless, because 95% of everyone was wearing shoes.  To find out whether two things are linked, you need a second number: how common the thing is when you do not look at the first.</p>
+<p>Divide one by the other.  Shoes: 95% over 95% is 1, so no link.  Buns and ground beef: 48% of bun baskets have beef, and 8% of all baskets do.  That is 6 times as often as usual, and it is worth a shelf next to the buns.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Conditional probability against the base rate</h3>
+<p>\[ \text{confidence}(A\to B) = P(B\mid A),\qquad \text{lift}(A,B)=\frac{P(B\mid A)}{P(B)}=\frac{P(A\cap B)}{P(A)\,P(B)} . \]</p>
+<p>Lift is symmetric in \(A\) and \(B\), and confidence is not.  Lift equals 1 exactly when the two are independent.  Ranking rules by confidence puts the most popular product at the top of the list whatever the data says, and in the case study on this site every top rule ended in milk.</p>
+<p>Lift has its own weakness: with three baskets in the whole data set, one coincidence gives a lift in the hundreds.  So require a minimum count as well.  The study dropped pairs seen in fewer than 20 baskets.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Intervals for lift, and what it does not license</h3>
+<p>The logarithm of lift is the pointwise mutual information, and its average over the joint distribution is the mutual information.  For ranking, use a lower confidence bound rather than the point estimate, for example through the delta-method variance \(\widehat{\operatorname{Var}}(\log \text{lift}) \approx \tfrac1{n_{AB}}-\tfrac1{n_A}-\tfrac1{n_B}+\tfrac1N\).  This penalizes rare pairs smoothly where a minimum support cuts them off.</p>
+<p>With thousands of products there are millions of pairs, so some control of the false discovery rate is needed as well.</p>
+<p>None of this is causal.  \(P(B\mid A)\) high does not say that discounting \(A\) sells more \(B\).  It may only give away margin on baskets that had both already.  That question needs a randomized holdout.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">60% of customers who bought a tent also bought batteries.  40% of all customers bought batteries.  What is the lift?</p>
+    <button type="button" data-say="That is the confidence.">0.60</button>
+    <button type="button" data-ok data-say="0.60 divided by 0.40.  Tent buyers get batteries one and a half times as often as customers in general.">1.5</button>
+    <button type="button" data-say="That multiplies the two numbers.  Lift divides them.">24%</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Lift is the density of the joint law with respect to the product of its marginals, evaluated on one rectangle.  It is the Radon-Nikodym derivative of “what happened” against “what independence would give.”</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Search engines solved the same problem.  The word “the” appears in every good match and in every bad one, so term weighting divides by how common a word is.  Lift applies inverse document frequency to groceries.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>How often does that happen among everyone, whether or not they did the first thing?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/reading-and-seeing/units-and-groups/">The customer groups that were only dollar signs</a></span><span><a href="/tutoring/reading-and-seeing/">All of How machines read and see</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(31), U1 = T.range(100, () => r()), U2 = T.range(100, () => r()), o1 = U1.map((u, i) => [u, i]).sort((a, b) => a[0] - b[0]).map(z => z[1]), o2 = U2.map((u, i) => [u, i]).sort((a, b) => a[0] - b[0]).map(z => z[1]), p = T.pen("a", { H: 290, h: 264 }); let it = "milk"; const base = { milk: .72, "ground beef": .08 }, cond = { milk: .72, "ground beef": .48 };
+function draw() {
+  p.clear(); const s = p.small ? 19 : 24, B = base[it], K = cond[it], x2 = p.small ? 218 : 380, x1 = p.small ? 8 : 60, grid = (x, t, o, v, c) => { p.text(x, 18, t, { c: C.text, size: p.small ? 12 : 12.5 }); o.forEach((i, j) => p.rect(x + (i % 10) * s, 30 + Math.floor(i / 10) * s, s - 3, s - 3, j < Math.round(v * 100) ? c : "#242a2f", { rx: 2 })); }; grid(x1, "baskets with buns", o1, K, C.orange); grid(x2, "all baskets", o2, B, C.blue);
+  const l = K / B; T.read("a-r", [["confidence", Math.round(K * 100) + "%"], [`share of all baskets with ${it}`, Math.round(B * 100) + "%"], ["lift", l.toFixed(1)]]);
+  T.say("a-s", Math.abs(l - 1) < .08 ? `The two grids look alike.  Buying buns tells you almost nothing about ${it}.` : l > 1 ? `Bun baskets have ${it} ${l.toFixed(1)} times as often as baskets in general.` : `Bun baskets have ${it} less often than usual, so a confidence of ${Math.round(K * 100)}% is evidence against a link.`);
+}
+let a, b; T.choose("a-b", [{ label: "buns and milk", value: "milk" }, { label: "buns and ground beef", value: "ground beef" }], v => { it = v; a.set(base[v] * 100, 1); b.set(cond[v] * 100, 1); draw(); }); a = T.slider("a-c", { label: "share of all baskets with it", min: 2, max: 95, value: 72, fmt: v => Math.round(v) + "%" }, v => { base[it] = v / 100; draw(); }); b = T.slider("a-c", { label: "share of bun baskets with it", min: 0, max: 95, value: 72, fmt: v => Math.round(v) + "%" }, v => { cond[it] = v / 100; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

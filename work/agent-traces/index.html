@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The right answer for the wrong reason · Work · Joseph Park</title>
+<meta name="description" content="An agent can skip a step and still report the right number, because this month the step did not matter.  A simulation of 4,000 agent runs, and a trace viewer that finds the step to blame.">
+<meta property="og:title" content="The right answer for the wrong reason">
+<meta property="og:description" content="An agent can skip a step and still report the right number, because this month the step did not matter.  A simulation of 4,000 agent runs, and a trace viewer that finds the step to blame.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wassaw.io/work/agent-traces/">
+<meta property="og:image" content="https://wassaw.io/work/agent-traces/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Work &middot; AI engineering</p>
+  <h1>The right answer for the wrong reason</h1>
+
+  <p class="lede">Most tests of AI agents look at the final answer.  An agent that forgot to subtract refunds passes this test in every month without refunds.  Checking the steps finds it now, and the final answer finds it later, in front of a client.</p>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">Decide if an agent can be trusted with a recurring report, when a right answer may be luck</span></p>
+    <p><span class="k">Method</span><span class="v">Run a seven-step report 4,000 times on made-up shop data, with faults put into some steps, then run the same agent again on the next month</span></p>
+    <p><span class="k">Result</span><span class="v"><span id="sr">Some faulty runs give the right number this month and the wrong one next month</span></span></p>
+    <p><span class="k">Decision</span><span class="v">Give every step a cheap check of its own, and store the steps as a graph so that the first bad one can be found</span></p>
+  </div>
+  <ul class="skills"><li>Agent evaluation</li><li>Trajectory testing</li><li>Dependency graphs</li><li>Simulation</li><li>Observability</li></ul>
+
+<p>Everything on this page is simulated, and the simulation runs in your browser.  The agent is a script with faults put in on purpose, so it is known which step is to blame.  The faults are common ones: rows lost to paging, a last day left out, an old exchange rate.</p>
+
+  <h2>Run the report</h2>
+
+  <p>The task is “What did customers in Tampa pay in October, after refunds, in euros?”  Choose a fault, and then move from month to month.</p>
+
+  <div class="viz">
+    <h3>One agent, month after month</h3>
+    <p class="sub">Green steps passed their check, orange ones failed, and gray ones received bad input from an earlier step.  Click a step to see what it produced.</p>
+    <div class="controls" id="flt"></div>
+    <div class="controls" id="mon"></div>
+    <svg id="dag" viewBox="0 0 720 290" role="img" aria-label="Seven steps of the report as a graph"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+    <div class="panel" id="det"></div>
+  </div>
+
+  <h2>How often is a faulty run right?</h2>
+
+  <div class="viz">
+    <h3>4,000 simulated runs</h3>
+    <p class="sub">Share of runs with one fault that still give the right number, by fault</p>
+    <div id="pf"></div>
+    <svg id="luck" viewBox="0 0 720 250" role="img" aria-label="Share of lucky runs by kind of fault"></svg>
+    <p class="say" id="ls"></p>
+  </div>
+
+  <div class="viz">
+    <h3>Runs that passed this month, checked again next month</h3>
+    <p class="sub">The same agent with the same fault, on new data</p>
+    <svg id="flow" viewBox="0 0 720 190" role="img" aria-label="Runs that passed, split by whether they pass again"></svg>
+    <p class="say" id="fs"></p>
+  </div>
+
+  <h2>Finding the step to blame</h2>
+
+  <p>When one step goes wrong, the steps after it look wrong as well, because they work with bad input.  A log sorted by time shows a long list of suspicious steps.  The steps form a graph, though, and the cause is a failed step whose inputs are all fine.  There can be two of them in separate branches, and then “the first error in the log” finds only one.</p>
+
+  <p>This is the dependency graph that people use for <a href="/research/applied-category-theory/token-event/">events and the things they produce</a>, applied to an agent’s log.  It needs one extra field per step: which earlier outputs were used.</p>
+
+  <h2>What to do with this</h2>
+
+  <div class="ai">
+    <div><h3>Write one check per step</h3><p>Compare the number of rows with a separate count.  Compare the dates with the month that was asked for.  Recompute the total by another route.  Most checks are one line and none of them needs a language model.</p></div>
+    <div><h3>Score runs in four groups</h3><p>Right with clean steps, right with a bad step, wrong with a bad step, and wrong with clean steps.  The second group is the risk that a pass rate hides.  The fourth means that a check is missing.</p></div>
+    <div><h3>Test on months that differ</h3><p>An evaluation set with three similar months will let the same faults through three times.  Choose data with refunds, with more rows than one page, with sales on the last day, and with a changed rate.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The checks here were written for the faults that were put in, so they catch all of them.  In real use some faults will have no check, and that share is not known in advance.  How often luck hides a fault depends on the data, and these shops are made up.  A language model also makes mistakes that are harder to name, such as answering a slightly different question, and those still need a person who reads some runs.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Each shop has 30 customers in three cities, with a city typed in lower case now and then.  Each month has 10 to 60 orders, a refund on some of the paid ones, and an exchange rate that changes in about half of the months.  The steps are: find customers, get orders, keep paid ones, get refunds, net total, exchange rate, and answer.  A run counts as right if it is within one cent of the truth.  Both random seeds are fixed, so every visitor sees the same numbers.</p>
+  </details>
+
+  <!-- lessons:start -->
+  <h2>A lesson that explains the ideas here</h2>
+  <p>It starts with something to try, and is written at high school, undergraduate and graduate level.</p>
+  <ul class="plain">
+    <li><a href="/tutoring/computing/catch-the-bug/">Pick three tests and catch eight bugs</a><br>Eight broken versions of a discount, one right one, and only three tests to tell them apart.</li>
+  </ul>
+  <!-- lessons:end -->
+
+  <div class="cta"><p>If you are about to let an agent run a weekly report or an approval, I can help to write the checks for its steps.  Write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.</p></div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, pick, rng } = L, el = V.el; const CITY = ["Tampa", "Orlando", "Miami"], MN = ["October", "November", "December", "January", "February", "March"];
+  const FA = [["No fault", null], ["City typed in lower case is missed", 0], ["Only the first page of 12 orders", 1], ["Last day of the month left out", 1], ["Open orders counted as paid", 2], ["Refunds skipped", 3], ["Last month's exchange rate", 5]], ST = ["find customers", "get orders", "keep paid ones", "get refunds", "net total", "exchange rate", "answer"], IN = [[], [0], [1], [2], [2, 3], [], [4, 5]];
+  const shop = r => [...Array(30)].map((_, i) => ({ id: i + 1, city: CITY[Math.floor(r() * 3)], low: r() < .06 }));
+  const month = (r, C0, rate) => { const n = 10 + Math.floor(r() * 51), nr = r() < .5 ? rate : Math.round((rate + (r() - .5) * .06) * 1000) / 1000; return { o: [...Array(n)].map((_, i) => { const s = r(); return { id: i + 1, c: 1 + Math.floor(r() * 30), day: 1 + Math.floor(r() * 30), amt: Math.round((10 + r() * 190) * 100) / 100, st: s < .78 ? "paid" : s < .9 ? "open" : "cancelled", rf: r() < .07 }; }), rate: nr, old: rate }; };
+  const run = (cu, m, f) => { const F = new Set(f), all = cu.filter(c => c.city === "Tampa"), a = all.filter(c => !(F.has(1) && c.low)), ids = new Set(a.map(c => c.id)); let o = m.o.filter(x => ids.has(x.c)); const oT = o.length; if (F.has(3)) o = o.filter(x => x.day < 30); if (F.has(2)) o = o.slice(0, 12); const p = o.filter(x => x.st === "paid" || (F.has(4) && x.st === "open")), rf = F.has(5) ? [] : p.filter(x => x.rf && x.st === "paid"), sum = q => q.reduce((s, x) => s + x.amt, 0), net = sum(p) - sum(rf), rate = F.has(6) ? m.old : m.rate; return { v: net * rate, n: [a.length, o.length, p.length, rf.length, net, rate, net * rate], bad: [a.length !== all.length, o.length !== oT, p.some(x => x.st !== "paid"), rf.length !== p.filter(x => x.rf && x.st === "paid").length, false, rate !== m.rate, false], want: [all.length, oT, p.filter(x => x.st === "paid").length, p.filter(x => x.rf && x.st === "paid").length, net, m.rate, net * rate] }; };
+  const same = (a, b) => Math.abs(a - b) < .01;
+  // explorer
+  const r0 = rng(21), cu = shop(r0), ms = []; { let rate = .92; for (let i = 0; i < 6; i++) { const m = month(r0, cu, rate); rate = m.rate; ms.push(m); } } let f = [5], mi = 0, sel = 3;
+  const P = [[90, 60], [220, 60], [350, 60], [350, 190], [480, 125], [480, 235], [630, 160]], g = $("dag"); const fmt = (i, v) => i < 4 ? `${v} rows` : i === 5 ? v.toFixed(3) : (i === 6 ? "€" : "$") + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const draw = () => { g.textContent = ""; const R = run(cu, ms[mi], f), T = run(cu, ms[mi], []), tnt = []; ST.forEach((_, i) => tnt[i] = IN[i].some(j => R.bad[j] || tnt[j])); ST.forEach((s, i) => IN[i].forEach(j => { const [x1, y1] = P[j], [x2, y2] = P[i], hot = R.bad[j] || tnt[j], vert = x1 === x2; g.appendChild(el("path", { d: vert ? `M${x1},${y1 + 28} L${x2},${y2 - 30}` : `M${x1 + 55},${y1} C${x1 + 75},${y1} ${x2 - 78},${y2} ${x2 - 58},${y2}`, fill: "none", stroke: hot ? C.s2 : C.line, "stroke-width": hot ? 2.5 : 1.8 })); })); ST.forEach((s, i) => { const [x, y] = P[i], c = R.bad[i] ? C.s2 : tnt[i] ? C.muted : C.s3, q = el("rect", { x: x - 56, y: y - 27, width: 112, height: 54, rx: 8, fill: C.bg, stroke: c, "stroke-width": i === sel ? 3.5 : 2, style: "cursor:pointer" }); g.append(q, el("text", { class: "nlabel", x, y: y - 5, "text-anchor": "middle", "pointer-events": "none" }, s), el("text", { class: "elabel", x, y: y + 13, "text-anchor": "middle", "pointer-events": "none" }, fmt(i, R.n[i]))); q.addEventListener("click", () => { sel = i; draw(); }); }); const ok = same(R.v, T.v), b = R.bad.some(Boolean), cause = ST.filter((_, i) => R.bad[i] && !tnt[i]); V.readout($("out"), [["The agent says", fmt(6, R.v)], ["The truth", fmt(6, T.v)], ["Final answer", ok ? '<span class="pass">right</span>' : '<span class="fail">wrong</span>'], ["Steps that failed a check", R.bad.filter(Boolean).length]]); const hid = f.length && !b; $("say").innerHTML = !f.length ? "This agent has no fault, so every month is right." : ok ? (hid ? `<strong>Right this month, by luck.</strong>  The fault is there, and in ${MN[mi]} nothing in the data triggers it.` : `<strong>The total is right and a step is not.</strong>`) : `<strong>Wrong in ${MN[mi]}.</strong>  The step to blame is ${cause.join(" and ")}, and everything after it only passed the mistake on.`; $("det").innerHTML = `<h3>${ST[sel]}</h3><p>${sel === 4 || sel === 6 ? `Computed from its inputs: ${fmt(sel, R.n[sel])}.  ${tnt[sel] ? "The arithmetic is right and the input was not." : "The check repeats the arithmetic."}` : `It returned ${fmt(sel, R.n[sel])}, and a separate count gives ${fmt(sel, R.want[sel])}.  ${R.bad[sel] ? "The check fails." : tnt[sel] ? "The check passes, though the step received bad input." : "The check passes."}`}</p>`; };
+  pick($("flt"), FA.map(q => q[0]), (v, i) => { f = i ? [i] : []; if (i) sel = FA[i][1]; draw(); }, 5); pick($("mon"), MN, (v, i) => { mi = i; draw(); }, 0);
+  // simulation
+  const rs = rng(8), S = []; for (let i = 0; i < 4000; i++) { const c = shop(rs), k = 1 + Math.floor(rs() * 6), m1 = month(rs, c, .92), m2 = month(rs, c, m1.rate); S.push([k, same(run(c, m1, [k]).v, run(c, m1, []).v), same(run(c, m2, [k]).v, run(c, m2, []).v)]); }
+  const by = [1, 2, 3, 4, 5, 6].map(k => { const q = S.filter(s => s[0] === k); return [FA[k][0], q.filter(s => s[1]).length / q.length, C.s4, [`${q.length} runs with this fault`, `${q.filter(s => s[1]).length} gave the right number`]]; }); L.bars($("luck"), by, { l: 270, h: 40, max: 1, fmt: v => V.pct(v) }); const pass = S.filter(s => s[1]), again = pass.filter(s => s[2]); $("ls").innerHTML = `Every one of these 4,000 runs has a fault.  A test of the final answer passes <strong>${V.pct(pass.length / S.length)}</strong> of them.`;
+  { const g = $("flow"), x = V.scale(0, 4000, 20, 700), b = (y, parts) => { let a = 0; parts.forEach(([v, c, t]) => { const w = x(a + v) - x(a); g.append(el("rect", { x: x(a) + 1, y, width: Math.max(1, w - 2), height: 42, rx: 4, fill: c }), el("text", { class: "bval", x: x(a) + 10, y: y + 26 }, w > 150 ? `${v.toLocaleString()} ${t}` : v.toLocaleString())); a += v; }); }; g.appendChild(el("text", { class: "elabel", x: 20, y: 18 }, "this month")); b(26, [[pass.length, C.s3, "right by luck"], [4000 - pass.length, C.s2, "wrong"]]); g.appendChild(el("text", { class: "elabel", x: 20, y: 106 }, "the lucky ones, next month")); b(114, [[again.length, C.s3, "right again"], [pass.length - again.length, C.s2, "now wrong"]]); } $("fs").innerHTML = `Of the ${pass.length.toLocaleString()} faulty runs that passed, <strong>${(pass.length - again.length).toLocaleString()} (${V.pct(1 - again.length / pass.length)})</strong> are wrong on the next month's data.  The step checks flag a fault whenever it changes the output of its step.`;
+  $("sr").parentNode.innerHTML = `${V.pct(pass.length / S.length)} of the faulty runs gave the right number this month.  Of those, ${V.pct(1 - again.length / pass.length)} were wrong one month later`;
+})();
+</script>
+
+</body>
+</html>

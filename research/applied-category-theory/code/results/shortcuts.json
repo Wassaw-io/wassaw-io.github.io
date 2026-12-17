@@ -1,0 +1,113 @@
+{
+ "base": [
+  [
+   "A",
+   "AB"
+  ],
+  [
+   "BB",
+   "A"
+  ]
+ ],
+ "maxlen": 9,
+ "tasks": 160,
+ "candidates": 70,
+ "rows": [
+  {
+   "k": 0,
+   "added": null,
+   "steps": 6.1625,
+   "opened": 363.30625,
+   "branching": 7.142857142857143,
+   "median_blind_choices": 72576.0
+  },
+  {
+   "k": 1,
+   "added": "AAB ↔ BB",
+   "steps": 4.1125,
+   "opened": 353.5875,
+   "branching": 8.555555555555555,
+   "median_blind_choices": 7200.0
+  },
+  {
+   "k": 2,
+   "added": "ABA ↔ BBB",
+   "steps": 3.5875,
+   "opened": 312.0375,
+   "branching": 9.333333333333334,
+   "median_blind_choices": 3060.0
+  },
+  {
+   "k": 3,
+   "added": "ABB ↔ BA",
+   "steps": 3.325,
+   "opened": 313.49375,
+   "branching": 10.746031746031745,
+   "median_blind_choices": 2340.0
+  },
+  {
+   "k": 4,
+   "added": "AAA ↔ AB",
+   "steps": 3.0625,
+   "opened": 300.4375,
+   "branching": 11.634920634920634,
+   "median_blind_choices": 1820.0
+  },
+  {
+   "k": 5,
+   "added": "A ↔ BABB",
+   "steps": 2.91875,
+   "opened": 326.71875,
+   "branching": 14.317460317460318,
+   "median_blind_choices": 2520.0
+  },
+  {
+   "k": 6,
+   "added": "AAB ↔ BAB",
+   "steps": 2.83125,
+   "opened": 315.29375,
+   "branching": 15.095238095238095,
+   "median_blind_choices": 2652.0
+  },
+  {
+   "k": 7,
+   "added": "ABA ↔ BAAB",
+   "steps": 2.78125,
+   "opened": 305.69375,
+   "branching": 15.619047619047619,
+   "median_blind_choices": 2535.0
+  },
+  {
+   "k": 8,
+   "added": "ABBB ↔ BBAA",
+   "steps": 2.74375,
+   "opened": 303.425,
+   "branching": 15.88888888888889,
+   "median_blind_choices": 2310.0
+  },
+  {
+   "k": 9,
+   "added": "ABAA ↔ BBA",
+   "steps": 2.675,
+   "opened": 296.68125,
+   "branching": 16.41269841269841,
+   "median_blind_choices": 1980.0
+  },
+  {
+   "k": 10,
+   "added": "AAAB ↔ BAA",
+   "steps": 2.6375,
+   "opened": 300.49375,
+   "branching": 16.936507936507937,
+   "median_blind_choices": 1920.0
+  }
+ ],
+ "three_random": [
+  4.61875,
+  4.225,
+  5.5,
+  4.60625,
+  4.65625,
+  4.38125
+ ]
+}

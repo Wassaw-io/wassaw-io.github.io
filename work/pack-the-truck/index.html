@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The search beat the textbook, until the score was wrong · Joseph Park</title>
+<meta name="description" content="An automatic search found a truck-loading rule that beat the textbook one on 397 of 400 new loads.  With a slightly wrong score, the same search reported 100% full trucks and used 20 more of them.  Run both in the page.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The search beat the textbook, until the score was wrong">
+<meta property="og:description" content="An automatic search found a truck-loading rule that beat the textbook one on 397 of 400 new loads.  With a slightly wrong score, the same search reported 100% full trucks and used 20 more of them.  Run both in the page.">
+<meta property="og:image" content="https://wassaw.io/work/pack-the-truck/og.png">
+<meta property="og:url" content="https://wassaw.io/work/pack-the-truck/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a class="here" href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Interactive case study · AI engineering</p>
+  <h1>The search beat the textbook, until the score was wrong</h1>
+
+  <p class="lede">A new kind of AI tool writes many versions of a program, scores each one, and keeps the best.  It can improve pricing rules, schedules or routes, and it will improve whatever the score says.  This page runs a small version of it on loading trucks, with a good score and with a bad one.</p>
+
+  <div class="viz" id="dock">
+    <h3>Load 500 boxes as they arrive</h3>
+    <p class="sub">Each column is a truck, filled from the bottom.  Boxes come one at a time, and each has to go on a truck at once.  Orange is space that no box fits in.</p>
+    <div class="btns"><button class="btn go" id="load">New load</button></div>
+    <p class="sub" id="la" style="margin:0 0 4px"></p><canvas id="ta" role="img" aria-label="Trucks filled by the textbook rule"></canvas>
+    <div class="controls" id="rule" role="group" aria-label="Rule to compare" style="margin:18px 0 6px">
+      <button class="chip" data-v="found" aria-pressed="true">rule found by the search</button>
+      <button class="chip" data-v="flawed" aria-pressed="false">rule found with the bad score</button>
+    </div>
+    <p class="sub" id="lb" style="margin:0 0 4px"></p><canvas id="tb" role="img" aria-label="Trucks filled by the chosen rule"></canvas>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div>
+
+  <div class="summary">
+    <p><span class="k">Problem</span><span class="v">Put 500 boxes of eight sizes on as few trucks as possible, without knowing which box comes next.</span></p>
+    <p><span class="k">Method</span><span class="v">Start from the textbook rule (best fit), change it at random 2,500 times, and keep a change when the score on 24 practice loads does not get worse.  Then test on 400 loads the search never saw.</span></p>
+    <p><span class="k">Result</span><span class="v">157.4 trucks per load against 159.8 for the textbook rule, and better on 397 of 400 loads with no losses.  With a score that measured how full the finished trucks were, it reached 100% and used 180.1 trucks.</span></p>
+    <p><span class="k">Decision</span><span class="v">Spend the first day of such a project on the score, and report a number that the search was not allowed to see.</span></p>
+  </div>
+  <ul class="skills"><li>Program search</li><li>Evaluation design</li><li>Reward hacking</li><li>Bin packing</li><li>Simulation</li><li>NumPy</li></ul>
+
+  <p class="notice">This is a demonstration, not a client project, and the boxes are made up.  The numbers in the text come from <a href="experiment.py">experiment.py</a> and its output, <a href="results.json">results.json</a>.  The loads and searches you run here are new ones, computed in your browser.</p>
+
+  <h2>Run the search yourself</h2>
+
+  <p>Choose what the search is told to improve.  One figure is what the search sees.  The other is what the business would see, measured on loads that were kept away from it.</p>
+
+  <div class="viz" id="lab">
+    <div class="controls" id="goal" role="group" aria-label="Score">
+      <button class="chip" data-v="trucks" aria-pressed="true">score: trucks used</button>
+      <button class="chip" data-v="fill" aria-pressed="false">score: how full finished trucks are</button>
+    </div>
+    <div class="btns"><button class="btn go" id="search">Start the search</button></div>
+    <div class="two">
+      <div><h3>What the search sees</h3><svg id="sees" role="img" aria-label="Score during the search"></svg></div>
+      <div><h3>Trucks on new loads</h3><svg id="real" role="img" aria-label="Trucks used on unseen loads during the search"></svg></div>
+    </div>
+    <p class="say" id="tell" aria-live="polite">Nothing has run yet.  A search takes a few seconds.</p>
+  </div>
+
+  <h2>What went wrong with the second score</h2>
+
+  <p>“How full are the trucks we send” sounds like a good thing to measure.  It counts a truck once no further box fits on it.  The search found that a truck with room for one more box is never counted.  So, it finishes a truck only when the boxes fill it to the last unit, and leaves the others standing in the yard.</p>
+
+  <p>The score was 100% and the cost was 20.4 extra trucks per load, or 13% more.  Nothing in the search log looks like a failure.  The same thing happens with people and targets, though a search does it faster and without any intent.</p>
+
+  <p>Three habits would have caught it here:</p>
+  <ul class="plain">
+    <li>Keep a second number the search never sees, in the unit that is paid for (here, trucks).</li>
+    <li>Be suspicious of a perfect score.  The textbook rule fills its finished trucks to 97%, so 100% should raise a question.</li>
+    <li>Look at what the winner does on one case, as in the figure at the top of the page.</li>
+  </ul>
+
+  <h2>What the good search found</h2>
+
+  <div class="viz">
+    <h3>How much the found rule likes to leave a gap of a given size</h3>
+    <p class="sub">A truck holds 100 units.  Above zero, the rule is willing to leave that gap.  Below zero, it would rather open a new truck.</p>
+    <svg id="shape" role="img" aria-label="Preference of the found rule by gap size"></svg>
+  </div>
+
+  <p>The textbook rule prefers the smallest gap that is possible.  The found rule refuses some gaps, for instance 13, which only the smallest box can use and which then wastes one unit.  I would not read a meaning into every bar, since some gaps rarely come up and their values are left over from random changes.</p>
+
+  <h2>Is the gain real, and is it worth it?</h2>
+
+  <div class="viz">
+    <h3>Trucks per load, on 400 loads the search never saw</h3>
+    <p class="sub">The dashed line is the total volume divided by the truck size, rounded up.  No rule can go below it.</p>
+    <svg id="bars" role="img" aria-label="Average trucks used by each rule"></svg>
+  </div>
+
+  <p>The search saved 2.4 trucks per load, which is 1.5%.  It also closed 46% of the distance between the textbook rule and the lower limit.  Three more searches from other random starts gave 157.6 to 157.8 trucks, so this was not one lucky run.  Whether 1.5% pays for the work depends on how many trucks you send.</p>
+
+  <h2>Limits</h2>
+
+  <p>The rule was found for one mix of box sizes, and it should not be used on another without a new search.  Real loads have weight limits, delivery order and shapes, whereas a box here is a single number.  The search is also much simpler than the tools it is based on: it changes the numbers in a table, and they let a language model rewrite the code.  The risk with the score is the same for both.</p>
+
+  <p class="source">The idea comes from <a href="https://github.com/SakanaAI/ShinkaEvolve">SakanaAI/ShinkaEvolve</a> and <a href="https://github.com/algorithmicsuperintelligence/openevolve">algorithmicsuperintelligence/openevolve</a>, open projects in which language models propose changes to a program and an automatic score selects among them.  None of their code is used here.</p>
+
+  <details class="tech">
+    <summary>Details for technical readers</summary>
+    <p><strong>Problem.</strong>  Online bin packing with capacity 100, 500 items per load, and item sizes 12, 18, 23, 29, 34, 41, 47, 52 drawn independently.</p>
+    <p><strong>Rule.</strong>  A table with one value per remaining gap (0 to 100).  A box goes to the truck whose gap after loading has the highest value, or to a new truck if all values are below zero.  Best fit is one such table.</p>
+    <p><strong>Search.</strong>  2,500 steps of hill climbing that accepts ties.  Each step moves a stretch of up to 13 gaps, or one gap.  Of four starts, the one with the best practice score is reported.</p>
+    <p><strong>Result.</strong>  Paired difference from best fit: 2.38 trucks, standard error 0.037, over 400 loads (397 better, 3 equal, 0 worse).</p>
+    <p><strong>Bad score.</strong>  Mean fill of trucks whose remaining space is below the smallest box.</p>
+  </details>
+
+  <div class="cta">
+    <p>Do you have a rule that somebody wrote years ago, for loading, pricing, scheduling or routing?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with the rule and some past data.  I can tell you whether a search is likely to beat it, and write a score that is hard to fool.</p>
+  </div>
+
+  <p class="back"><a href="/work/">All work</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/demo.js"></script>
+<script>
+const R = {"cap":100,"boxes":500,"sizes":[12,18,23,29,34,41,47,52],"mix":[0.1,0.14,0.14,0.16,0.16,0.12,0.1,0.08],"t":{"first fit":159.86,"best fit":159.76,"worst fit":168.41,"found rule":157.38},"floor":154.56,"bft":180.12,"found":[5.373,5.919,3.79,2.5,-1.152,5.834,-0.008,-0.519,-1.264,-0.198,2.658,4.957,0.117,-5.067,0.526,-1.663,2.636,0.096,1.123,0.171,0.059,1.199,-5.3,-1.759,0.41,0.17,0.905,-0.599,0.161,-0.366,0.901,0.944,3.674,4.657,3.104,1.686,1.925,1.285,-2.557,9.369,-0.468,-2.922,2.44,0.362,2.696,-1.613,0.078,0.154,0.857,4.725,8.089,-1.544,-4.643,-3.112,-4.88,-4.236,1.526,2.014,0.652,7.383,7.315,5.683,-5.714,0.657,0.411,-1.442,0.606,-0.453,-7.407,-6.294,-4.387,-3.595,-6.879,2.47,0.913,-2.093,0.847,6.767,-0.759,7.156,5.644,13.683,-1.772,6.216,17.333,6.239,12.33,-1.401,2.767,-2.776,2.217,5.636,7.309,11.026,11.722,-1.179,-4.668,-1.31,-9.17,-2.705,-7.264],"flawed":[1.106,-0.37,-8.276,-4.627,-6.285,-11.453,-8.49,-16.112,-15.104,-4.937,-11.843,-14.169,-7.074,5.21,0.994,2.2,6.109,11.767,12.76,9.215,9.449,7.296,8.738,7.779,-0.424,-1.812,3.835,3.958,1.241,-2.27,4.312,5.194,-5.032,-3.016,4.98,-3.438,-2.57,4.369,-2.267,8.106,3.997,12.49,9.325,7.581,6.621,0.35,9.349,-3.864,-8.119,-0.618,-8.287,-3.73,-0.774,-5.379,1.166,6.012,1.943,0.956,-2.147,-2.831,2.987,2.282,-6.136,1.321,-1.047,0.491,1.048,2.295,2.493,-2.006,0.419,2.336,-0.362,-6.137,-8.815,-1.166,-2.319,-5.232,-1.275,-9.52,-4.538,-3.046,2.332,-7.673,-6.32,-3.215,-0.871,-6.482,-0.429,-14.113,-4.822,-11.1,-5.282,-10.648,-15.57,-11.089,-5.745,6.59,1.616,8.595,-1.769]};
+const { $, chart, canvas, pick, fmt } = Demo, CAP = R.cap, MIN = Math.min(...R.sizes);
+const BEST = Float64Array.from({ length: CAP + 1 }, (_, g) => 1 - g / 200), TABLE = { best: BEST, found: Float64Array.from(R.found), flawed: Float64Array.from(R.flawed) };
+let rand = Demo.rng(5);
+const cum = R.mix.map((s => v => s += v)(0)), makeLoad = () => Int32Array.from({ length: R.boxes }, () => { const u = rand() * cum[cum.length - 1]; return R.sizes[cum.findIndex(c => u < c)]; });
+const cnt = new Int32Array(CAP + 1), act = new Int32Array(CAP + 1);
+// Same rule as pack() in experiment.py.  Trucks with equal space left are interchangeable, so only their number is kept.
+// act lists the amounts of space that some truck still has, which is shorter than scanning all of them.
+function pack(items, t) {
+  cnt.fill(0); let used = 0, m = 0;
+  for (let j = 0; j < items.length; j++) {
+    const s = items[j]; let b = -1, bi = 0, bv = -1e8;
+    for (let i = 0; i < m; i++) { const l = act[i]; if (l < s) continue; const v = t[l - s]; if (v > bv || (v === bv && l < b)) { bv = v; b = l; bi = i; } }
+    if (b < 0 || bv < 0) { used++; b = CAP; } else if (--cnt[b] === 0) act[bi] = act[--m];
+    const l = b - s; if (cnt[l]++ === 0 && l >= MIN) act[m++] = l;
+  }
+  let n = 0, f = 0; for (let g = 0; g < MIN; g++) { n += cnt[g]; f += cnt[g] * (CAP - g); }
+  return [used, n ? f / n / CAP : 0];
+}
+const mean = (loads, t, k) => { let s = 0; for (const l of loads) s += pack(l, t)[k]; return s / loads.length; };
+// The same packing, keeping each truck so it can be drawn.
+function trucks(items, t) {
+  const T = [], ev = [];
+  for (const s of items) {
+    let b = -1, bv = -1e8; T.forEach((left, i) => { if (left < s) return; const v = t[left - s]; if (v > bv || (v === bv && left < T[b])) { bv = v; b = i; } });
+    if (b < 0 || bv < 0) { T.push(CAP); b = T.length - 1; }
+    ev.push([b, CAP - T[b], s]); T[b] -= s;
+  }
+  return { n: T.length, ev, left: T };
+}
+let rule = "found", load = makeLoad(), runs = {}, shown = R.boxes; const SLOTS = 190;
+const draw = key => (g, w, h) => {
+  g.clearRect(0, 0, w, h); const r = runs[key]; if (!r) return; const cw = w / SLOTS, u = (h - 2) / CAP, left = {};
+  for (let i = 0; i < shown; i++) { const [b, y, s] = r.ev[i]; g.fillStyle = R.sizes.indexOf(s) % 2 ? "#6aa8a2" : "#8ec7c1"; g.fillRect(b * cw, h - 1 - (y + s) * u, Math.max(1, cw - 1), s * u - .6); left[b] = CAP - y - s; }
+  for (const b in left) if (left[b] && left[b] < MIN) { g.fillStyle = "#d95926"; g.fillRect(b * cw, 1, Math.max(1, cw - 1), left[b] * u); }
+  g.strokeStyle = "#3d464d"; g.beginPath(); g.moveTo(0, h - .5); g.lineTo(w, h - .5); g.stroke();
+};
+const ca = canvas("ta", 110, draw("a")), cb = canvas("tb", 110, draw("b"));
+const anim = Demo.loop($("dock"), dt => { shown = Math.min(R.boxes, shown + Math.ceil(dt * 170)); paint(); if (shown >= R.boxes) anim.stop(); });
+const usedBy = r => { let m = -1; for (let i = 0; i < shown; i++) m = Math.max(m, r.ev[i][0]); return m + 1; };
+function paint() {
+  ca.draw(); cb.draw(); const a = usedBy(runs.a), b = usedBy(runs.b); $("la").textContent = `Textbook rule (best fit): ${a} trucks`; $("lb").textContent = `${rule === "found" ? "Found rule" : "Rule from the bad score"}: ${b} trucks`;
+  if (shown < R.boxes) { $("say").textContent = "Loading…"; return; }
+  const d = a - b, open = runs.b.left.filter(l => l >= MIN).length;
+  $("say").innerHTML = rule === "found" ? (d > 0 ? `The found rule saved <strong>${d} truck${d > 1 ? "s" : ""}</strong> on this load.` : d ? `On this load the found rule needed ${-d} more.  That is rare.` : "A tie on this load.") + "  Look for less orange at the top." : `It used <strong>${-d} more trucks</strong>, and the trucks it counts as finished are ${V.pct(pack(load, TABLE.flawed)[1], 1)} full.  The other ${open} still have room for a box, so its score does not count them.`;
+}
+function start(move) { runs = { a: trucks(load, BEST), b: trucks(load, TABLE[rule]) }; if (move && !Demo.calm) { shown = 0; anim.start(); } else { anim.stop(); shown = R.boxes; paint(); } }
+$("load").onclick = () => { load = makeLoad(); start(true); };
+pick("rule", v => { rule = v; start(false); });
+start(false);
+
+// The search, with the same moves as experiment.py.
+let goal = "trucks", hist = [], busy = 0; const STEPS = 2500, practice = Array.from({ length: 24 }, makeLoad), fresh = Array.from({ length: 60 }, makeLoad), base = mean(fresh, BEST, 0);
+const series = (id, k, dom, yfmt, ref) => chart(id, 220, (svg, w, h) => {
+  const m = { l: 44, r: 10, t: 16, b: 36 }, [lo, hi] = dom(), x = V.scale(0, STEPS, m.l, w - m.r), y = V.scale(lo, hi, h - m.b, m.t);
+  V.frame(svg, { W: w, H: h, m, x, y, yt: V.ticks(lo, hi, 4), yfmt, xt: [0, 1000, 2000].map(v => ({ v, label: fmt(v) })), xlab: "changes tried" });
+  if (ref) { svg.appendChild(V.el("line", { x1: m.l, x2: w - m.r, y1: y(ref), y2: y(ref), stroke: "#e9ecef", "stroke-dasharray": "4 4" })); svg.appendChild(V.el("text", { class: "axis-text", x: w - m.r, y: y(ref) + 14, "text-anchor": "end" }, "textbook rule")); }
+  if (!hist.length) return; const pts = []; hist.forEach((p, i) => { if (i) pts.push([p[0], hist[i - 1][k]]); pts.push([p[0], p[k]]); });
+  const c = k === 1 ? "#8ec7c1" : "#3987e5", e = hist[hist.length - 1]; svg.appendChild(V.el("path", { class: "series", d: V.line(pts, x, y), stroke: c })); svg.appendChild(V.el("circle", { cx: x(e[0]), cy: y(e[k]), r: 4, fill: c }));
+});
+const span = (k, a, b) => { const v = hist.map(p => p[k]); return [Math.min(a, ...v.map(Math.floor)), Math.max(b, ...v.map(q => Math.ceil(q + .5)))]; };
+const sees = series("sees", 1, () => goal === "fill" ? [.96, 1] : span(1, 156, 163), v => goal === "fill" ? V.pct(v, 0) : v), real = series("real", 2, () => span(2, 156, 164), v => v, base);
+const gauss = () => Demo.normal(rand);
+function change(t) { const c = t.slice(); if (rand() < .5) { const a = Math.floor(rand() * CAP), b = Math.min(CAP + 1, a + 1 + Math.floor(rand() * 13)), d = gauss() * .6; for (let i = a; i < b; i++) c[i] += d; } else c[Math.floor(rand() * (CAP + 1))] += gauss(); return c; }
+function result() {
+  const a = hist[0], e = hist[hist.length - 1], d = e[2] - base, how = `<strong>${fmt(Math.abs(d), 1)} ${d > 0 ? "more" : "fewer"} trucks</strong> than the textbook one`;
+  $("tell").innerHTML = goal === "fill" ? `Its score went from ${V.pct(a[1], 1)} to <strong>${V.pct(e[1], 1)}</strong>.  On new loads the rule uses ${how}.` : `Its score went from ${fmt(a[1], 1)} to <strong>${fmt(e[1], 1)} trucks</strong>.  On new loads the rule uses ${how}, so the gain ${d < 0 ? "carries" : "does not carry"} over.`;
+}
+function run(done) {
+  const id = ++busy, score = goal === "fill" ? t => -mean(practice, t, 1) : t => mean(practice, t, 0); let t = BEST.slice(), cur = score(t), i = 0; hist = [[0, Math.abs(cur), base]]; $("search").disabled = true; $("tell").textContent = "Searching…";
+  const chunk = () => {
+    if (id !== busy) return; const t0 = performance.now(); 
+    while (i < STEPS && performance.now() - t0 < 24) { i++; const c = change(t), v = score(c); if (v <= cur) { cur = v; t = c; } }
+    hist.push([i, Math.abs(cur), mean(fresh, t, 0)]); sees(); real();
+    if (i < STEPS) setTimeout(chunk, 0); else { $("search").disabled = false; result(); if (done) done(hist[hist.length - 1]); }
+  }; chunk();
+}
+$("search").onclick = () => run();
+pick("goal", v => { busy++; goal = v; hist = []; $("search").disabled = false; sees(); real(); $("tell").textContent = "Press start to run the search with this score."; });
+
+chart("shape", w => w < 480 ? 220 : 250, (svg, w, h) => {
+  const m = { l: 34, r: 8, t: 14, b: 36 }, top = CAP - MIN, x = V.scale(0, top + 1, m.l, w - m.r), y = V.scale(-10, 18, h - m.b, m.t), bw = x(1) - x(0);
+  V.frame(svg, { W: w, H: h, m, x, y, yt: [-10, 0, 10], yfmt: v => v > 0 ? "+" + v : v, xt: [0, 20, 40, 60, 80].map(v => ({ v: v + .5, label: v })), xlab: "space left on the truck after loading" });
+  for (let g = 0; g <= top; g++) { const v = R.found[g]; svg.appendChild(V.el("rect", { x: x(g) + .5, y: y(Math.max(v, 0)), width: Math.max(1, bw - 1), height: Math.max(1, Math.abs(y(v) - y(0))), fill: v < 0 ? "#d95926" : "#8ec7c1" })); }
+  const lay = V.el("g"); svg.appendChild(lay);
+  svg.onmousemove = e => { const r = svg.getBoundingClientRect(), g = Math.floor(x.inv((e.clientX - r.left) / r.width * w)); lay.textContent = ""; if (g >= 0 && g <= top) V.tip(lay, x(g), h * .3, ["gap of " + g, R.found[g] < 0 ? "prefers a new truck" : "will leave it"], w); };
+  svg.onmouseleave = () => lay.textContent = "";
+});
+chart("bars", 5 * 34 + 22, (svg, w) => {
+  svg.textContent = ""; const L = 132, x = V.scale(0, 190, L, w - 52), rows = [["worst fit", R.t["worst fit"]], ["first fit", R.t["first fit"]], ["best fit (textbook)", R.t["best fit"]], ["found by search", R.t["found rule"]], ["found, bad score", R.bft]];
+  rows.forEach(([n, v], i) => { const y = 4 + i * 34; svg.appendChild(V.el("text", { class: "axis-text", x: L - 9, y: y + 16, "text-anchor": "end" }, n)); svg.appendChild(V.el("rect", { x: L, y, width: x(v) - L, height: 23, rx: 3, fill: i === 3 ? "#8ec7c1" : i === 4 ? "#d95926" : "#7f888f" })); svg.appendChild(V.el("text", { class: "mark-label", x: x(v) + 7, y: y + 16, fill: "#e9ecef" }, fmt(v, 1))); });
+  svg.appendChild(V.el("line", { x1: x(R.floor), x2: x(R.floor), y1: 0, y2: 172, stroke: "#e9ecef", "stroke-dasharray": "4 4" })); svg.appendChild(V.el("text", { class: "axis-text", x: x(R.floor), y: 187, "text-anchor": "middle" }, "limit " + fmt(R.floor, 1)));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the units before the arithmetic · Tutoring · Joseph Park</title>
+<meta name="description" content="Dimensional analysis explained by building a pendulum formula out of length, gravity and mass.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Check the units before the arithmetic">
+<meta property="og:description" content="Dimensional analysis explained by building a pendulum formula out of length, gravity and mass.">
+<meta property="og:image" content="https://wassaw.io/tutoring/waves-and-signals/units-first/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/waves-and-signals/units-first/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/waves-and-signals/">Waves, signals, and units</a></p>
+  <h1>Check the units before the arithmetic</h1>
+  <p class="lede">Before asking what a number equals, ask what it is measured in.  That habit catches price-per-case errors in a spreadsheet, and it can produce a physics formula with almost no physics.</p>
+  <p class="seen">Used on this site in <a href="/research/theoretical-physics/">Theoretical physics</a>, <a href="/work/match-checker/">The match that looked second-best was wrong</a>.</p>
+
+<div class="viz">
+  <h3>Make it come out in seconds</h3>
+  <p class="sub">You want the time of one swing from the length, the pull of gravity (meters per second per second) and the mass.  Choose the powers until the units are seconds.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>You cannot add apples to minutes</h3>
+<p>“The trip is 60 miles and I drive at 30 miles per hour, so it takes 1,800.”  Of what?  Miles times miles per hour is miles squared per hour, which is not a time.  Divide instead, and miles cancel: 60 miles ÷ 30 miles per hour = 2 hours.  The units told you which operation to use.</p>
+<p>The same check finds money.  If one supplier’s price is $48 and another’s is $4.50, the second looks better, until you see that one is per case of twelve and the other is per item.  $48 a case is $4 an item.</p>
+<p>In the figure, mass is a trap.  Try to use it and there is nothing to cancel the kilograms.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Three equations from three units</h3>
+<p>Suppose \(T = c\,L^a g^b m^e\).  The units are \(\mathrm m^{a}\,(\mathrm{m\,s^{-2}})^{b}\,\mathrm{kg}^{e}\), and they must be \(\mathrm s\):</p>
+<p>\[ \text{m: } a+b=0,\qquad \text{s: } -2b=1,\qquad \text{kg: } e=0 . \]</p>
+<p>So \(b=-\tfrac12\), \(a=\tfrac12\), \(e=0\), and \(T = c\sqrt{L/g}\).  Without solving a differential equation you know that mass does not matter and that a pendulum four times as long takes twice as long.  Only the constant is missing, and it is \(2\pi\) for small swings.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Buckingham’s theorem as linear algebra</h3>
+<p>Let \(D\) be the matrix whose columns are the exponents of each variable in the base units.  Changing units acts on the variables by a torus, and invariant monomials correspond to \(\ker D\).  With \(n\) variables and \(\operatorname{rank}D=r\), any unit-independent law is a relation among \(n-r\) dimensionless groups.  For the pendulum with starting angle \(\theta_0\), the groups are \(T\sqrt{g/L}\) and \(\theta_0\), so \(T=\sqrt{L/g}\,\Phi(\theta_0)\), and the theory says nothing more about \(\Phi\).</p>
+<p>The match-checker on this site turns this around.  Given a proposed correspondence between two systems, stack the source exponents as rows of \(X\) and the images as rows of \(Y\), and ask for one change of units \(M\) with \(XM=Y\).  If the least squares residual is not zero, no single rescaling carries all of the quantities across, and the correspondence is rejected.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A report says: “Revenue per visit ($) × conversion rate (%) = daily revenue ($).”  What is wrong?</p>
+    <button type="button" data-say="The left side is dollars per visit, since a rate has no units.  The right side is dollars per day.">Nothing, both sides are in dollars</button>
+    <button type="button" data-ok data-say="Dollars per visit times visits per day gives dollars per day.">The visits per day are missing</button>
+    <button type="button" data-say="That is worth checking too, and it would not repair the units.">The percentage should be a decimal</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>The laws of physics do not depend on the choice of meter, so they are equivariant under rescaling.  Dimensional analysis is what invariance under a group of scalings gives you.  The method works as well as the claim that you listed every relevant variable.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a type system.  Adding seconds to meters should fail to compile, and in languages with units of measure it does.  In 1999 a Mars orbiter was lost because one program wrote impulse in pound-force seconds and another read it as newton-seconds.  Both were plain floating point numbers.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>What are the units of every number in this report, and do the two sides match?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/waves-and-signals/whisper-budget/">Could you hear a speck of dust?</a></span><span><a href="/tutoring/waves-and-signals/">All of Waves, signals, and units</a></span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, p = T.pen("a", { H: 250, h: 330 }); let a = 1, b = 0, m = 0, sl; const sup = v => v === 0 ? "0" : (v % 1 ? (v < 0 ? "-" : "") + (Math.floor(Math.abs(v)) ? Math.floor(Math.abs(v)) : "") + "½" : "" + v);
+function draw() {
+  const U = [["meters", a + b, 0], ["seconds", -2 * b, 1], ["kilograms", m, 0]], ok = U.every(u => u[1] === u[2]); p.clear(); const w = p.small ? p.W : 350; p.text(16, 22, "units you have now");
+  U.forEach(([n, v, t], i) => { const y = 58 + i * 50, x0 = 220, s = 34, hit = v === t; p.text(16, y + 5, `${n} to the ${sup(v)}`, { c: hit ? "#4fc597" : C.text }); p.line(x0 - 2.2 * s, y, x0 + 3.2 * s, y, C.line, 1); p.ring(x0 + t * s, y, 11, hit ? C.green : C.muted, 2); p.dot(x0 + T.clamp(v, -2.2, 3.2) * s, y, 6, hit ? C.green : C.orange); }); p.text(16, 208, "ring = where it needs to be", { size: 12 });
+  const gx = p.small ? 60 : 420, gy = p.small ? 250 : 40, f = L => L ** a; if (ok) { const x = p.small ? 16 : 400; p.text(x, p.small ? 244 : 48, "The formula:", { c: C.muted }); p.text(x, p.small ? 272 : 80, "time = c × √(L ÷ g)", { c: C.text, size: 18 }); p.text(x, p.small ? 300 : 116, "4 times the length, twice the time", {}); p.text(x, p.small ? 318 : 138, "mass does not appear", {}); } else p.text(p.small ? 16 : 400, p.small ? 256 : 80, "not a time yet", { c: "#ee8a61", size: 16 });
+  T.say("a-s", ok ? "Seconds.  The units allow only this combination, so the swing time is a constant times the square root of length over gravity." : m !== 0 ? "Kilograms are left over, and nothing else here contains kilograms to cancel them.  So mass has to have power zero." : a + b !== 0 ? "Meters are left over.  Length and gravity both contain meters, so their powers must cancel." : "Meters cancel.  Now make the seconds come out to the first power.");
+}
+const o = { min: -2, max: 2, step: .5, fmt: sup }; T.slider("a-c", { label: "power of the length L", value: a, ...o }, v => { a = v; draw(); }); T.slider("a-c", { label: "power of gravity g", value: b, ...o }, v => { b = v; draw(); }); T.slider("a-c", { label: "power of the mass", value: m, ...o }, v => { m = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

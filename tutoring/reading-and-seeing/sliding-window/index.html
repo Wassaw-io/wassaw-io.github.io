@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a computer finds an edge · Tutoring · Joseph Park</title>
+<meta name="description" content="Convolutional filters explained by drawing a picture and watching edge detectors respond.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a computer finds an edge">
+<meta property="og:description" content="Convolutional filters explained by drawing a picture and watching edge detectors respond.">
+<meta property="og:image" content="https://wassaw.io/tutoring/reading-and-seeing/sliding-window/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/reading-and-seeing/sliding-window/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/reading-and-seeing/">How machines read and see</a></p>
+  <h1>How a computer finds an edge</h1>
+  <p class="lede">An image is a grid of numbers.  A network that sees well starts with a very small pattern and slides it over the whole picture, asking at each place how well it fits.</p>
+  <p class="seen">Used on this site in <a href="/work/photo-sorting/">Sorting photos automatically</a>.</p>
+
+<div class="viz">
+  <h3>Draw on the left, watch the right</h3>
+  <p class="sub">Click or drag to paint squares.  On the right, green means a strong match with the pattern and orange means a match with its opposite.</p>
+  <div class="controls" id="a-b"></div>
+  <svg id="a"></svg>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>A stencil with nine holes</h3>
+<p>Hold a small stencil over one corner of a picture.  Add up the brightness seen through the holes on the right and subtract the brightness seen through the holes on the left.  If both sides are the same, you get zero.  If the right is bright and the left is dark, you get a large number, and you have found a vertical edge.</p>
+<p>Now slide the same stencil one step over and do it again.  After covering the picture you have a map of every vertical edge in it.  A network uses dozens of stencils, and it works out for itself what each one should look for.  The next layer looks for patterns in those maps, such as corners, and the layers after that look for roads and roofs.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>Why sharing the weights matters</h3>
+<p>For an image \(x\) and a \(3\times3\) filter \(w\), the output at \((i,j)\) is</p>
+<p>\[ y_{ij} = \sum_{a=-1}^{1}\sum_{b=-1}^{1} w_{ab}\,x_{i+a,\,j+b} . \]</p>
+<p>Count the numbers to learn.  In the photo study the images are \(64\times64\) with three colors, so 12,288 inputs.  Connecting every input to 256 units takes \(12{,}288\times256+256 = 3{,}145{,}984\) weights.  A layer of 32 filters of size \(3\times3\times3\) takes \(32\times27+32 = 896\).</p>
+<p>The small sliding network in that study had 95,000 weights in all and reached 93%.  The large one without sliding reached 59% to 63%.  It had to learn a road in the top left and a road in the bottom right as two separate facts.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Equivariance, and what pretraining buys</h3>
+<p>Convolutions are the linear maps that commute with translation (up to boundary effects).  This is the content of the statement that shift-equivariant linear layers are convolutions, and it generalizes: replace translations with another group and the same argument gives group-convolutional networks.  Pooling then trades equivariance for approximate invariance.</p>
+<p>The sample complexity argument is informal and useful.  A hypothesis class that respects a true symmetry of the task spends no data learning it.  Pretraining supplies a second prior, a feature space learned from a million general photos.  In the study, a linear model on those frozen features reached 90.5%, and adjusting every layer reached 96.9%.  Satellite tiles look little like general photos, which suggests that the early features (edges, colors, textures) carry most of what transfers.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A network with sliding filters learned to spot a scratch in the top left of product photos.  Scratches now appear in the bottom right.  What happens?</p>
+    <button type="button" data-ok data-say="The same weights are used at every position, so the filter does not care where the scratch is.">The filters respond there as well</button>
+    <button type="button" data-say="That is closer to what a dense network needs, since it has separate weights for each position.">It has to be retrained from scratch</button>
+    <button type="button" data-say="The size of the image was not the limit.">It will need a larger image</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>The sliding sum is the discrete form of a system’s response to an impulse.  The vertical-edge filter is a finite difference, which is to say a derivative in \(x\).  The blur filter is a step of the heat equation.  In the frequency picture, one is a high-pass filter and the other is a low-pass filter.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>It is a stencil loop, the same memory access as Conway’s Game of Life or an image blur.  Every output is independent of the others, so it parallelizes well, and this is a large part of why graphics cards took over the field.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>Did we start from a pretrained network, and how many labelled images did we need?</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/reading-and-seeing/look-alikes/">Nearly the same words, and a different thing</a></span><span><a href="/tutoring/reading-and-seeing/units-and-groups/">The customer groups that were only dollar signs</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, n = 12, F = { vertical: [-1, 0, 1, -1, 0, 1, -1, 0, 1], horizontal: [-1, -1, -1, 0, 0, 0, 1, 1, 1], outline: [-1, -1, -1, -1, 8, -1, -1, -1, -1], blur: [1, 1, 1, 1, 1, 1, 1, 1, 1] }, pic = { house: (i, j) => j >= 5 ? i >= 3 && i <= 8 && !(i >= 5 && i <= 6 && j >= 8) : j >= 1 && Math.abs(i - 5.5) <= j, cross: (i, j) => Math.abs(i - 5.5) < 1 || Math.abs(j - 5.5) < 1, diagonal: (i, j) => Math.abs(i - j) < 2, empty: () => false }, p = T.pen("a", { H: 340, h: 640 }), s = p.small ? 24 : 26, ox = p.small ? 66 : 14, O2 = p.small ? [66, 340] : [372, 30]; let g = [], f = "vertical", mode = 1;
+const load = k => { g = T.range(n * n, q => +pic[k](q % n, Math.floor(q / n))); draw(); }, at = (i, j) => i < 0 || j < 0 || i >= n || j >= n ? 0 : g[j * n + i];
+function draw() {
+  p.clear(); p.text(ox, 20, "your picture"); p.text(O2[0], O2[1] - 10, "response of the filter"); const w = F[f], big = f === "outline" ? 8 : f === "blur" ? 9 : 3; let cnt = 0;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { p.rect(ox + i * s, 30 + j * s, s - 1, s - 1, g[j * n + i] ? "#d5dbe0" : "#1c2125"); let v = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) v += w[(b + 1) * 3 + a + 1] * at(i + a, j + b); if (Math.abs(v) >= big * .6) cnt++; p.rect(O2[0] + i * s, O2[1] + j * s, s - 1, s - 1, T.css(T.mix("#1c2125", f === "blur" ? "#d5dbe0" : v > 0 ? C.green : C.orange, Math.abs(v) / big))); }
+  T.say("a-s", { vertical: "This pattern subtracts the left column from the right column, so flat areas cancel and vertical edges remain.", horizontal: "Bottom row minus top row.  Horizontal edges light up, and vertical ones mostly cancel.", outline: "Center against its eight neighbors.  Anything that differs from its surroundings stands out.", blur: "An average of nine squares.  Edges get softer, and single dots fade." }[f] + `  Strong responses: ${cnt} of ${n * n} squares.`);
+}
+T.choose("a-b", [{ label: "vertical edges", value: "vertical" }, { label: "horizontal edges", value: "horizontal" }, { label: "outline", value: "outline" }, { label: "blur", value: "blur" }], v => { f = v; draw(); }); Object.keys(pic).forEach(k => T.button("a-b", "draw: " + k, () => load(k)));
+const q = (x, y) => { const i = Math.floor((x - ox) / s), j = Math.floor((y - 30) / s); return i >= 0 && j >= 0 && i < n && j < n ? j * n + i : null; }; T.drag(p, { touch: "pan-y", cursor: "crosshair", grab: (x, y) => { const k = q(x, y); if (k == null) return null; mode = 1 - g[k]; g[k] = mode; draw(); return 1; }, move: (_, x, y) => { const k = q(x, y); if (k != null && g[k] !== mode) { g[k] = mode; draw(); } } }); load("house");
+})();
+</script>
+</body>
+</html>

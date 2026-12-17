@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When 70% should mean 70% · Tutoring · Joseph Park</title>
+<meta name="description" content="Calibration and temperature scaling explained by tuning an overconfident model until its stated probabilities match the observed rates.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When 70% should mean 70%">
+<meta property="og:description" content="Calibration and temperature scaling explained by tuning an overconfident model until its stated probabilities match the observed rates.">
+<meta property="og:image" content="https://wassaw.io/tutoring/judging-a-model/calibration/og.png">
+<meta property="og:url" content="https://wassaw.io/tutoring/judging-a-model/calibration/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/tutoring/learn.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, MATH)"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a class="here" href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label"><a href="/tutoring/">Tutoring</a> · <a href="/tutoring/judging-a-model/">Judging a model</a></p>
+  <h1>When 70% should mean 70%</h1>
+  <p class="lede">A model can rank things well and still lie about how sure it is.  That matters as soon as someone multiplies its probability by money, or lets it act alone above a cutoff.</p>
+  <p class="seen">Used on this site in <a href="/work/photo-sorting/">Sorting photos automatically</a>, <a href="/work/fraud-review/">Fraud review queue</a>, <a href="/work/ml-lifecycle/">When to stop tuning</a>.</p>
+
+<div class="viz">
+  <h3>Find the temperature that makes the model honest</h3>
+  <p class="sub">A model made 2,000 predictions and it is overconfident.  Each dot groups predictions with a similar stated chance, and its height is how often the event happened.  Move the dial until the dots sit on the line.</p>
+  <div id="a-c"></div>
+  <svg id="a"></svg>
+  <div class="readout" id="a-r"></div>
+  <p class="say" id="a-s"></p>
+</div>
+
+  <section class="levels" aria-label="The same idea at three levels">
+    <h2>The same idea at three levels</h2>
+    <div id="high-school" data-name="High school">
+      <p class="label lvname">High school</p>
+<h3>Grade the forecaster, not the day</h3>
+<p>A forecaster says there is a 70% chance of rain and it stays dry.  Was the forecaster wrong?  You cannot tell from one day.  Collect every day with a 70% forecast, perhaps a hundred of them, and count.  If it rained on about 70, the forecaster is <strong>calibrated</strong>.  If it rained on 50, the forecaster talks with too much confidence.</p>
+<p>Image and text models are often like the second forecaster.  In the photo study on this site, the network’s confidence was too high, so its raw scores were divided by a number called a temperature (1.26 there) before anyone used them.</p>
+<h3>Try it</h3>
+<p>In the figure, the dots start below the line on the right side and above it on the left.  That shape means too much confidence at both ends.  Turning the dial up pulls every stated chance toward 50%.  Turn it too far and the model becomes timid instead.</p>
+<p>Watch the ranking score while you do it.  It does not move, because the order of the predictions stays the same.</p>
+    </div>
+    <div id="undergraduate" data-name="Undergraduate">
+      <p class="label lvname">Undergraduate</p>
+<h3>One number, fitted on data the model has not seen</h3>
+<p>A classifier produces a raw score \(z\), and the stated chance is \(\sigma(z) = 1/(1+e^{-z})\).  With several classes it is the softmax.  Temperature scaling divides every score by the same \(T\):</p>
+<p>\[ p_i = \frac{e^{z_i/T}}{\sum_j e^{z_j/T}} . \]</p>
+<p>Choose \(T\) to minimize the log loss \(-\frac1n\sum \log p_{\text{true class}}\) on held-out examples.  There is one parameter, so a few hundred examples are usually plenty, and the top choice for each photo stays the same.</p>
+<div class="viz">
+  <h3>The penalty is lowest where the dots meet the line</h3>
+  <p class="sub">Log loss of the same 2,000 predictions at each temperature.  The marker follows the dial above.</p>
+  <svg id="b"></svg>
+</div>
+<p>Log loss is used because it is a <em>proper</em> score: in the long run, the way to get the lowest penalty is to state the true chance.  Accuracy does not have that property, since it only looks at which side of 50% you are on.</p>
+    </div>
+    <div id="graduate" data-name="Graduate">
+      <p class="label lvname">Graduate</p>
+<h3>Calibration is cheap and is not the goal by itself</h3>
+<p>Formally, \(f\) is calibrated when \(\mathbb E[Y \mid f(X)] = f(X)\).  A forecaster who always states the base rate satisfies this and is useless, so calibration has to be read next to resolution.  For the Brier score the decomposition (Murphy, 1973) is</p>
+<p>\[ \mathbb E(f-Y)^2 = \underbrace{\mathbb E\big(f - \mathbb E[Y\mid f]\big)^2}_{\text{miscalibration}} - \underbrace{\operatorname{Var}\big(\mathbb E[Y\mid f]\big)}_{\text{resolution}} + \underbrace{\bar y(1-\bar y)}_{\text{uncertainty}} . \]</p>
+<p>Post-hoc methods (Platt scaling, isotonic regression, temperature scaling as in Guo et al., 2017) change the first term.  Monotone maps leave the ranking alone, and so they cannot buy resolution.  Binned summaries such as expected calibration error are biased and depend on the bins, which is a reason to report a curve with intervals.  Finally, a temperature fitted on one distribution carries no guarantee on another.  Under drift it has to be checked again.</p>
+    </div>
+  </section>
+
+  <div class="quiz">
+    <p class="k">Check yourself</p>
+    <p class="q">A network says “90% sure” on 100 photos and gets 75 of them right.  What does that show?</p>
+    <button type="button" data-say="It may be the best available model.  What is wrong here is the confidence it states, and that can often be fixed with one number.">It is inaccurate and should be replaced</button>
+    <button type="button" data-ok data-say="Stated 90%, observed 75%.  A temperature above 1 pulls the stated chance down without changing which answer it picks.">It is overconfident, and its scores should be rescaled before anyone sets a cutoff on them</button>
+    <button type="button" data-say="Underconfident would mean right more often than it says, such as 97 out of 100.">It is underconfident</button>
+    <p class="a" hidden></p>
+  </div>
+
+  <section class="lens" aria-label="From another background">
+    <h2>From another background</h2>
+    <div id="mathematics" data-name="Mathematics">
+      <p class="label lvname">Mathematics</p>
+<p>Think of \(\mathbb E[\,\cdot \mid f(X)]\) as a projection onto functions of the score.  A calibrated \(f\) is a fixed point: projecting \(Y\) onto what \(f\) can see returns \(f\) itself.  The decomposition of squared error is then the Pythagorean theorem for that projection.</p>
+    </div>
+    <div id="physics" data-name="Physics">
+      <p class="label lvname">Physics</p>
+<p>The softmax is the Boltzmann distribution, with energies \(E_i = -z_i\) and \(p_i \propto e^{-E_i/T}\).  At low temperature all the weight falls into the lowest state, which is a network that is sure of everything.  At high temperature every state is equally likely.  Calibration asks what temperature the system was really at, and the log loss is a fit for it.</p>
+    </div>
+    <div id="computer-science" data-name="Computer science">
+      <p class="label lvname">Computer science</p>
+<p>Treat a probability as part of an interface.  If a later step computes <code>p * amount</code> to order a review queue, or runs <code>if p &gt; 0.9: accept()</code>, it relies on <code>p</code> meaning what its name says.  A miscalibrated score passes every type check and breaks that contract, so it deserves its own test.</p>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="k">Worth asking in a meeting</p>
+    <p>When the system says it is 90% sure, how often is it right?  Ask for the count on cases it was not trained on.</p>
+  </div>
+
+  <div class="cta">
+    <p>Want to work through this with someone, at any of these levels?  Email <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> with what you are studying or what you are trying to decide.</p>
+  </div>
+
+  <p class="steps"><span>← <a href="/tutoring/judging-a-model/rare-events/">99.86% accurate, and it catches nothing</a></span><span><a href="/tutoring/judging-a-model/score-ceiling/">The best score anyone could get</a> →</span></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;·&nbsp; Tampa, Florida, and online
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/tutoring/learn.js"></script>
+<script>
+(() => {
+const { C } = T, r = T.rng(5), K = 1.7, sg = z => 1 / (1 + Math.exp(-z)), z = T.range(2000, () => 1.5 * T.randn(r)), y = z.map(v => r() < sg(v) ? 1 : 0), raw = z.map(v => v * K);
+const loss = t => -T.mean(raw.map((v, i) => { const q = T.clamp(sg(v / t), 1e-9, 1 - 1e-9); return y[i] ? Math.log(q) : Math.log(1 - q); }));
+const auc = (() => { const o = T.range(raw.length).sort((a, b) => raw[a] - raw[b]); let R = 0, n1 = T.sum(y); o.forEach((i, k) => { if (y[i]) R += k + 1; }); return (R - n1 * (n1 + 1) / 2) / (n1 * (y.length - n1)); })();
+const p = T.pen("a", { H: 330 }), q = T.pen("b", { H: 230 }); let t = 1; const ts = T.range(61, i => .5 + i * .05), ls = ts.map(loss), best = ts[ls.indexOf(Math.min(...ls))];
+function draw() {
+  p.clear(); const A = T.axes(p, { x: [0, 1], y: [0, 1], xt: [0, .25, .5, .75, 1], yt: [0, .25, .5, .75, 1], xf: v => v * 100 + "%", yf: v => v * 100 + "%", xl: "what the model says", yl: "how often it happened", m: { r: p.small ? 20 : 190 } });
+  A.line([[0, 0], [1, 1]], C.accent, 1.5, { "stroke-dasharray": "5 4" }); A.label(.5, .5, "stated = observed", { dx: 10, dy: 26, c: C.accent });
+  const B = T.range(10, () => [0, 0, 0]); raw.forEach((v, i) => { const s = sg(v / t), k = Math.min(9, Math.floor(s * 10)); B[k][0] += s; B[k][1] += y[i]; B[k][2]++; });
+  let gap = 0; B.forEach(([a, b, n]) => { if (n < 8) return; const x = a / n, h = b / n; gap += Math.abs(x - h) * n / raw.length; const c = h - x; p.line(A.X(x), A.Y(x), A.X(x), A.Y(h), C.line, 2); const m = A.dot(x, h, 3 + Math.sqrt(n) / 3.4, C.blue, { stroke: C.surface, "stroke-width": 2 }); p.hint(m, A.X(x), A.Y(h) - 24, [`says ${(x * 100).toFixed(0)}%, happened ${(h * 100).toFixed(0)}%`, `${n} predictions`]); });
+  if (!p.small) { p.text(p.W - 172, 60, "dot size: number", { size: 12 }); p.text(p.W - 172, 76, "of predictions", { size: 12 }); }
+  T.read("a-r", [["average gap", (gap * 100).toFixed(1) + " points"], ["log loss", loss(t).toFixed(3)], ["ranking score (AUC)", auc.toFixed(3)]]);
+  T.say("a-s", gap < .022 ? "The dots are on the line.  When this model says 80%, it now happens about 80% of the time, and the ranking has not changed." : t < best ? "Too sure of itself: high claims happen less often than stated, and low ones more often." : "Too timid: the events it calls likely happen more often than it says.");
+  q.clear(); const D = T.axes(q, { x: [.5, 3.5], y: [.5, Math.max(...ls)], xl: "temperature", yl: "log loss", yf: v => v.toFixed(2) }); D.line(ts.map((v, i) => [v, ls[i]]), C.blue); D.v(best, C.green); D.label(best, Math.max(...ls), `lowest at ${best.toFixed(2)}`, { dx: 8, dy: 12, c: "#4fc597" }); D.dot(t, loss(t), 6, C.text);
+}
+T.slider("a-c", { label: "temperature", min: .5, max: 3.5, step: .05, value: 1, fmt: v => v.toFixed(2) }, v => { t = v; draw(); }); draw();
+})();
+</script>
+</body>
+</html>

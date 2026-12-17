@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three sources that agree in pairs and can’t all be true · Applied category theory · Joseph Park</title>
+<meta name="description" content="Checking sources two at a time can pass every pair while the whole set is contradictory.  A toy that finds the smallest set of sources that conflict, for retrieval systems that merge documents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>Three sources that agree in pairs and can’t all be true</h1>
+
+  <p class="lede">A retrieval system reads three documents.  Each one is fine, and every two of them fit together.  All three together are impossible.  Checking pairs will not find this, and the model that answers from them will sound sure anyway.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">When can separate pieces of evidence be combined into one consistent story?</span></p>
+    <p><span class="k">Method</span><span class="v">Treat each source as a set of allowed worlds, and look for a world that all of them allow</span></p>
+    <p><span class="k">Result</span><span class="v">With six sources in the toy, all 15 pairs pass and there is no consistent story.  The smallest conflict has three sources in it</span></p>
+    <p><span class="k">Use in AI</span><span class="v">A conflict check between retrieval and generation, which names the sources that clash</span></p>
+  </div>
+  <ul class="skills"><li>retrieval</li><li>consistency checking</li><li>sheaves</li><li>constraint solving</li></ul>
+
+  <p class="source">Starts from section 19 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where separate entailment cones are knitted together into one fabric that no longer depends on who is looking.</p>
+
+<h2>Put the sources together</h2>
+
+  <p>Six notes about one delivery.  The truck comes on one of five days, Monday to Friday, and the pallet count is 20, 30 or 40.  Switch sources on and off.  The grid shows the worlds that every active source still allows.</p>
+
+  <div class="viz">
+    <h3>Which worlds are left?</h3>
+    <p class="sub">Each box is one possible world.  Green worlds agree with all active sources.</p>
+    <div class="controls" id="src"></div>
+    <svg id="w" viewBox="0 0 720 230" role="img" aria-label="Grid of fifteen possible worlds"></svg>
+    <div class="readout" id="out"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <div class="viz">
+    <h3>Pairs against the whole</h3>
+    <p class="sub">A line joins two sources that can both be true.  Orange marks the smallest set that cannot.</p>
+    <svg id="net" viewBox="0 0 720 330" role="img" aria-label="Network of sources joined when compatible"></svg>
+  </div>
+
+  <h2>The category theory</h2>
+
+  <p>Give every source the set of worlds it allows, and give every group of sources the worlds that all of them allow.  Larger groups have fewer worlds, and the maps from larger to smaller groups just forget a restriction.  This is a sheaf-style question: do the local pieces glue into a global one?  Pairs that agree are not enough, and the first group with no worlds at all is the obstruction.</p>
+
+  <p>The same question came up in my work on <a href="/work/local-models/">one model per location</a>.  There the pieces are fitted models on overlapping data, and the obstruction has a size, namely the error that is left after the best possible compromise.  Here the pieces are yes-or-no statements, so the obstruction is a list of names.</p>
+
+  <p>Wolfram describes mathematics as a fabric made from many local cones of entailment.  He assumes that the observer can stitch them together.  The toy shows what has to be true for that to work, and what it looks like when it does not.</p>
+
+  <h2>How often does this happen?</h2>
+
+  <div class="viz">
+    <h3>Random sources</h3>
+    <p class="sub">Simulated.  Each source rules out a random share of 15 worlds.  Out of 4,000 draws for each number of sources, the share where every pair agrees and the whole set does not</p>
+    <div id="sl"></div>
+    <svg id="sim" viewBox="0 0 720 260" role="img" aria-label="Share of hidden conflicts by number of sources"></svg>
+    <p class="say short" id="ssay"></p>
+  </div>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>Between retrieval and the answer</h3><p>Have the model turn each passage into a few simple constraints (a date range, a quantity, a yes or no), then let a solver look for a common world.  If there is none, the answer is “these three sources conflict”, with the three named, and no single number is made up to please all of them.</p></div>
+    <div><h3>Which source to doubt</h3><p>Remove one source at a time.  A source whose removal fixes the conflict is a suspect, and the suspects are usually few.  Show those to a person, with the dates on which they were written.</p></div>
+    <div><h3>Requirements from several teams</h3><p>Ten requests for a new system can be pairwise fine and jointly impossible.  The same check on the requirements costs less than finding out after the build.</p></div>
+  </div>
+
+<pre class="cmd">def smallest_conflict(sources):               <span class="c"># each source: the set of worlds it allows</span>
+    for size in range(2, len(sources) + 1):
+        for group in combinations(sources, size):
+            if not set.intersection(*(s.worlds for s in group)):
+                return group                  <span class="c"># name these, and only these</span>
+    return None</pre>
+
+  <h2>Limits</h2>
+
+  <p>The check is only as good as the constraints.  If the model misreads “by Wednesday” as “on Wednesday”, it will report a conflict that is not there.  However, such an error is visible, since the constraint can be printed beside the sentence it came from.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Sources <i>i</i> carry sets <i>W<sub>i</sub></i> of allowed worlds.  The assignment <i>G</i> ↦ ∩<sub><i>i</i>∈<i>G</i></sub> <i>W<sub>i</sub></i> is a presheaf on groups of sources ordered by inclusion.  A set of sources that is empty jointly, and not after removing any one member, is a minimal unsatisfiable subset.  Helly’s theorem explains when pairs are enough: for boxes whose sides are intervals, pairwise overlap implies a common point.  The warehouse note ties the amount to the day, so its set of worlds is not a box, and that is where the guarantee is lost.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, toggles, slider, rng } = L, el = V.el, DAY = ["Mon", "Tue", "Wed", "Thu", "Fri"], QT = [20, 30, 40], WD = []; for (let q = 0; q < 3; q++) for (let d = 0; d < 5; d++) WD.push([d, q]);
+  const S = [["Carrier: Thursday or Friday", w => w[0] >= 3, "carrier"], ["Order form: 40 pallets", w => w[1] === 2, "order form"], ["Warehouse: room for 40 pallets only until Wednesday", w => !(w[1] === 2 && w[0] >= 3), "warehouse"], ["Sales: any day but Monday", w => w[0] !== 0, "sales"], ["Invoice: at least 30 pallets", w => w[1] >= 1, "invoice"], ["Dock: closed on Friday", w => w[0] !== 4, "dock"]];
+  const sat = g => WD.filter(w => g.every(i => S[i][1](w))), comb = (a, k) => k === 0 ? [[]] : a.flatMap((x, i) => comb(a.slice(i + 1), k - 1).map(r => [x, ...r])), mus = a => { for (let k = 1; k <= a.length; k++) for (const g of comb(a, k)) if (!sat(g).length) return g; return null; };
+  let on = [0, 1, 2, 3, 4, 5]; const pos = S.map((_, i) => [360 + 215 * Math.cos(-Math.PI / 2 + i * Math.PI / 3), 165 + 112 * Math.sin(-Math.PI / 2 + i * Math.PI / 3)]);
+  function go() { const left = sat(on), svg = $("w"); svg.textContent = ""; WD.forEach(w => { const x = 110 + w[0] * 118, y = 36 + w[1] * 62, ok = on.every(i => S[i][1](w)), no = on.filter(i => !S[i][1](w)), r = el("rect", { x, y, width: 108, height: 52, rx: 3, fill: ok ? "#1d5b46" : "#1b1f23", stroke: ok ? C.s3 : C.line }); svg.appendChild(r); svg.appendChild(el("text", { class: "elabel", x: x + 54, y: y + 31, "text-anchor": "middle", style: ok ? "fill:#e9ecef" : "" }, ok ? "possible" : no.length === 1 ? "no: " + S[no[0]][2] : `${no.length} say no`)); L.hint(svg, r, [`${DAY[w[0]]}, ${QT[w[1]]} pallets`, ok ? "allowed by every active source" : "ruled out by " + no.map(i => S[i][2]).join(", ")], 720, [x + 54, y + (w[1] < 2 ? 70 : -22)]); });
+    DAY.forEach((d, i) => svg.appendChild(el("text", { class: "axis-text", x: 164 + i * 118, y: 22, "text-anchor": "middle" }, d))); QT.forEach((q, i) => svg.appendChild(el("text", { class: "axis-text", x: 98, y: 66 + i * 62, "text-anchor": "end" }, q + " pallets")));
+    const pairs = comb(on, 2), good = pairs.filter(p => sat(p).length), m = left.length ? null : mus(on), susp = m ? on.filter(i => sat(on.filter(j => j !== i)).length) : [];
+    V.readout($("out"), [["Worlds left", left.length ? `<span class="pass">${left.length}</span> <small>of 15</small>` : '<span class="fail">0</span> <small>of 15</small>'], ["Pairs that agree", `${good.length} <small>of ${pairs.length}</small>`], ["Smallest conflict", m ? m.length + " <small>sources</small>" : "none"]]);
+    $("say").innerHTML = m ? `<strong>No world fits.</strong>  The smallest conflict is ${m.map(i => S[i][2]).join(", ")}.  ` + (susp.length ? `Dropping any one of these makes the story possible again: ${susp.map(i => S[i][2]).join(", ")}.` : "No single source can be dropped to fix it.") : left.length === 1 ? `One world is left: <strong>${DAY[left[0][0]]}, ${QT[left[0][1]]} pallets</strong>.` : `${left.length} worlds fit every active source, so these sources alone do not settle the question.`;
+    const set = new Set(m || []); L.graph($("net"), { W: 720, H: 330, box: true, iter: 0, drag: false, nodes: S.map((s, i) => ({ id: i, label: s[2], x: pos[i][0], y: pos[i][1], color: !on.includes(i) ? "#262c31" : set.has(i) ? C.s2 : C.s3, hint: s[0].length > 60 ? s[0].slice(0, 60) : s[0] })), edges: good.map(([a, b]) => ({ a, b, color: set.has(a) && set.has(b) ? C.s2 : C.line, w: set.has(a) && set.has(b) ? 2.6 : 1.4 })) }); }
+  toggles($("src"), S.map(s => ({ label: s[0] })), o => { on = o.map((v, i) => v ? i : -1).filter(i => i >= 0); go(); });
+  const W = 720, H = 260, M = { l: 52, r: 20, t: 24, b: 44 }, s = $("sim"); function sim(share) { const r = rng(17), out = []; for (let k = 2; k <= 10; k++) { let hid = 0, any = 0; for (let t = 0; t < 4000; t++) { const src = [...Array(k)].map(() => { let b = 0; for (let w = 0; w < 15; w++) if (r() >= share) b |= 1 << w; return b; }); let pair = true; for (let i = 0; i < k && pair; i++) for (let j = i + 1; j < k; j++) if (!(src[i] & src[j])) { pair = false; break; } const all = src.reduce((a, b) => a & b, 32767); if (!all) any++; if (pair && !all) hid++; } out.push([k, hid / 4000, any / 4000]); } return out; }
+  slider($("sl"), { label: "Worlds each source rules out", min: 10, max: 70, step: 5, value: 40, fmt: v => v + "%" }, v => { const R = sim(v / 100), x = V.scale(1.4, 10.6, M.l, W - M.r), y = V.scale(0, 1, H - M.b, M.t); V.frame(s, { W, H, m: M, x, y, yt: [0, .25, .5, .75, 1], yfmt: q => V.pct(q), xt: R.map(q => ({ v: q[0], label: q[0] })), xlab: "number of sources" }); R.forEach(([k, h, a]) => { const t = y(0) - y(h), b = el("rect", { x: x(k) - 20, y: y(0) - Math.max(1.5, t), width: 40, height: Math.max(1.5, t), rx: 3, fill: C.s2 }); s.appendChild(b); s.appendChild(el("text", { class: "bval", x: x(k), y: y(0) - t - 6, "text-anchor": "middle" }, V.pct(h))); L.hint(s, b, [`${k} sources`, `hidden conflict: ${V.pct(h, 1)}`, `any conflict: ${V.pct(a, 1)}`], W, [x(k), y(0) - t / 2]); }); const six = R[4]; $("ssay").innerHTML = `With six such sources there is a conflict in ${V.pct(six[2])} of draws, and in <strong>${V.pct(six[1])}</strong> of draws a check of every pair would have missed it.`; });
+})();
+</script>
+
+</body>
+</html>

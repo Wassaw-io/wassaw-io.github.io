@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many shortcuts should an agent learn? · Applied category theory · Joseph Park</title>
+<meta name="description" content="Adding a learned skill makes plans shorter and the choice at every step harder.  A measured trade-off on 160 search problems, and the same question for an agent’s tool list.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0e10'/%3E%3Ctext x='16' y='23' font-size='20' fill='%238ec7c1' text-anchor='middle' font-family='serif'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/viz.css">
+<link rel="stylesheet" href="/research/applied-category-theory/lab.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">WASSAW.IO</a>
+    <nav>
+      <a href="/">Joseph Park</a>
+      <a href="/tutoring/">Tutoring</a>
+      <a href="/work/">Work</a>
+      <a class="here" href="/research/">Research</a>
+      <a href="/Blog/">Blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="label">Research &middot; Applied category theory</p>
+  <h1>How many shortcuts should an agent learn?</h1>
+
+  <p class="lede">An agent that solves a problem can save the solution as a new skill.  Every saved skill makes some later plans shorter, and it also adds one more option to every step of every plan.  After a few good ones, the next skill saves almost nothing.</p>
+
+  <div class="summary">
+    <p><span class="k">Question</span><span class="v">When does one more learned skill stop helping?</span></p>
+    <p><span class="k">Method</span><span class="v">Add lemmas to a small proof system one at a time, always the one that shortens the training problems most, then measure on 160 new problems</span></p>
+    <p><span class="k">Result</span><span class="v">The first three lemmas cut the average proof from 6.2 to 3.3 steps.  The next seven only reach 2.6, and after the fourth the search does not get cheaper</span></p>
+    <p><span class="k">Use in AI</span><span class="v">Deciding which agent skills, macros and cached plans to keep</span></p>
+  </div>
+  <ul class="skills"><li>agent skills</li><li>search cost</li><li>held-out evaluation</li><li>proof compression</li></ul>
+
+  <p class="source">Starts from sections 8 to 11 of Stephen Wolfram’s <a href="https://writings.stephenwolfram.com/2022/03/the-physicalization-of-metamathematics-and-its-implications-for-the-foundations-of-mathematics/">The Physicalization of Metamathematics</a> (2022), where proved statements are added to the axioms and can be used as rules themselves.</p>
+
+<h2>Shorter proofs, wider choices</h2>
+
+  <p>The system has two swap rules, A ↔ AB and BB ↔ A.  A lemma is a pair of words already known to be connected, added as a rule of its own, so that several steps become one.  The script had 70 candidate lemmas, picked ten of them greedily on 160 training problems, and then scored every stage on 160 problems it had not used.</p>
+
+  <div class="viz">
+    <h3>Ten lemmas, added one at a time</h3>
+    <p class="sub">Measured on 160 held-out problems.  Move the slider or hover over the charts.</p>
+    <div id="sl"></div>
+    <svg id="a" viewBox="0 0 720 220" role="img" aria-label="Average proof length by number of lemmas"></svg>
+    <svg id="b" viewBox="0 0 720 220" role="img" aria-label="Average number of options per step by number of lemmas"></svg>
+    <svg id="c" viewBox="0 0 720 220" role="img" aria-label="Words opened by the search by number of lemmas"></svg>
+    <p class="say" id="say"></p>
+    <details class="tablefall"><summary>Show the numbers and the lemmas</summary><table class="data" id="tab"></table></details>
+  </div>
+
+  <p>The bottom chart is the one that decides.  It counts the words a breadth-first search has to open before it finds the proof, which is the work actually done.  Lemmas help there too, and by less than the proof length suggests, because the search has more options to open at every step.  It opens 363 words without lemmas, 300 with four, and 300 with ten.</p>
+
+  <p>Which lemmas are added matters more than how many.  Three lemmas drawn at random gave an average of 4.2 to 5.5 steps in six tries, against 3.3 for the three that were picked on the training problems.</p>
+
+  <h2>The category theory</h2>
+
+  <p>A lemma is a composite that has been given a name.  Nothing new becomes provable, since the arrow was already there, so the category stays the same and only its presentation changes.  This is the mirror image of what the <a href="/research/applied-category-theory/proof-operad/">proof operad</a> tool does.  That tool takes a compiled Lean proof, finds lemmas that are used once, and contracts them away.  The measure is the same in both directions: a name earns its place when it is used often enough to pay for being one more thing to consider.</p>
+
+  <p>It also explains why a lemma is safe to add.  Because it is a composite of checked steps, it can be expanded at any time back into the original rules.  A skill that cannot be expanded is a new axiom, and it should be reviewed like one.</p>
+
+  <h2>Try it yourself</h2>
+
+  <div class="viz">
+    <h3>Add a lemma and see which proofs change</h3>
+    <p class="sub">Four fixed problems under the same two rules.  Type any two words, and the page first checks that the lemma is true.</p>
+    <div class="field"><input type="text" id="l1" value="ABB" maxlength="6" aria-label="left side"><span>↔</span><input type="text" id="l2" value="BBBB" maxlength="6" aria-label="right side"></div>
+    <div class="controls" id="add"></div>
+    <div class="log" id="plog"></div>
+    <p class="say short" id="psay"></p>
+  </div>
+
+  <h2>Where an AI system would use this</h2>
+
+  <div class="ai">
+    <div><h3>A budget for agent skills</h3><p>Log how often each saved skill is used and how many steps it replaced.  Keep a skill when steps saved times uses is larger than the cost of listing it in every prompt, and retire the rest.  Tool descriptions are read on every call, so a skill nobody uses still costs tokens and attention.</p></div>
+    <div><h3>Held-out tasks for skills</h3><p>Skills picked on the tasks that produced them look better than they are.  Score them on tasks from a later week, in the same way that the chart above uses problems the greedy choice never saw.</p></div>
+    <div><h3>Skills that expand</h3><p>Store the steps a skill stands for, and replay them when the underlying tools change.  A skill whose steps no longer give the same result is stale, and that can be found by a nightly job and not by a customer.</p></div>
+  </div>
+
+  <h2>Limits</h2>
+
+  <p>The numbers come from one small rule system with words of at most nine letters and one random draw of candidates.  The shape (a fast drop and then a long flat part) is more likely to carry over than the numbers are.  How many skills are worth keeping in a real agent has to be measured on its own logs.</p>
+
+  <details class="tech"><summary>Technical details</summary>
+    <p>Problems are pairs of words of at most six letters that are at least four steps apart.  Candidate lemmas are connected pairs of words of at most four letters, two to five steps apart.  Greedy choice minimizes the mean proof length on the training problems.  “Options per step” is the average number of distinct rewrites of a word.  Code: <code>research/applied-category-theory/code/exp_shortcuts.py</code>, results in <code>results/shortcuts.json</code>.</p>
+  </details>
+
+  <div class="cta"><p>If you are building something where this would matter, or you are hiring for work like this, write to <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a>.  The <a href="/work/#ai-engineering">AI engineering projects</a> show the same habits on business problems.</p></div>
+
+  <p class="back"><a href="/research/applied-category-theory/">Applied category theory</a> &nbsp;&middot;&nbsp; <a href="/research/">All research</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="mailto:joseph.park@wassaw.io">joseph.park@wassaw.io</a> &nbsp;&middot;&nbsp; Tampa, Florida
+  </div>
+</footer>
+
+<script src="/chart.js"></script>
+<script src="/research/applied-category-theory/lab.js"></script>
+<script>
+(() => {
+  const { $, C, slider } = L, el = V.el, D = {"rows":[{"k":0,"added":null,"steps":6.1625,"opened":363.30625,"branching":7.142857142857143},{"k":1,"added":"AAB ↔ BB","steps":4.1125,"opened":353.5875,"branching":8.555555555555555},{"k":2,"added":"ABA ↔ BBB","steps":3.5875,"opened":312.0375,"branching":9.333333333333334},{"k":3,"added":"ABB ↔ BA","steps":3.325,"opened":313.49375,"branching":10.746031746031745},{"k":4,"added":"AAA ↔ AB","steps":3.0625,"opened":300.4375,"branching":11.634920634920634},{"k":5,"added":"A ↔ BABB","steps":2.91875,"opened":326.71875,"branching":14.317460317460318},{"k":6,"added":"AAB ↔ BAB","steps":2.83125,"opened":315.29375,"branching":15.095238095238095},{"k":7,"added":"ABA ↔ BAAB","steps":2.78125,"opened":305.69375,"branching":15.619047619047619},{"k":8,"added":"ABBB ↔ BBAA","steps":2.74375,"opened":303.425,"branching":15.88888888888889},{"k":9,"added":"ABAA ↔ BBA","steps":2.675,"opened":296.68125,"branching":16.41269841269841},{"k":10,"added":"AAAB ↔ BAA","steps":2.6375,"opened":300.49375,"branching":16.936507936507937}]};
+  const R = D.rows, W = 720, H = 220, m = { l: 52, r: 22, t: 30, b: 30 }, x = V.scale(0, 10, m.l, W - m.r); let k = 3;
+  const CH = [["a", "steps", "steps in the average proof", C.s1, v => v.toFixed(1)], ["b", "branching", "options at each step", C.s4, v => v.toFixed(1)], ["c", "opened", "words opened by the search", C.s3, v => v.toFixed(0)]];
+  function draw() { CH.forEach(([id, f, t, c, fm], q) => { const s = $(id), mx = Math.max(...R.map(r => r[f])), tk = V.ticks(0, mx * 1.05, 4), y = V.scale(0, Math.max(mx * 1.05, tk[tk.length - 1]), H - m.b, m.t); V.frame(s, { W, H, m, x, y, yt: tk, xt: R.map(r => ({ v: r.k, label: r.k })), ylab: t }); s.appendChild(el("path", { class: "series", d: V.line(R.map(r => [r.k, r[f]]), x, y), stroke: c })); R.forEach(r => s.appendChild(el("circle", { cx: x(r.k), cy: y(r[f]), r: r.k === k ? 6 : 4, fill: c, stroke: C.surface, "stroke-width": 2 }))); s.appendChild(el("text", { class: "nlabel", x: Math.min(W - 40, x(k)), y: y(R[k][f]) - 11, "text-anchor": "middle" }, fm(R[k][f]))); });
+    const r = R[k]; $("say").innerHTML = k ? `With <strong>${k}</strong> lemma${k > 1 ? "s" : ""}, the last one being <span class="word">${r.added}</span>, the average proof takes ${r.steps.toFixed(1)} steps, each step has ${r.branching.toFixed(1)} options, and the search opens ${r.opened.toFixed(0)} words.` : `With the two rules alone, the average proof takes ${r.steps.toFixed(1)} steps and the search opens ${r.opened.toFixed(0)} words.`; }
+  const sl = slider($("sl"), { label: "Lemmas added", min: 0, max: 10, value: 3 }, v => { k = v; draw(); }); CH.forEach(([id]) => V.hover($(id), W, p => { if (p != null) sl.set(Math.max(0, Math.min(10, Math.round(x.inv(p))))); }));
+  V.table($("tab"), ["Lemmas", "Added", "Steps", "Options", "Words opened"], R.map(r => [r.k, r.added || "none", r.steps.toFixed(2), r.branching.toFixed(1), r.opened.toFixed(0)]));
+  const base = [["A", "AB"], ["BB", "A"]], Q = [["A", "BBBBBB"], ["ABAB", "BAA"], ["BBBBB", "AAB"], ["BAB", "AAAA"]]; let extra = []; const ok = s => s.toUpperCase().replace(/[^AB]/g, "").slice(0, 6);
+  function show() { const R0 = L.rules(base), R1 = L.rules([...base, ...extra]); let a = 0, b = 0; $("plog").innerHTML = Q.map(([s, t]) => { const p = L.path(s, t, R0, 9), q = L.path(s, t, R1, 9); a += p.length - 1; b += q.length - 1; return `${s} to ${t}: <span class="d">${p.length - 1} steps</span> → <span class="${q.length < p.length ? "g" : "d"}">${q.length - 1} steps</span>   ${q.join(" → ")}`; }).join("\n"); return [a, b]; }
+  function add() { const a = ok($("l1").value), b = ok($("l2").value); if (!a || !b || a === b) { $("psay").textContent = "Type two different words in A and B."; return; } const p = L.path(a, b, L.rules(base), 10, 40000); if (!p) { show(); $("psay").innerHTML = `<strong>Refused.</strong>  No proof of ${a} ↔ ${b} was found, so adding it would be a new axiom and not a lemma.`; return; } extra.push([a, b]); const [x0, x1] = show(); $("psay").innerHTML = `<strong>${a} ↔ ${b}</strong> is true (it has a proof of ${p.length - 1} steps).  The four problems now take ${x1} steps in total and took ${x0} without lemmas.`; }
+  $("add").append(L.btn("Add this lemma", add), L.btn("Remove all", () => { extra = []; show(); $("psay").textContent = "Back to the two rules."; })); show(); $("psay").textContent = "No lemmas yet.";
+})();
+</script>
+
+</body>
+</html>
